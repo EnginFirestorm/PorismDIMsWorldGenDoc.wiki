@@ -12,6 +12,7 @@ Here, for example, we have a Data Table with 6 layers:
 
 ![ChunkDataParams](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/e6ec64ad-ae2e-489a-87ee-70cb6292d665)
 
+While you will play with layers 5-6, layers 1-4 are only used to display distant structures and never contain collisions and shadows.
 To go into more detail about the functions and the relationship between the individual layers, here is more about the variables:
 
 # Blockshape
