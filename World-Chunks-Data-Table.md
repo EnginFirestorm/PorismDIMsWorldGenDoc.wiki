@@ -62,6 +62,7 @@ When checking the examples you will also notice that the numbers of the individu
 - 600->300->100
 - 800->200->100
 - 800->400->100
+
 It is also possible to create somewhat more abstract combinations with the help of "Chunk Size Multi", but the only way to do this is to test it yourself.
 
 ## Chunk Size Multi
