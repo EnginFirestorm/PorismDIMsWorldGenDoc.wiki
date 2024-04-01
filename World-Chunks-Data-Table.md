@@ -8,9 +8,18 @@ and basic range of vision.
 To go into the structure and basic principle of the generator, it is first important to mention that we normally work with layers, each of which represents a different level of detail for the game surface.
 These levels of detail can be set via the rows in the Data Table.
 
-Here, for example, we have a Data Table with 6 layers:
+Here, some examples:
+this on is for a fast game play (e.g. airplanes, spaceships), It supports high speeds and at the same time offers a good viewing range at the expense of quality and collisions in the x1 zone (only 3 chunks)
+![Far3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2843022b-7156-47f2-a2bd-8af4805e33a9)
 
-![ChunkDataParams](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/e6ec64ad-ae2e-489a-87ee-70cb6292d665)
+Good if you have a little more time (off-road vehicles or walking)
+offers much more quality, but is also demanding for hardware (double memory consumption)
+![Rich3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2f5ccb00-2048-47aa-a11c-8b7621a9d9db)
+
+Or a somewhat simpler approach, here we give up the long range of vision, but can thus create even more space for collisions.
+But please keep in mind that you should always have at least two layers, otherwise you would have no way of limiting shadows and collisions,
+it is also the case that from a certain range the pixels start to become larger than the blocks, which makes such a precise calculation unnecessary
+![Simple3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2be2dadd-ae24-42e2-a279-5927870c0a97)
 
 While you will play with layers 5-6, layers 1-4 are only used to display distant structures and never contain collisions and shadows.
 To go into more detail about the functions and the relationship between the individual layers, here is more about the variables:
@@ -72,6 +81,8 @@ The other variable... this allows you to make adjustments to the number of block
 
 It should also be clear that a child chunk should never be larger than a parent chunk, otherwise the entire system with the layers would not work.
 
+But the best thing about the function is that you can use it to create uneven ratios, e.g. 24*24*256, so that certain calculations such as grass can be calculated more efficiently. But please always keep in mind that uniform sizes cause the lowest performance and memory consumption during the "GenerateNoiceData" step.
+
 # Features
 
 The main functions that must be available in each "Chunk Type"
@@ -82,9 +93,9 @@ Self-explanatory, the collision support. Usually only something for the immediat
 
 layer 5 only serves as a backup to prevent objects from falling off the map.
 
-## Ray Tracing
+## Shadows
 
-Generates additional data sets for ray tracing, does not require much more perfromance if the collision sensors are also active.
+Generates additional data sets for ray tracing or just the default shadowsupport of the engine, does not require much more perfromance if the collision sensors are also active.
 
 ## Optimize Vertex Buffer
 
