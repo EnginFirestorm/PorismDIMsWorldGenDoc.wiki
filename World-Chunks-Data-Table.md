@@ -9,20 +9,20 @@ To go into the structure and basic principle of the generator, it is first impor
 These levels of detail can be set via the rows in the Data Table.
 
 Here, some examples:
-this one is for a fast game play (e.g. airplanes, spaceships), It supports high speeds and at the same time offers a good viewing range at the expense of quality and collisions in the x1 zone (only 3 chunks)
+this one is for a fast game play (e.g. airplanes, spaceships), It supports high speeds and at the same time offers a good viewing range at the expense of quality and collisions in the x1 zone (only 3 chunks).
 
 ![Far3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/24fa7448-ba30-4c75-9cea-f1104427f4c3)
 ![Far3DChunkView](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/858a3d18-3798-4032-af13-2131567ea474)
 
 Good if you have a little more time (off-road vehicles or walking)
-offers much more quality, but is also demanding for hardware (double memory consumption)
+offers much more quality, but is also demanding for hardware (double memory consumption).
 
 ![Rich3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/d192968f-7e8c-499c-9afd-69e75858fd87)
 ![Rich3DChunkView](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/58b08121-20a8-4ae1-ba1c-36a31d8e7d32)
 
 Or a somewhat simpler approach, here we give up the long range of vision, but can thus create even more space for collisions.
 But please keep in mind that you should always have at least two layers, otherwise you would have no way of limiting shadows and collisions,
-it is also the case that from a certain range the pixels start to become larger than the blocks, which makes such a precise calculation unnecessary
+it is also the case that from a certain range the pixels start to become larger than the blocks, which makes such a precise calculation unnecessary.
 
 ![Simple3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/0dfcad02-c96a-4ae6-b659-40c2b92e30f5)
 ![Simple3DChunkView](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/3cbf6290-5a14-49aa-a143-a178a029705e)
@@ -32,11 +32,11 @@ To go into more detail about the functions and the relationship between the indi
 
 # BlockShape
 
-The template classes for determining how a block should be rendered
+The template classes for determining how a block should be rendered.
 
 ## Chunk Type
 is the class template to be used for render and collision calculations, depending on this class you can determine what your surface should look like.
-At the moment only the class "CubicChunk" is provided, which has the behavior of "greedy cubes"
+At the moment only the class "CubicChunk" is provided, which has the behavior of "greedy cubes".
 
 However, it is already planned that further render models such as "marching cubes", an extended "greedy cubes" with more polygons and also models based on triangles and hexagons will be also offered.
 Of course, you can also use the existing models to develop or edit an own one.
@@ -57,7 +57,7 @@ Currently, the only setting of this category, this is used to configure the base
 To determine the actual visibility range of the layer, you only need to multiply the following variables with each other:
 
 Sector Count (this value) * Block Size Multi (the size factor the block) * Base Block Size (the base size of a block in UE units, can be found in the World Generator Definition) * Chunk Size Multi (a factor for "Chunk Block Size") * Chunk Block Size (the number of blocks per chunk, this setting can be found in the World Generator Definition)
-e.g. 3*1*100*1*32 = 9600 Units
+e.g. 3*1*100*1*32 = 9600 Units.
 
 Also, important to mention, this setting can be adjusted per axe, so you can make e.g. 2.5 dimension platformers without much difficulty.
 
@@ -91,7 +91,7 @@ But the best thing about the function is that you can use it to create uneven ra
 
 # Features
 
-The main functions that must be available in each "Chunk Type"
+The main functions that must be available in each "Chunk Type".
 
 ## Collision, Collision Profile Name, Collision Enabled
 
