@@ -3,6 +3,10 @@ A slightly smaller page (for now).
 It's about the data that is displayed when UE's "Show Stats" function is activated.
 Please feel free to write to us if you notice while using it that you would like to receive more information.
 
+
+![Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/5850bbb6-1426-4e24-928c-5cc21aff5897)
+
+
 To get to the values:
 
 # Blocks/s 
@@ -61,6 +65,3 @@ This is about the "File Range" work orders. Not game-changing per se, but useful
 # Chunk Tasks open
 Shows how many chunks need to be generated/loaded at the moment.
 Should never exceed 100, otherwise this means that the generator is overloaded, i.e. you are moving too fast.
-
-![Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/5850bbb6-1426-4e24-928c-5cc21aff5897)
-
