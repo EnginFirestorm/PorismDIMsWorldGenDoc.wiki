@@ -10,16 +10,19 @@ These levels of detail can be set via the rows in the Data Table.
 
 Here, some examples:
 this on is for a fast game play (e.g. airplanes, spaceships), It supports high speeds and at the same time offers a good viewing range at the expense of quality and collisions in the x1 zone (only 3 chunks)
-![Far3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2843022b-7156-47f2-a2bd-8af4805e33a9)
+![Far3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/24fa7448-ba30-4c75-9cea-f1104427f4c3)
+![Far3DChunkView](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/858a3d18-3798-4032-af13-2131567ea474)
 
 Good if you have a little more time (off-road vehicles or walking)
 offers much more quality, but is also demanding for hardware (double memory consumption)
-![Rich3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2f5ccb00-2048-47aa-a11c-8b7621a9d9db)
+![Rich3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/d192968f-7e8c-499c-9afd-69e75858fd87)
+![Rich3DChunkView](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/58b08121-20a8-4ae1-ba1c-36a31d8e7d32)
 
 Or a somewhat simpler approach, here we give up the long range of vision, but can thus create even more space for collisions.
 But please keep in mind that you should always have at least two layers, otherwise you would have no way of limiting shadows and collisions,
 it is also the case that from a certain range the pixels start to become larger than the blocks, which makes such a precise calculation unnecessary
-![Simple3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2be2dadd-ae24-42e2-a279-5927870c0a97)
+![Simple3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/0dfcad02-c96a-4ae6-b659-40c2b92e30f5)
+![Simple3DChunkView](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/3cbf6290-5a14-49aa-a143-a178a029705e)
 
 While you will play with layers 5-6, layers 1-4 are only used to display distant structures and never contain collisions and shadows.
 To go into more detail about the functions and the relationship between the individual layers, here is more about the variables:
@@ -50,8 +53,8 @@ Basically, most effects there can be used to greatly improve the lock and feel o
 Currently the only setting of this category, this is used to configure the base visibility range in chunks for this layer.
 To determine the actual visibility range of the layer, you only need to multiply the following variables with each other:
 
-Sector Count (this value) * Block Size (the size of the block in UE units) * Chunk Size Multi (a factor for "Chunk Block Size") * Chunk Block Size (the number of blocks per chunk, this setting can be found in the World Generator Definition)
-e.g. 3*100*1*32 = 9600 Units
+Sector Count (this value) * Block Size Multi (the size factor the block) * Base Block Size (the base size of a block in UE units, can be found in the World Generator Definition) * Chunk Size Multi (a factor for "Chunk Block Size") * Chunk Block Size (the number of blocks per chunk, this setting can be found in the World Generator Definition)
+e.g. 3*1*100*1*32 = 9600 Units
 
 Also important to mention, this setting can be adjusted per axe, so you can make e.g. 2.5 dimension platformers without much difficulty.
 
@@ -63,15 +66,15 @@ So we may have set the range to 3 but will only see 2-3 depending on the player 
 Now for the somewhat more complicated part, the sequence of lines and numbers is very important in these settings. Please take a look at the existing examples before you set or adjust anything here!
 Please also note: changing the settings will destroy the cache and save data! It's best to decide as early as possible which system you want to work with.
 
-## Block Size
+## Block Size Multi
 
 This variable can be used to determine the size of a block and thus automatically the level of detail of the chunk. A larger number will automatically lead to a higher expansion of the chunk without having to render more polygons, but this also means that e.g. Every second block is skipped and is therefore "invisible" in this level.
 For this reason, collisions should also be used with caution, as they become very imprecise.
 When checking the examples you will also notice that the numbers of the individual levels fit together. This is important, otherwise you will have gaps in the surface, so please always stick to the following patterns:
-- 400->200->100
-- 600->300->100
-- 800->200->100
-- 800->400->100
+- 4->2->1
+- 6->3->1
+- 8->2->1
+- 8->4->1
 
 It is also possible to create somewhat more abstract combinations with the help of "Chunk Size Multi", but the only way to do this is to test it yourself.
 
@@ -110,4 +113,6 @@ In order to ensure that the different layers fit side by side, it is necessary t
 ## Debung Material
 
 There is an additional render mode in the generator itself that can be activated, with this you can check whether the chunks are loaded correctly. Each layer gets its own material to distinguish it from the others.
+![Debug](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/dbfb9415-8138-48ec-b78a-2f794c6c0891)
+![Debug2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/013e1578-b0dc-4e18-a3bf-d1bc6db960fd)
 
