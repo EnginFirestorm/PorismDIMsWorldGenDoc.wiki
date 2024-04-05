@@ -10,17 +10,20 @@ These levels of detail can be set via the rows in the Data Table.
 
 Here, some examples:
 this one is for a fast game play (e.g. airplanes, spaceships), It supports high speeds and at the same time offers a good viewing range at the expense of quality and collisions in the x1 zone (only 3 chunks)
+
 ![Far3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/24fa7448-ba30-4c75-9cea-f1104427f4c3)
 ![Far3DChunkView](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/858a3d18-3798-4032-af13-2131567ea474)
 
 Good if you have a little more time (off-road vehicles or walking)
 offers much more quality, but is also demanding for hardware (double memory consumption)
+
 ![Rich3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/d192968f-7e8c-499c-9afd-69e75858fd87)
 ![Rich3DChunkView](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/58b08121-20a8-4ae1-ba1c-36a31d8e7d32)
 
 Or a somewhat simpler approach, here we give up the long range of vision, but can thus create even more space for collisions.
 But please keep in mind that you should always have at least two layers, otherwise you would have no way of limiting shadows and collisions,
 it is also the case that from a certain range the pixels start to become larger than the blocks, which makes such a precise calculation unnecessary
+
 ![Simple3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/0dfcad02-c96a-4ae6-b659-40c2b92e30f5)
 ![Simple3DChunkView](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/3cbf6290-5a14-49aa-a143-a178a029705e)
 
@@ -71,10 +74,10 @@ Please also note: changing the settings will destroy the cache and save data! It
 This variable can be used to determine the size of a block and thus automatically the level of detail of the chunk. A larger number will automatically lead to a higher expansion of the chunk without having to render more polygons, but this also means that e.g. Every second block is skipped and is therefore "invisible" in this level.
 For this reason, collisions should also be used with caution, as they become very imprecise.
 When checking the examples, you will also notice that the numbers of the individual levels fit together. This is important, otherwise you will have gaps in the surface, so please always stick to the following patterns:
-- 4 -> 2 -> 1
-- 6 -> 3 -> 1
-- 8 -> 2 -> 1
-- 8 -> 4 -> 1
+- 4 → 2 → 1
+- 6 → 3 → 1
+- 8 → 2 → 1
+- 8 → 4 → 1
 
 It is also possible to create somewhat more abstract combinations with the help of "Chunk Size Multi", but the only way to do this is to test it yourself.
 
@@ -108,11 +111,12 @@ Good to save memory, but it cannot be used with every function as it deletes som
 
 In order to ensure that the different layers fit side by side, it is necessary to render some extra polygons on the chunk border. This reduces performance and can therefore be switched off if you want.
 
-# Debung
+# Debug
 
-## Debung Material
+## Debug Material
 
 There is an additional render mode in the generator itself that can be activated, with this you can check whether the chunks are loaded correctly. Each layer gets its own material to distinguish it from the others.
+
 ![Debug](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/dbfb9415-8138-48ec-b78a-2f794c6c0891)
 ![Debug2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/013e1578-b0dc-4e18-a3bf-d1bc6db960fd)
 
