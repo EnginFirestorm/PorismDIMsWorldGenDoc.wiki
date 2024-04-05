@@ -106,7 +106,7 @@ Good to save memory but it cannot be used with every function as it deletes some
 
 ## Render Chunk Border
 
-In order to ensure that the different layers fit side by side, it is necessary to render some extra polygons on the chunk border. This reduces performance and can therefore be switched off.
+In order to ensure that the different layers fit side by side, it is necessary to render some extra polygons on the chunk border. This reduces performance and can therefore be switched off if you want.
 
 # Debung
 
