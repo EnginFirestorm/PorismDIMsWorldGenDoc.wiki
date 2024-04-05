@@ -3,6 +3,7 @@ It contains all the necessary basic information to determine the:
 - surface shape
 - functions to be used
 - chunk shape
+
 and basic range of vision.
 
 To go into the structure and basic principle of the generator, it is first important to mention that we normally work with layers, each of which represents a different level of detail for the game surface.
