@@ -71,10 +71,10 @@ Please also note: changing the settings will destroy the cache and save data! It
 This variable can be used to determine the size of a block and thus automatically the level of detail of the chunk. A larger number will automatically lead to a higher expansion of the chunk without having to render more polygons, but this also means that e.g. Every second block is skipped and is therefore "invisible" in this level.
 For this reason, collisions should also be used with caution, as they become very imprecise.
 When checking the examples, you will also notice that the numbers of the individual levels fit together. This is important, otherwise you will have gaps in the surface, so please always stick to the following patterns:
-- 4->2->1
-- 6->3->1
-- 8->2->1
-- 8->4->1
+- 4 -> 2 -> 1
+- 6 -> 3 -> 1
+- 8 -> 2 -> 1
+- 8 -> 4 -> 1
 
 It is also possible to create somewhat more abstract combinations with the help of "Chunk Size Multi", but the only way to do this is to test it yourself.
 
