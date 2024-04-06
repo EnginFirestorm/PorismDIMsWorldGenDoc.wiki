@@ -1,4 +1,4 @@
-The World Chunks DT is one of the most important components in terms of performance and visual presentation of the generator. 
+The World Chunks DT (ChunkDataParams) is one of the most important components in terms of performance and visual presentation of the generator. 
 It contains all the necessary basic information to determine the:
 - surface shape
 - functions to be used
