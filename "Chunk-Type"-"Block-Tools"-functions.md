@@ -5,8 +5,9 @@ This always refers to the neighboring variable "Chunk Type". In order to go into
 Since the functions work individually as mentioned, we will now also provide our own explanations and pictures below for all “Chunk Type” types to clarify the functions:
 
 # CubicChunk/CubicBlock
-As probably one of the most popular render strategies, the "CubicChunk" class with its iconic look also offers the most advantages in terms of performance when playing. Since a single block can only have 12 polygons, this class requires very little preparation time and is also very efficient at rendering large areas. This also offers a lot of potential for extra functions:
-
+As probably one of the most popular render strategies, the "CubicChunk" class with its iconic look also offers the most advantages in terms of performance when playing. Since a single block can only have 12 polygons, this class requires very little preparation time and is also very effi
+cient at rendering large areas. This also offers a lot of potential for extra functions:
+![CubicDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/9ae65a4d-430a-40b8-919b-35df7ef4b572)
 ![CubicChunk](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/60da69da-48d8-4eea-a9bd-728f5cd614cb)
 
 ## Crumple
