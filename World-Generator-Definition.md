@@ -2,6 +2,7 @@ On this page we will take a closer look at the variable "World Gen Def Type" (Wo
 This is an extended information package that contains all the relevant information for generating your surface.
 Basically, you can say that all the following variables influence the appearance of the generator result and most of them change or even destroy your game data when you change them.
 Accordingly, it is important that you act with caution here and that you are aware of the consequences in the case of an early access or preset map.
+![WorldGeneratorDefinitionParams](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/db9974e7-0ea6-4171-85a1-f12d3b75a729)
 
 Now let's get to the variables:
 
