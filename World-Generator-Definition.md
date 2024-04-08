@@ -43,10 +43,8 @@ With these settings, you can apply axis-based offsets to your biomes. Although t
 
 When we remove a layer inside the instructions
 
-![WorldGeneratorDefinitionLessBiomOffset](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/1d587074-86ce-47a7-933e-87e9e
+![WorldGeneratorDefinitionLessBiomOffset](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/1d587074-86ce-47a7-933e-87e9ec28e6ff)
 ![WorldBiomOffset2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/d3129af2-848e-4030-b6f8-4ad72a06bb94)
-c28e6ff)
-
 # Chunk Block Size
 This is one of the most important initial settings that you should ideally not edit once you have made your decision. It is about the number of blocks per chunk, and therefore also indirectly about everything else.
 This is a critical setting since it will damage your save data by changing it.
