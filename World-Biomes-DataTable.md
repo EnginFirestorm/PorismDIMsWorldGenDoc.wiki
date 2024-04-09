@@ -43,4 +43,4 @@ The only way to solve this is to expand the overlab or give the biome an extra f
 For example:
 ![DomainNoise2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2767c1e7-c1aa-45a4-a1d8-63d7a18e872d)
 ![DomainSize2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/1ec442a2-df83-44dd-81c6-c2a88092653c)
-Reducing the factor from 10 to e.g. 5 and 100 to 20 would then emphasize the "World Gen" and the desert more strongly again and by limiting it to 100 or 20 we prevent the biom from becoming too strong.
+Reducing the factor from 10 to e.g. 5 and 100 to 20 would then emphasize the "World Gen" and the desert more strongly again and by limiting it to 100 or 20 we prevent the biome from becoming too strong.
