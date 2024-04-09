@@ -11,6 +11,7 @@ We are also thinking about creating our own version of the tool for C# and the U
 To get to the variables, you always create entries for each biome and then assign a domain definition to them to define where the biom can come from in your world. Since this is also a noise, you have all options when it comes to positioning.
 
 The rules are also very simple: If several domains overlap, they are combined in the surface depending on their strength. The biome with the highest domain strength then has the privilege of determining which material is used for the block.
+![Bioms](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/a0eda162-0ccb-4f7f-a315-408bbb959b55)
 
 # Domain
 As already mentioned, a noise. This is specifically used to determine the presence of your biome for the current block in the world. 
