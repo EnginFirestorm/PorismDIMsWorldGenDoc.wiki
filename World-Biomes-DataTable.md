@@ -40,3 +40,6 @@ Here in the example you can actually find several errors that have already been 
 Our grass biome is actually 2200 blocks wide +- but you can see that the "World Gen" is visible on the left side, because we have not defined a biome here. 
 You may also notice that all the big mountains are on the right side of the grass biome, but none are in the desert. This is because the grass biome offers too little resistance and gains too much of an upper hand at the borders of the "World Gen". In the desert, the height resistance is 10 times as strong as in the grass biome.
 The only way to solve this is to expand the overlab or give the biome an extra factor. Just remember that stronger biome factors weaken numbers in relation to the "World Gen", meaning that the overall image could benefit from a relatively homogeneous strength in all bioms.
+For example:
+![DomainNoise2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2767c1e7-c1aa-45a4-a1d8-63d7a18e872d)
+![DomainSize2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/1ec442a2-df83-44dd-81c6-c2a88092653c)
