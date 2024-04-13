@@ -45,3 +45,61 @@ For example:
 ![DomainNoise2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2767c1e7-c1aa-45a4-a1d8-63d7a18e872d)
 ![DomainSize2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/1ec442a2-df83-44dd-81c6-c2a88092653c)
 Reducing the factor from 10 to e.g. 5 and 100 to 20 would then emphasize the "World Gen" and the desert more strongly again and by limiting it to 100 or 20 we prevent the biome from becoming too strong.
+
+# Dual Swich
+The little brother of the domain. With this noise you can determine the inner structure of the biome. It is used to create variation between the forcing variables "Gen A" and "Gen B".
+
+In this way, you can efficiently introduce more variation into the biome. e.g. sometimes flat land and sometimes hills,
+sometimes marsh grass and sometimes meadow grass.
+
+If you do not need a second generator for the biome, it is also possible to set the swich with "AAAAAIA/" to the constant 1, which means that "gene B" is no longer taken into consideration.
+
+# Gen UMaterials
+This is a definition table in which you can determine in which situations which material is to be applied to the block. It is important to note that the order of application is crucial. The reason for this is that there are functions with which you first check the previous material before deciding whether the desired material is to be applied, but more on this in a moment.
+
+It should be noted that this variable ignores the "Dual Swich" and should serve as the basis for the biomaterials.
+
+For a variation between "Gen A" and "Gen B", the respective material tables should be used.
+
+## Material
+Selfexplaning that you want to assign material to the block.
+
+## Gen Type
+An enume that allows you to use additional functions. With these you can then also use somewhat more complicated procedures to check the environment to determine your material.
+Please note, if you are missing a procedure for a special case, please contact us and we will implement it if possible.
+The game rules for these functions are only:
+- Only the target block may be edited
+- No postbar materials can be read out, only empty or mass (cross-chunk recusive accesses (function trys to get material from function trys to get material from function...))
+
+Functions from here could use the following variables:
+"Offset", "Test Range", "Level" but whether these are really used depends on the function.
+To the currently implemented functions:
+
+### Normal
+Simply the placeholder for no function, has the least impact on performance and would place the material everywhere if you don't configure "Bubble Gen" and "Only One This".
+
+### CheckToplayer Z-P
+You can use this for placing soil or grass, for example.
+When using this function, "Offset" serves as your maximum depth of intervention, e.g. 3 blocks deep soil and
+"Test Range" as the required air line to Z positive to convert the block e.g. 40 blocks of air upwards for grass.
+"Level" is not revant here.
+
+## Bubble Gen
+You can use this to add a simple noise that determines whether your material can be set. This is very practical for creating a little more variation and introducing alternative materials.
+
+## Only One This
+In this array you can note all materials that may be replaced by your current one, if you leave the array empty there is no restriction here.
+
+A little tip, if possible always try to store target materials, especially if you add grass (can only be placed on soil), this saves performance, because then no further checks are made if the last material did not fit.
+
+## Flip One This Arr
+Changes the meaning of "Only One This" to the material of the block must not be overwritten if it is in the array.
+
+# Gen A / B
+The actual surface generators, with these you can determine the shape of the biome.
+
+# Gen A / BMaterials
+The function is the same as "Gen UMaterials", except that these only refer to their own side of the "Dual Swich".
+
+# Overlap
+You can use this variable to determine how much the two surface generators may blur together at the boundaries. The larger the number, the smoother the transition. Please note that numbers smaller than 0.1 lead to weak points and the "World Gen" could become too strong.
