@@ -97,6 +97,7 @@ A little tip, if possible always try to store target materials, especially if yo
 
 ## Flip One This Arr
 Changes the meaning of "Only One This" to the material of the block must not be overwritten if it is in the array.
+![Materials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/1d5bdf43-3499-40e6-a2cf-7b8c1a667f6b)
 
 # Gen A / B
 The actual surface generators, with these you can determine the shape of the biome.
