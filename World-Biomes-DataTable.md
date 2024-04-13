@@ -108,4 +108,5 @@ The function is the same as "Gen UMaterials", except that these only refer to th
 # Overlap
 You can use this variable to determine how much the two surface generators may blur together at the boundaries. The larger the number, the smoother the transition. Please note that numbers smaller than 0.1 lead to weak points and the "World Gen" could become too strong.
 ![Dual Swich](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/0a2a8ab2-ad65-45ad-8d1b-dcfd663817f5)
-![Dual Swich NoB](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/1f527473-cbb5-49b2-bf06-640426072624)
+![Dual Swich SoftOverlap](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/5b1176c2-667f-4064-bb97-6d4e17aa3a3b)
+
