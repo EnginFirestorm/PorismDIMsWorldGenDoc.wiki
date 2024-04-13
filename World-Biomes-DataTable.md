@@ -51,8 +51,10 @@ The little brother of the domain. With this noise you can determine the inner st
 
 In this way, you can efficiently introduce more variation into the biome. e.g. sometimes flat land and sometimes hills,
 sometimes marsh grass and sometimes meadow grass.
+![Dual Swich](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/be90fb5a-010b-40d7-b49b-6f22055af0f5)
 
 If you do not need a second generator for the biome, it is also possible to set the swich with "AAAAAIA/" to the constant 1, which means that "gene B" is no longer taken into consideration.
+![Dual Swich NoB](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/4c2507c0-233b-4a58-978d-23b675aab19f)
 
 # Gen UMaterials
 This is a definition table in which you can determine in which situations which material is to be applied to the block. It is important to note that the order of application is crucial. The reason for this is that there are functions with which you first check the previous material before deciding whether the desired material is to be applied, but more on this in a moment.
@@ -60,6 +62,7 @@ This is a definition table in which you can determine in which situations which 
 It should be noted that this variable ignores the "Dual Swich" and should serve as the basis for the biomaterials.
 
 For a variation between "Gen A" and "Gen B", the respective material tables should be used.
+![UMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/21b0329c-e5fa-4341-b979-962d968e2650)
 
 ## Material
 Selfexplaning that you want to assign material to the block.
@@ -100,6 +103,9 @@ The actual surface generators, with these you can determine the shape of the bio
 
 # Gen A / BMaterials
 The function is the same as "Gen UMaterials", except that these only refer to their own side of the "Dual Swich".
+![ABMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/8fa6cbae-f2d5-4b1e-ba2f-b6b6d1bd3778)
 
 # Overlap
 You can use this variable to determine how much the two surface generators may blur together at the boundaries. The larger the number, the smoother the transition. Please note that numbers smaller than 0.1 lead to weak points and the "World Gen" could become too strong.
+![Dual Swich](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/0a2a8ab2-ad65-45ad-8d1b-dcfd663817f5)
+![Dual Swich NoB](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/1f527473-cbb5-49b2-bf06-640426072624)
