@@ -109,3 +109,16 @@ You can use this variable to determine how much the two surface generators may b
 ![Dual Swich](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/0a2a8ab2-ad65-45ad-8d1b-dcfd663817f5)
 ![Dual Swich SoftOverlap](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/5b1176c2-667f-4064-bb97-6d4e17aa3a3b)
 
+
+
+# Surface only Changes
+A non-variable-related but very interesting function. You can also use the biom list to give the generator additional commands for post-processing the surface. 
+This mode can be activated automatically if the biom does not contain a single material.
+The advantages are that in this mode only additions are executed without taking the "Domain Over" into account, so you can generate a cliff into the map, as in the example below.
+The only important things to note are the following:
+- An overlap of 2 bioms of this type leads to a double addition.
+- Places that should not be processed are to be described in the noise with 0.
+- Positive values mean more air dominats.
+- Biomes of this type must always be at the end of the list, otherwise they will confuse the generator.
+![SurfaceChange](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/c559f936-fce5-4293-a9c1-25abf2484178)
+
