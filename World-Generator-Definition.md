@@ -7,7 +7,7 @@ Accordingly, it is important that you act with caution here and that you are awa
 
 Now let's get to the variables:
 
-# World Chunk DT (ChunkDataParams)
+# World Chunks DT (ChunkDataParams)
 Here you are expected to create a DataTable with which you can control the behavior when reading the generator results.
 Most of the settings, with 2 exceptions, within this DataTable are not dangerous to change, as they have no influence on the generation process itself. If you are looking for optical, physical or performance related settings you are in the right place.
 
