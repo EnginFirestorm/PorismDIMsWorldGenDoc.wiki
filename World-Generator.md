@@ -1,0 +1,34 @@
+The World Generator (ChunkWorld) is the central unit of the plugin. It manages instance basisrend where rendering is required, which resulting tasks need to be processed and to which threads they are assigned. 
+
+Correspondingly, it is of course also the point of contact when it comes to terraforming (but more on this in another article)
+
+To go into all the configuration options of the generator, here are the variables:
+
+# World Gen Def
+
+In this category you will find all variables related to the surface. Changes in this area have a direct influence on the gameplay.
+
+## Seed
+Change this variable and everything will change, the entire generator uses the same seed and only this one. If the settings on 2 computers match the seed, you will get the same surface.
+
+## World Gen Def Type
+Is a reference to the "World Generator Definition" (WorldGenDef) class, in which you can determine how the surface is generated, reacts to collisions and is rendered.
+
+These settings are deliberately isolated so that you can easily overwrite them with this variable. Please do not forget that the generator should be switched off when setting. Also important, if you handle this incorrectly you could damage the save files.
+
+## Mesh Component
+The component that is used for rendering and physics. Normally there is nothing to change here, but if you want to create an extension of the component, this is the way to install it.
+
+# Chunk World Per
+
+Settings in this area only affect performance.
+
+## Chunk Refresh Time
+Determines how often the generator checks for position changes of the observed "Chunk World Walker". (ChunkWorldWalker is an interface that you can install in your game character, for example, so that the generator follows it, but more on that in a separate article)
+
+This specification is in frames, so the number 20 would determine that the generator only checks the positions every 20 frames.
+If you set -1, it will always check every frame. 
+
+How often you want to check depends entirely on the use case of the generator. If you are working with a short range of vision at very high speeds, a check per frame would be advisable to avoid falling out of the map. If you are only traveling rather slowly in the game and have a higher range of vision up to the edge of the map, less frequent checks are also completely sufficient.
+
+It is true that a different thread is used for this check, but you don't want to permanently stress a cpu core with the refrain of the world-
