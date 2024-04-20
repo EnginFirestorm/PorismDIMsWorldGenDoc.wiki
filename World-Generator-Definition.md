@@ -89,7 +89,7 @@ Axes that are set to this value do not follow the player, which means that sligh
 
 ![WorldGeneratorDefinitionAxeZeroOrientation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/60e47c39-7f01-45f8-9c3a-cd3a9e4c026f)
 
-##SingleChunk
+## SingleChunk
 If active, only a chunk of the largest stage is rendered on this axis, which allows for much more compact scenes that are primarily intended for a 2.5 D games.
 
 ![WorldGeneratorDefinitionSingleChunk](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/c0f88a98-7ab1-444f-b519-82e4b6a7af12)
