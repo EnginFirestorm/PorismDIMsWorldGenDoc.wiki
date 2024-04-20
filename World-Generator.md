@@ -1,18 +1,19 @@
-The World Generator (ChunkWorld) is the central unit of the plugin. It manages instance based where rendering is required, which resulting tasks need to be processed and to which threads they are assigned. 
+The World Generator (ChunkWorld) is the central unit of the plugin. Its purpose is to define where to render and to select a thread for this task. Since the generator is an actor instance, you can easily start multiple generators at once.
 
-Correspondingly, it is of course also the point of contact `[when it comes // for tasks linked]` to terraforming (but more on this in another article)
 
-`[To go into all // Starting with]` the configuration options of the generator. Here are the variables:
+Correspondingly, it is of course also the point of contact for exchanges linked to terraforming (but more on this in another article)
+
+Starting with the configuration options of the generator. Here are the variables:
 
 # World Gen Def
 
-`[In this category you will find all // The main hub of]` variables related to the surface. Changes in this area will directly influence the gameplay.
+In this category you will find all variables related to the surface. Changes in this area will directly influence the gameplay.
 
 ## Seed
-`[Change this variable and everything will change, the entire generator uses the same seed and only this one. If the settings on 2 computers match the seed, you will get the same surface. // One of the founding pillars of the generated world. The same seed will be used for the whole generator, meaning if the settings of two computers are equal, and the seed matches too, the same world will be generated.]`
+One of the founding pillars of the generated world. The same seed will be used for the whole generator, meaning if the settings of two computers are equal, and the seed matches too, the same world will be generated.
 
 ## World Gen Def Type
-`[It is a reference to the "World Generator Definition" (WorldGenDef) class, in which you can determine how the surface is generated, reacts to collisions and is rendered. // This reference to the "World Generator Definition" (WorldGenDef) class can determine how the surface is generated, react to collisions and lastly is already rendered.]`
+This reference to the "World Generator Definition" (WorldGenDef) class can determine how the surface is generated, react to collisions and lastly how it has to be rendered.
 
 These settings are deliberately isolated so that you can easily overwrite them with this variable. Please do not forget that the generator should be switched off when setting. Also important, if you handle this incorrectly, you could damage the save files.
 
