@@ -9,7 +9,7 @@ Please feel free to write to us if you are missing some important information, w
 
 To get to the values:
 
-# Chunk Tasks open
+# ChunkTasksOpen
 Shows how many chunks need to be generated/loaded at the moment.
 Should never exceed 100, otherwise this means that the generator is overloaded, i.e. you are moving too fast.
 
@@ -60,7 +60,7 @@ or a very complex function, such as checking for air over a distance of more tha
 # MemorySaveSize
 The memory consumption of your save files. This will mostly only change while terraforming.
 
-# Pos in Blocks
+# PosInBlocks
 The same as block/s. The information refers to your editor camera or the first registered actor in the generator.
 
 # Blocks/s 
