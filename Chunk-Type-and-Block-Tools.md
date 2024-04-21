@@ -10,32 +10,40 @@ As probably one of the most popular render strategies, the "CubicChunk" class. W
 ![CubicDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/9ae65a4d-430a-40b8-919b-35df7ef4b572)
 ![CubicChunk](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/60da69da-48d8-4eea-a9bd-728f5cd614cb)
 
+
 ## Crumple
 A good alternative if you want more than just blocks. This function adds random offsets to the individual vertices. This will allow you to make the surface uneven and not just visually. The offsets of course also has effect on collisions too.
+
 ### Crumple Limit
 Gives you the possibility to determine the maximum width of the offset. The specification is always given as a percentage of the block size.
+
 ### Crumple Seed
 A random deviation of the start points. Feel free to change them, if you don't like the current lineup or want to experiment with it.
 
 ![CubicChunkCrumple](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/ee27adf7-305c-4a56-a82c-b89802a4930d)
 
+
 ## Bevels
-A good function if you don't like the corners of the blocks. When active, it moves the outer corners towards the center of the block and the inner corners further out. This allows you to create angled corners that you can even walk over, depending on the character settings.
+The solution against sharp corners of your blocks. When activated, it will move the outer corners towards the center of the block and the inner corners further away. This allows you to create angled corners at which you even can walk over, depending on the character settings.
+
 ### Bevels Limit
-As with the "Crumple Limit", the limits can also be set here with percentages, except that negative values also make a visual difference and are also a good playing concept.
+As the same as with "Crumple Limit", the limits of "Bevels" can also be changed with percentages, with the only difference of negative values. Those can be applied too for a visual change or even a whole different concept.
 
 ![CubicChunkBevels](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/551a9722-cde6-40f9-b2a3-507d6234dcb5)
 ![CubicChunkNBevels](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/0f72dc37-2b13-4b89-8751-d1b4aa74e185)
 
+
 ## Re Normal
-After the last two functions have obviously shifted the vertex, it is also important to have a way to correct the normal alignments again, which is then done using this function. But also check in each case whether you need it at all, because sometimes it could look better without correction than with it.
+After the last two functions vertex manipulation, it is also important to have a solution to correct the normal alignment, which can be done via this function. But never forget to check if you really need it. Sometimes the unpredictable chaos can be a hidden gem.
+
 ### Re Normal Limit
-Offer you the possibility to use a mixture between the old normal and the corrected version.
+This will offer you the possibility of using a mixture between the old- and corrected normal version.
 
 ![CubicChunkReNormal](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/03af1276-9785-4223-b941-8228fe302602)
 
+
 ## Use Soft Normals
-If you prefer a completely different style, this is also a solution. With this function, you can get rid of the sharp edges. You even save computer resources, as we now need fewer vertexes. Just note that this will no longer be compatible with the "Re Normal", which would also be superfluous, to be honest.
+If you prefer a completely different style, this might also be a solution. With it, you can get rid of the sharp edges. You will even need fewer computer resources, as we now need less vertexes. Just remember to not use it with "Re Normal" since those both aren't compatible. Which to be honest, would also be unnecessary.
 
 ![CubicChunkSoft](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/4098e7bb-6908-4db5-92ba-939f24eaafe4)
 ![CubicChunkAll](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/43dc81fd-47fb-4293-986b-a66478d608b3)
