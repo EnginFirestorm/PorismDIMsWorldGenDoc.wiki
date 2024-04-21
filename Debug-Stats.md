@@ -9,48 +9,9 @@ Please feel free to write to us if you are missing some important information, w
 
 To get to the values:
 
-# Blocks/s 
-This always means the distance traveled in “Base Block Size”.
-For example, if we were travelling 100/s and the "Base Block Size" setting represents 100units, we would travel 10,000units/s.
-
-# Pos in Blocks
-The same as block/s. The information refers to your editor camera or the first registered actor in the generator.
-
-# MemorySaveSize
-The memory consumption of your save files. This will mostly only change while terraforming.
-
-# MemoryCacheSize
-In contrast to "MemorySaveSize", there is always a consumption when generating. As an addition, this info will always display two numbers, e.g. 256+16 MiB, which means that we would have 256 MB of chunk data right now, that has already been prepared and could be used for the game map. 
-It is slightly different with the 16MiB, these have been partially prepared by the generator to carry out more complicated chunk overlapping functions, e.g. grass exposure test.
-
-This number should always be kept as low as possible, as it indicates wasted potential. Causes for an increased value are usually too fast movements, a too small "File Range" (this setting is part of the WorldGenreator Actor and determines how far chunks are pre-calculated outside the visual range)
-or a very complex function, such as checking for air over a distance of more than 2 chunks.
-
-# ActiveCache
-This shows read and write statistics for the data actively loaded in the working memory.
-As with memory usage, there are two numbers here. 
-Without going into too much detail, it should be clear that it is a good sign if more is read than written in gameplay. If this is not the case, you can also consider deactivating saving to the hard disk.
-Just note that this won't make any difference in the current state, but you will be able to see it in UnrealInsights.
-
-# PolyCount
-The number of loaded polygons. It is important to know, since some chunks are covered, the graphics card will never have to render more than 80-95% of them.
-### native
-The initially calculated amount of polygons.
-### optimized
-The final number of polygons. Please remember that it is not always possible to simply optimize polygons. Foremost, the "Chunk Type" used, requires a function to do so (is currently not available). Next problem is, that removing the polygons will make your terraforming inaccurate.
-But if you have the function active, you will see the difference here.
-### collision
-The polygons that are also used for the collisions.
-
-# MeshPoints
-Basically has the same meaning as "PolyCount" only with the difference that we are now talking about vertex, i.e. memory consumption.
-Optimizing this is a little easier, since there is already a default function develop for this.
-
-# ChunksLoaded
-Self-explanatory, it is recommended not to load too many chunks, as these determine the duration of the visual range test.
-For numbers over 10,000, we would recommend to perhaps increasing the number of blocks per chunk and lowering the “sector count”.
-
-At the latest, when the stats start to flicker. In such a scenario, you should definitely try to do something about it, as the check now takes longer than the game thread.
+# Chunk Tasks open
+Shows how many chunks need to be generated/loaded at the moment.
+Should never exceed 100, otherwise this means that the generator is overloaded, i.e. you are moving too fast.
 
 # Threads
 Probably the most important information here, as it shows the generator activity.
@@ -63,6 +24,45 @@ Resembles the number of threads which take care of all less important chunk. Oth
 ### Third number
 Lastly, this is about the "File Range" work orders. Not game-changing per se, but useful to know, since activity here means that chunks are prepared in the cache in case they are needed soon.
 
-# Chunk Tasks open
-Shows how many chunks need to be generated/loaded at the moment.
-Should never exceed 100, otherwise this means that the generator is overloaded, i.e. you are moving too fast.
+# ChunksLoaded
+Self-explanatory, it is recommended not to load too many chunks, as these determine the duration of the visual range test.
+For numbers over 10,000, we would recommend to perhaps increasing the number of blocks per chunk and lowering the “sector count”.
+
+At the latest, when the stats start to flicker. In such a scenario, you should definitely try to do something about it, as the check now takes longer than the game thread.
+
+# MeshPoints
+Basically has the same meaning as "PolyCount" only with the difference that we are now talking about vertex, i.e. memory consumption.
+Optimizing this is a little easier, since there is already a default function develop for this.
+
+# PolyCount
+The number of loaded polygons. It is important to know, since some chunks are covered, the graphics card will never have to render more than 80-95% of them.
+### native
+The initially calculated amount of polygons.
+### optimized
+The final number of polygons. Please remember that it is not always possible to simply optimize polygons. Foremost, the "Chunk Type" used, requires a function to do so (is currently not available). Next problem is, that removing the polygons will make your terraforming inaccurate.
+But if you have the function active, you will see the difference here.
+### collision
+The polygons that are also used for the collisions.
+
+# ActiveCache
+This shows read and write statistics for the data actively loaded in the working memory.
+As with memory usage, there are two numbers here. 
+Without going into too much detail, it should be clear that it is a good sign if more is read than written in gameplay. If this is not the case, you can also consider deactivating saving to the hard disk.
+Just note that this won't make any difference in the current state, but you will be able to see it in UnrealInsights.
+
+# MemoryCacheSize
+In contrast to "MemorySaveSize", there is always a consumption when generating. As an addition, this info will always display two numbers, e.g. 256+16 MiB, which means that we would have 256 MB of chunk data right now, that has already been prepared and could be used for the game map. 
+It is slightly different with the 16MiB, these have been partially prepared by the generator to carry out more complicated chunk overlapping functions, e.g. grass exposure test.
+
+This number should always be kept as low as possible, as it indicates wasted potential. Causes for an increased value are usually too fast movements, a too small "File Range" (this setting is part of the WorldGenreator Actor and determines how far chunks are pre-calculated outside the visual range)
+or a very complex function, such as checking for air over a distance of more than 2 chunks.
+
+# MemorySaveSize
+The memory consumption of your save files. This will mostly only change while terraforming.
+
+# Pos in Blocks
+The same as block/s. The information refers to your editor camera or the first registered actor in the generator.
+
+# Blocks/s 
+This always means the distance traveled in “Base Block Size”.
+For example, if we were travelling 100/s and the "Base Block Size" setting represents 100units, we would travel 10,000units/s.
