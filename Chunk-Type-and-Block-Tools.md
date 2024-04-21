@@ -1,21 +1,21 @@
-In this section, we will now take a closer look at the "Block Tools" variable, which you can find in the "World Chunks Data Table" (ChunkDataParams)
+In this section, we will now take a closer look at the "Block Tools" variable, which you are able to find in the "World Chunks Data Table" (ChunkDataParams).
 
-This always refers to the neighboring variable "Chunk Type". In order to go into the meaning and purpose: We always use "Block Tools" when we are dealing with individual settings that cannot simply be supported by every "Chunk Type". This happens when the setting/function is dependent on the polygon orientation or is simply too complicated to implement / cannot work efficiently.
+This always refers to the neighboring variable "Chunk Type". In order to take a step further to fully understand the meaning and purpose: We always use "Block Tools" when we are dealing with individual settings which cannot simply be supported by every "Chunk Type". Such things happen in situations, where the setting/function is dependent on the polygon orientation or is simply too complicated to implement / can not work efficiently.
 
-Since the functions work individually as mentioned, we will now also provide our own explanations and pictures below for all “Chunk Type” types to clarify the functions:
+Since the functions work individually as mentioned, we will now also provide our own explanations and pictures below for all “Chunk Type” types to clarify those more deeply:
 
 # CubicChunk/CubicBlock
-As probably one of the most popular render strategies, the "CubicChunk" class with its iconic look also offers the most advantages in terms of performance when playing. Since a single block can only have 12 polygons, this class requires very little preparation time and is also very effi
-cient at rendering large areas. This also offers a lot of potential for extra functions:
+As probably one of the most popular render strategies, the "CubicChunk" class. With its iconic look also offers the most advantages in terms of performance while playing. Its little preparation time stems from the small number of polygons a block can hold. That's why it is also very efficient at rendering large areas and has a lot of potential for extra functions too.
+
 ![CubicDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/9ae65a4d-430a-40b8-919b-35df7ef4b572)
 ![CubicChunk](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/60da69da-48d8-4eea-a9bd-728f5cd614cb)
 
 ## Crumple
-A good thing if you want more than just blocks. This function adds random offsets to the individual vertices. This allows you to make the surface uneven and not just visually, the offsets also have an effect on collisions, of course.
+A good alternative if you want more than just blocks. This function adds random offsets to the individual vertices. This will allow you to make the surface uneven and not just visually. The offsets of course also has effect on collisions too.
 ### Crumple Limit
-Gives you the possibility to determine the maximum width of the offset, the specification is always given as a percentage of the block size.
+Gives you the possibility to determine the maximum width of the offset. The specification is always given as a percentage of the block size.
 ### Crumple Seed
-A random deviation of the stars points, feel free to change if you didn't like this exact lineup.
+A random deviation of the start points. Feel free to change them, if you don't like the current lineup or want to experiment with it.
 
 ![CubicChunkCrumple](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/ee27adf7-305c-4a56-a82c-b89802a4930d)
 
