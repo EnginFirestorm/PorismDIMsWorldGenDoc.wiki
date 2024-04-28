@@ -20,6 +20,8 @@ These settings are deliberately isolated so that you can easily overwrite them w
 ## Mesh Component
 The component that is used for rendering and physics. Normally there is nothing to change here, but if you want to create an extension of the component, this is the way to install it.
 
+![Demo](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/5a1da2ca-5b8a-4dae-8004-017f527c2a92)
+
 # Chunk World Per
 
 Settings in this area only affect performance.
