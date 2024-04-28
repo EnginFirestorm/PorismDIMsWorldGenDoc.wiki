@@ -30,6 +30,8 @@ Determines how often the generator checks for position changes of the observed "
 This specification is in frames, so the number 20 would determine that the generator only checks the positions every 20 frames.
 If you set -1, it will always check every frame. 
 
+![CheckChunkPoses](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/de1d920f-95d8-4a0d-b7d1-46049222db53)
+
 How often you want to check depends entirely on the use case of the generator. If you are working with a short range of vision at very high speeds, a check per frame would be advisable to avoid falling out of the map. If you are only traveling rather slowly in the game and have a higher range of vision up to the edge of the map, less frequent checks are also completely sufficient.
 
 It is true that a different thread is used for this check, but you don't want to permanently stress a CPU core with the refrain of the world.
@@ -55,6 +57,8 @@ This request then entails more or less work, depending on the situation.
 For new chunks, it is first necessary to generate them, while old chunks can be retrieved from the hard disk or the memory.
 Once the thread has received all the relevant data from one of the two sources, it starts to create the mesh. Depending on whether the chunk is relevant to collision, the collision mesh is then created with the help of Unreal's physics engine.
 
+![Workload](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/806a57e6-0894-4122-8d9a-e08512376d21)
+
 ## Max Pri Tasks
 Hierbei handelt es sich um die maximalzahl an Threads welche ausschließlich nur für die Primärzone der Spielfläche verwendet werden dürfen.
 Unter der Primärzone versteht man einen durch "Primary Range" definierten Bereich um die "ChunkWorldWalker" herum, der mit höchste Priorität abgearbeitet werden muss. Diese Threads werden für gewöhnlich nur bei maximaler Last verwendet.
@@ -70,6 +74,8 @@ Es ist nämlich so, dass das generieren eines neuen Chunks in etwas 90% der gesa
 Der Algorithmus hinter diesem Prozess ist so aufgebaut, das er möglichst effizient ohne Lücken eine große menge Chunks vorbereiten kann und diese im Anschluss im Cache ablegt bis sie vielleicht gebraucht werden.
 Solltest du mit dem Festplatten Cache arbeiten, wäre dringend zu empfehlen dies Funktion zu verwenden, da Sie effizienter ist und ein flüssigeres Gameplay ermöglicht.
 Stell hier am besten die Anzahl an CPU Kerne ein, die du dem Generator permanent zur Verfügung stellen kannst.
+
+![Tasks](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/9b2b4e46-ace7-4c27-8bee-5144adc08d81)
 
 ## Primary Range
 Bestimmt wie weit die Primäre Zone geht, zur Berechnung wird die Sichtreichweite der Detail Zone der "World Chunks Data Table" herangezogen.
@@ -89,10 +95,17 @@ Du must hier die Zahl etwas anpassen, wenn der Generator beginnt abzustürzen, d
 Variablen von dieser Kategorie beziehen sich ausschließlich auf die temporäre oder permanente Speicherung der generierten oder bearbeiteten Chunks.
 Das Cachen der Generator Erzeugnisse ist im Punkt Performance eine der wichtigsten Funktionen des Generators, da sie doppelte Arbeit verhindert.
 
+![CacheUse](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/293e81c5-b44c-4e67-a22c-bb79cb539637)
+
 ## Use Cache
 Steuert ob der Cache auf die Festplatte gespeichert werden darf, ist im Normalfall immer zu empfehlen, da es bei größeren Maps den CPU entlastet und über mehrere Spielsitzungen hinweg erhalten bleibt.
 Du solltest diese Einstellung nur vielleicht deaktivieren, wenn du an den Bioms arbeitest. (Der Generator verwendet eine Prüfkennung in den Cache files um sicher zustellen, dass der Cache passt, bei Änderungen in den Biomes oder dem Seed wird der Cache überschrieben)
 Die Daten werden bereits im Arbeitsspeicher Komprimiert, du musst dir also auch keine sorgen wenden der Festplatte machen, auch eine SATA SSD ist hier völlig ausreichend.
+
+Hier ein Beispiel für die Nutzung des Cache, man kann in dem Bild gut erkennen, wieviel Zeit sich sparen lässt, wenn es bereits Cachedaten gibt.
+So wurde in der gleichen Zeit wo #1 einen Chunk generiert gleich mehr wie 20 Chunks mit #2 neu geladen.
+
+![Workload](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/07e3ed6e-c403-4645-9851-959511c5ecf2)
 
 ## Max Cache Mem Use
 Die maximal menge in MiB, die der Cache vom Arbeitsspeicher beanspruchen darf, größere Zahlen reduzieren die Anzahl der zugriffe auf die Festplatte.
@@ -112,9 +125,13 @@ Hier findest du alles was mit Debug zu tun hat.
 Aktiviert einen speziellen Darstellungsmodus in dem die Chunks je nach Ihrem Detaillevel eingefärbt werden.
 Praktisch um z.b. die Kollision Reichweite zu prüfen.
 
+![Debug2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/43bf8589-18e2-436f-af62-01b5b7767566)
+
 # Chunk World Gen
 
 Bei dieser Kategorie handelt es sich nicht um Variablen sondern um Funktionen, die du brauchst um den Generator bedienen zu können.
+
+![Notes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/fe27e015-bc78-469a-ab1a-cc4e0c0d25ff)
 
 ## Is Runing
 Gib einen Bool zurück der aussagt ob der Generator aktuell eingeschalten ist. Kann auch zum prüfen verwendet werden, wenn dieser ausgeschalten werden soll. (Der Generator benötigt für einen sauberen stop mehrere Frames)
