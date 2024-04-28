@@ -152,3 +152,9 @@ Führt die Start sequens des Generators aus, ein erneutest abrufen dieser Funkti
 
 ## Stop Gen
 Fährt den Generator kontrolliert herunter und gibt wieder den Arbeitsspeicher frei. Bitte beachte, dass das mehrere Frames in Anspruch nehmen wird, das ist keine Funktion für "EndGame" und sollte im Vorfeld geplant werden bevor das Spiel gestoppt wird.
+
+## Get Chunk Layer Count
+Gibt die Anzahl an definierte Chunk Detail Layer / LODs zurück, diese Angabe entspricht der Stückzahl der Definitionen in WorldGenDefType -> WorldChunksDT.
+
+Bitte beachten, diese Funktion arbeitet nur korrekt wenn der Generator gestartet wurde.
+![GetChunkLayerCount](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2abb7e13-aa97-4536-8429-5260b279d701)
