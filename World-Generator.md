@@ -15,7 +15,7 @@ One of the founding pillars of the generated world. The same seed will be used f
 ## World Gen Def Type
 This reference to the "World Generator Definition" (WorldGenDef) class can determine how the surface is generated, react to collisions and lastly how it has to be rendered.
 
-These settings are deliberately isolated so that you can easily overwrite them with this variable. Please do not forget that the generator should be switched off when setting. Also important, if you handle this incorrectly, you could damage the save files.
+These settings are deliberately isolated so that you can easily overwrite them with this variable. Please do not forget that the generator should be switched off when changing. Caution, if you handle this incorrectly while editing, you could damage the save files.
 
 ## Mesh Component
 The component that is used for rendering and physics. Normally there is nothing to change here, but if you want to create an extension of the component, this is the way to install it.
