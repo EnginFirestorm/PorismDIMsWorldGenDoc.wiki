@@ -40,7 +40,7 @@ You can create a data table to configure the generator, defining various biomes 
 ### Chunk Configurations
 You have complete control over the appearance and features of chunks. You can define their shape, supported features, and rendering methods. Dynamic LOD concepts allow for extended viewing distances without significantly affecting gameplay.
 
-### Block Renderstyle
+### Block Render style
 A variety of render concepts determine how blocks appear in your world, including functions for rendering distorted and soft polygons.
 
 ### Terraforming
@@ -70,7 +70,7 @@ Planned but not yet implemented.
 Planned feature for overlaying material shaders for highly realistic surfaces.
 
 ### Transparency Support
-Conceptualized for rendering transparent blocks but not yet implemented.
+Conceptualized for rendering transparent blocks, but not yet implemented.
 
 ### Object Placements
 Planned feature for efficiently handling mesh or world-embedded structures placement, enhancing the generator's capabilities.
