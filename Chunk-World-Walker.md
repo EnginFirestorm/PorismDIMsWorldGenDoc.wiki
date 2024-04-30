@@ -1,32 +1,29 @@
-Das "ChunkWorldWalker" Interface ist eine Erweiterung für deine wichtigen Spieler relevanten Actoren. Es gibt dir die Möglichkeit einen Actor im World Generator (ChunkWorld) zu registrieren, damit der Generator ihn beginnt zu tracken.
-Der Effekt vom Tracken ist nun, dass der Generator in regelmäßigen Abständen fehlende Chunks um den Actor herum Generiert und am Leben erhält.
+The "ChunkWorldWalker" Interface is an extension for your essential player-relevant actors. It gives you the ability to register an actor in the World Generator (ChunkWorld) so that the generator begins to track it. The effect of tracking is that the generator generates and maintains missing chunks around the actor at regular intervals.
 
-Typische Anwendungsfälle für das Interface sind entsprechend alle Actoren, die auf eine Permanente Simulation Ihres Umfeldes angewiesen sind und nicht degeneriert werden dürfen z.b. Spieler und vielleicht auch Gebäude, Boss Gegner oder Fahrzeuge.
-Es könnte nämlich bei einem Übergroßem Actor notwendig sein, diesen separat zu betrachten um sicherzustellen, das die Kollisionen geladen bleichen auch wenn der Spieler ein wenig weiter weck ist.
+Typical use cases for the interface include all actors that rely on a permanent simulation of their environment and must not degenerate, such as players and perhaps buildings, boss enemies, or vehicles. It may be necessary to consider an oversized actor separately to ensure that collisions remain loaded even if the player moves away.
 
-Um nun auf die Funktionen des Interface einzugehen:
+Now, let's delve into the functions of the interface:
 
 # Get View Distance Multiplier
 
-Eine praktische Möglichkeit die Sichtreichweite dynamisch zu beeinflussen.
-Quelle für dies Funktion könnte z.b. eine Einstellung in den Optionen sein oder eine Durchschnittsrechnung basierten auf den FPS.
+A practical way to dynamically influence the viewing distance. The source for this function could be a setting in the options or an average calculation based on FPS.
 
-Beachte im Fall der Durchschnittsrechnung nur, das die Angabe sich nicht zu schnell ändern sollte, da unload und reload von chunks ebenfalls Leistung braucht.
+In the case of average calculation, be mindful that the indication should not change too quickly, as unloading and reloading chunks also require performance.
 
-Ebenfalls musst du auch nicht zu viel von der Sichtreichweite abziehen, da wir ja hier mit Volumen arbeiten 50 % weniger Sichtweite sind entsprechend auch 87.5% wenige Belastung für den Computer.
+Also, you don't need to subtract too much from the viewing distance, since we're working with volumes here. 50% less viewing distance corresponds to 87.5% less burden on the computer.
 
-Es wird von dir ein Array mit einer Einstellung für jedes Detaillevel / LOD benötigt, ansonsten wird die Angabe ignoriert.
+You will need an array with a setting for each detail level/LOD, otherwise, the indication will be ignored.
 
 ![GetViewDistanceMultiplier](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/4f12301f-57b3-4cb7-bd4b-393d19d528bb)
 
 # Get Tracing Vector
 
-Wird für die Sicht Richtung der Actors benötigt, Chunks im Sichtfeld können dann mit einer höheren Priorität bearbeitet werden.
+This is needed for the sight direction of the actors. Chunks in the field of view can then be processed with higher priority.
 
 ![GetTracingVector](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/5548b48e-30a6-451b-b504-e13982865e9f)
 
 # Get Tracing Location
 
-Dient zur Angabe der UE World Position des Actors, der World Generator wird diese dann zur Bestimmung der benötigten Chunks verwenden.
+Used to specify the UE World Position of the actors. The World Generator will then use these to determine the required chunks.
 
 ![GetTracingLocation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/d52eac44-ebef-4bc2-abf9-8ba377ae79a2)
