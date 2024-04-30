@@ -32,7 +32,9 @@ In such cases, adjusting or expanding the domain is recommended.
 
 ## How to use
 It's relatively straightforward: To define a specific zone, create something like the example below:
+
 ![DomainNoise](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/334edbe3-bde4-4044-bf76-2140bbe19226)
+
 Typically, single-digit numbers in the coordinate system above, represent 10,000 UE units, or mostly 100 blocks. In this example, we've set a total width of 2,200 blocks on the Y-axis (The difference of -31 and -9), with 100 blocks per side as an overhang to create a smooth transition between biomes and cover the "WorldGen". The start and end points are at -900 and -3100 blocks, respectively. X and Z are set to 0, indicating infinity.
 
 If you examine the multiplier, you'll see it's set to 1 and -1, influencing the biome's strength. This directly affects the "DomainOver" effect. Note that any changes here usually impact the required overlap.
