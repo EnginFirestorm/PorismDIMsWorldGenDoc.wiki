@@ -4,73 +4,73 @@ This documentation aims to familiarize you with the functions and features of th
 
 Firstly, let's address some fundamental topics:
 
-##Beta Warning
+## Beta Warning
 This product is currently in beta, so when purchasing and using it, please consider the following points:
 
-###Bugs Leading to Editor Crashes or Data Loss
+### Bugs Leading to Editor Crashes or Data Loss
 While it's possible to encounter these even in later releases, it's essential to acknowledge the increased risk due to ongoing development. If you notice anything, please report it directly on Discord.
 
-###Missing Features
+### Missing Features
 Typically, only existing features and functions are documented here. However, some descriptions may hint at additional diversity, as seen in the actual product. Additional expansions are usually planned in such cases.
 
-###Product Pricing
+### Product Pricing
 There will be several price adjustments leading up to the release, gradually increasing the purchase price along with the number of features.
 
-###Functionality Changes
+### Functionality Changes
 Please note that each plugin update may bring both advantages and risks to your project. You might need to fix parts of your project after each update, or the generator's results might slightly change.
 
-##Understanding the World Generator
+## Understanding the World Generator
 This product is a versatile 3D voxel simulator for the Unreal Engine. The plugin's purpose is to enable your game to generate worlds randomly during runtime, allowing for further modifications.
 
-##Who is the Generator For?
+## Who is the Generator For?
 Whether you're a beginner or an advanced C++ developer, it doesn't matter much. All relevant configuration variables and functions are embedded, commented, and documented within Unreal's Blueprint system. With the provided example assets, even beginners can generate their first world within a few hours. Additionally, since the plugin's source code is included with the purchase, advanced C++ developers have plenty of opportunities to keep themselves engaged.
 
-##Any Considerations?
+## Any Considerations?
 The plugin prioritizes performance, maximizing the use of available resources. While beneficial for players, this might occasionally frustrate developers, as not all features expected from the Unreal Engine are supported. However, if this occurs, we can explore possible implementations.
 
-##What are the Features?
+## What are the Features?
 To avoid delving too deep, here are some brief descriptions:
 
-###FastNoise2
+### FastNoise2
 One of the fastest noise frameworks developed for CPUs, benefiting from the SIMD commands available on CPUs. It offers excellent performance. Feel free to check out the repository and give it a star: [GitHub Repository Link](https://github.com/Auburn/FastNoise2), Fork: [Modified Repository Link](https://github.com/EnginFirestorm/FastNoise2).
 
-###Biome Configurations
+### Biome Configurations
 You can create a data table to configure the generator, defining various biomes based on noise settings. This allows for randomized mixing of biomes or deliberate placement.
 
-###Chunk Configurations
+### Chunk Configurations
 You have complete control over the appearance and features of chunks. You can define their shape, supported features, and rendering methods. Dynamic LOD concepts allow for extended viewing distances without significantly affecting gameplay.
 
-###Block Renderstyle
+### Block Renderstyle
 A variety of render concepts determine how blocks appear in your world, including functions for rendering distorted and soft polygons.
 
-###Terraforming
+### Terraforming
 The system allows for world modification, offering a range of functions to replace blocks, query positions, and determine chunk and LOD settings.
 
-###Multi-Threading
+### Multi-Threading
 Supports up to 20 threads for improved performance, with most tasks handled in a separate thread pool to minimize impact on gameplay.
 
-###Actor Tracing
+### Actor Tracing
 Registers multiple actors with the generator to ensure the generated world remains interactive and dynamic.
 
-###Cache Functions
+### Cache Functions
 Stores generated chunks in memory and on disk for faster retrieval, significantly improving performance. Storage space is not an issue due to fast compression.
 
-###Save Functions
+### Save Functions
 Similar to caching, but specific to terraforming data. These data are stored separately, allowing for easy world transfer between computers.
 
-###Pre Generator
+### Pre Generator
 Allows for preloading of chunks not currently in view, reducing loading times.
 
-##What's Next?
+## What's Next?
 
-###Multiplayer Support
+### Multiplayer Support
 Planned but not yet implemented.
 
-###Material Mixer
+### Material Mixer
 Planned feature for overlaying material shaders for highly realistic surfaces.
 
-###Transparency Support
+### Transparency Support
 Conceptualized for rendering transparent blocks but not yet implemented.
 
-###Object Placements
+### Object Placements
 Planned feature for efficiently handling mesh or world-embedded structures placement, enhancing the generator's capabilities.
