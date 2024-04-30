@@ -43,7 +43,7 @@ This will offer you the possibility of using a mixture between the old- and corr
 
 
 ## Use Soft Normals
-If you prefer a completely different style, this might also be a solution. With it, you can get rid of the sharp edges. You will even need fewer computer resources, as we now need less vertexes. Just remember to not use it with "Re Normal" since those both aren't compatible. Which to be honest, would also be unnecessary.
+If you prefer a completely different style, this might also be a solution. With it, you can get rid of the sharp edges. You will even need fewer computer resources, as we now need less vertexes. Just remember to not use it with "Re Normal" since those both aren't compatible. Which, to be honest, would also be unnecessary.
 
 ![CubicChunkSoft](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/4098e7bb-6908-4db5-92ba-939f24eaafe4)
 ![CubicChunkAll](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/43dc81fd-47fb-4293-986b-a66478d608b3)
