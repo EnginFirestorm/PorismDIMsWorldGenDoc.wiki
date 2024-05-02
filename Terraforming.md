@@ -7,7 +7,7 @@ Ein Beispiel wäre, das du etwas von der Oberfläche abbauen möchtest um die Re
 - Ein "Line Trace" von der Unreal Engine, z.b. pro Frame während die abbautaste gedrückt gehalten wird.
 - Dieser kann dann wenn er den "World Generator" getroffen hat von "Get Chunk World Hit By Hit Result" in einen "Chunk World Hit" umgewandelt werden.
 - Aus dem "Chunk World Hit" kannst du dann bestimmen welches "Material" getroffen wurde und alle weiteren Aktionen planen, solltest du nun mit Abbau raten arbeiten, wirst du dir die "Block World Pos" und das "Material" notieren müssen und jetzt einen Countdown abwarten.
-- Nach erreichen von der gewünschten Zeit ohne das es in einem der Frames eine Unterbrechung gab, kannst du nun mit der Funktion "Set Material By Block World Pos" diese Position im "World Generator" verändern und für dein Spiel alle weiteren Aktionen für dieses Material ausführen.
+- Nach erreichen von der gewünschten Zeit ohne das es in einem der Frames eine Unterbrechung gab, kannst du nun mit der Funktion "Set Block Value By Block World Pos" diese Position im "World Generator" verändern und für dein Spiel alle weiteren Aktionen für dieses Material ausführen.
 
 Natürlich gibt es auch noch deutlich mehr Anwendungsfälle als nur diesen aber, die kennst du bereits sicherlich schon besser wie wir.
 Mit diesen Worten weiter zum "Chunk World Hit"
@@ -19,6 +19,9 @@ Dieses ist die Perfekte Grundlage, wenn man Kollision bezogenen Aktionen vorbere
 
 ## Material
 Das tatsächliche Unreal Engine Material, das beim Hit getroffen wurde.
+
+## MaterialIndex
+Die Position des Materials in der World Generator Material Liste "World Materials", notwendig zum schreiben in die Savedaten.
 
 ## Chunk
 Der tatsächliche Chunk des World Generators, der beim Hit getroffen wurde.
@@ -41,7 +44,7 @@ Eine Info ob der Chunk beim Hit in einem Stabilem zustand war. Wenn diese Variab
 Behalte das bitte im Hinterkopf, wenn du einen Block z.b. nicht doppelt abbauen möchtest, sollte in diesem Fall zu warten oder den Generator explizit nach dem Zustand diese "Block World Pos" fragen. (Ein Chunk Update benötigt im solo player je nach Chunk Größe  3-20 Millisekunden, es ist also in dem fall auch ok ein paar Frames zu warten und es dann nochmal zu versuchen )
 
 ## Check Success
-Steht diese Variable auf false, war der "Chunk World Hit" erfolglos und du brauchst nicht länger damit zu arbeiten, da die restlichen Daten unbrauchbar sind.
+Steht diese Variable auf false, war der "Chunk World Hit" erfolglos und du brauchst nicht länger damit zu arbeiten, da die restlichen Daten unbrauchbar sind. Ursache könnte hier für der zustand des World Generators sein z.b. wenn er gestoppt ist, oder ein kritischer lock, da der chunk gerade bearbeitet wird, da hilft im Normalfall dann nur warten.
 
 # Functions
 
@@ -59,6 +62,10 @@ Steht diese Variable auf false, war der "Chunk World Hit" erfolglos und du brauc
 
 ## Material To Material Index
 
+## Material Index To Material
+
 ## Get Chunk World Hit By Hit Result
 
-## Set Material By Block World Pos
+## Get Block Value By Block World Pos
+
+## Set Block Value By Block World Pos
