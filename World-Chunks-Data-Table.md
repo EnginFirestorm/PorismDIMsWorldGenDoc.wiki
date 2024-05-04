@@ -34,9 +34,9 @@ The template classes for determining how a block should be rendered.
 
 ## Chunk Type
 is the class template to be used for render and collision calculations, depending on this class you can determine what your surface should look like.
-At the moment, only the class "CubicChunk" is provided, which has the behavior of "greedy cubes".
+At the moment, only the class "CubicChunk" is provided.
 
-However, it is already planned that further render models such as "marching cubes", an extended "greedy cubes" with more polygons and also models based on triangles and hexagons will be also offered.
+However, it is already planned that further render models such as "marching cubes", will be also offered.
 Of course, you can also use the existing models to develop or edit an own one.
 Just keep in mind that you will then be in a performance-critical area and small changes could cause the generator to crash.
 
