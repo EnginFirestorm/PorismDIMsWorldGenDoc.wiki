@@ -1,34 +1,31 @@
 The World Chunks DT (ChunkDataParams) is one of the most important components in terms of performance and visual presentation of the generator. 
 It contains all the necessary basic information to determine the:
-- surface shape
-- functions to be used
-- chunk shape
+- Surface shape
+- Functions to be used
+- Chunk shape
+- Basic range of vision.
 
-and basic range of vision.
+Understanding the generator's structure and basic principle begins with the concept of layers. Each layer corresponds to a specific level of detail for the game surface. These detail levels are adjustable through the rows in the Data Table.
 
-To go into the structure and basic principle of the generator, it is first important to mention that we normally work with layers, each of which represents a different level of detail for the game surface.
-These levels of detail can be set via the rows in the Data Table.
+Consider these examples:
 
-Here, some examples:
-this one is for a fast game play (e.g. airplanes, spaceships), It supports high speeds and at the same time offers a good viewing range at the expense of quality and collisions in the x1 zone (only 3 chunks).
+For fast-paced gameplay like airplanes or spaceships, this setting prioritizes high speeds and a wide viewing range. However, it compromises on quality and may lead to collisions in the x1 zone (limited to 3 chunks).
 
 ![Far3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/24fa7448-ba30-4c75-9cea-f1104427f4c3)
 ![Far3DChunkView](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/858a3d18-3798-4032-af13-2131567ea474)
 
-Good if you have a little more time (off-road vehicles or walking)
-offers much more quality, but is also demanding for hardware (double memory consumption).
+If you have a bit more time (like for off-road vehicles or walking), you can go for more quality, but it's heavier on hardware, doubling memory consumption.
 
 ![Rich3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/d192968f-7e8c-499c-9afd-69e75858fd87)
 ![Rich3DChunkView](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/58b08121-20a8-4ae1-ba1c-36a31d8e7d32)
 
-Or a somewhat simpler approach, here we give up the long range of vision, but can thus create even more space for collisions.
-But please keep in mind that you should always have at least two layers, otherwise you would have no way of limiting shadows and collisions,
-it is also the case that from a certain range the pixels start to become larger than the blocks, which makes such a precise calculation unnecessary.
+For a simpler approach, sacrificing long-range vision allows for more collision space. But remember, always maintain at least two layers. Otherwise, managing shadows and collisions becomes tricky. Also, once pixels start exceeding block sizes, precise calculations become unnecessary.
 
 ![Simple3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/0dfcad02-c96a-4ae6-b659-40c2b92e30f5)
 ![Simple3DChunkView](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/3cbf6290-5a14-49aa-a143-a178a029705e)
 
-While you will play with layers 5-6, layers 1-4 are only used to display distant structures and never contain collisions and shadows.
+While layers 5-6 are for gameplay, layers 1-4 only display distant structures and never involve collisions or shadows.
+
 To go into more detail about the functions and the relationship between the individual layers, here is more about the variables:
 
 # BlockShape
@@ -37,7 +34,7 @@ The template classes for determining how a block should be rendered.
 
 ## Chunk Type
 is the class template to be used for render and collision calculations, depending on this class you can determine what your surface should look like.
-At the moment only the class "CubicChunk" is provided, which has the behavior of "greedy cubes".
+At the moment, only the class "CubicChunk" is provided, which has the behavior of "greedy cubes".
 
 However, it is already planned that further render models such as "marching cubes", an extended "greedy cubes" with more polygons and also models based on triangles and hexagons will be also offered.
 Of course, you can also use the existing models to develop or edit an own one.
