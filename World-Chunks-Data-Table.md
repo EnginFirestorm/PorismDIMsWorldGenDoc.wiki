@@ -5,6 +5,8 @@ It contains all the necessary basic information to determine the:
 - Chunk shape
 - Basic range of vision.
 
+[Chunk Type and Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools)
+
 Understanding the generator's structure and basic principle begins with the concept of layers. Each layer corresponds to a specific level of detail for the game surface. These detail levels are adjustable through the rows in the Data Table.
 
 Consider these examples:
