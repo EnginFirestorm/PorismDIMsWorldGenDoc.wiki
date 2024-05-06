@@ -142,4 +142,5 @@ Gracefully shuts down the generator and frees up memory. Note that this will tak
 Returns the number of defined chunk detail layers/LODs. This corresponds to the number of definitions in WorldGenDefType → WorldChunksDT.
 
 Please note, this function works correctly only when the generator is running.
+
 ![GetChunkLayerCount](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2abb7e13-aa97-4536-8429-5260b279d701)
