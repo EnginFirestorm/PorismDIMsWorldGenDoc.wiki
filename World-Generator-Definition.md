@@ -86,4 +86,6 @@ When active, only a chunk of the largest stage is rendered, suitable for compact
 
 ![WorldGeneratorDefinitionSingleChunk](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/c0f88a98-7ab1-444f-b519-82e4b6a7af12)
 
+# World Materials
+
 This section determines the sequence of materials used in your world. If active, you must enter all materials used in the "World Biomes DT" and debug materials. The order is crucial for consistency between chunks, and any unintentional changes can cause errors. Leaving it empty re-reads all materials at each start, suitable if the generator remains unchanged but not advisable for terraforming plans.
