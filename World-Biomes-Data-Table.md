@@ -86,7 +86,7 @@ Simply a placeholder with no function, minimally impacting performance. It would
 
 ### CheckTopLayer Z-P
 Useful for placing soil or grass, for instance: 
-"Offset" serves as the maximum intervention depth (e.g., 3 blocks deep for soil), while "Test Range" determines the required air line to Z-positive (e.g., 40 blocks of air upwards for grass). "Level" is irrelevant here.
+"[Offsets](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#offsets)" serves as the maximum intervention depth (e.g., 3 blocks deep for soil), while "Test Range" determines the required air line to Z-positive (e.g., 40 blocks of air upwards for grass). "Level" is irrelevant here.
 
 ## Bubble Gen
 Adds a simple noise, determining whether your material can be set. Useful for creating more variation and introducing alternative materials.
@@ -97,7 +97,7 @@ Lists materials that may be replaced by your current one. An empty array indicat
 A tip: Whenever possible, store target materials, especially if adding grass (which can only be placed on soil). This improves performance, as no further checks are needed if the last material didn't fit.
 
 ## Flip One This Arr
-Changes the meaning of "Only On This" to ensure the block's material isn't overwritten if it's in the array.
+Changes the meaning of "[Only On This](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#only-on-this)" to ensure the block's material isn't overwritten if it's in the array.
 
 ![Materials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/1d5bdf43-3499-40e6-a2cf-7b8c1a667f6b)
 
@@ -105,12 +105,12 @@ Changes the meaning of "Only On This" to ensure the block's material isn't overw
 These are the surface generators, determining the biome's shape.
 
 # Gen A / BMaterials
-Similar to "Gen UMaterials", but specific to each side of the "Dual Switch".
+Similar to "[Gen UMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#gen-umaterials)", but specific to each side of the "[Dual Switch](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#dual-switch)".
 
 ![ABMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/8fa6cbae-f2d5-4b1e-ba2f-b6b6d1bd3778)
 
 # Overlap
-Use this variable to determine how much the two surface generators may blend at the boundaries. Larger values create smoother transitions. Note that numbers smaller than 0.1 can lead to weak points, and the "World Gen" may become overly dominant.
+Use this variable to determine how much the two surface generators may blend at the boundaries. Larger values create smoother transitions. Note that numbers smaller than 0.1 can lead to weak points, and the "[World Gen](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-gen)" may become overly dominant.
 
 ![Dual Switch](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/0a2a8ab2-ad65-45ad-8d1b-dcfd663817f5)
 ![Dual Switch SoftOverlap](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/5b1176c2-667f-4064-bb97-6d4e17aa3a3b)
