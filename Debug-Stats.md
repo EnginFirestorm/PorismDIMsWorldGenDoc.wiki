@@ -64,5 +64,5 @@ The memory consumption of your save files. This will mostly only change while te
 The same as block/s. The information refers to your editor camera or the first registered actor in the generator.
 
 # Blocks/s 
-This always means the distance traveled in “Base Block Size”.
-For example, if we were travelling 100/s and the "Base Block Size" setting represents 100units, we would travel 10,000units/s.
+This always means the distance traveled in “[Base Block Size](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#base-block-size)”.
+For example, if we were travelling 100/s and the "[Base Block Size](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#base-block-size)" setting represents 100units, we would travel 10,000units/s.
