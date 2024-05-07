@@ -4,7 +4,7 @@ The cardinal rule for entries in this table: Less is more. It's crucial to note 
 
 In essence, you can gauge complexity quite effectively by inspecting the array entries and string lengths. So, if optimization becomes necessary, it's advisable to first examine any unusually large entries in the biomes.
 
-Regarding noise instructions, they're stored as Base64 strings, similar to the "World Generator Definition." These can be crafted and modified using the "FastNoise2-NoiseTool."
+Regarding noise instructions, they're stored as Base64 strings, similar to the "[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)". These can be crafted and modified using the "FastNoise2-NoiseTool".
 
 We're also contemplating developing our version of the tool for C# and UE Blueprints towards the end of development. However, this step will have a low priority, as the current tool functions adequately.
 
@@ -18,7 +18,7 @@ The rules are straightforward: If multiple domains overlap, they merge in the su
 As previously mentioned, this is noise used to determine the presence of your biome for the current block in the world. The higher this value, the more pronounced your biome values, as the noise number serves as a factor for all other numbers if positive.
 
 ## Offsets
-As detailed in the "World Generator Definition", these are the "World Biome Offset X Y Z" variables, which allow you to shift the axes for this domain value. This feature enables you to create smoother transitions between biomes without significant performance loss. Importantly, evenly overlapping biomes make transitions more forgiving and reduce duplicate work.
+As detailed in the "[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)", these are the "[World Biome Offset X Y Z](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-biome-offset-x-y-z)" variables, which allow you to shift the axes for this domain value. This feature enables you to create smoother transitions between biomes without significant performance loss. Importantly, evenly overlapping biomes make transitions more forgiving and reduce duplicate work.
 
 ## Performance
 Strive to avoid excessive biome overlap, as it requires calculating multiple biomes. However, remember that too little overlap can cause issues with "DomainOver."
@@ -35,7 +35,7 @@ It's relatively straightforward: To define a specific zone, create something lik
 
 ![DomainNoise](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/334edbe3-bde4-4044-bf76-2140bbe19226)
 
-Typically, single-digit numbers in the coordinate system above, represent 10,000 UE units, or mostly 100 blocks. In this example, we've set a total width of 2,200 blocks on the Y-axis (The difference of -31 and -9), with 100 blocks per side as an overhang to create a smooth transition between biomes and cover the "WorldGen". The start and end points are at -900 and -3100 blocks, respectively. X and Z are set to 0, indicating infinity.
+Typically, single-digit numbers in the coordinate system above, represent 10,000 UE units, or mostly 100 blocks. In this example, we've set a total width of 2,200 blocks on the Y-axis (The difference of -31 and -9), with 100 blocks per side as an overhang to create a smooth transition between biomes and cover the "[World Gen](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-gen)". The start and end points are at -900 and -3100 blocks, respectively. X and Z are set to 0, indicating infinity.
 
 If you examine the multiplier, you'll see it's set to 1 and -1, influencing the biome's strength. This directly affects the "DomainOver" effect. Note that any changes here usually impact the required overlap.
 
@@ -48,22 +48,22 @@ To address both variants, here's an example with a bit more "DomainOver":
 ![StrongDomainOver](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/462e3ddd-2f40-4530-94d0-df851d09b509)
 
 # Dual Switch
-This is the counterpart to the domain. With this noise, you can determine the inner structure of the biome, introducing variation between the "Gen A" and "Gen B" forcing variables.
+This is the counterpart to the domain. With this noise, you can determine the inner structure of the biome, introducing variation between the "[Gen A](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#gen-a--b)" and "[Gen B](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#gen-a--b)" forcing variables.
 
 This enables you to efficiently introduce more diversity into the biome, such as flat land versus hills, or marsh grass versus meadow grass.
 
 ![Dual Switch](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/be90fb5a-010b-40d7-b49b-6f22055af0f5)
 
-If you don't need a second generator for the biome, you can set the switch to a constant value of 1 with "AAAAAIA/". This indicates that "Gene B" is no longer considered.
+If you don't need a second generator for the biome, you can set the switch to a constant value of 1 with "AAAAAIA/". This indicates that "[Gen B](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#gen-a--b)" is no longer considered.
 
 ![Dual Switch NoB](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/4c2507c0-233b-4a58-978d-23b675aab19f)
 
 # Gen UMaterials
 This table determines which material is applied to the block under specific circumstances. The application order is crucial. Functions exist where the previous material is checked before deciding on the desired material, more on this shortly.
 
-Note that this variable disregards the "Dual Switch" and serves as the basis for biome materials.
+Note that this variable disregards the "[Dual Switch](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#dual-switch)" and serves as the basis for biome materials.
 
-For variation between "Gen A" and "Gen B," use the respective material tables.
+For variation between "[Gen A](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#gen-a--b)" and "[Gen B](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#gen-a--b)", use the respective material tables.
 
 ![UMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/21b0329c-e5fa-4341-b979-962d968e2650)
 
@@ -77,12 +77,12 @@ The game rules for these functions are only:
 - Only the target block may be edited
 - No postbar materials can be read out, only empty or mass (cross-chunk recursive accesses (function tries to get material from function tries to get material from function...))
 
-Functions here may use variables like "Offset", "Test Range" and "Level", depending on the function.
+Functions here may use variables like "[Offsets](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#offsets)", "Test Range" and "Level", depending on the function.
 
 Currently, implemented functions:
 
 ### Normal
-Simply a placeholder with no function, minimally impacting performance. It would apply the material everywhere unless "Bubble Gen" and "Only On This" are configured.
+Simply a placeholder with no function, minimally impacting performance. It would apply the material everywhere unless "[Bubble Gen](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#bubble-gen)" and "[Only On This](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#only-on-this)" are configured.
 
 ### CheckTopLayer Z-P
 Useful for placing soil or grass, for instance: 
