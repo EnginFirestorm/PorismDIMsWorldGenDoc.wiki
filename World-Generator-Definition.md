@@ -1,4 +1,4 @@
-On this page, we'll delve deeper into the variable "World Gen Def Type" (WorldGenDef) in the "Chunk World" section. This serves as an extensive information package containing all relevant data for generating your surface. Essentially, all the variables following influence the appearance of the generator result, with most altering or potentially disrupting your game data upon modification. Hence, it's crucial to proceed with caution and understand the repercussions, especially in the case of early access or preset maps.
+On this page, we'll delve deeper into the variable "[World Gen Def Type](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#world-gen-def-type)" (WorldGenDef) in the Chunk World section. This serves as an extensive information package containing all relevant data for generating your surface. Essentially, all the variables following influence the appearance of the generator result, with most altering or potentially disrupting your game data upon modification. Hence, it's crucial to proceed with caution and understand the repercussions, especially in the case of early access or preset maps.
 
 ![WorldGeneratorDefinitionParams](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/db9974e7-0ea6-4171-85a1-f12d3b75a729)
 
@@ -58,7 +58,7 @@ Let's delve into another topic: terraforming. What does it entail for the genera
 Finding the optimal chunk size is subjective. In our case, 32x32x32 is optimal, balancing size and performance. However, it's best to test and decide based on your requirements.
 
 # Base Block Size
-This setting, fortunately, is less complicated than "Chunk Block Size." It determines the block size when reading FastNoise2, affecting the actual size in UE units on the map. 
+This setting, fortunately, is less complicated than "[Chunk Block Size](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#chunk-block-size)". It determines the block size when reading "[FastNoise2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki#fastnoise2)", affecting the actual size in UE units on the map. 
 Practically, if the noise says the mountain has a height of 20000 units, then it will remain 20000 units. It doesn't matter whether your blocks are 10, 50 or 100 units in scale, you will just get more or less blocks in the end.
 Any change here will clear your cache and render your save unusable due to environmental inconsistencies.
 
@@ -88,4 +88,4 @@ When active, only a chunk of the largest stage is rendered, suitable for compact
 
 # World Materials
 
-This section determines the sequence of materials used in your world. If active, you must enter all materials used in the "World Biomes DT" and debug materials. The order is crucial for consistency between chunks, and any unintentional changes can cause errors. Leaving it empty re-reads all materials at each start, suitable if the generator remains unchanged but not advisable for terraforming plans.
+This section determines the sequence of materials used in your world. If active, you must enter all materials used in the "[World Biomes DT](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-biomes-dt-biomedualdata)" and debug materials. The order is crucial for consistency between chunks, and any unintentional changes can cause errors. Leaving it empty re-reads all materials at each start, suitable if the generator remains unchanged but not advisable for terraforming plans.
