@@ -21,7 +21,7 @@ As previously mentioned, this is noise used to determine the presence of your bi
 As detailed in the "[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)", these are the "[World Biome Offset X Y Z](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-biome-offset-x-y-z)" variables, which allow you to shift the axes for this domain value. This feature enables you to create smoother transitions between biomes without significant performance loss. Importantly, evenly overlapping biomes make transitions more forgiving and reduce duplicate work.
 
 ## Performance
-Strive to avoid excessive biome overlap, as it requires calculating multiple biomes. However, remember that too little overlap can cause issues with "DomainOver."
+Strive to avoid excessive biome overlap, as it requires calculating multiple biomes.
 
 Additionally, consider the number of biomes and the noise used for the domain, as this is executed for each biome, increasing the base load with each addition. If this becomes problematic in your project, various countermeasures are available, albeit with corresponding drawbacks. Please reach out if you encounter such a situation.
 
@@ -37,13 +37,13 @@ It's relatively straightforward: To define a specific zone, create something lik
 
 Typically, single-digit numbers in the coordinate system above, represent 10,000 UE units, or mostly 100 blocks. In this example, we've set a total width of 2,200 blocks on the Y-axis (The difference of -31 and -9), with 100 blocks per side as an overhang to create a smooth transition between biomes and cover the "[World Gen](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-gen)". The start and end points are at -900 and -3100 blocks, respectively. X and Z are set to 0, indicating infinity.
 
-If you examine the multiplier, you'll see it's set to 1 and -1, influencing the biome's strength. This directly affects the "DomainOver" effect. Note that any changes here usually impact the required overlap.
+If you examine the multiplier, you'll see it's set to 1 and -1, influencing the biome's strength. Note that any changes here usually impact the required overlap.
 
-Here's an example of a domain boundary with minimal overlap and "DomainOver" that has led to this overlap:
+Here's an example of a domain boundary with minimal overlap that has led to this overlap:
 
 ![Domain Over](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/26f17506-2f1c-48eb-99c3-6ac7c1c3d7bb)
 
-To address both variants, here's an example with a bit more "DomainOver":
+To address both variants, here's an example with a bit more:
 
 ![StrongDomainOver](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/462e3ddd-2f40-4530-94d0-df851d09b509)
 
@@ -75,7 +75,7 @@ An enum allowing the use of additional functions. These enable somewhat more com
 
 The game rules for these functions are only:
 - Only the target block may be edited
-- No postbar materials can be read out, only empty or mass (cross-chunk recursive accesses (function tries to get material from function tries to get material from function...))
+- No postbar materials can be read out, only empty or mass (cross-chunk recursive accesses (function tries to get material from function tries to get material from function...)
 
 Functions here may use variables like "[Offsets](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#offsets)", "Test Range" and "Level", depending on the function.
 
@@ -120,7 +120,7 @@ Use this variable to determine how much the two surface generators may blend at 
 # Surface only Changes
 A function unrelated to variables but worth mentioning. You can use the biome list to give the generator additional commands for post-processing the surface.
 
-This mode activates automatically if the biome contains no material. It offers the advantage of executing only additions without considering "DomainOver". Thus, you can introduce features like cliffs into the map.
+This mode activates automatically if the biome contains no material. It offers the advantage of executing only additions. Thus, you can introduce features like cliffs into the map.
 
 Key points to note:
 
