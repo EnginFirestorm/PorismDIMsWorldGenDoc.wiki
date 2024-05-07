@@ -44,7 +44,7 @@ Information about whether the chunk was in a stable state during the collision. 
 Keep this in mind if you want to, for example, avoid double mining a block. In this case, it's advisable to wait or explicitly ask the generator about the state of this "[Block World Pos](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#block-world-pos)". (A chunk update takes 3–20 milliseconds in solo player mode, so it's okay to wait a few frames and then try again.)
 
 ## Check Success
-If this variable is false, the "Chunk World Hit" was unsuccessful, and you don't need to work with the remaining data, as it's unusable. The cause could be the state of the World Generator, for example, if it's stopped or if there's a critical lock because the chunk is currently being edited. In such cases, waiting is usually the only solution.
+If this variable is false, the "[Chunk World Hit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#chunk-world-hit)" was unsuccessful, and you don't need to work with the remaining data, as it's unusable. The cause could be the state of the World Generator, for example, if it's stopped or if there's a critical lock because the chunk is currently being edited. In such cases, waiting is usually the only solution.
 
 ![ChunkWorldHit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/321248d5-723b-48ec-a74b-ae7651617b45)
 
@@ -101,7 +101,7 @@ This function is necessary to find out which material corresponds to which index
 
 ## Get Chunk World Hit By Hit Result
 
-Converts a UE "Hit Result" to a "Chunk World Hit." 
+Converts a UE "Hit Result" to a "[Chunk World Hit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#chunk-world-hit)". 
 Note! As far as we know, this will only work with a trace hit function, as a collision hit doesn't contain all the information about the mesh, so it's not possible to determine the block using this function. The conversion can also only succeed if the trace actually hit the World Generator mesh. 
 If there are any problems, the function will always return "Check Success" false.
 
@@ -109,13 +109,13 @@ If there are any problems, the function will always return "Check Success" false
 
 ## Get Block Value By Block World Pos
 
-Accesses the specified block world coordinate in the storage data. This takes some time in the game thread and should not be queried too extensively. (A function for querying lists will be created later.) This function can only be applied to already generated areas and will return 0 if the area has not yet been prepared. Only the highest detail level is queried. Accordingly, you will also get 0 even if the area was once visually displayed. If you need to check a remote position, it's best to always set a "Chunk World Walker" to that position first to generate the area.
+Accesses the specified block world coordinate in the storage data. This takes some time in the game thread and should not be queried too extensively. (A function for querying lists will be created later.) This function can only be applied to already generated areas and will return 0 if the area has not yet been prepared. Only the highest detail level is queried. Accordingly, you will also get 0 even if the area was once visually displayed. If you need to check a remote position, it's best to always set a "[Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker)" to that position first to generate the area.
 
 ![GetBlockValueByBlockWorldPos](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/ba1c78f1-a213-4a87-a05e-ff1adeb5290c)
 
 ## Get Block Value By Block World Pos Level
 
-Similar to "Get Block Value By Block World Pos", but here you can also query from other detail levels.
+Similar to "[Get Block Value By Block World Pos](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#get-block-value-by-block-world-pos)", but here you can also query from other detail levels.
 
 ![GetBlockValueByBlockWorldPosLevel](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2f18a62b-0950-44e0-802b-f40b2fe7057b)
 
