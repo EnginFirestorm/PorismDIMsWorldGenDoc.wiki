@@ -12,7 +12,7 @@ In this category you will find all variables related to the surface. Changes in 
 One of the foundational elements of the generated world. The same seed is used for the entire generator. If the settings of two computers are identical and the seed matches, the same world will be generated.
 
 ## World Gen Def Type
-This references the "World Generator Definition" (WorldGenDef) class, which determines how the surface is generated, reacts to collisions, and how it should be rendered.
+This references the "[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)" (WorldGenDef) class, which determines how the surface is generated, reacts to collisions, and how it should be rendered.
 
 These settings are deliberately isolated so that you can easily overwrite them with this variable. However, be cautious when handling this, as incorrect editing could damage save files. Remember to switch off the generator before making changes.
 
@@ -26,7 +26,7 @@ The component used for rendering and physics. Typically, there's no need to chan
 Settings in this area solely affect performance.
 
 ## Chunk Refresh Time
-Determines how often the generator checks for position changes of the observed "Chunk World Walker". This specification is in frames. For example, a setting of 20 means the generator checks positions every 20 frames. Setting it to -1 means it checks every frame.
+Determines how often the generator checks for position changes of the observed "[Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker)". This specification is in frames. For example, a setting of 20 means the generator checks positions every 20 frames. Setting it to -1 means it checks every frame.
 
 ![CheckChunkPoses](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/de1d920f-95d8-4a0d-b7d1-46049222db53)
 
@@ -35,7 +35,7 @@ The frequency of checks depends on the generator's use case. For high-speed, sho
 It is true that a different thread is used for this check, but you don't want to permanently stress a CPU core with the refrain of the world.
 
 ## Chunk Out Of Range
-Determines how long a chunk may be out of range before it is deleted. This specification refers to the "Chunk Refresh Time" interval. For example, with a setting of 5, a chunk may be out of range for a maximum of 5 refresh cycles before it's deleted.
+Determines how long a chunk may be out of range before it is deleted. This specification refers to the "[Chunk Refresh Time](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-refresh-time)" interval. For example, with a setting of 5, a chunk may be out of range for a maximum of 5 refresh cycles before it's deleted.
 
 Why keep the chunks at all?
 Creating a chunk costs the CPU 20 ms, for example, depending on its size and complexity. 1000 chunks can be created in one refresh cycle. If the player is now mainly running in circles, we would be wasting a huge amount of power if we didn't keep the chunks at least a little longer.
@@ -56,7 +56,7 @@ This request entails varying degrees of work, depending on the situation. For ne
 ![Workload](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/806a57e6-0894-4122-8d9a-e08512376d21)
 
 ## Max Pri Tasks
-The maximum number of threads exclusively reserved for the primary zone of the play area. The primary zone, defined by "Primary Range" around the "ChunkWorldWalker", must be processed with the highest priority. These threads are usually used only under maximum load.
+The maximum number of threads exclusively reserved for the primary zone of the play area. The primary zone, defined by "[Primary Range](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#primary-range)" around the "[Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker)", must be processed with the highest priority. These threads are usually used only under maximum load.
 
 ## Max Sec Tasks
 These threads handle everything outside the primary zone (usually distant chunks). However, depending on workload, these threads may also assist in the primary zone.
@@ -71,7 +71,7 @@ If you're utilizing a hard drive cache, it's highly recommended to use this func
 ![Tasks](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/9b2b4e46-ace7-4c27-8bee-5144adc08d81)
 
 ## Primary Range
-Determines the extent of the primary zone, calculated using the view range of the detail zone in the "World Chunks Data Table". If, for example, the detail zone has a view range of 128 blocks and this setting is 2, the result would be 256 blocks, covering part of the second zone as well.
+Determines the extent of the primary zone, calculated using the view range of the detail zone in the "[World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table)". If, for example, the detail zone has a view range of 128 blocks and this setting is 2, the result would be 256 blocks, covering part of the second zone as well.
 
 ## File Range
 Sets how far ahead the background tasks should generate chunks. Keep in mind that 1 file corresponds to 8x8x8 chunks. Setting it too high can cause significant workload.
@@ -88,7 +88,7 @@ Variables in this category pertain solely to the temporary or permanent storage 
 ## Use Cache
 This controls whether the cache should be saved to the hard drive, which is generally recommended as it relieves the CPU strain, especially in larger maps, and persists across multiple gaming sessions.
 
-You may consider disabling this setting only when working on biomes. (The generator uses a checksum in the cache files to ensure compatibility; however, changes in biomes or the seed will overwrite the cache.)
+You may consider disabling this setting only when working on biomes. (The generator uses a checksum in the cache files to ensure compatibility. However, changes in biomes or the seed will overwrite the cache.)
 
 The data is already compressed in memory, so there's no need to worry about the hard drive. Even a SATA SSD is sufficient for this purpose.
 
@@ -103,7 +103,7 @@ The maximum amount of memory (in MiB) the cache can use. Larger numbers reduce h
 The absolute or relative directory where cache data is stored. Use separate folders for different maps/save files/seeds to avoid conflicts.
 
 ## Save Target
-Similar to "Cache Target," but for data caused by terraforming. If transferring a map with the same seed between computers, copying this folder alone is sufficient, as the cache only speeds up gameplay and can be regenerated on any computer.
+Similar to "[Cache Target](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#cache-target)", but for data caused by terraforming. If transferring a map with the same seed between computers, copying this folder alone is sufficient, as the cache only speeds up gameplay and can be regenerated on any computer.
 
 # Chunk World Debug
 
@@ -124,7 +124,7 @@ This category contains functions necessary for operating the generator.
 Returns a Boolean indicating whether the generator is currently running. Can also be used for checks before turning it off. (The generator needs several frames for a clean stop).
 
 ## Add Chunk World Walker
-Adds another actor with the "ChunkWorldWalker" interface to track it for map rendering.
+Adds another actor with the "[Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker)" interface to track it for map rendering.
 
 ## Remove Chunk World Walker
 Removes the specified actor from the list if it was previously added.
