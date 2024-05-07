@@ -1,4 +1,4 @@
-The "ChunkWorldWalker" Interface is an extension for your essential player-relevant actors. It gives you the ability to register an actor in the World Generator (ChunkWorld) so that the generator begins to track it. The effect of tracking is that the generator generates and maintains missing chunks around the actor at regular intervals.
+The "[Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker)" Interface is an extension for your essential player-relevant actors. It gives you the ability to register an actor in the World Generator (ChunkWorld) so that the generator begins to track it. The effect of tracking is that the generator generates and maintains missing chunks around the actor at regular intervals.
 
 Typical use cases for the interface include all actors that rely on a permanent simulation of their environment and must not degenerate, such as players and perhaps buildings, boss enemies, or vehicles. It may be necessary to consider an oversized actor separately to ensure that collisions remain loaded even if the player moves away.
 
