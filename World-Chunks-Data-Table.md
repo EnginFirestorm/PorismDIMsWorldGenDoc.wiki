@@ -34,9 +34,9 @@ The template classes for determining how a block should be rendered.
 
 ## Chunk Type
 is the class template to be used for render and collision calculations, depending on this class you can determine what your surface should look like.
-At the moment, only the class "CubicChunk" is provided.
+At the moment, only the class "[CubicChunk/CubicBlock](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#cubicchunkcubicblock)" is provided.
 
-However, it is already planned that further render models such as "marching cubes", will be also offered.
+However, it is already planned that further render models, such as "Marching Cubes", will be also offered.
 Of course, you can also use the existing models to develop or edit an own one.
 Just keep in mind that you will then be in a performance-critical area and small changes could cause the generator to crash.
 
@@ -69,7 +69,7 @@ Please also note: changing the settings will destroy the cache and save data! It
 
 ## Block Size Multi
 
-This variable can be used to determine the size of a block and thus automatically the level of detail of the chunk. A larger number will automatically lead to a higher expansion of the chunk without having to render more polygons, but this also means that e.g. Every second block is skipped and is therefore "invisible" in this level.
+This variable can be used to determine the size of a block and thus automatically the level of detail of the chunk. A larger number will automatically lead to a higher expansion of the chunk without having to render more polygons, but this also means that e.g. Every second block is skipped and is therefore invisible in this level.
 For this reason, collisions should also be used with caution, as they become very imprecise.
 When checking the examples, you will also notice that the numbers of the individual levels fit together. This is important, otherwise you will have gaps in the surface, so please always stick to the following patterns:
 - 4 → 2 → 1
@@ -77,19 +77,19 @@ When checking the examples, you will also notice that the numbers of the individ
 - 8 → 2 → 1
 - 8 → 4 → 1
 
-It is also possible to create somewhat more abstract combinations with the help of "Chunk Size Multi", but the only way to do this is to test it yourself.
+It is also possible to create somewhat more abstract combinations with the help of "[Chunk Size Multi](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#chunk-size-multi)", but the only way to do this is to test it yourself.
 
 ## Chunk Size Multi
 
-The other variable... this allows you to make adjustments to the number of blocks per chunk, for example: say that instead of 32 you want 48 (1.5) or 64 (2.0) blocks for this layer. Just make sure not to specify anything smaller than a factor of 1, otherwise the generator will miscalculate in the background. Otherwise, the same rules apply as for "Block Size" except that you don't change the level of detail.
+The other variable... this allows you to make adjustments to the number of blocks per chunk, for example: say that instead of 32 you want 48 (1.5) or 64 (2.0) blocks for this layer. Just make sure not to specify anything smaller than a factor of 1, otherwise the generator will miscalculate in the background. Otherwise, the same rules apply as for "[Block Size Multi](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#block-size-multi)" except that you don't change the level of detail.
 
 It should also be clear that a child chunk should never be larger than a parent chunk, otherwise the entire system with the layers would not work.
 
-But the best thing about the function is that you can use it to create uneven ratios, e.g. 24*24*256, so that certain calculations such as grass can be calculated more efficiently. But please always keep in mind that uniform sizes cause the lowest performance and memory consumption during the "GenerateNoiceData" step.
+But the best thing about the function is that you can use it to create uneven ratios, e.g. 24*24*256, so that certain calculations such as grass can be calculated more efficiently. But please always keep in mind that uniform sizes cause the lowest performance and memory consumption during the "GenerateNoiseData" step.
 
 # Features
 
-The main functions that must be available in each "Chunk Type".
+The main functions that must be available in each "[Chunk Type](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#chunk-type)".
 
 ## Collision, Collision Profile Name, Collision Enabled
 
@@ -103,7 +103,7 @@ Generates additional data sets for ray tracing or just the default shadow suppor
 
 ## Optimize Vertex Buffer
 
-Good to save memory, but it cannot be used with every function as it deletes some of the normals of the polygons, it is best to just test it once.
+Good to save memory, but it cannot be used with every function as it deletes some of the normal of the polygons, it is best to just test it once.
 
 ## Render Chunk Border
 
