@@ -16,45 +16,45 @@ Should never exceed 100, otherwise this means that the generator is overloaded, 
 # Threads
 Probably the most important information here, as it shows the generator activity.
 ### First number
-Shows the activity for the primary area of ​​the map, "Primary Range" (Is a setting in the Actor with which you can determine the priority range for generator work).
+Shows the activity for the primary area of ​​the map, "[Primary Range](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#primary-range)" (Is a setting in the Actor with which you can determine the priority range for generator work).
 It's best if this number stays between 0-1, which means your game doesn't even need a thread to load the collisions and graphics (The cache can have a big positive impact here).
 If this value reaches your set thread limit, this mostly means that you are moving too quickly and should reduce the viewing range.
 ### Second number
 Resembles the number of threads which take care of all less important chunk. Otherwise, the same can be applied here as for the primary zone.
 ### Third number
-Lastly, this is about the "File Range" work orders. Not game-changing per se, but useful to know, since activity here means that chunks are prepared in the cache in case they are needed soon.
+Lastly, this is about the "[File Range](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#file-range)" work orders. Not game-changing per se, but useful to know, since activity here means that chunks are prepared in the cache in case they are needed soon.
 
 # ChunksLoaded
 Self-explanatory, it is recommended not to load too many chunks, as these determine the duration of the visual range test.
-For numbers over 10,000, we would recommend to perhaps increasing the number of blocks per chunk and lowering the “sector count”.
+For numbers over 10,000, we would recommend to perhaps increasing the number of blocks per chunk and lowering the “[Sector Count](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#sector-count)”.
 
 At the latest, when the stats start to flicker. In such a scenario, you should definitely try to do something about it, as the check now takes longer than the game thread.
 
 # MeshPoints
-Basically has the same meaning as "PolyCount" only with the difference that we are now talking about vertex, i.e. memory consumption.
-Optimizing this is a little easier, since there is already a default function develop for this.
+Basically has the same meaning as "[PolyCount](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats#polycount)" only with the difference that we are now talking about vertex, i.e. memory consumption.
+Optimizing this is a little easier, since there is already a default function to develop for this.
 
 # PolyCount
 The number of loaded polygons. It is important to know, since some chunks are covered, the graphics card will never have to render more than 80-95% of them.
 ### native
 The initially calculated amount of polygons.
 ### optimized
-The final number of polygons. Please remember that it is not always possible to simply optimize polygons. Foremost, the "Chunk Type" used, requires a function to do so (is currently not available). Next problem is, that removing the polygons will make your terraforming inaccurate.
+The final number of polygons. Please remember that it is not always possible to simply optimize polygons. Foremost, the "[Chunk Type](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#chunk-type) used, requires a function to do so (is currently not available). Next problem is, that removing the polygons will make your terraforming inaccurate.
 But if you have the function active, you will see the difference here.
 ### collision
 The polygons that are also used for the collisions.
 
 # ActiveCache
-This shows read and write statistics for the data actively loaded in the working memory.
+These shows read and write statistics for the data actively loaded in the working memory.
 As with memory usage, there are two numbers here. 
 Without going into too much detail, it should be clear that it is a good sign if more is read than written in gameplay. If this is not the case, you can also consider deactivating saving to the hard disk.
 Just note that this won't make any difference in the current state, but you will be able to see it in UnrealInsights.
 
 # MemoryCacheSize
-In contrast to "MemorySaveSize", there is always a consumption when generating. As an addition, this info will always display two numbers, e.g. 256+16 MiB, which means that we would have 256 MB of chunk data right now, that has already been prepared and could be used for the game map. 
+In contrast to "[MemorySaveSize](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats#memorysavesize)", there is always a consumption when generating. As an addition, this info will always display two numbers, e.g. 256+16 MiB, which means that we would have 256 MB of chunk data right now, that has already been prepared and could be used for the game map. 
 It is slightly different with the 16MiB, these have been partially prepared by the generator to carry out more complicated chunk overlapping functions, e.g. grass exposure test.
 
-This number should always be kept as low as possible, as it indicates wasted potential. Causes for an increased value are usually too fast movements, a too small "File Range" (this setting is part of the WorldGenreator Actor and determines how far chunks are pre-calculated outside the visual range)
+This number should always be kept as low as possible, as it indicates wasted potential. Causes for an increased value are usually too fast movements, a too small "[File Range](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#file-range)" (this setting is part of the WorldGenreator Actor and determines how far chunks are pre-calculated outside the visual range)
 or a very complex function, such as checking for air over a distance of more than 2 chunks.
 
 # MemorySaveSize
