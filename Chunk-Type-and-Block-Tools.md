@@ -1,11 +1,11 @@
-In this section, we will now take a closer look at the "Block Tools" variable, which you are able to find in the "World Chunks Data Table" (ChunkDataParams).
+In this section, we will now take a closer look at the "[Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#block-tools)" variable, which you are able to find in the "[World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table)" (ChunkDataParams).
 
-This always refers to the neighboring variable "Chunk Type". In order to take a step further to fully understand the meaning and purpose: We always use "Block Tools" when we are dealing with individual settings which cannot simply be supported by every "Chunk Type". Such things happen in situations, where the setting/function is dependent on the polygon orientation or is simply too complicated to implement / can not work efficiently.
+This always refers to the neighboring variable "[Chunk Type](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#chunk-type)". In order to take a step further to fully understand the meaning and purpose: We always use "[Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#block-tools)" when we are dealing with individual settings which cannot simply be supported by every "[Chunk Type](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#chunk-type)". Such things happen in situations, where the setting/function is dependent on the polygon orientation or is simply too complicated to implement / can not work efficiently.
 
-Since the functions work individually as mentioned, we will now also provide our own explanations and pictures below for all “Chunk Type” types to clarify those more deeply:
+Since the functions work individually as mentioned, we will now also provide our own explanations and pictures below for all “[Chunk Type](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#chunk-type)” types to clarify those more deeply:
 
 # CubicChunk/CubicBlock
-As probably one of the most popular render strategies, the "CubicChunk" class. With its iconic look also offers the most advantages in terms of performance while playing. Its little preparation time stems from the small number of polygons a block can hold. That's why it is also very efficient at rendering large areas and has a lot of potential for extra functions too.
+As probably one of the most popular render strategies, the "[CubicChunk/CubicBlock](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#cubicchunkcubicblock)" class. With its iconic look also offers the most advantages in terms of performance while playing. Its little preparation time stems from the small number of polygons a block can hold. That's why it is also very efficient at rendering large areas and has a lot of potential for extra functions too.
 
 ![CubicDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/9ae65a4d-430a-40b8-919b-35df7ef4b572)
 ![CubicChunk](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/60da69da-48d8-4eea-a9bd-728f5cd614cb)
@@ -27,7 +27,7 @@ A random deviation of the start points. Feel free to change them, if you don't l
 The solution against sharp corners of your blocks. When activated, it will move the outer corners towards the center of the block and the inner corners further away. This allows you to create angled corners at which you even can walk over, depending on the character settings.
 
 ### Bevels Limit
-As the same as with "Crumple Limit", the limits of "Bevels" can also be changed with percentages, with the only difference of negative values. Those can be applied too for a visual change or even a whole different concept.
+As the same as with "[Crumple Limit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#crumple-limit)", the limits of "[Bevels](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#bevels)" can also be changed with percentages, with the only difference of negative values. Those can be applied too for a visual change or even a whole different concept.
 
 ![CubicChunkBevels](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/551a9722-cde6-40f9-b2a3-507d6234dcb5)
 ![CubicChunkNBevels](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/0f72dc37-2b13-4b89-8751-d1b4aa74e185)
@@ -43,7 +43,7 @@ This will offer you the possibility of using a mixture between the old- and corr
 
 
 ## Use Soft Normals
-If you prefer a completely different style, this might also be a solution. With it, you can get rid of the sharp edges. You will even need fewer computer resources, as we now need less vertexes. Just remember to not use it with "Re Normal" since those both aren't compatible. Which, to be honest, would also be unnecessary.
+If you prefer a completely different style, this might also be a solution. With it, you can get rid of the sharp edges. You will even need fewer computer resources, as we now need less vertexes. Just remember to not use it with "[Re Normal](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#re-normal)" since those both aren't compatible. Which, to be honest, would also be unnecessary.
 
 ![CubicChunkSoft](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/4098e7bb-6908-4db5-92ba-939f24eaafe4)
 ![CubicChunkAll](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/43dc81fd-47fb-4293-986b-a66478d608b3)
