@@ -18,7 +18,7 @@ The rules are straightforward: If multiple domains overlap, they merge in the su
 As previously mentioned, this is noise used to determine the presence of your biome for the current block in the world. The higher this value, the more pronounced your biome values, as the noise number serves as a factor for all other numbers if positive.
 
 ## Offsets
-As detailed in the "[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)", these are the "[World Biome Offset X Y Z](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-biome-offset-x-y-z)" variables, which allow you to shift the axes for this domain value. This feature enables you to create smoother transitions between biomes without significant performance loss. Importantly, evenly overlapping biomes make transitions more forgiving and reduce duplicate work.
+As detailed in the "[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)", these are the "[World Biome Offset X Y Z](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-biome-offset-x-y-z)" variables, which allow you to shift the axis for this domain value. This feature enables you to create smoother transitions between biomes without significant performance loss. Importantly, evenly overlapping biomes make transitions more forgiving and reduce duplicate work.
 
 ## Performance
 Strive to avoid excessive biome overlap, as it requires calculating multiple biomes.
@@ -68,7 +68,11 @@ For variation between "[Gen A](https://github.com/EnginFirestorm/PorismDIMsWorld
 ![UMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/21b0329c-e5fa-4341-b979-962d968e2650)
 
 ## Material
-Self-explanatory: The material you wish to assign to the block.
+Self-explanatory: The material you wish to assign to the block. Wenn du mit einem "Multi Material" und Indexen arbeiten willst, solltest du diese Variable auf jeden fall leer lassen, da diese sonst den "Material Index" überschreibt.
+
+## Material Index
+Ist nur relevant wenn du ein "Multi Material" verwendest, in diesem Fall repräsentiert es direkt den Typ des Blocks, den du erwartest und wird auch mit der Gleichen Nummer an das "Multi Material" und den "Cache" weitergegeben.
+(Das ist die einzige Möglichkeit für Farben und Effekte einen Fließenden Übergang zwischen Blöcken zu schaffen)
 
 ## Gen Type
 An enum allowing the use of additional functions. These enable somewhat more complex procedures for environment checking to determine your material. If a specific case requires a procedure, please contact us, and we'll implement it if feasible.
