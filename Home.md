@@ -66,9 +66,6 @@ Allows for preloading of chunks not currently in view, reducing loading times.
 ### Multiplayer Support
 Planned but not yet implemented.
 
-### Material Mixer
-Planned feature for overlaying material shaders for highly realistic surfaces.
-
 ### Transparency Support
 Conceptualized for rendering transparent blocks, but not yet implemented.
 
