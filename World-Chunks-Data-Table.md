@@ -109,6 +109,16 @@ Good to save memory, but it cannot be used with every function as it deletes som
 
 In order to ensure that the different layers fit side by side, it is necessary to render some extra polygons on the chunk border. This reduces performance and can therefore be switched off if you want.
 
+## Multi Material
+
+Ein wenig versteckt hier, aber eine sehr wichtige Variable, im Bezug auf das Shader/Material verhalten. Wenn sie gesetzt ist wird der Generator in einen anderen Modus wechseln und nur noch diese Material für die Chunks in diesem Detail Level verwenden. 
+Dabei werden dem Material dann über die UV Maps 1-4 zusätzliche Informationen zu den Nachbar Blöcken übermittelt, die es dir mit der nötigen Erfahrung mit Materials ermöglichen Farben und Effekte zu mischen.
+(Es gibt natürlich bereits ein Kleines Beispiel Material im Paket)
+
+![MultiMaterialBlocks](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2a9d2db8-4f0c-4903-b9c4-5e7d36855a09)
+![MultiMaterial](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/28296530-d4e5-4bb0-b9d2-d20ee7ecf0c4)
+![MultiMaterialIntern](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/a0f88d20-1a91-4ceb-82ce-689b28b4d8eb)
+
 # Debug
 
 ## Debug Material
