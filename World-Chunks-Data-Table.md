@@ -115,7 +115,11 @@ Ein wenig versteckt hier, aber eine sehr wichtige Variable, im Bezug auf das Sha
 Dabei werden dem Material dann über die UV Maps 1-4 zusätzliche Informationen zu den Nachbar Blöcken übermittelt, die es dir mit der nötigen Erfahrung mit Materials ermöglichen Farben und Effekte zu mischen.
 (Es gibt natürlich bereits ein Kleines Beispiel Material im Paket)
 
+Ein Beispiel wäre im folgenden Bild, wobei auch zu beachten ist, das auf Grund der geringen Polygon Zahl, die Qualität etwas leidet.
+(Das verwendete Flächenset verwendet nur 2 Polygone pro Seite)
 ![MultiMaterialBlocks](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2a9d2db8-4f0c-4903-b9c4-5e7d36855a09)
+
+In diesem Material werden nur Fragen zugewiesen, natürlich ist es aber auch möglich Texturen zu verwenden. Bitte beachten aber nur, das du die Texturkordinaten nicht verwenden kannst. Nutze bitte immer nur die "WorldPosition" oder die "LocalPosition" Notes des Materials selbst um die Textur Pixel Position zu bestimmen.
 ![MultiMaterial](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/28296530-d4e5-4bb0-b9d2-d20ee7ecf0c4)
 ![MultiMaterialIntern](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/a0f88d20-1a91-4ceb-82ce-689b28b4d8eb)
 
