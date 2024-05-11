@@ -119,7 +119,7 @@ Ein Beispiel wäre im folgenden Bild, wobei auch zu beachten ist, das auf Grund 
 (Das verwendete Flächenset verwendet nur 2 Polygone pro Seite)
 ![MultiMaterialBlocks](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2a9d2db8-4f0c-4903-b9c4-5e7d36855a09)
 
-In diesem Material werden nur Fragen zugewiesen, natürlich ist es aber auch möglich Texturen zu verwenden. Bitte beachten aber nur, das du die Texturkordinaten nicht verwenden kannst. Nutze bitte immer nur die "WorldPosition" oder die "LocalPosition" Notes des Materials selbst um die Textur Pixel Position zu bestimmen.
+In diesem Material werden nur Fraben zugewiesen, natürlich ist es aber auch möglich Texturen zu verwenden. Bitte beachten aber nur, das du die Texturkordinaten nicht verwenden kannst. Nutze bitte immer nur die "WorldPosition" oder die "LocalPosition" Notes des Materials selbst um die Textur Pixel Position zu bestimmen.
 ![MultiMaterial](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/28296530-d4e5-4bb0-b9d2-d20ee7ecf0c4)
 ![MultiMaterialIntern](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/a0f88d20-1a91-4ceb-82ce-689b28b4d8eb)
 
