@@ -38,7 +38,7 @@ One of the fastest noise frameworks developed for CPUs, benefiting from the SIMD
 You can create a data table to configure the generator, defining various biomes based on noise settings. This allows for randomized mixing of biomes or deliberate placement.
 
 ### Chunk Configurations
-You have complete control over the appearance and features of chunks. You can define their shape, supported features, and rendering methods. Dynamic LOD concepts allow for extended viewing distances without significantly affecting gameplay.
+You have complete control over the appearance and features of chunks. You can define their shape, supported features, and rendering methods. A dynamic LOD concept allows you to use extended viewing distances without significantly affecting the gameplay performance.
 
 ### Block Render style
 A variety of render concepts determine how blocks appear in your world, including functions for rendering distorted and soft polygons.
@@ -48,12 +48,13 @@ The system allows for world modification, offering a range of functions to repla
 
 ### Multi-Threading
 Supports up to 20 threads for improved performance, with most tasks handled in a separate thread pool to minimize impact on gameplay.
+(There is no limit to the number of threads, it's just that it's not necessarily efficient for one generator instance to manage more)
 
 ### Actor Tracing
-Registers multiple actors with the generator to ensure the generated world remains interactive and dynamic.
+Registers multiple actors with the generator to ensure the generated world remains interactive and visible in the range of this actors.
 
 ### Cache Functions
-Stores generated chunks in memory and on disk for faster retrieval, significantly improving performance. Storage space is not an issue due to fast compression.
+Stores generated chunks in memory and on disk for faster retrieval, significantly improving performance. Storage space is not an issue due to a fast compression function.
 
 ### Save Functions
 Similar to caching, but specific to terraforming data. These data are stored separately, allowing for easy world transfer between computers.
