@@ -36,6 +36,9 @@ The index of the hit block in the chunk.
 ## Block Chunk Pos
 The position of the hit block in the chunk.
 
+## Chunk Grid Pos
+Die Position des chunks im cache und speichersystem, relevant um daten von diesem abfragen zu können.
+
 ## Block World Pos
 The position of the hit block in the World Generator.
 
@@ -63,13 +66,13 @@ Converts a relative block chunk coordinate to an absolute block world coordinate
 
 ![BlockChunkPosToBlockWorldPos](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/074af6f6-910a-4eb8-813e-93725f964bf5)
 
-## Block World Pos To Chunk Pos
+## Block World Pos To Chunk Grid Pos
 
-Converts an absolute block world coordinate to an absolute chunk world coordinate (the chunk position during saving and loading).
+Converts an absolute block world coordinate to an absolute chunk world coordinate (the chunk grid position during saving and loading).
 
 ![BlockWorldPosToChunkPos](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/cc146906-4513-43ce-af08-9f5c98098976)
 
-## Chunk Pos To Block World Pos
+## Chunk Grid Pos To Block World Pos
 
 Converts an absolute chunk world coordinate to an absolute block world coordinate (the starting point of the chunk in blocks).
 
@@ -125,3 +128,12 @@ Similar to "[Get Block Value By Block World Pos](https://github.com/EnginFiresto
 Overwrites a block using the block world coordinate in the storage. It can also be specified whether the affected chunks should be reloaded. This function takes some time in the game thread and should not be called too frequently. The recalculation of chunks does not happen in the game thread and usually completes after a few milliseconds.
 
 ![SetBlockValueByBlockWorldPos](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/4fd1d9bb-d4be-42c1-a3cb-ab909f48a7bd)
+
+## Get Block Values By Chunk World Pos Level
+
+Eine Möglichkeit um eine kompletten Chunk Datensatz abzurufen, gibt ebenfalls auch die Rand Blöcke mit aus, somit werden z.b. nicht nur 32x32x32 ausgegeben sondern 34x34x34. "Block Chunk Pos To Block Chunk Index" kann im Anschluss zur Ermittlung des Index verwendet werden. Sichtbar sind im Beispiel dann 1x1x1 - 33x33x33
+
+Es ist auf jedenfalls anzumerken, das mit dieser Funktion nicht zu spaßen ist, in unserem Beispiel werden knapp 40 k Interger ausgegeben, das ist zu viel für den Game thread um es im Blueprint in einem Frame verarbeiten zu können.
+Solltest du mit C++ programmieren meide bitte die Funktion und verwende direkt DriveCache->Read oder DriveSave->Read (Siehe Funktions Body als Beispiel)
+
+![GetBlockValuesByChunkGridPosLevel](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/0f3ce407-50d4-418f-82e2-10bdc4d8f356)
