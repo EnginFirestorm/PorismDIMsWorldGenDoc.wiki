@@ -101,6 +101,16 @@ Layer 5 only serves as a backup to prevent objects from falling off the map.
 
 Generates additional data sets for ray tracing or just the default shadow support of the engine, does not require much more performance if the collision sensors are also active.
 
+## Transparency Support
+
+Wenn aktive wird für dieses Detail Level die Transparence von bestimmten Materialien/Ids (im Fall vom "Multi Material") berücksichtigt.
+Dadurch werden dann extra Polygone generiert um die Oberfläche nicht durchsichtig erscheinen zu lassen.
+
+Benötigt um zu funktionieren Einträge in "[Transparent Materials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#transparent-materials)" oder "[Transparent Material Indexes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#transparent-material-indexes)"
+
+![Transparency](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/a2eb5770-085a-40cd-98fa-c72e7aa84d87)
+![Transparency2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/3f24d279-ab3f-44ba-9fa1-59d0ee809f17)
+
 ## Optimize Vertex Buffer
 
 Good to save memory, but it cannot be used with every function as it deletes some of the normal of the polygons, it is best to just test it once.
