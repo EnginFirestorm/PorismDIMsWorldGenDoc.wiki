@@ -1,25 +1,23 @@
-### Was mein Ihr mit "Detail Level"
+### What do you mean by "Detail Level"?
 
-Beim "Detail Level" handelt es sich um einen Fantasieausdruck für eine der Definierten Render ebenen im Generator (Etwas ähnliches wie LODs).
-Ein gutes Beispiel zur Visualiesierung ist der [Debug](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#debug) Bereich in [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table).
+"Detail Level" is a term used to describe one of the defined rendering layers in the generator (similar to LODs). A good example for visualization is the [Debug](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#debug) section in the [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table).
 
-Als "Detail Level" mit der niedrigsten Qualität wir dann Immer der Bereich Betitelt, welcher am weitesten vom Spieler entfernt ist und in der Tabelle an erster Position steht, sprich das "Detail Level 0".
+The "Detail Level" with the lowest quality is always titled as the area farthest from the actor, for example the player, and listed first in the table, which is referred to as "Detail Level 0".
 
-"Detail Level 0" ist für viele Generator Prozesse von ganz besonderer Bedeutung, da es eine Fundamentale Maßeinheit aus Perspektive des Generators darstellt, Hintergrund dafür ist schließt weck, das Verhalten beim Visualisieren der Chunks.
+"Detail Level 0" holds special significance for many generator processes because it serves as a fundamental unit from the generator's perspective. This is due to how chunks are visualized.
 
-Um einen Chunk mit einem höheren "Detail Level" Laden zu können, muss zuvor immer der Elten Chunk vom vorherigen "Detail Level" geladen sein.
+To load a chunk with a higher "Detail Level", the older chunk from the previous "Detail Level" must always be loaded first.
 
-Als "Detail Level" mit der höchsten Qualitätsstufe wiederum ist dann das Level gemeint, welches den Actor umgibt, sprich der letzte Eintrag in der Liste. Bei diesem "Detail Level n" handelt es ist dann um die richtige Spieloberfläche, du solltest immer versuchen den Generator so zu Hand haben, das die Actoren keine Chance kriegen diesen Bereich zu verlassen.
+On the other hand, the "Detail Level" with the highest quality refers to the level surrounding the actor, which is the last entry in the list. This "Detail Level" represents the actual gameplay surface, and you should always try to manage the generator so that the actors have no chance of leaving this area.
 
-### Wie ist das jetzt mit den Materialien auf was muss ich achten?
+### What about the materials, what should I pay attention to?
 
-Kommt ganz darauf an in welche Richtung Spiel du gehen möchtest, wenn es etwas realistischer sein sollte wäre ein "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)" und dazu dann jeweils "[Material Index](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#material-index)" deine Wahl.
+It depends on the direction you want your game to take. If you're aiming for something more realistic, using a "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)" along with "[Material Index](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#material-index)" would be your choice to emphasize smooth transitions.
 
-Falls es etwas Klassischer sein soll wirst du das "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)" auf jeden Fall leer lassen müssen und dafür mit "[World Materials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-materials)" und "[Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#material)" arbeiten dürfen.
+If you're going for a more classic or planar look, you should avoid using the "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)" and instead work with "[World Materials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-materials)" and "[Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#material)" to maintain that charm.
 
-Im Fall von Variante A arbeitest du pro "Detail Level" immer nur mit einem Material, dieses sollte dann den Übergang zwischen den Blöcken supporten. Wie das finale Ergebnis dann aussieht ist ganz dir überlassen.
+In the case of Option A, you work with only one material per "Detail Level", which should support the transition between blocks. The final result depends entirely on your design choices.
 
-Bei Variante B verfolgen wir einen etwas anderen Ansatz, hier wird dann pro Block Art ein anderes Material zugewiesen, Vorteil dabei ganz klar die performance, da es hierbei nun weniger Instruktionen im Material gibt, Nachteil offensichtlich die Scharfen kanten zwischen den Polygonen.
+Option B takes a slightly different approach. Here, each block type is assigned a different material. The advantage here is clearly performance, as there are fewer instructions in the material. The obvious disadvantage is the sharp edges between the polygons.
 
-Wichtig ist auf jeden fall für beide Varianten, das du in den Materialien nur mit der LocalPosition und WorldPosition arbeitetest, wenn es um Texturen geht.
-TexturPosition enthält für dich nur bedingt sinnvollen Daten und sollte daher nur im "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)" verwendet werden.
+Regardless of which option you choose, it's important that when it comes to textures, you only work with the LocalPosition and WorldPosition in the materials. TexturePosition contains data that may not be useful for you and should therefore only be used in the "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)".
