@@ -68,11 +68,11 @@ For variation between "[Gen A](https://github.com/EnginFirestorm/PorismDIMsWorld
 ![UMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/21b0329c-e5fa-4341-b979-962d968e2650)
 
 ## Material
-Self-explanatory: The material you wish to assign to the block. Wenn du mit einem "Multi Material" und Indexen arbeiten willst, solltest du diese Variable auf jeden fall leer lassen, da diese sonst den "Material Index" überschreibt.
+Self-explanatory: The material you wish to assign to the block. If you want to work with a "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)" and indexes, you should definitely leave this variable empty, as it will otherwise overwrite the "[Material Index](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#material-index)".
 
 ## Material Index
-Ist nur relevant wenn du ein "Multi Material" verwendest, in diesem Fall repräsentiert es direkt den Typ des Blocks, den du erwartest und wird auch mit der Gleichen Nummer an das "Multi Material" und den "Cache" weitergegeben.
-(Das ist die einzige Möglichkeit für Farben und Effekte einen Fließenden Übergang zwischen Blöcken zu schaffen)
+It is only relevant if you are using a "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)". In this case, it directly represents the type of block you expect and will be passed to the "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)" and the "Cache" with the same number.
+(This is the only way to create a smooth transition of colors and effects between blocks)
 
 ## Gen Type
 An enum allowing the use of additional functions. These enable somewhat more complex procedures for environment checking to determine your material. If a specific case requires a procedure, please contact us, and we'll implement it if feasible.
