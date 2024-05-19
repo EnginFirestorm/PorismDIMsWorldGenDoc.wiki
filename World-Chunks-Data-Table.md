@@ -103,10 +103,9 @@ Generates additional data sets for ray tracing or just the default shadow suppor
 
 ## Transparency Support
 
-Wenn aktive wird für dieses Detail Level die Transparence von bestimmten Materialien/Ids (im Fall vom "Multi Material") berücksichtigt.
-Dadurch werden dann extra Polygone generiert um die Oberfläche nicht durchsichtig erscheinen zu lassen.
+When active, the transparency of certain materials/IDs (in the case of "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)") is considered for this detail level. This generates extra polygons to ensure that the rest of the surface does not appear transparent.
 
-Benötigt um zu funktionieren Einträge in "[Transparent Materials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#transparent-materials)" oder "[Transparent Material Indexes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#transparent-material-indexes)"
+To function, it requires entries in "[Transparent Materials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#transparent-materials)" or "[Transparent Material Indexes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#transparent-material-indexes)".
 
 ![Transparency](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/a2eb5770-085a-40cd-98fa-c72e7aa84d87)
 ![Transparency2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/3f24d279-ab3f-44ba-9fa1-59d0ee809f17)
@@ -121,15 +120,16 @@ In order to ensure that the different layers fit side by side, it is necessary t
 
 ## Multi Material
 
-Ein wenig versteckt hier, aber eine sehr wichtige Variable, im Bezug auf das Shader/Material verhalten. Wenn sie gesetzt ist wird der Generator in einen anderen Modus wechseln und nur noch diese Material für die Chunks in diesem Detail Level verwenden. 
-Dabei werden dem Material dann über die UV Maps 1-4 zusätzliche Informationen zu den Nachbar Blöcken übermittelt, die es dir mit der nötigen Erfahrung mit Materials ermöglichen Farben und Effekte zu mischen.
-(Es gibt natürlich bereits ein Kleines Beispiel Material im Paket)
+A bit hidden here, but a very important variable with respect to shader/material behavior. When set, the generator will switch to a different mode and use only one material for the chunks at the respective detail level. The material will then receive 1-4 additional informations about the neighboring blocks via UV maps, enabling you to mix almost infinitely more colors and effects with the associated material.
+(Of course, there is already a small example material included in the package.)
 
-Ein Beispiel wäre im folgenden Bild, wobei auch zu beachten ist, das auf Grund der geringen Polygon Zahl, die Qualität etwas leidet.
-(Das verwendete Flächenset verwendet nur 2 Polygone pro Seite)
+An example is shown in the following image, but note that due to the low polygon count, the quality suffers a bit.
+(The surface set used only employs 2 polygons per side.)
+
 ![MultiMaterialBlocks](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2a9d2db8-4f0c-4903-b9c4-5e7d36855a09)
 
-In diesem Material werden nur Fraben zugewiesen, natürlich ist es aber auch möglich Texturen zu verwenden. Bitte beachten aber nur, das du die Texturkordinaten nicht verwenden kannst. Nutze bitte immer nur die "WorldPosition" oder die "LocalPosition" Notes des Materials selbst um die Textur Pixel Position zu bestimmen.
+In this material, only colors are assigned, but it is of course also possible to use textures. Please note, however, that you cannot use the texture coordinates. Always use the "WorldPosition" or the "LocalPosition" nodes of the material itself to determine the texture pixel position.
+
 ![MultiMaterial](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/28296530-d4e5-4bb0-b9d2-d20ee7ecf0c4)
 ![MultiMaterialIntern](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/a0f88d20-1a91-4ceb-82ce-689b28b4d8eb)
 
