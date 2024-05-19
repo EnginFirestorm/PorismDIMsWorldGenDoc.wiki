@@ -94,6 +94,9 @@ This section determines the sequence of materials used in your world. If active,
 
 Solltest du Interesse daran haben den "Transparency Support" in der "[World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table)" zu verwenden, ist es wichtig, dass du hier alle Materialien hinterlegtest die Transparents vorweisen, für die Materialien werden dann extra Polygone generiert damit die Oberfläche nicht durchsichtig ist.
 
+![Transparency](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/a2eb5770-085a-40cd-98fa-c72e7aa84d87)
+![Transparency2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/3f24d279-ab3f-44ba-9fa1-59d0ee809f17)
+
 # Transparent Material Indexes
 
 Genauso wie "Transparent Materials" nur für das "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)", Achtung bitte achte darauf, das "Transparent Materials" wenn es gefüllt ist diese Einstellung überschreibt.
