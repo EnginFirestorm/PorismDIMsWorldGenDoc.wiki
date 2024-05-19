@@ -36,7 +36,7 @@ The index of the hit block in the chunk.
 The position of the hit block in the chunk.
 
 ## Chunk Grid Pos
-Die Position des chunks im cache und speichersystem, relevant um daten von diesem abfragen zu können.
+The position of the chunk in the cache and storage system, relevant for querying data from it.
 
 ## Block World Pos
 The position of the hit block in the World Generator.
