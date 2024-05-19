@@ -4,7 +4,7 @@ The cardinal rule for entries in this table: Less is more. It's crucial to note 
 
 In essence, you can gauge complexity quite effectively by inspecting the array entries and string lengths. So, if optimization becomes necessary, it's advisable to first examine any unusually large entries in the biomes.
 
-Regarding noise instructions, they're stored as Base64 strings, similar to the "[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)". These can be crafted and modified using the "FastNoise2-NoiseTool".
+Regarding noise instructions, they're stored as Base64 strings, similar to the "[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)". These can be crafted and modified using the "[FastNoise2-NoiseTool](https://github.com/Auburn/FastNoise2/releases/tag/v0.10.0-alpha)".
 
 We're also contemplating developing our version of the tool for C# and UE Blueprints towards the end of development. However, this step will have a low priority, as the current tool functions adequately.
 
