@@ -4,7 +4,7 @@ It's about the data that is displayed when UE's "Show Stats" function is activat
 Please feel free to write to us if you are missing some important information, which you would like us to implement.
 
 
-![Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/5850bbb6-1426-4e24-928c-5cc21aff5897)
+![Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/134731934/18a34c98-2ea2-49a7-a3d6-8337522419b9)
 
 
 To get to the values:
