@@ -1,6 +1,6 @@
 On this page, we'll delve deeper into the variable "[World Gen Def Type](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#world-gen-def-type)" (WorldGenDef) in the Chunk World section. This serves as an extensive information package containing all relevant data for generating your surface. Essentially, all the variables following influence the appearance of the generator result, with most altering or potentially disrupting your game data upon modification. Hence, it's crucial to proceed with caution and understand the repercussions, especially in the case of early access or preset maps.
 
-![WorldGeneratorDefinitionParams](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/db9974e7-0ea6-4171-85a1-f12d3b75a729)
+![WorldGeneratorDefinitionParams](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/134731934/8bb51398-69dd-4a69-b9ab-7f0763ed84b8)
 
 Now let's explore the variables:
 
