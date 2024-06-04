@@ -111,7 +111,7 @@ These are the surface generators, determining the biome's shape.
 # Gen A / BMaterials
 Similar to "[Gen UMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#gen-umaterials)", but specific to each side of the "[Dual Switch](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#dual-switch)".
 
-![ABMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/8fa6cbae-f2d5-4b1e-ba2f-b6b6d1bd3778)
+![ABMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/134731934/b1e245f2-59a9-4dd7-9787-88e0ba1bfabf)
 
 # Overlap
 Use this variable to determine how much the two surface generators may blend at the boundaries. Larger values create smoother transitions. Note that numbers smaller than 0.1 can lead to weak points, and the "[World Gen](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-gen)" may become overly dominant.
