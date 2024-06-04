@@ -65,7 +65,7 @@ Note that this variable disregards the "[Dual Switch](https://github.com/EnginFi
 
 For variation between "[Gen A](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#gen-a--b)" and "[Gen B](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#gen-a--b)", use the respective material tables.
 
-![UMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/21b0329c-e5fa-4341-b979-962d968e2650)
+![UMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/134731934/cfd056d1-4bf1-4397-82c0-01d7d1ce7ad7)
 
 ## Material
 Self-explanatory: The material you wish to assign to the block. If you want to work with a "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)" and indexes, you should definitely leave this variable empty, as it will otherwise overwrite the "[Material Index](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#material-index)".
