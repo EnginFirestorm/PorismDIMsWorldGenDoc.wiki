@@ -11,17 +11,17 @@ Consider these examples:
 
 For fast-paced gameplay like airplanes or spaceships, this setting prioritizes high speeds and a wide viewing range. However, it compromises on quality and may lead to collisions in the x1 zone (limited to 3 chunks).
 
-![Far3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/24fa7448-ba30-4c75-9cea-f1104427f4c3)
+![Far3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/134731934/f3a44123-c6bb-420d-96de-ebf973e023de)
 ![Far3DChunkView](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/858a3d18-3798-4032-af13-2131567ea474)
 
 If you have a bit more time (like for off-road vehicles or walking), you can go for more quality, but it's heavier on hardware, doubling memory consumption.
 
-![Rich3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/d192968f-7e8c-499c-9afd-69e75858fd87)
+![Rich3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/134731934/2589b2f7-ab47-44a8-9005-9678f61704db)
 ![Rich3DChunkView](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/58b08121-20a8-4ae1-ba1c-36a31d8e7d32)
 
 For a simpler approach, sacrificing long-range vision allows for more collision space. But remember, always maintain at least two layers. Otherwise, managing shadows and collisions becomes tricky. Also, once pixels start exceeding block sizes, precise calculations become unnecessary.
 
-![Simple3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/0dfcad02-c96a-4ae6-b659-40c2b92e30f5)
+![Simple3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/134731934/04c995e3-fa0f-4043-a1d4-3b5b6bb9eab5)
 ![Simple3DChunkView](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/3cbf6290-5a14-49aa-a143-a178a029705e)
 
 While layers 5-6 are for gameplay, layers 1-4 only display distant structures and never involve collisions or shadows.
