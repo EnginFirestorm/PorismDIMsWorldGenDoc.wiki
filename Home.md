@@ -4,6 +4,9 @@ This documentation aims to familiarize you with the functions and features of th
 
 Firstly, let's address some fundamental topics:
 
+## To geht a look in to the Features, here a small demo:
+https://drive.google.com/file/d/1r6CIYK94jyyEHyhj8INv2b36-bGp3stZ/view?usp=sharing
+
 ## Beta Warning
 This product is currently in beta, so when purchasing and using it, please consider the following points:
 
