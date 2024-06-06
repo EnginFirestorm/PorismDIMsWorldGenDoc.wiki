@@ -4,6 +4,7 @@ This documentation aims to familiarize you with the functions and features of th
 
 ## First of all
 If you have any problems or questions, please visit us on our Discord! We are happy to help
+
 https://discord.gg/mT4FzdWtfe
 
 Now, let's address some fundamental topics:
