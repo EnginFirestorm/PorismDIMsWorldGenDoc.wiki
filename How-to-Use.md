@@ -37,7 +37,7 @@ The only important thing to note here is that the Actor uses the “Chunk World 
 
 You can read more about this under [Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker)
 
-![GenStart](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/c7eb8e58-833b-4f10-af55-d8a5469e7aa2)
+![ChunkWorldWalkerInterface](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/8d9f69da-c17d-4a2d-9aa7-44ec3084b0da)
 
 So much for the basics, now that we have successfully started the WorldGenerator, let's take another look at the rest of the character. Since it can already terraform.
 
