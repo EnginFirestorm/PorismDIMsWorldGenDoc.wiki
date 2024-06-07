@@ -70,11 +70,9 @@ Allows for preloading of chunks not currently in view, reducing loading times.
 
 ## What's Next?
 
-### Multiplayer Support
-Planned but not yet implemented.
-
-### Transparency Support
-Conceptualized for rendering transparent blocks, but not yet implemented.
-
 ### Object Placements
 Planned feature for efficiently handling mesh or world-embedded structures placement, enhancing the generator's capabilities.
+
+### More Chunk Type and Block Tools
+At the moment we only support one type and it's quite rough. In order to provide a good basis for MultiMaterials, for example, we definitely need more [Chunk Type and Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools)
+
