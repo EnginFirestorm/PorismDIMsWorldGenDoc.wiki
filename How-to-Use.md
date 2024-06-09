@@ -43,7 +43,7 @@ So much for the basics, now that we have successfully started the WorldGenerator
 
 There is a function for the right mouse button to quickly destroy blocks. You can use this as possible inspiration for your own variants.
 
-In the end, it's really only about the 3 notes in the “Destroy Block” area.
+In the end, it's really only about the 3 nodes in the “Destroy Block” area.
 
 For more detailed explanations, you can also take a look at the [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming) section.
 
@@ -56,8 +56,8 @@ That depends a little on what you want to edit.
 
 If it's about biomes, take a look at the [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table) article.
 
-If you want to change the behavior and appearance of the chunks, click here:[World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) or here [Chunk Type and Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools)
+If you want to change the behavior and appearance of the chunks, click here: [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) or here [Chunk Type and Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools)
 
-If you have problems with the Profomacne or want to change basic settings, you can find the right information here: [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator) and here [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)
+If you have problems with the performance or want to change basic settings, you can find the right information here: [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator) and here [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)
 
 No success with the search? In that case, there is still the option of taking a look at [Frequently Asked Questions](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Frequently-Asked-Questions) or of course the Discord https://discord.gg/mT4FzdWtfe
