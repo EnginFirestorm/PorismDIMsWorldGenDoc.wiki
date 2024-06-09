@@ -19,23 +19,23 @@ To go a little deeper into the demo content, let's take a look at what was defin
 Probably the most important is the start command, simple but effective.
 
 In the example here also with multiplayer conditions, but not worth mentioning for the basics. 
-(The short version is that the server automatically informs the clients whether the generator has started)
+(The short version is that the server automatically informs the clients whether the generator has started.)
 
 ![GenInGameStart](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/ec5d447b-e79f-4447-bd11-1370f4042543)
 
-Things get a little more interesting with the Player Actor, which has 2 tasks at the start (at least in multiplayer)
+Things get a little more interesting with the Player Actor, which has 2 tasks at the start. (At least in multiplayer.)
 
 He has to register with the world generator as a “Chunk World Walker”. This is necessary so that the generator knows that the playing field must be simulated around this Actor.
 
 If we now also have a multiplayer session, the next step is to register the player controller.
 This tells the WorldGenerator on the server side that it must synchronize the client, so that changes to the interface and other commands are forwarded directly to the owner of the player controller.
-(The delay is merely a precautionary measure to ensure that the client has had enough time and is ready to accept commands from the server)
+(The delay is merely a precautionary measure to ensure that the client has had enough time and is ready to accept commands from the server.)
 
 ![PlayerBeginnPlay](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/17db8d55-856b-4129-be8b-b3c45d2e1362)
 
 The only important thing to note here is that the Actor uses the “Chunk World Walker” interface, which then gives you the option of defining further functions to provide the WorldGenerator with the necessary data.
 
-You can read more about this under [Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker)
+You can read more about this under [Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker).
 
 ![ChunkWorldWalkerInterface](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/8d9f69da-c17d-4a2d-9aa7-44ec3084b0da)
 
