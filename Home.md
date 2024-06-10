@@ -3,7 +3,7 @@ Welcome to the PorismDIMsWorldGenDoc Wiki!
 This documentation aims to familiarize you with the functions and features of this World Generator, providing you with a better understanding of the product, enabling you to create wonderful worlds on your own in the future.
 
 ## First of all
-If you have any problems or questions, please visit us on our Discord! We are happy to help https://discord.gg/mT4FzdWtfe
+If you have any problems or questions, please visit us on our Discord! We are happy to help https://discord.gg/GfNJUjvGM9
 
 Now, let's address some fundamental topics:
 
