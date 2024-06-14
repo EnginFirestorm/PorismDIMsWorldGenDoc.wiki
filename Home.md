@@ -76,3 +76,12 @@ Planned feature for efficiently handling mesh or world-embedded structures place
 ### More Chunk Type and Block Tools
 At the moment we only support one type and it's quite rough. In order to provide a good basis for MultiMaterials, for example, we definitely need more [Chunk Type and Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools)
 
+### Mass processing of terraform commands to, for example, spawn structures
+
+## Possible ideas without a guarantee of success
+
+### A mesh render system similar to Nanite, if implemented in the runtime, would make RAM on the graphics card and the system memory barely an issue. The result would be larger visible ranges at the cost of some graphical performance (a good deal with a CPU noise generator)
+
+### SIMD support for material distribution and surface calculation certainly offers accelerated loading of chunks without negative impacts on the process. With proper execution, this could lead to a significant performance boost for x86 systems
+
+### GPU-based noise calculation is certainly a plausible idea, although it's difficult to say whether we would achieve a performance improvement through it. However, it's a good solution for CPU-intensive games or in server operation (as long as it has a graphics card)
