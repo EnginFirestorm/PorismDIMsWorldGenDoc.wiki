@@ -70,6 +70,9 @@ Allows for preloading of chunks not currently in view, reducing loading times.
 
 ## What's Next?
 
+### Self-Discovery
+Initially, we will focus on fixing bugs and improving the documentation to achieve a user-friendly state.
+
 ### Object Placements
 Planned feature for efficiently handling mesh or world-embedded structures placement, enhancing the generator's capabilities.
 
@@ -78,6 +81,14 @@ At the moment we only support one type and it's quite rough. In order to provide
 
 ### Mass processing of terraform commands
 to, for example, spawn structures
+
+## Useful ideas
+
+### Noise Blueprint Editor
+Some new blueprint nodes to enable to build the FastNoise commands in Unreal Engine, which should also be supported at runtime.
+
+### A Brush for the Editor
+There will likely be many who want to prepare complete landscapes and then upload them along with the game. Therefore, it makes sense to work on a slightly larger scale.
 
 ## Possible ideas without a guarantee of success
 
