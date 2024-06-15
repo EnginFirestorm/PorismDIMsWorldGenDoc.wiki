@@ -21,3 +21,6 @@ In the case of Option A, you work with only one material per "Detail Level", whi
 Option B takes a slightly different approach. Here, each block type is assigned a different material. The advantage here is clearly performance, as there are fewer instructions in the material. The obvious disadvantage is the sharp edges between the polygons.
 
 Regardless of which option you choose, it's important that when it comes to textures, you only work with the LocalPosition and WorldPosition in the materials. TexturePosition contains data that may not be useful for you and should therefore only be used in the "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)".
+
+### How can I create commands for FastNoise? 
+There is a tool from the creator for this, which you can download here on his site [Releases](https://github.com/Auburn/FastNoise2/releases).
