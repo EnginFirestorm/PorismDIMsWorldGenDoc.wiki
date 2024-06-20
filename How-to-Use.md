@@ -1,4 +1,7 @@
 Technically there is not much to do, to test the plugin as we have some demo content.
+
+However, you should always keep an eye on the following page: [Known bug and solutions](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Known-bug-and-solutions)
+
 We will of course put together a more appealing setup ourselves over time, but for now:
 
 The plugin already contains a demo map with a preconfigured WorldGenerator Actor. 
