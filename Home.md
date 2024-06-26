@@ -28,9 +28,9 @@ Please note that each plugin update may bring both advantages and risks to your 
 This product is a versatile 3D voxel simulator for the Unreal Engine. The plugin's purpose is to enable your game to generate worlds randomly during runtime, allowing for further modifications.
 
 ## How about a little try? Here is a small demo game:
-Demo: https://drive.google.com/file/d/1r6CIYK94jyyEHyhj8INv2b36-bGp3stZ/view?usp=sharing
+[Demo: https://drive.google.com/file/d/1r6CIYK94jyyEHyhj8INv2b36-bGp3stZ/view?usp=sharing
 
-Demo Basic: https://drive.google.com/file/d/1JREu_BlO7llBcksZEjGD7kx15HTJPAZH/view?usp=sharing
+Demo Basic: https://drive.google.com/file/d/1JREu_BlO7llBcksZEjGD7kx15HTJPAZH/view?usp=sharing](https://drive.google.com/file/d/1LlEpoCH1QIWoiMPZ3wJWUH_lk68wz42b/view?usp=sharing)
 
 ## Who is the Generator For?
 Whether you're a beginner or an advanced C++ developer, it doesn't matter much. All relevant configuration variables and functions are embedded, commented, and documented within Unreal's Blueprint system. With the provided example assets, even beginners can generate their first world within a few hours. Additionally, since the plugin's source code is included with the purchase, advanced C++ developers have plenty of opportunities to keep themselves engaged.
