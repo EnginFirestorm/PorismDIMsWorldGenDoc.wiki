@@ -21,6 +21,18 @@ The component used for rendering and physics. Typically, there's no need to chan
 
 ![Demo](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/5a1da2ca-5b8a-4dae-8004-017f527c2a92)
 
+# Chunk World Features
+
+## Use Chunk Auto Refresh
+If you want to work without automatic loading, deletion and tracking of the chunks, this would be the way to go.
+Deactivation during operation is possible and is comparable to a kind of pause state for the functions mentioned.
+
+## Use Chunk Noise Generator
+If deactivated, all new cache chunks are initialized with air, the save data is not affected and you can continue working as usual using the terraform functions. 
+
+## Show Debug Data 
+Decide here whether the debug data links should be visible at the top
+
 # Chunk World Per
 
 Settings in this area solely affect performance.
