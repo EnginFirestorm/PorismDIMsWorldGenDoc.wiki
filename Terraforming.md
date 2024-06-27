@@ -122,11 +122,11 @@ Similar to "[Get Block Value By Block World Pos](https://github.com/EnginFiresto
 
 ![GetBlockValueByBlockWorldPosLevel](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2f18a62b-0950-44e0-802b-f40b2fe7057b)
 
-## Set Block Value By Block World Pos
+## Set Block Value/Values By Block World Pos
 
-Overwrites a block using the block world coordinate in the storage. It can also be specified whether the affected chunks should be reloaded. This function takes some time in the game thread and should not be called too frequently. The recalculation of chunks does not happen in the game thread and usually completes after a few milliseconds.
+Overwrites a one or multible blocks using the block world coordinate in the storage. It can also be specified whether the affected chunks should be reloaded. This function takes some time in the game thread if not specific Async and should not be called too frequently. The recalculation of chunks does not happen in the game thread and is usually completes after a few milliseconds.
 
-![SetBlockValueByBlockWorldPos](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/4fd1d9bb-d4be-42c1-a3cb-ab909f48a7bd)
+![SetBlockValueByBlockWorldPosCombo](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/4810c183-914d-48b5-9cbb-3bcede9113d7)
 
 ## Get Block Values By Chunk World Pos Level
 
