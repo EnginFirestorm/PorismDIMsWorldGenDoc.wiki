@@ -114,6 +114,11 @@ To function, it requires entries in "[Transparent Materials](https://github.com/
 
 Good to save memory, but it cannot be used with every function as it deletes some of the normal of the polygons, it is best to just test it once.
 
+## Optimize Index Buffer 
+
+Should the index buffers be optimized in this Chunk? Attention, this will definitely make some effects unusable, as this function deletes polygons and merges vertexes. 
+Requires "OptimizeVertexBuffer" to work.
+
 ## Render Chunk Border
 
 In order to ensure that the different layers fit side by side, it is necessary to render some extra polygons on the chunk border. This reduces performance and can therefore be switched off if you want.
