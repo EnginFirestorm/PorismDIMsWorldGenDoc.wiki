@@ -19,3 +19,8 @@ Disregarding this rule would definitely cause the generator to crash!
 
 To touch on testing a bit, this can be easily done with the help of [Gen Only Test](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#gen-only-test).
 ![Inputs](https://github.com/user-attachments/assets/89c177ef-c809-406f-8028-6a1ae377b272)
+
+Here's an important note: All specified float numbers typically refer to 10,000 Unreal units, which equates to 100 blocks under normal circumstances, as long as you don't intentionally distort the scaling.
+For example, here we have a Domain Noise with a radius of 3,000 blocks and the center point at X -2100, Y 2100, Z 0 below
+
+![Domain](https://github.com/user-attachments/assets/0335e78c-c98d-4efd-939b-32bec73cc910)
