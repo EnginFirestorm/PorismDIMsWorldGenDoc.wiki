@@ -24,3 +24,7 @@ Here's an important note: All specified float numbers typically refer to 10,000 
 For example, here we have a Domain Noise with a radius of 3,000 blocks and the center point at X -2100, Y 2100, Z 0 below
 
 ![Domain](https://github.com/user-attachments/assets/0335e78c-c98d-4efd-939b-32bec73cc910)
+
+Further examples for the editor can be found here.
+
+![Beispiele](https://github.com/user-attachments/assets/95488619-bf57-4861-a301-ce621283c01d)
