@@ -6,6 +6,8 @@ In essence, you can gauge complexity quite effectively by inspecting the array e
 
 Regarding noise instructions, they're stored as Base64 strings, similar to the "[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)". These can be crafted and modified using the "[FastNoise2-NoiseTool](https://github.com/Auburn/FastNoise2/releases/tag/v0.10.0-alpha)".
 
+A alternative would be also now to use the [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor) from the Plugin
+
 We're also contemplating developing our version of the tool for C# and UE Blueprints towards the end of development. However, this step will have a low priority, as the current tool functions adequately.
 
 To access the variables, you create entries for each biome and then assign domain definitions to them to specify where the biome can manifest in your world. Since this involves noise, you have ample flexibility in positioning.
