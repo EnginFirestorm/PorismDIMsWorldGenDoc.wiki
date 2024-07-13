@@ -10,6 +10,9 @@ This section expects you to create a DataTable to control behavior when reading 
 # World Biomes DT (BiomeDualData)
 Moving on to the second DataTable, this pertains solely to the generator, with all settings within affecting data generation. Changes here will inevitably alter block locations in the game. Fortunately, all changes are reversible since cache data is stored separately from save data. When modifying this DataTable, only the cache gets automatically overwritten. Resetting, everything will revert to the old results.
 
+# Gen Only Test
+This is a special input for testing noise scripts. Once a value is entered here, the generator will only generate exactly this noise pattern on the next start. This allows you to see what the generator would actually output at that moment.
+
 # World Gen
 Initially, this appears a bit complex. What you see here is a Base64 string. This string represents the result when using the "[FastNoise2-NoiseTool](https://github.com/Auburn/FastNoise2/releases/tag/v0.10.0-alpha)" tool. As for its significance, it describes a stage of the generator process where you can apply a global offset to the entire map. For instance, you can utilize this to incorporate cross-biome continents, seas, cave systems, or similar features without much performance loss. But it's best to see it in action:
 
