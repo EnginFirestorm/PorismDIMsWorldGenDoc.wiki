@@ -43,38 +43,57 @@ To avoid delving too deep, here are some brief descriptions:
 ### FastNoise2
 One of the fastest noise frameworks developed for CPUs, benefiting from the SIMD commands available on CPUs. It offers excellent performance. Feel free to check out the repository and give it a star: [GitHub Repository Link](https://github.com/Auburn/FastNoise2), Fork: [Modified Repository Link](https://github.com/EnginFirestorm/FastNoise2).
 
-### Biome Configurations
-You can create a data table to configure the generator, defining various biomes based on noise settings. This allows for randomized mixing of biomes or deliberate placement.
-
-### Chunk Configurations
-You have complete control over the appearance and features of chunks. You can define their shape, supported features, and rendering methods. A dynamic LOD concept allows you to use extended viewing distances without significantly affecting the gameplay performance.
-
-### Block Render style
-A variety of render concepts determine how blocks appear in your world, including functions for rendering distorted and soft polygons.
+### Integrated Blueprint Noise Editor
+Offers the possibility to prepare FastNoise scripts in Unreal. Also has the additional advantage that you can now calibrate the generator in the finished game before starting.
 
 ### Terraforming
 The system allows for world modification, offering a range of functions to replace blocks, query positions, and determine chunk and LOD settings.
 
-### Multi-Threading
+### Biome Configurations
+You can create a data table to configure the generator, defining various biomes based on noise settings. This allows for randomized mixing of biomes or deliberate placement.
+
+### Transparence Polygons
+It is posible to set the generator so that certain materials are transparent and require additional polygons accordingly.
+
+### Multiple mesh shape calculation approaches
+In the final version, you can then choose between several render concepts. However, it is already possible to strongly influence the appearance of the mesh with the help of certain settings.
+
+### Material positioning
+It is possible to set up complex three-dimensional material variations with little effort, which should suit any game world.
+
+### Biome configuration 
+Through a variety of settings, it is easy to define different biomes and position them as needed, or let the generator do it using appropriate noise settings.
+
+### Chunk sizes and viewing range configuration
+You have complete control over the appearance and features of chunks. You can define their shape, supported features, and rendering methods. A dynamic LOD concept allows you to use extended viewing distances without significantly affecting the gameplay performance.
+
+### Raytracing
+Self-explanatory, though it must be said that the generator works significantly better with raytracing than without. Dynamic shadows without raytracing can generally be very demanding for the engine.
+
+### Collisions
+Self-explanatory, there's really nothing more to add.
+
+### Cache and Save System
+Stores generated chunks in memory and on disk for faster retrieval, significantly improving performance. Storage space is not an issue due to a fast compression function.
+Save Functions similar to caching, but specific to terraforming data. These data are stored separately, allowing for easy world transfer between computers.
+
+### Replication
+As usual, it's a very individual topic, but all the necessary functions for communication between server and client are provided, along with a small example and terraform support.
+
+### Fully multithreaded
 Supports up to 20 threads for improved performance, with most tasks handled in a separate thread pool to minimize impact on gameplay.
 (There is no limit to the number of threads, it's just that it's not necessarily efficient for one generator instance to manage more)
 
-### Actor Tracing
+### Multi Actor Tracing (for the surface calculation radius)
 Registers multiple actors with the generator to ensure the generated world remains interactive and visible in the range of this actors.
-
-### Cache Functions
-Stores generated chunks in memory and on disk for faster retrieval, significantly improving performance. Storage space is not an issue due to a fast compression function.
-
-### Save Functions
-Similar to caching, but specific to terraforming data. These data are stored separately, allowing for easy world transfer between computers.
-
-### Pre Generator
-Allows for preloading of chunks not currently in view, reducing loading times.
 
 ## What's Next?
 
 ### Self-Discovery
 Initially, we will focus on fixing bugs and improving the documentation to achieve a user-friendly state.
+Current topics:
+- Debugging of still open crash situations, crashes are very rare in the meantime and actually only when assets are being edited and the generator is on.
+- We are currently working on a small free version to give a better insight into the plugin.
 
 ### Object Placements
 Planned feature for efficiently handling mesh or world-embedded structures placement, enhancing the generator's capabilities.
@@ -82,13 +101,10 @@ Planned feature for efficiently handling mesh or world-embedded structures place
 ### More Chunk Type and Block Tools
 At the moment we only support one type and it's quite rough. In order to provide a good basis for MultiMaterials, for example, we definitely need more [Chunk Type and Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools)
 
-### Mass processing of terraform commands
+### Mass processing of terraform commands (Partly finished)
 to, for example, spawn structures
 
 ## Useful ideas
-
-### Noise Blueprint Editor
-Some new blueprint nodes to enable to build the FastNoise commands in Unreal Engine, which should also be supported at runtime.
 
 ### A Brush for the Editor
 There will likely be many who want to prepare complete landscapes and then upload them along with the game. Therefore, it makes sense to work on a slightly larger scale.
