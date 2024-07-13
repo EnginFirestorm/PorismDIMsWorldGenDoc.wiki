@@ -1,0 +1,21 @@
+As the title suggests, this is an integrated noise editor within the plugin that can seamlessly communicate with other blueprints. It is important to mention that this also applies to runtime in the final build.
+
+With this editor, you can easily change the noise parameters and then start the generator. With this you could also allows players to have some degree of control over the world creation.
+
+![Noise](https://github.com/user-attachments/assets/96065f3c-c005-44be-aeaa-becefd128e68)
+
+To briefly touch on the nodes, these correspond exactly to those of the original FastNoise Editor, with some extras, and there are no deviations in their functionality.
+https://github.com/Auburn/FastNoise2/wiki
+
+![Nodes](https://github.com/user-attachments/assets/8862d46a-f645-47d8-aaf5-01f7c9964c1c)
+
+Regarding the use of the editor within the plugin, as you can already see, Floats and Int64 are typically used as inputs and outputs in the nodes.
+
+While Floats are actual numbers, Int64s are more like references and pointers rather than numbers in the traditional sense. To avoid complicating matters further, remember that only Noise Nodes should be connected via Int64 (as in the example).
+
+Disregarding this rule would definitely cause the generator to crash!
+
+![Error](https://github.com/user-attachments/assets/59a03589-18d6-4d68-8990-0099dda0f306)
+
+To touch on testing a bit, this can be easily done with the help of [Gen Only Test](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#gen-only-test).
+![Inputs](https://github.com/user-attachments/assets/89c177ef-c809-406f-8028-6a1ae377b272)
