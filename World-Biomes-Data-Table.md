@@ -14,7 +14,7 @@ To access the variables, you create entries for each biome and then assign domai
 
 The rules are straightforward: If multiple domains overlap, they merge in the surface based on their strength. The biome with the highest domain strength dictates the material used for the block.
 
-![Bioms](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/134731934/e6c29cfc-8d30-44c8-97de-e852dc7807b9)
+![Biome](https://github.com/user-attachments/assets/9e84ce7e-d86d-4232-b6d6-c0aade57b3ea)
 
 # Domain
 As previously mentioned, this is noise used to determine the presence of your biome for the current block in the world. The higher this value, the more pronounced your biome values, as the noise number serves as a factor for all other numbers if positive.
