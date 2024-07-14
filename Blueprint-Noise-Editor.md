@@ -1,10 +1,10 @@
 As the title suggests, this is an integrated noise editor within the plugin that can seamlessly communicate with other blueprints. It is important to mention that this also applies to runtime in the final build.
 
-With this editor, you can easily change the noise parameters and then start the generator. With this you could also allows players to have some degree of control over the world creation.
+With this editor, you can easily change the noise parameters and then start the generator. Due to this, you could also allow players to have some degree of control over the world creation.
 
 ![Noise](https://github.com/user-attachments/assets/96065f3c-c005-44be-aeaa-becefd128e68)
 
-To briefly touch on the nodes, these correspond exactly to those of the original FastNoise Editor, with some extras, and there are no deviations in their functionality.
+To briefly touch on the nodes, these correspond exactly to those of the original FastNoise Editor, plus some extras, and there are no deviations in their functionality.
 https://github.com/Auburn/FastNoise2/wiki
 
 ![Nodes](https://github.com/user-attachments/assets/8862d46a-f645-47d8-aaf5-01f7c9964c1c)
@@ -17,13 +17,15 @@ Disregarding this rule would definitely cause the generator to crash!
 
 ![Error](https://github.com/user-attachments/assets/59a03589-18d6-4d68-8990-0099dda0f306)
 
-To touch on testing a bit, this can be easily done with the help of [Gen Only Test](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#gen-only-test).
+To go into testing, this can be easily done with the help of [Gen Only Test](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#gen-only-test).
 ![Inputs](https://github.com/user-attachments/assets/89c177ef-c809-406f-8028-6a1ae377b272)
 
 Here's an important note: All specified float numbers typically refer to 10,000 Unreal units, which equates to 100 blocks under normal circumstances, as long as you don't intentionally distort the scaling.
 For example, here we have a Domain Noise with a radius of 3,000 blocks and the center point at X -2100, Y 2100, Z 0 below
 
 ![Domain](https://github.com/user-attachments/assets/0335e78c-c98d-4efd-939b-32bec73cc910)
+
+As for the difference between Domain and other Noise. As it can be seen in the examples, Domains usually face inwards. Meaning, everything empty can be regarded as where the connected Biome will be generated.
 
 Further examples for the editor can be found here.
 
