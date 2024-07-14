@@ -57,6 +57,20 @@ Also, a good question, chunks need Memory, load the physics and the graphics car
 
 Also important, what happens when you teleport or move quickly? If you wait too long before deleting, it can take up a lot of Memory.
 
+## Target Frame Time Min
+Is part of an automatic visibility range balance system.
+If the delta time is less than this value, the generator will automatically increase the visibility range.
+
+## Target Frame Time Max
+Is part of an automatic visibility range balance system.
+If the delta time is greater than this value, the generator will automatically reduce the visibility range.
+
+## Frame View Range Factor Min
+Is part of an automatic visibility range balance system and represents the minimum visibility range for the generator.
+
+## Frame View Range Factor Max
+Is part of an automatic visibility range balance system and represents the maximum visibility range for the generator.
+
 # Chunk World Threads
 
 All variables in this category relate in some way to the generator's thread pool.
