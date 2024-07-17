@@ -18,6 +18,7 @@ Disregarding this rule would definitely cause the generator to crash!
 ![Error](https://github.com/user-attachments/assets/59a03589-18d6-4d68-8990-0099dda0f306)
 
 To go into testing, this can be easily done with the help of [Gen Only Test](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#gen-only-test).
+
 ![Inputs](https://github.com/user-attachments/assets/89c177ef-c809-406f-8028-6a1ae377b272)
 
 Here's an important note: All specified float numbers typically refer to 10,000 Unreal units, which equates to 100 blocks under normal circumstances, as long as you don't intentionally distort the scaling.
@@ -30,3 +31,11 @@ As for the difference between Domain and other Noise. As it can be seen in the e
 Further examples for the editor can be found here.
 
 ![Beispiele](https://github.com/user-attachments/assets/95488619-bf57-4861-a301-ce621283c01d)
+
+And now to some minor inconveniences, which one may encounter right now: (Those will be fixed in the upcoming patches.)
+
+- Starting the generator without giving an input in the noise-editor of a used biome will result in a crash.
+  Just make sure, to check if everything is tidied up and connected as it should be, especially the return node!
+
+- Be aware of the colors of the nodes! Editing a bright green input in the field may result in a crash!
+  Just remember, if you want to change a light green input, use a constant. Then connect the constant with the light green node, as in the examples!
