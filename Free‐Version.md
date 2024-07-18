@@ -12,9 +12,12 @@ Also important, whether you are using the Free Version or the Full Version, you 
 
 ## Now, to briefly address the current limitations:
 
-### "Network Replication": The Full Version includes integrated synchronization for terraforming and the associated save data. If you do not require terraforming, this makes no difference to you.
-### "Cache Drive Save": The Full Version can save already generated chunks on the hard drive and in memory, which significantly speeds up the chunk loading depending on hardware and generator settings by 5 to 20 times. The Free Version can only save in memory and loses the data after a restart. (This does not affect save files, of course.)
-### "Generator Cache": The Full Version has an additional cache to speed up complex tasks such as placing grass with advanced surface control.
+### Network Replication
+The Full Version includes integrated synchronization for terraforming and the associated save data. If you do not require terraforming, this makes no difference to you.
+### Cache Drive Save
+The Full Version can save already generated chunks on the hard drive and in memory, which significantly speeds up the chunk loading depending on hardware and generator settings by 5 to 20 times. The Free Version can only save in memory and loses the data after a restart. (This does not affect save files, of course.)
+### Generator Cache
+The Full Version has an additional cache to speed up complex tasks such as placing grass with advanced surface control.
 
 ## The following limitations are more related to the calibration of the generators and are visible in the UI in Unreal:
 
