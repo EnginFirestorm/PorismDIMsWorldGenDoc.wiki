@@ -1,1 +1,24 @@
-...
+Hi and welcome to the PorismDIMsWorldGen Wiki!
+
+First of all, thank you for your interest in our product.
+
+To briefly address this part of the documentation, as the title suggests, this section is about the Free Version of the generator and the differences it has compared to the Full Version.
+
+To clarify one point in advance, the Free Version is a fully functional product, allowing you to create a game just as you would with the Full Version. We have simply removed some features that are primarily needed for larger games, while trying to ensure the development process remains unaffected. This way, you can test the product at your leisure and decide to upgrade seamlessly just before release.
+
+Another important point, the Free Version will only get better over time, not worse. Everything we have intended to provide will remain available.
+
+Also important, whether you are using the Free Version or the Full Version, you are warmly welcome on Discord. We appreciate all bug reports and suggestions for improvements.
+
+Now, to briefly address the current limitations:
+
+"Network Replication": The Full Version includes integrated synchronization for terraforming and the associated save data. If you do not require terraforming, this makes no difference to you.
+"Cache Drive Save": The Full Version can save already generated chunks on the hard drive and in memory, which significantly speeds up the chunk loading depending on hardware and generator settings by 5 to 20 times. The Free Version can only save in memory and loses the data after a restart. (This does not affect save files, of course.)
+"Generator Cache": The Full Version has an additional cache to speed up complex tasks such as placing grass with advanced surface control.
+The following limitations are more related to the calibration of the generators and are visible in the UI in Unreal:
+
+"[Chunk World Per](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-per)": This is only for performance fine-tuning options.
+"[Chunk World Threads](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-threads)": With these settings, you would normally configure the number of threads and the balancing. Three threads are pre-set, which is generally sufficient for any game without extremely fast movements.
+"[Max Cache Mem Use](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#max-cache-mem-use)": This is limited to 512 MB, which is enough to cover a large part of the game area in most games, with challenges arising only in large open worlds.
+"[Use Soft Normals](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#use-soft-normals)": Makes mesh edges appear rounded.
+"[Crumple Limit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#crumple-limit)", "[Crumple Seed](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#crumple-seed)", "[Bevels Limit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#bevels-limit)", "[Re Normal Limit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#re-normal-limit)": These are only for calibration purposes, the actual functions remain available.
