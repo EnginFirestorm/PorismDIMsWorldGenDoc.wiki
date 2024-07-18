@@ -23,11 +23,15 @@ The Full Version has an additional cache to speed up complex tasks such as placi
 
 "[Chunk World Per](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-per)": 
 This is only for performance fine-tuning options.
+
 "[Chunk World Threads](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-threads)": 
 With these settings, you would normally configure the number of threads and the balancing. Three threads are pre-set, which is generally sufficient for any game without extremely fast movements.
+
 "[Max Cache Mem Use](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#max-cache-mem-use)": 
 This is limited to 512 MB, which is enough to cover a large part of the game area in most games, with challenges arising only in large open worlds.
+
 "[Use Soft Normals](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#use-soft-normals)": 
 Makes mesh edges appear rounded.
+
 "[Crumple Limit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#crumple-limit)", "[Crumple Seed](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#crumple-seed)", "[Bevels Limit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#bevels-limit)", "[Re Normal Limit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#re-normal-limit)": 
 These are only for calibration purposes, the actual functions remain available.
