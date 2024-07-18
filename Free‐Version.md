@@ -8,7 +8,7 @@ To clarify one point in advance, the Free Version is a fully functional product,
 
 Another important point, the Free Version will only get better over time, not worse. Everything we have intended to provide will remain available.
 
-Also important, whether you are using the Free Version or the Full Version, you are warmly welcome on Discord. We appreciate all bug reports and suggestions for improvements.
+Also important, whether you are using the Free Version or the Full Version, you are warmly welcome on Discord. We appreciate all bug reports and suggestions for improvements. https://discord.gg/GfNJUjvGM9
 
 ## Now, to briefly address the current limitations:
 
