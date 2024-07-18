@@ -21,9 +21,9 @@ The Full Version has an additional cache to speed up complex tasks such as placi
 
 ## The following limitations are more related to the calibration of the generators and are visible in the UI in Unreal:
 
-### "[Chunk World Per](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-per)": 
+"[Chunk World Per](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-per)": 
 This is only for performance fine-tuning options.
-### "[Chunk World Threads](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-threads)": 
+"[Chunk World Threads](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-threads)": 
 With these settings, you would normally configure the number of threads and the balancing. Three threads are pre-set, which is generally sufficient for any game without extremely fast movements.
 "[Max Cache Mem Use](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#max-cache-mem-use)": 
 This is limited to 512 MB, which is enough to cover a large part of the game area in most games, with challenges arising only in large open worlds.
