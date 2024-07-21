@@ -36,4 +36,6 @@ Makes mesh edges appear rounded.
 "[Crumple Limit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#crumple-limit)", "[Crumple Seed](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#crumple-seed)", "[Bevels Limit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#bevels-limit)", "[Re Normal Limit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#re-normal-limit)": 
 These are only for calibration purposes, the actual functions remain available.
 
-Please feel free to also take a look at the [Home](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki) section as well, as it contains important information about the general product.
+
+
+### Please feel free to also take a look at the [Home](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki) section as well, as it contains important information about the general product.
