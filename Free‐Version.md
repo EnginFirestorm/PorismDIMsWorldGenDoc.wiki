@@ -1,4 +1,4 @@
-Hi and welcome to the PorismDIMsWorldGen Wiki!
+Hi and welcome to the PorismDIMsWorldGenerator Wiki!
 
 First of all, thank you for your interest in our product.
 
