@@ -19,7 +19,7 @@ While it's possible to encounter these even in later releases, it's essential to
 Typically, only existing features and functions are documented here. However, some descriptions may hint at additional diversity, as seen in the actual product. Additional expansions are usually planned in such cases.
 
 ### Product Pricing
-There will be several price adjustments leading up to the release, gradually increasing the purchase price along with the number of features.
+There can be some price adjustments leading up to the release, increasing the purchase price along with the number of features.
 
 ### Functionality Changes
 Please note that each plugin update may bring both advantages and risks to your project. You might need to fix parts of your project after each update, or the generator's results might slightly change.
