@@ -1,4 +1,4 @@
-Welcome to the PorismDIMsWorldGenDoc Wiki!
+Welcome to the PorismDIMsWorldGenerator Wiki!
 
 This documentation aims to familiarize you with the functions and features of this World Generator, providing you with a better understanding of the product, enabling you to create wonderful worlds on your own in the future.
 
