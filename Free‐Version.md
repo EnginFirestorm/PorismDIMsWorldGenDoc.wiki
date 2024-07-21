@@ -19,7 +19,9 @@ The Full Version can save already generated chunks on the hard drive and in memo
 ### Generator Cache
 The Full Version has an additional cache to speed up complex tasks such as placing grass with advanced surface control.
 
-## The following limitations are more related to the calibration of the generators and are visible in the UI in Unreal:
+
+The following limitations are more related to the calibration of the generators and are visible in the UI in Unreal:
+
 
 "[Chunk World Per](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-per)": 
 This is only for performance fine-tuning options.
