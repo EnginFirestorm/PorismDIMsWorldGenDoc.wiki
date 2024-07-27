@@ -4,7 +4,7 @@ First of all, thank you for your interest in our product.
 
 To briefly address this part of the documentation, as the title suggests, this section is about the Free Version of the generator and the differences it has compared to the Full Version.
 
-To clarify one point in advance, the Free Version is a fully functional product, allowing you to create a game just as you would with the Full Version. We have simply removed some features that are primarily needed for larger games, while trying to ensure the development process remains unaffected. This way, you can test the product at your leisure and decide to upgrade seamlessly just before release.
+To clarify one point in advance, the Free Version is a fully functional product, allowing you to create a game just as you would with the Full Version. We have simply removed some features that are primarily needed for larger games, while trying to ensure the development process remains mostly unaffected. This way, you can test the product at your leisure and decide to upgrade seamlessly just before release.
 
 Another important point, the Free Version will only get better over time, not worse. Everything we have intended to provide will remain available.
 
