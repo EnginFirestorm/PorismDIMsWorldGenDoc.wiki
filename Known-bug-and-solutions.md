@@ -17,3 +17,11 @@ The cause is that the generator instance is processed by Unreal when saving and 
 This is all solvable, but takes time, as each constellation has to be checked separately.
 
 Workaround for you is to shut down the generator before saving data and then start it manually.
+
+# Problem after Update 
+It is necessary to clean up the UE5 project after some updates. 
+(Delete binaries, build and intermediate)
+
+UE5 does not correctly recognize that the FastNoise2 framework has been adapted.
+
+If this step is omitted, new functions may be missing or the plugin may even crash.
