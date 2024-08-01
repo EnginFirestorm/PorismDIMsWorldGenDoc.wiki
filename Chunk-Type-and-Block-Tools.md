@@ -4,8 +4,8 @@ This always refers to the neighboring variable "[Chunk Type](https://github.com/
 
 Since the functions work individually as mentioned, we will now also provide our own explanations and pictures below for all “[Chunk Type](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#chunk-type)” types to clarify those more deeply:
 
-# CubicChunk/CubicBlock
-As probably one of the most popular render strategies, the "[CubicChunk/CubicBlock](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#cubicchunkcubicblock)" class. With its iconic look also offers the most advantages in terms of performance while playing. Its little preparation time stems from the small number of polygons a block can hold. That's why it is also very efficient at rendering large areas and has a lot of potential for extra functions too.
+# ChunkCubic/CubicBlock
+As probably one of the most popular render strategies, the "[ChunkCubic/CubicBlock](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#chunkcubiccubicblock)" class. With its iconic look also offers the most advantages in terms of performance while playing. Its little preparation time stems from the small number of polygons a block can hold. That's why it is also very efficient at rendering large areas and has a lot of potential for extra functions too.
 
 ![CubicDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/9ae65a4d-430a-40b8-919b-35df7ef4b572)
 ![CubicChunk](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/60da69da-48d8-4eea-a9bd-728f5cd614cb)
@@ -47,3 +47,6 @@ If you prefer a completely different style, this might also be a solution. With 
 
 ![CubicChunkSoft](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/4098e7bb-6908-4db5-92ba-939f24eaafe4)
 ![CubicChunkAll](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/43dc81fd-47fb-4293-986b-a66478d608b3)
+
+# ChunkHexagonal
+A little special, but certainly a very good foundation for many great games. Take in the scenery and decide for yourself.
