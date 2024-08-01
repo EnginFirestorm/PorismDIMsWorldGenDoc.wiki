@@ -16,6 +16,9 @@ The rules are straightforward: If multiple domains overlap, they merge in the su
 
 ![Biome](https://github.com/user-attachments/assets/9e84ce7e-d86d-4232-b6d6-c0aade57b3ea)
 
+# Biome Hidden
+Gives the possibility to temporarily hide biomes to get a better filtered view. You may not believe it at first, but when 3 biomes overlap it can be difficult to determine which biome is responsible for which effect.
+
 # Domain
 As previously mentioned, this is noise used to determine the presence of your biome for the current block in the world. The higher this value, the more pronounced your biome values, as the noise number serves as a factor for all other numbers if positive.
 
