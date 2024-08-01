@@ -37,7 +37,10 @@ Makes mesh edges appear rounded.
 "[Crumple Limit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#crumple-limit)", "[Crumple Seed](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#crumple-seed)", "[Bevels Limit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#bevels-limit)", "[Re Normal Limit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#re-normal-limit)": 
 These are only for calibration purposes, the actual functions remain available.
 
+"[Noise Scale](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#noise-scale)"
+Gives the possibility to edit the input coordinates to the noise generator, in combination with the actor scale you can then edit the block density on an axis without having to change the noise command.
 
-
+"[Biome Hidden](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#biome-hidden)"
+Gives the possibility to temporarily hide biomes to get a better filtered view.
 
 Please feel free to also take a look at the [Home](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki) section as well, as it contains important information about the general product.
