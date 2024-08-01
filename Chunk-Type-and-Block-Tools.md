@@ -50,3 +50,5 @@ If you prefer a completely different style, this might also be a solution. With 
 
 # ChunkHexagonal
 A little special, but certainly a very good foundation for many great games. Take in the scenery and decide for yourself.
+![Unbenannt](https://github.com/user-attachments/assets/610b3cc4-555f-4bd3-aa3c-f3db021406e8)
+
