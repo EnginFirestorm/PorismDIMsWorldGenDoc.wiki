@@ -94,6 +94,13 @@ Simply a placeholder with no function, minimally impacting performance. It would
 Useful for placing soil or grass, for instance: 
 "[Offsets](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#offsets)" serves as the maximum intervention depth (e.g., 3 blocks deep for soil), while "Test Range" determines the required air line to Z-positive (e.g., 40 blocks of air upwards for grass). "Level" is irrelevant here.
 
+### CheckTopLayerAround Point
+Works like "CheckTopLayer Z-P", with the difference that it is oriented to the variable "Point". Can be used to generate the surface of a single planet.
+
+### CheckOnTopOf Z-PN
+Places the selected material on a block filtered by "Bubble Gen" and "Only On This" if it previously had an index less than 0 (e.g. air)
+This is a practical function for setting spawnpoints for meshes or placing block blueprints in future versions.
+
 ## Bubble Gen
 Adds a simple noise, determining whether your material can be set. Useful for creating more variation and introducing alternative materials.
 
