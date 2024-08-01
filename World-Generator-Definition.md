@@ -73,6 +73,11 @@ Reducing by 25 units
 
 ![WorldGeneratorDefinitionBaseBlockSize](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/96b5a3f8-8d44-452b-9eda-06f0721add69)
 
+# Noise Scale 
+Gives the possibility to edit the input coordinates to the noise generator, in combination with the actor scale you can then edit the block density on an axis without having to change the noise command, trigger for the idea was the realization of the hexagon, because it does not fit into a square grid.
+![XYFlat](https://github.com/user-attachments/assets/957a3a0f-aff2-47bc-b593-a79d1a4c686c)
+![ZFlat](https://github.com/user-attachments/assets/696cd4cc-ce4f-4206-8ace-4ca83dff6c8f)
+
 # Axis Behavior X Y Z
 This setting alters chunk loading behavior, allowing you to simulate 2.5D behavior. Here are the options:
 
