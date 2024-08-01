@@ -88,34 +88,4 @@ Supports up to 20 threads for improved performance, with most tasks handled in a
 Registers multiple actors with the generator to ensure the generated world remains interactive and visible in the range of this actors.
 
 ## What's Next?
-
-### Self-Discovery
-Initially, we will focus on fixing bugs and improving the documentation to achieve a user-friendly state.
-Current topics:
-- Debugging of still open crash situations, crashes are very rare in the meantime and actually only when assets are being edited and the generator is on.
-- We are currently working on a small free version to give a better insight into the plugin.
-
-### Object Placements
-Planned feature for efficiently handling mesh or world-embedded structures placement, enhancing the generator's capabilities.
-
-### More Chunk Type and Block Tools
-At the moment we only support one type and it's quite rough. In order to provide a good basis for MultiMaterials, for example, we definitely need more [Chunk Type and Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools)
-
-### Mass processing of terraform commands (Partly finished)
-to, for example, spawn structures
-
-## Useful ideas
-
-### A Brush for the Editor
-There will likely be many who want to prepare complete landscapes and then upload them along with the game. Therefore, it makes sense to work on a slightly larger scale.
-
-## Possible ideas without a guarantee of success
-
-### A mesh render system similar to Nanite
-if implemented in the runtime, would make RAM on the graphics card and the system memory barely an issue. The result would be larger visible ranges at the cost of some graphical performance (a good deal with a CPU noise generator)
-
-### SIMD support 
-for material distribution and surface calculation certainly offers accelerated loading of chunks without negative impacts on the process. With proper execution, this could lead to a significant performance boost for x86 systems
-
-### GPU-based noise calculation 
-is certainly a plausible idea, although it's difficult to say whether we would achieve a performance improvement through it. However, it's a good solution for CPU-intensive games or in server operation (as long as it has a graphics card)
+You can read the current status of future developments for yourself here: https://github.com/users/EnginFirestorm/projects/3/views/1
