@@ -83,7 +83,7 @@ The game rules for these functions are only:
 - Only the target block may be edited
 - No postbar materials can be read out, only empty or mass (cross-chunk recursive accesses (function tries to get material from function tries to get material from function...)
 
-Functions here may use variables like "Offset", "Test Range" and "Level", depending on the function.
+Functions here may use variables like "Offset", "Test Range", "Level" and "Point" depending on the function.
 
 Currently, implemented functions:
 
