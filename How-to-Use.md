@@ -9,7 +9,7 @@ You do not necessarily need the map.
 
 But you can take the Actor and place it directly in your map.
 
-![MainContent](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/cb174aaf-b490-4561-a9a2-b1847ddc203e)
+![PluginLocation](https://github.com/user-attachments/assets/46093bbc-0698-4484-972d-24e604cd73f7)
 
 With the Actor itself, there is no real need to start a game, the generator is also able to render in the editor view.
 
