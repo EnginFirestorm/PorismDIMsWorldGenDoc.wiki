@@ -87,7 +87,7 @@ It should also be clear that a child chunk should never be larger than a parent 
 
 But the best thing about the function is that you can use it to create uneven ratios, e.g. 24*24*256, so that certain calculations such as grass can be calculated more efficiently. But please always keep in mind that uniform sizes cause the lowest performance and memory consumption during the "GenerateNoiseData" step.
 
-# Features
+# Shape Collisions
 
 The main functions that must be available in each "[Chunk Type](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#chunk-type)".
 
@@ -97,9 +97,13 @@ Self-explanatory, the collision support. Usually only something for the immediat
 
 Layer 5 only serves as a backup to prevent objects from falling off the map.
 
+# Shape Shadows
+
 ## Shadows
 
 Generates additional data sets for ray tracing or just the default shadow support of the engine, does not require much more performance if the collision sensors are also active.
+
+# Shape Features
 
 ## Transparency Support
 
@@ -123,6 +127,10 @@ Requires "OptimizeVertexBuffer" to work.
 
 In order to ensure that the different layers fit side by side, it is necessary to render some extra polygons on the chunk border. This reduces performance and can therefore be switched off if you want.
 
+## Render Instanced Meshs
+
+Will enable the viewing of Meshs in the current detail level.
+
 ## Multi Material
 
 A bit hidden here, but a very important variable with respect to shader/material behavior. When set, the generator will switch to a different mode and use only one material for the chunks at the respective detail level. The material will then receive 1-4 additional informations about the neighboring blocks via UV maps, enabling you to mix almost infinitely more colors and effects with the associated material.
@@ -138,7 +146,7 @@ In this material, only colors are assigned, but it is of course also possible to
 ![MultiMaterial](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/28296530-d4e5-4bb0-b9d2-d20ee7ecf0c4)
 ![MultiMaterialIntern](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/a0f88d20-1a91-4ceb-82ce-689b28b4d8eb)
 
-# Debug
+# Shape Debug
 
 ## Debug Material
 
@@ -147,3 +155,14 @@ There is an additional render mode in the generator itself that can be activated
 ![Debug](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/dbfb9415-8138-48ec-b78a-2f794c6c0891)
 ![Debug2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/013e1578-b0dc-4e18-a3bf-d1bc6db960fd)
 
+# Instanced Mesh Collision
+
+## Instanced Mesh Collision, Instanced Mesh Collision Profile Name, Instanced Mesh Collision Enabled
+
+Again Self-explanatory. It is recommended to only enable it within the last detail level but can be change if needed.
+
+# Instanced Mesh Shape Shadows
+
+## Instanced Mesh Shadows
+
+If enabled, Mesh will have shadows. Recomended for the last two detail level.
