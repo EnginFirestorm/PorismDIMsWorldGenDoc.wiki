@@ -3,7 +3,7 @@ Welcome to the PorismDIMsWorldGenerator Wiki!
 This documentation aims to familiarize you with the functions and features of this World Generator, providing you with a better understanding of the product, enabling you to create wonderful worlds on your own in the future.
 
 ![mix](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/69f88336-1ef8-49f2-ad6f-3f67ec7058e4)
-![HilllandVer2SideView](https://github.com/user-attachments/assets/f3ef44f9-6098-4882-ae63-98b0d6dad773)
+
 
 ## First of all
 If you have any problems or questions, please visit us on our Discord! We are happy to help https://discord.gg/GfNJUjvGM9
