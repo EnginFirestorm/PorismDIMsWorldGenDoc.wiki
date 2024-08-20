@@ -46,6 +46,12 @@ One of the fastest noise frameworks developed for CPUs, benefiting from the SIMD
 ### Integrated Blueprint Noise Editor
 Offers the possibility to prepare FastNoise scripts in Unreal. Also has the additional advantage that you can now calibrate the generator in the finished game before starting.
 
+### Shape generation
+The generator offers a selection of multible mesh concepts and customization options, allowing for the creation of a good range of game styles.
+
+### Basic Instanced Static Mesh Support
+It is also possible to embed meshes with collisions in the generation process, this feature will be extended in the course of the next versions.
+
 ### Terraforming
 The system allows for world modification, offering a range of functions to replace blocks, query positions, and determine chunk and LOD settings.
 
