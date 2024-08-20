@@ -100,7 +100,19 @@ This section determines the sequence of materials used in your world. If active,
 
 # World Meshes
 
-## Mesh Id
+Here you can add suitable Meshs regarding your World Generator. Once added, the Mesh can be used in the "[Mesh Id](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#mesh-id)" section of the "[World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table)". Pleas do not forget, to enable Meshs in "[World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table)" to be able to view them.
+
+## Mesh Id, Mesh, Mesh Type
+
+Within those you are able to select the to be used Mesh and Mesh Type and can give it an Id for fast usage.
+
+## Offset
+
+Suitable for cases of distortion. Meaning, if the world is flat but rotated, but the Mesh not. Or if certain Mesh should float and others don't without changing the properties of a Mesh all the time.
+
+## Rotate to Point, Point
+
+If enabled, the Mesh will rotate around a specific Point, which can be specified in the Point section. It is recommended to enable "[CheckOnTopOfAround Point](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#checkontopofaround-point)" for those Mesh.
 
 # Transparent Materials
 
