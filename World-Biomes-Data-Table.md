@@ -75,6 +75,11 @@ For variation between "[Gen A](https://github.com/EnginFirestorm/PorismDIMsWorld
 ## Material
 Self-explanatory: The material you wish to assign to the block. If you want to work with a "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)" and indexes, you should definitely leave this variable empty, as it will otherwise overwrite the "[Material Index](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#material-index)".
 
+## Mesh Id
+Meshes can be embedded in the surface in the same way as materials and are spawned in the appropriate place instead of a block and managed by the generator.
+You can simply store the [Mesh Id](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#mesh-id) you have defined in the [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) in this field as an alternative to the material.
+Please note, material must remain empty in this case.
+
 ## Material Index
 It is only relevant if you are using a "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)". In this case, it directly represents the type of block you expect and will be passed to the "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)" and the "Cache" with the same number.
 (This is the only way to create a smooth transition of colors and effects between blocks)
