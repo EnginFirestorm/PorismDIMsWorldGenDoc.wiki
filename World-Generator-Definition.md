@@ -114,6 +114,9 @@ Suitable for cases of distortion. Meaning, if the world is flat but rotated, but
 
 If enabled, the Mesh will rotate around a specific Point, which can be specified in the Point section. It is recommended to enable "[CheckOnTopOfAround Point](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#checkontopofaround-point)" for those Mesh.
 
+![Normal](https://github.com/user-attachments/assets/6c4dc064-eaf6-46b2-943c-b52789884dc8)
+![Rotation](https://github.com/user-attachments/assets/8d47c27c-53c7-4e44-8e6c-570e8cf10393)
+
 # Transparent Materials
 
 If you're interested in using "[Transparency Support](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#transparency-support)", it's important that you list all materials that exhibit transparency here. For these materials, extra polygons will be generated to ensure that the surface is not transparent.
