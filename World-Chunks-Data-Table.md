@@ -62,7 +62,7 @@ Also, important to mention, this setting can be adjusted per axe, so you can mak
 Furthermore, just note that in order to be able to display a chunk with more details, the chunk with fewer details must first be hidden in the same place, this is only possible if it is completely covered. 
 So we may have set the range to 3 but will only see 2-3 depending on the player position. While our chunk now takes up 3200*3200*3200 units, the parent chunk already covers 6400*6400*6400 units in the example and therefore needs 2*2*2 children to be replaced.
 
-# ChunkShape
+# Chunk Shape
 
 Now for the somewhat more complicated part, the sequence of lines and numbers is very important in these settings. Please take a look at the existing examples before you set or adjust anything here!
 Please also note: changing the settings will destroy the cache and save data! It's best to decide as early as possible which system you want to work with.
