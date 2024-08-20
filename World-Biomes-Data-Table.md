@@ -113,6 +113,14 @@ This is a practical function for setting spawnpoints for meshes or placing block
 Places the selected material on a block filtered by "Bubble Gen" and "Only On This" if it previously had an index less than 0 (e.g. air)
 This version is not oriented to the Z axis but to a specific point in space, which is orbited by the function, is a practical function for setting spawnpoints for meshes or placing block blueprints in future versions.
 
+Without:
+
+![Normal](https://github.com/user-attachments/assets/1dfcc6b1-bf8a-490d-858f-0113e5afa19b)
+
+With "[Rotate to Point, Point](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#rotate-to-point-point)" and Check:
+
+![All](https://github.com/user-attachments/assets/c737346f-e243-4fe5-9202-97b7bf3f410c)
+
 ## Bubble Gen
 Adds a simple noise, determining whether your material can be set. Useful for creating more variation and introducing alternative materials.
 
