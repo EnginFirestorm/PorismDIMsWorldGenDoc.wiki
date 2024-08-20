@@ -98,6 +98,8 @@ When active, only a chunk of the largest stage is rendered, suitable for compact
 
 This section determines the sequence of materials used in your world. If active, you must enter all materials used in the "[World Biomes DT](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-biomes-dt-biomedualdata)" and debug materials. The order is crucial for consistency between chunks, and any unintentional changes can cause errors. Leaving it empty re-reads all materials at each start, suitable if the generator remains unchanged but not advisable for terraforming plans.
 
+# World Meshes
+
 # Transparent Materials
 
 If you're interested in using "[Transparency Support](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#transparency-support)", it's important that you list all materials that exhibit transparency here. For these materials, extra polygons will be generated to ensure that the surface is not transparent.
