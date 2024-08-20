@@ -100,6 +100,8 @@ This section determines the sequence of materials used in your world. If active,
 
 # World Meshes
 
+## Mesh Id
+
 # Transparent Materials
 
 If you're interested in using "[Transparency Support](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#transparency-support)", it's important that you list all materials that exhibit transparency here. For these materials, extra polygons will be generated to ensure that the surface is not transparent.
