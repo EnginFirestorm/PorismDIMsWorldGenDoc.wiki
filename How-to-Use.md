@@ -1,3 +1,5 @@
+# Overall
+
 Technically there is not much to do, to test the plugin as we have some demo content.
 
 However, you should always keep an eye on the following page: [Known bug and solutions](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Known-bug-and-solutions)
@@ -102,6 +104,8 @@ In the final step, we need to adjust the two get tracing functions from the inte
 Now, after adjusting the new character, we are able to use it in the generated world.
 
 ![UsingChar](https://github.com/user-attachments/assets/308d8a2f-3610-40c6-831c-77abd07b2e4a)
+
+# Other
 
 Ok, but what if you want to start editing something now?
 That depends a little on what you want to edit.
