@@ -97,7 +97,7 @@ Now add three needed variables from the previous added sets and connect the GetT
 
 In the final step, we need to adjust the two get tracing functions from the interface, by adding the needed variable.
 
-![Tracing](https://github.com/user-attachments/assets/89254700-e245-4fde-a857-4aca517cc7ed)
+![Tracing](https://github.com/user-attachments/assets/dcf5078d-8ee5-4e15-b479-94b55e7e1b97)
 
 ## Testing
 
