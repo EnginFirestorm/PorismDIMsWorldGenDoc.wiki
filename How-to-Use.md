@@ -53,6 +53,55 @@ For more detailed explanations, you can also take a look at the [Terraforming](h
 ![Laser](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/c3408da1-5b96-43be-b268-c930b5ee9d5e)
 ![Laser2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/3f105178-2ca9-4481-8281-b51c87f7e7a5)
 
+# Set up a new playable Character
+
+Since not every game needs a FirstPersonCharacter, and adding a new character requires some important steps. We will explain step by step on how to add a new playable character.
+
+In this example, we will add a ThirdPersonCharacter:
+
+## 1. Change the current (in this example FirstPersonCharacter) to the ThirdPersonCharacter
+
+You are able to find the current character in the WorldSettings of your world.
+
+![ChangePawnClass](https://github.com/user-attachments/assets/ad069de6-683f-468f-b602-b3e336205515)
+
+## 2. Add the Chunk World Walker interface
+
+By opening the character and clicking on Class Setting, it is possible to add the Chunk World Walker interface
+
+![AddInterface](https://github.com/user-attachments/assets/e3685093-5059-4bc2-86b9-053c51b170e0)
+![ChunkWorldWalker](https://github.com/user-attachments/assets/afb02ad9-50c6-488c-88cc-e90756555596)
+
+## 3. Add essentials
+
+After adding the interface, the new character now needs a connection to the generated world. The required nodes can be collected from the demo FirstPersonCharacter in the Plugins folder.
+
+![DemoCharacter](https://github.com/user-attachments/assets/afb4c1e6-8cf8-4b03-b5f2-0a89d077d370)
+![WhichSpots](https://github.com/user-attachments/assets/9fc885d0-549e-41cf-b5d2-01e620d90b98)
+![GetTheGenerator](https://github.com/user-attachments/assets/71ee0373-1843-4704-8a61-3968a90bc9b0)
+![EventTick](https://github.com/user-attachments/assets/682a0803-e838-4dd2-bb41-7045f2e474b4)
+
+We will need the GetTheGenerator and EventTick sets.
+
+## 4. Add variables and connect the node
+
+Now add three needed variables from the previous added sets and connect the GetTheGenerator.
+
+![AddVariables](https://github.com/user-attachments/assets/b7dd7f1a-5e0c-4b9a-b83b-27dfc35c8f06)
+![Connect](https://github.com/user-attachments/assets/43ee792f-84c4-4755-b2f3-322ae8213d6b)
+
+
+## 5. Adjust Get Tracing
+
+In the final step, we need to adjust the two get tracing functions from the interface, by adding the needed variable.
+
+![Tracing](https://github.com/user-attachments/assets/89254700-e245-4fde-a857-4aca517cc7ed)
+
+## Testing
+
+Now, after adjusting the new character, we are able to use it in the generated world.
+
+![UsingChar](https://github.com/user-attachments/assets/308d8a2f-3610-40c6-831c-77abd07b2e4a)
 
 Ok, but what if you want to start editing something now?
 That depends a little on what you want to edit.
