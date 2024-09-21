@@ -94,12 +94,45 @@ When active, only a chunk of the largest stage is rendered, suitable for compact
 
 ![WorldGeneratorDefinitionSingleChunk](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/c0f88a98-7ab1-444f-b519-82e4b6a7af12)
 
-# Shapepainting
-Here you can change 
+# Shape Painting
+Here you can adjust ocean related stats.
 
-# World Materials
+## Generate Ocean Flat
+If enabled, the ocean will only be a flat surface, recommendable is the world isn’t round.
 
-This section determines the sequence of materials used in your world. If active, you must enter all materials used in the "[World Biomes DT](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-biomes-dt-biomedualdata)" and debug materials. The order is crucial for consistency between chunks, and any unintentional changes can cause errors. Leaving it empty re-reads all materials at each start, suitable if the generator remains unchanged but not advisable for terraforming plans.
+## Generate Ocean Around Center
+If enabled, the ocean will go around the center, recommended if the world is round.
+
+## Starting Ocean Height
+As the name suggest, this will change the Z-height or radius around the center of the world generator, of the ocean.
+
+## Ocean Default Material
+Here you can switch the material, which will be used by the ocean.
+
+## Ocean Default Material Index
+It is only relevant if you are using a "Multi Material". In this case, it directly represents the type of block you expect and will be passed to the "Multi Material" and the "Cache" with the same number. (This is the only way to create a smooth transition of colors and effects between blocks)
+
+# Painting
+
+## Only Transparent Usage
+If enabled, the "World Material Defs" should only include transparent materials. (It is not necessary to define all materials of the generator)
+
+If deactivated, you must define every material which you want to use with the biome list, or terraforming system.
+
+# World Material Defs
+Here you can set up all useable materials. Depending on the previous setting, it will require all materials or only the transparent ones.
+
+## Material
+The to be used material.
+
+## Material Index
+Only relevant while using a "Multi Material", in which case it will directly represent the type of block expected.
+
+## Support Transparency
+If enabled, the surrounding block surfaces will also be generated even while they are overlapped with this "Transparent Material".
+
+## Collision Profile Name, Collision Enabled
+Will be supported in future versions
 
 # World Meshes
 
@@ -119,11 +152,3 @@ If enabled, the Mesh will rotate around a specific Point, which can be specified
 
 ![Normal](https://github.com/user-attachments/assets/6c4dc064-eaf6-46b2-943c-b52789884dc8)
 ![Rotation](https://github.com/user-attachments/assets/8d47c27c-53c7-4e44-8e6c-570e8cf10393)
-
-# Transparent Materials
-
-If you're interested in using "[Transparency Support](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#transparency-support)", it's important that you list all materials that exhibit transparency here. For these materials, extra polygons will be generated to ensure that the surface is not transparent.
-
-# Transparent Material Indexes
-
-Just like "[Transparent Materials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#transparent-materials)", but specifically for the "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)", please make sure to note that if "[Transparent Materials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#transparent-materials)" is used, it will override this setting.
