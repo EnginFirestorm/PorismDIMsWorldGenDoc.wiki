@@ -50,5 +50,27 @@ If you prefer a completely different style, this might also be a solution. With 
 
 # ChunkHexagonal
 A little special, but certainly a very good foundation for many great games. Take in the scenery and decide for yourself.
+
 ![Unbenannt](https://github.com/user-attachments/assets/610b3cc4-555f-4bd3-aa3c-f3db021406e8)
 
+# CubicX2
+A more detailed version of Cubic. The same rules apply, as to Cubic, with the only difference of Bevel being mandatory.
+Now following, with examples, of the different mixtures:
+
+## BevelX2
+![Bevel](https://github.com/user-attachments/assets/ced39d19-3ce3-4a9a-89aa-e5150ed63843)
+
+## Bevel ReNormalX2
+![Bevel ReNormal](https://github.com/user-attachments/assets/99f50258-363e-4140-86b2-b74e26c56d22)
+
+## Bevel ReNormal CrumpleX2
+![Bevel ReNormal Crumple](https://github.com/user-attachments/assets/d8f24780-75e4-4895-ab2c-d077e3461fc4)
+
+## Bevel SoftNormalX2
+![Bevel SoftNormal](https://github.com/user-attachments/assets/9159f85c-7ee7-4c67-88fc-8d01e07b1a3d)
+
+## Bevel SoftNormal CrumpleX2
+![Bevel SoftNormal Crumple](https://github.com/user-attachments/assets/d249daf8-5317-479e-816c-f7dbca3305ca)
+
+## Bevel ReNormal SoftNormal CrumpleX2
+![Bevel ReNormal SoftNormal Crumple](https://github.com/user-attachments/assets/580976ab-52e4-458d-bd19-c4b03ae41f19)
