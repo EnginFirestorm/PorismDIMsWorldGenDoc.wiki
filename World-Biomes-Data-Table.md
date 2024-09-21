@@ -148,7 +148,16 @@ Use this variable to determine how much the two surface generators may blend at 
 ![Dual Switch](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/0a2a8ab2-ad65-45ad-8d1b-dcfd663817f5)
 ![Dual Switch SoftOverlap](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/5b1176c2-667f-4064-bb97-6d4e17aa3a3b)
 
+# Shape Painting
 
+## Overwrite World Ocean
+If enabled, the biome will overwrite the ocean created within the "[Shape Painting](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#shape-painting)" with the adjusted stats. Meaning every following field should be filled in.
+
+## Generate Ocean Flat, Generate OceanAround Center, Starting Ocean Height, Ocean Material, Ocean Material Index
+These use the same functionalities as the following in "[Shape Painting](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#shape-painting)".
+
+## Ocean Center
+With this you are able to move around the center of the overwritten ocean.
 
 # Surface only Changes
 A function unrelated to variables but worth mentioning. You can use the biome list to give the generator additional commands for post-processing the surface.
