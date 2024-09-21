@@ -58,19 +58,19 @@ A more detailed version of Cubic. The same rules apply, as to Cubic, with the on
 Now following, with examples, of the different mixtures:
 
 ## BevelX2
-![Bevel](https://github.com/user-attachments/assets/ced39d19-3ce3-4a9a-89aa-e5150ed63843)
+![Bevel](https://github.com/user-attachments/assets/eed49f60-2a8d-4c2d-b7a6-ec7effbb7770)
 
 ## Bevel ReNormalX2
-![Bevel ReNormal](https://github.com/user-attachments/assets/99f50258-363e-4140-86b2-b74e26c56d22)
+![Bevel ReNormal](https://github.com/user-attachments/assets/e666be1f-8cbd-4144-856c-e473c60bb1d9)
 
 ## Bevel ReNormal CrumpleX2
-![Bevel ReNormal Crumple](https://github.com/user-attachments/assets/d8f24780-75e4-4895-ab2c-d077e3461fc4)
+![Bevel ReNormal Crumple](https://github.com/user-attachments/assets/fb13ae37-d229-4c2a-8309-4b8b7eb7e1f5)
 
 ## Bevel SoftNormalX2
-![Bevel SoftNormal](https://github.com/user-attachments/assets/9159f85c-7ee7-4c67-88fc-8d01e07b1a3d)
+![Bevel SoftNormal](https://github.com/user-attachments/assets/7ee03ad5-548f-4e80-95f7-bd8aa9e37266)
 
 ## Bevel SoftNormal CrumpleX2
-![Bevel SoftNormal Crumple](https://github.com/user-attachments/assets/d249daf8-5317-479e-816c-f7dbca3305ca)
+![Bevel SoftNormal Crumple](https://github.com/user-attachments/assets/f1c19a5a-be0a-4b2c-880e-5f876277c5e4)
 
 ## Bevel ReNormal SoftNormal CrumpleX2
-![Bevel ReNormal SoftNormal Crumple](https://github.com/user-attachments/assets/580976ab-52e4-458d-bd19-c4b03ae41f19)
+![Bevel ReNormal SoftNormal Crumple](https://github.com/user-attachments/assets/ae90433f-ff41-4ee4-abef-8ccffe8a433f)
