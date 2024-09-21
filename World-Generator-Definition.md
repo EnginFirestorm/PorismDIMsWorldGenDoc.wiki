@@ -20,6 +20,8 @@ When removing a layer in the instructions:
 ![WorldGeneratorDefinitionLessBiomOffset](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/1d587074-86ce-47a7-933e-87e9ec28e6ff)
 ![WorldBiomOffset2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/d3129af2-848e-4030-b6f8-4ad72a06bb94)
 
+# Chunk Behavior
+
 ## World Chunks DT (ChunkDataParams)
 This section expects you to create a DataTable to control behavior when reading the generator results. With two exceptions, most settings within this DataTable are safe to modify, as they don't influence the generation process itself. If you're seeking optical, physical, or performance-related settings, this is the place to be.
 
