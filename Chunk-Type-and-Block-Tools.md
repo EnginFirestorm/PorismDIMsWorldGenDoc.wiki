@@ -58,7 +58,7 @@ A more detailed version of Cubic. The same rules apply, as to Cubic, with the on
 Now following, with examples, of the different mixtures:
 
 ## BevelX2
-![Bevel](https://github.com/user-attachments/assets/eed49f60-2a8d-4c2d-b7a6-ec7effbb7770)
+![Bevel](https://github.com/user-attachments/assets/132f4c5f-e876-45e4-a609-b9b66dc4f877)
 
 ## Bevel ReNormalX2
 ![Bevel ReNormal](https://github.com/user-attachments/assets/e666be1f-8cbd-4144-856c-e473c60bb1d9)
@@ -70,7 +70,7 @@ Now following, with examples, of the different mixtures:
 ![Bevel SoftNormal](https://github.com/user-attachments/assets/7ee03ad5-548f-4e80-95f7-bd8aa9e37266)
 
 ## Bevel SoftNormal CrumpleX2
-![Bevel SoftNormal Crumple](https://github.com/user-attachments/assets/f1c19a5a-be0a-4b2c-880e-5f876277c5e4)
+![Bevel SoftNormal Crumple](https://github.com/user-attachments/assets/dac7ffd0-0784-4281-8c29-7077ccc8888b)
 
 ## Bevel ReNormal SoftNormal CrumpleX2
-![Bevel ReNormal SoftNormal Crumple](https://github.com/user-attachments/assets/ae90433f-ff41-4ee4-abef-8ccffe8a433f)
+![Bevel ReNormal SoftNormal Crumple](https://github.com/user-attachments/assets/d38bcbe0-bed0-4d14-a650-dd6795f538e7)
