@@ -47,4 +47,6 @@ Gives the possibility to temporarily hide biomes to get a better filtered view.
 
 "[CubicX2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#cubicx2)": Only SoftNormal is supported in combination with the other features, in the Free-Version. It is not possible, to deactivate SoftNormal in the Free-Version. Also, it is not possible, like with Cubic, to fine-tune the calibrations.
 
+"[Gen Template Detail level](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#gen-template-detail-level)": This allows, for an earlier LOD Level usage in regard of the noise. Meaning, the detail level of the blocks will stay the same, even thought it looks bigger.
+
 Please feel free to also take a look at the [Home](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki) section as well, as it contains important information about the general product.
