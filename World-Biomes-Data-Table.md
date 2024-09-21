@@ -67,10 +67,10 @@ If you don't need a second generator for the biome, you can set the switch to a 
 
 ![Dual Switch NoB](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/4c2507c0-233b-4a58-978d-23b675aab19f)
 
-# Gen A / B
+## Gen A / B
 These are the surface generators, determining the biome's shape.
 
-# Overlap
+## Overlap
 Use this variable to determine how much the two surface generators may blend at the boundaries. Larger values create smoother transitions. Note that numbers smaller than 0.1 can lead to weak points, and the "[World Gen](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-gen)" may become overly dominant.
 
 ![Dual Switch](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/0a2a8ab2-ad65-45ad-8d1b-dcfd663817f5)
