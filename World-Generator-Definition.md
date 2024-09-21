@@ -110,12 +110,12 @@ As the name suggest, this will change the Z-height or radius around the center o
 Here you can switch the material, which will be used by the ocean.
 
 ## Ocean Default Material Index
-It is only relevant if you are using a "Multi Material". In this case, it directly represents the type of block you expect and will be passed to the "Multi Material" and the "Cache" with the same number. (This is the only way to create a smooth transition of colors and effects between blocks)
+It is only relevant if you are using a "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)". In this case, it directly represents the type of block you expect and will be passed to the "Multi Material" and the "Cache" with the same number. (This is the only way to create a smooth transition of colors and effects between blocks)
 
 # Painting
 
 ## Only Transparent Usage
-If enabled, the "World Material Defs" should only include transparent materials. (It is not necessary to define all materials of the generator)
+If enabled, the "[World Material Defs](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-material-defs)" should only include transparent materials. (It is not necessary to define all materials of the generator)
 
 If deactivated, you must define every material which you want to use with the biome list, or terraforming system.
 
@@ -126,7 +126,7 @@ Here you can set up all useable materials. Depending on the previous setting, it
 The to be used material.
 
 ## Material Index
-Only relevant while using a "Multi Material", in which case it will directly represent the type of block expected.
+Only relevant while using a "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)", in which case it will directly represent the type of block expected.
 
 ## Support Transparency
 If enabled, the surrounding block surfaces will also be generated even while they are overlapped with this "Transparent Material".
