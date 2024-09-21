@@ -67,15 +67,8 @@ If you don't need a second generator for the biome, you can set the switch to a 
 
 ![Dual Switch NoB](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/4c2507c0-233b-4a58-978d-23b675aab19f)
 
-
-
 # Gen A / B
 These are the surface generators, determining the biome's shape.
-
-# Gen A / BMaterials
-Similar to "[Gen UMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#gen-umaterials)", but specific to each side of the "[Dual Switch](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#dual-switch)".
-
-![ABMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/134731934/b1e245f2-59a9-4dd7-9787-88e0ba1bfabf)
 
 # Overlap
 Use this variable to determine how much the two surface generators may blend at the boundaries. Larger values create smoother transitions. Note that numbers smaller than 0.1 can lead to weak points, and the "[World Gen](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-gen)" may become overly dominant.
@@ -93,20 +86,6 @@ These use the same functionalities as the following in "[Shape Painting](https:/
 
 ## Ocean Center
 With this you are able to move around the center of the overwritten ocean.
-
-# Surface only Changes
-A function unrelated to variables but worth mentioning. You can use the biome list to give the generator additional commands for post-processing the surface.
-
-This mode activates automatically if the biome contains no material. It offers the advantage of executing only additions. Thus, you can introduce features like cliffs into the map.
-
-Key points to note:
-
-- Overlapping two biomes of this type results in a double addition.
-- Areas not to be processed should be described in the noise with 0.
-- Positive values indicate more dominance by air.
-- Biomes of this type must always be at the list's end to prevent confusion for the generator.
-
-![SurfaceChange](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/c559f936-fce5-4293-a9c1-25abf2484178)
 
 # Painting
 
@@ -180,3 +159,22 @@ A tip: Whenever possible, store target materials, especially if adding grass (wh
 Changes the meaning of "[Only On This](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#only-on-this)" to ensure the block's material isn't overwritten if it's in the array.
 
 ![Materials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/1d5bdf43-3499-40e6-a2cf-7b8c1a667f6b)
+
+## Gen A / BMaterials
+Similar to "[Gen UMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#gen-umaterials)", but specific to each side of the "[Dual Switch](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#dual-switch)".
+
+![ABMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/134731934/b1e245f2-59a9-4dd7-9787-88e0ba1bfabf)
+
+# Surface only Changes
+A function unrelated to variables but worth mentioning. You can use the biome list to give the generator additional commands for post-processing the surface.
+
+This mode activates automatically if the biome contains no material. It offers the advantage of executing only additions. Thus, you can introduce features like cliffs into the map.
+
+Key points to note:
+
+- Overlapping two biomes of this type results in a double addition.
+- Areas not to be processed should be described in the noise with 0.
+- Positive values indicate more dominance by air.
+- Biomes of this type must always be at the list's end to prevent confusion for the generator.
+
+![SurfaceChange](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/c559f936-fce5-4293-a9c1-25abf2484178)
