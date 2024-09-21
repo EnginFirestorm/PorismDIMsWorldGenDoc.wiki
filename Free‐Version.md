@@ -43,6 +43,8 @@ Gives the possibility to edit the input coordinates to the noise generator, in c
 "[Biome Hidden](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#biome-hidden)":
 Gives the possibility to temporarily hide biomes to get a better filtered view.
 
+"[Offset](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#offset)": Gives the possibility to rearrange a mesh model.
 
+"[CubicX2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#cubicx2)": Only SoftNormal is supported in combination with the other features, in the Free-Version. It is not possible, to deactivate SoftNormal in the Free-Version. Also, it is not possible, like with Cubic, to fine-tune the calibrations.
 
 Please feel free to also take a look at the [Home](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki) section as well, as it contains important information about the general product.
