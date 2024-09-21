@@ -87,6 +87,11 @@ It should also be clear that a child chunk should never be larger than a parent 
 
 But the best thing about the function is that you can use it to create uneven ratios, e.g. 24*24*256, so that certain calculations such as grass can be calculated more efficiently. But please always keep in mind that uniform sizes cause the lowest performance and memory consumption during the "GenerateNoiseData" step.
 
+## Gen Template Detail level
+This allows, for an earlier LOD Level usage in regard of the noise. Meaning, the detail level of the blocks will stay the same, even thought it looks bigger.
+
+![DetailLevel-1](https://github.com/user-attachments/assets/c0cebb4a-bf71-4602-87eb-7b272cb4d013)
+
 # Shape Collisions
 
 The main functions that must be available in each "[Chunk Type](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#chunk-type)".
