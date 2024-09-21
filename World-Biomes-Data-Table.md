@@ -16,26 +16,28 @@ The rules are straightforward: If multiple domains overlap, they merge in the su
 
 ![Biome](https://github.com/user-attachments/assets/9e84ce7e-d86d-4232-b6d6-c0aade57b3ea)
 
-# Biome Hidden
+# Biome Checks
+
+## Biome Hidden
 Gives the possibility to temporarily hide biomes to get a better filtered view. You may not believe it at first, but when 3 biomes overlap it can be difficult to determine which biome is responsible for which effect.
 
-# Domain
+## Domain
 As previously mentioned, this is noise used to determine the presence of your biome for the current block in the world. The higher this value, the more pronounced your biome values, as the noise number serves as a factor for all other numbers if positive.
 
-## Offsets
+## Domain Over
 As detailed in the "[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)", these are the "[World Biome Offset X Y Z](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-biome-offset-x-y-z)" variables, which allow you to shift the axis for this domain value. This feature enables you to create smoother transitions between biomes without significant performance loss. Importantly, evenly overlapping biomes make transitions more forgiving and reduce duplicate work.
 
-## Performance
+### Performance
 Strive to avoid excessive biome overlap, as it requires calculating multiple biomes.
 
 Additionally, consider the number of biomes and the noise used for the domain, as this is executed for each biome, increasing the base load with each addition. If this becomes problematic in your project, various countermeasures are available, albeit with corresponding drawbacks. Please reach out if you encounter such a situation.
 
-## External influences
+### External influences
 Weaker biome domains result in stronger overlapping neighboring biomes. If there's no domain at a position, the generator will automatically select one based on the pure order.
 
 In such cases, adjusting or expanding the domain is recommended.
 
-## How to use
+### How to use
 It's relatively straightforward: To define a specific zone, create something like the example below:
 
 ![DomainNoise](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/334edbe3-bde4-4044-bf76-2140bbe19226)
@@ -52,7 +54,9 @@ To address both variants, here's an example with a bit more:
 
 ![StrongDomainOver](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/462e3ddd-2f40-4530-94d0-df851d09b509)
 
-# Dual Switch
+# Shaping
+
+## Dual Switch
 This is the counterpart to the domain. With this noise, you can determine the inner structure of the biome, introducing variation between the "[Gen A](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#gen-a--b)" and "[Gen B](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#gen-a--b)" forcing variables.
 
 This enables you to efficiently introduce more diversity into the biome, such as flat land versus hills, or marsh grass versus meadow grass.
@@ -63,76 +67,7 @@ If you don't need a second generator for the biome, you can set the switch to a 
 
 ![Dual Switch NoB](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/4c2507c0-233b-4a58-978d-23b675aab19f)
 
-# Gen UMaterials
-This table determines which material is applied to the block under specific circumstances. The application order is crucial. Functions exist where the previous material is checked before deciding on the desired material, more on this shortly.
 
-Note that this variable disregards the "[Dual Switch](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#dual-switch)" and serves as the basis for biome materials.
-
-For variation between "[Gen A](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#gen-a--b)" and "[Gen B](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#gen-a--b)", use the respective material tables.
-
-![UMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/134731934/cfd056d1-4bf1-4397-82c0-01d7d1ce7ad7)
-
-## Material
-Self-explanatory: The material you wish to assign to the block. If you want to work with a "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)" and indexes, you should definitely leave this variable empty, as it will otherwise overwrite the "[Material Index](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#material-index)".
-
-## Mesh Id
-Meshes can be embedded in the surface in the same way as materials and are spawned in the appropriate place instead of a block and managed by the generator.
-You can simply store the [Mesh Id](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#mesh-id) you have defined in the [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) in this field as an alternative to the material.
-Please note, material must remain empty in this case.
-
-## Material Index
-It is only relevant if you are using a "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)". In this case, it directly represents the type of block you expect and will be passed to the "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)" and the "Cache" with the same number.
-(This is the only way to create a smooth transition of colors and effects between blocks)
-
-## Gen Type
-An enum allowing the use of additional functions. These enable somewhat more complex procedures for environment checking to determine your material. If a specific case requires a procedure, please contact us, and we'll implement it if feasible.
-
-The game rules for these functions are only:
-- Only the target block may be edited
-- No postbar materials can be read out, only empty or mass (cross-chunk recursive accesses (function tries to get material from function tries to get material from function...)
-
-Functions here may use variables like "Offset", "Test Range", "Level" and "Point" depending on the function.
-
-Currently, implemented functions:
-
-### Normal
-Simply a placeholder with no function, minimally impacting performance. It would apply the material everywhere unless "[Bubble Gen](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#bubble-gen)" and "[Only On This](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#only-on-this)" are configured.
-
-### CheckTopLayer Z-P
-Useful for placing soil or grass, for instance: 
-"[Offsets](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#offsets)" serves as the maximum intervention depth (e.g., 3 blocks deep for soil), while "Test Range" determines the required air line to Z-positive (e.g., 40 blocks of air upwards for grass). "Level" is irrelevant here.
-
-### CheckTopLayerAround Point
-Works like "CheckTopLayer Z-P", with the difference that it is oriented to the variable "Point". Can be used to generate the surface of a single planet.
-
-### CheckOnTopOf Z-PN
-Places the selected material on a block filtered by "Bubble Gen" and "Only On This" if it previously had an index less than 0 (e.g. air)
-This is a practical function for setting spawnpoints for meshes or placing block blueprints in future versions.
-
-### CheckOnTopOfAround Point
-Places the selected material on a block filtered by "Bubble Gen" and "Only On This" if it previously had an index less than 0 (e.g. air)
-This version is not oriented to the Z axis but to a specific point in space, which is orbited by the function, is a practical function for setting spawnpoints for meshes or placing block blueprints in future versions.
-
-Without:
-
-![Normal](https://github.com/user-attachments/assets/1dfcc6b1-bf8a-490d-858f-0113e5afa19b)
-
-With "[Rotate to Point, Point](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#rotate-to-point-point)" and Check:
-
-![All](https://github.com/user-attachments/assets/c737346f-e243-4fe5-9202-97b7bf3f410c)
-
-## Bubble Gen
-Adds a simple noise, determining whether your material can be set. Useful for creating more variation and introducing alternative materials.
-
-## Only On This
-Lists materials that may be replaced by your current one. An empty array indicates no restriction.
-
-A tip: Whenever possible, store target materials, especially if adding grass (which can only be placed on soil). This improves performance, as no further checks are needed if the last material didn't fit.
-
-## Flip One This Arr
-Changes the meaning of "[Only On This](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#only-on-this)" to ensure the block's material isn't overwritten if it's in the array.
-
-![Materials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/1d5bdf43-3499-40e6-a2cf-7b8c1a667f6b)
 
 # Gen A / B
 These are the surface generators, determining the biome's shape.
@@ -173,3 +108,75 @@ Key points to note:
 
 ![SurfaceChange](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/c559f936-fce5-4293-a9c1-25abf2484178)
 
+# Painting
+
+## Gen UMaterials
+This table determines which material is applied to the block under specific circumstances. The application order is crucial. Functions exist where the previous material is checked before deciding on the desired material, more on this shortly.
+
+Note that this variable disregards the "[Dual Switch](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#dual-switch)" and serves as the basis for biome materials.
+
+For variation between "[Gen A](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#gen-a--b)" and "[Gen B](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#gen-a--b)", use the respective material tables.
+
+![UMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/134731934/cfd056d1-4bf1-4397-82c0-01d7d1ce7ad7)
+
+### Material
+Self-explanatory: The material you wish to assign to the block. If you want to work with a "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)" and indexes, you should definitely leave this variable empty, as it will otherwise overwrite the "[Material Index](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#material-index)".
+
+### Mesh Id
+Meshes can be embedded in the surface in the same way as materials and are spawned in the appropriate place instead of a block and managed by the generator.
+You can simply store the [Mesh Id](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#mesh-id) you have defined in the [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) in this field as an alternative to the material.
+Please note, material must remain empty in this case.
+
+### Material Index
+It is only relevant if you are using a "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)". In this case, it directly represents the type of block you expect and will be passed to the "[Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#multi-material)" and the "Cache" with the same number.
+(This is the only way to create a smooth transition of colors and effects between blocks)
+
+### Gen Type
+An enum allowing the use of additional functions. These enable somewhat more complex procedures for environment checking to determine your material. If a specific case requires a procedure, please contact us, and we'll implement it if feasible.
+
+The game rules for these functions are only:
+- Only the target block may be edited
+- No postbar materials can be read out, only empty or mass (cross-chunk recursive accesses (function tries to get material from function tries to get material from function...)
+
+Functions here may use variables like "Offset", "Test Range", "Level" and "Point" depending on the function.
+
+Currently, implemented functions:
+
+#### Normal
+Simply a placeholder with no function, minimally impacting performance. It would apply the material everywhere unless "[Bubble Gen](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#bubble-gen)" and "[Only On This](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#only-on-this)" are configured.
+
+#### CheckTopLayer Z-P
+Useful for placing soil or grass, for instance: 
+"[Offsets](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#offsets)" serves as the maximum intervention depth (e.g., 3 blocks deep for soil), while "Test Range" determines the required air line to Z-positive (e.g., 40 blocks of air upwards for grass). "Level" is irrelevant here.
+
+#### CheckTopLayerAround Point
+Works like "CheckTopLayer Z-P", with the difference that it is oriented to the variable "Point". Can be used to generate the surface of a single planet.
+
+#### CheckOnTopOf Z-PN
+Places the selected material on a block filtered by "Bubble Gen" and "Only On This" if it previously had an index less than 0 (e.g. air)
+This is a practical function for setting spawnpoints for meshes or placing block blueprints in future versions.
+
+#### CheckOnTopOfAround Point
+Places the selected material on a block filtered by "Bubble Gen" and "Only On This" if it previously had an index less than 0 (e.g. air)
+This version is not oriented to the Z axis but to a specific point in space, which is orbited by the function, is a practical function for setting spawnpoints for meshes or placing block blueprints in future versions.
+
+Without:
+
+![Normal](https://github.com/user-attachments/assets/1dfcc6b1-bf8a-490d-858f-0113e5afa19b)
+
+With "[Rotate to Point, Point](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#rotate-to-point-point)" and Check:
+
+![All](https://github.com/user-attachments/assets/c737346f-e243-4fe5-9202-97b7bf3f410c)
+
+### Bubble Gen
+Adds a simple noise, determining whether your material can be set. Useful for creating more variation and introducing alternative materials.
+
+### Only On This
+Lists materials that may be replaced by your current one. An empty array indicates no restriction.
+
+A tip: Whenever possible, store target materials, especially if adding grass (which can only be placed on soil). This improves performance, as no further checks are needed if the last material didn't fit.
+
+### Flip One This Arr
+Changes the meaning of "[Only On This](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#only-on-this)" to ensure the block's material isn't overwritten if it's in the array.
+
+![Materials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/1d5bdf43-3499-40e6-a2cf-7b8c1a667f6b)
