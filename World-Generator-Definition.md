@@ -4,16 +4,81 @@ On this page, we'll delve deeper into the variable "[World Gen Def Type](https:/
 
 Now let's explore the variables:
 
-# World Chunks DT (ChunkDataParams)
-This section expects you to create a DataTable to control behavior when reading the generator results. With two exceptions, most settings within this DataTable are safe to modify, as they don't influence the generation process itself. If you're seeking optical, physical, or performance-related settings, this is the place to be.
+# Biome Checks
 
-# World Biomes DT (BiomeDualData)
+## World Biomes DT (BiomeDualData)
 Moving on to the second DataTable, this pertains solely to the generator, with all settings within affecting data generation. Changes here will inevitably alter block locations in the game. Fortunately, all changes are reversible since cache data is stored separately from save data. When modifying this DataTable, only the cache gets automatically overwritten. Resetting, everything will revert to the old results.
 
-# Gen Only Test
+## World Biome Offset X Y Z
+These settings allow you to apply axis-based offsets to your biomes. While they don't influence the surface itself, they can create more natural transitions between biomes. As seen in the examples, leaving them empty can save power, especially if no offset is needed for an axis where the biome extends infinitely.
+
+![WorldGeneratorDefinition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/86631b91-d344-4e1c-9de8-43b7f200ef75)
+![WorldBiomOffset](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/bd2c7c23-92ff-4210-944a-bb27784d780e)
+
+When removing a layer in the instructions:
+
+![WorldGeneratorDefinitionLessBiomOffset](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/1d587074-86ce-47a7-933e-87e9ec28e6ff)
+![WorldBiomOffset2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/d3129af2-848e-4030-b6f8-4ad72a06bb94)
+
+## World Chunks DT (ChunkDataParams)
+This section expects you to create a DataTable to control behavior when reading the generator results. With two exceptions, most settings within this DataTable are safe to modify, as they don't influence the generation process itself. If you're seeking optical, physical, or performance-related settings, this is the place to be.
+
+## Chunk Block Size
+This is one of the most critical initial settings that ideally should not be edited once a decision is made. It concerns the number of blocks per chunk and indirectly affects everything else. Changing this setting will corrupt your save data. To summarize its effects:
+
+### CPU Stack
+Processing more or fewer blocks directly impacts memory requirements during generation. For example, switching from 323232 to 646464 increases the thread stack's memory requirement by 6–7 times. Failure to adjust this in the generator results in a stack overflow. Larger stack requirements also mean larger CPU cache requirements, increasing the likelihood of cache loss and slowing down the CPU.
+
+### Block overheat
+Then why make the chunk bigger at all? One reason for this would be, for example, the overhead when generating. While you have just set 32 blocks, we are working with 34 blocks in the background. Why is that? Unfortunately, it is not so easy to access the data of the neighboring chunks because it simply takes too long. But since we inevitably need the neighboring chunks while rendering, we decided after some thought to simply include these edge blocks in the calculation. Which means that smaller chunks produce more superfluous data.
+
+### Visibility checks
+Another problem with small chunks is the constant checks. Constant checks with smaller chunks waste CPU resources, particularly if there are many chunks on the map or a large field of view is used.
+
+### Terraforming
+
+Here's a revised version:
+
+Let's delve into another topic: terraforming. What does it entail for the generator? Well, under certain circumstances, it involves a significant amount of work in a crucial area of the map. Keep in mind, we're dealing with high-quality chunks here, and collision detection is active. This translates to a substantial workload that needs to be completed in minimal time. Hence, it's logical to avoid using every single chunk as a basis. Instead, consider using smaller chunks, such as 24 or 16 blocks, and then switch to larger chunks, like 64 blocks, in the distance. This approach helps manage the workload more efficiently, ensuring smoother terraforming processes.
+
+### Conclusion
+Finding the optimal chunk size is subjective. In our case, 32x32x32 is optimal, balancing size and performance. However, it's best to test and decide based on your requirements.
+
+## Base Block Size
+This setting, fortunately, is less complicated than "[Chunk Block Size](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#chunk-block-size)". It determines the block size when reading "[FastNoise2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki#fastnoise2)", affecting the actual size in UE units on the map. 
+Practically, if the noise says the mountain has a height of 20000 units, then it will remain 20000 units. It doesn't matter whether your blocks are 10, 50 or 100 units in scale, you will just get more or less blocks in the end.
+Any change here will clear your cache and render your save unusable due to environmental inconsistencies.
+
+Reducing by 100 units:
+
+![WorldGeneratorDefinition2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/c1dd3b19-57b3-4d57-86ae-c9a9ad6320a6)
+
+Reducing by 25 units
+
+![WorldGeneratorDefinitionBaseBlockSize](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/96b5a3f8-8d44-452b-9eda-06f0721add69)
+
+## Axis Behavior X Y Z
+This setting alters chunk loading behavior, allowing you to simulate 2.5D behavior. Here are the options:
+
+### Infinity
+A virtually infinite map (Integer and File system limit) that tracks the player is the standard behavior. Setting boundaries is necessary if limits are desired.
+
+### ZeroOriantation
+Axes set to this value do not follow the player, allowing for slightly larger maps with visible limits.
+
+![WorldGeneratorDefinitionAxeZeroOrientation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/60e47c39-7f01-45f8-9c3a-cd3a9e4c026f)
+
+### SingleChunk
+When active, only a chunk of the largest stage is rendered, suitable for compact scenes in 2.5D games.
+
+![WorldGeneratorDefinitionSingleChunk](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/c0f88a98-7ab1-444f-b519-82e4b6a7af12)
+
+#Shaping
+
+## Gen Only Test
 This is a special input for testing noise scripts. Once a value is entered here, the generator will only generate exactly this noise pattern on the next start. This allows you to see what the generator would actually output at that moment.
 
-# World Gen
+## World Gen
 Initially, this appears a bit complex. What you see here is a Base64 string. This string represents the result when using the "[FastNoise2-NoiseTool](https://github.com/Auburn/FastNoise2/releases/tag/v0.10.0-alpha)" tool. As for its significance, it describes a stage of the generator process where you can apply a global offset to the entire map. For instance, you can utilize this to incorporate cross-biome continents, seas, cave systems, or similar features without much performance loss. But it's best to see it in action:
 
 ![WorldGeneratorDefinition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/ee2a1d7f-6077-4c8e-8d72-fd14a68d1d71)
@@ -29,70 +94,10 @@ Changing from 1 to 5
 ![WorldGeneratorDefinitionLessWorldGen2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/af1755a3-3514-4be1-b467-50499a24b998)
 ![WorldGenNote3](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/422ea334-b0f9-4c0f-9574-47a050096da8)
 
-# World Biome Offset X Y Z
-These settings allow you to apply axis-based offsets to your biomes. While they don't influence the surface itself, they can create more natural transitions between biomes. As seen in the examples, leaving them empty can save power, especially if no offset is needed for an axis where the biome extends infinitely.
-
-![WorldGeneratorDefinition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/86631b91-d344-4e1c-9de8-43b7f200ef75)
-![WorldBiomOffset](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/bd2c7c23-92ff-4210-944a-bb27784d780e)
-
-When removing a layer in the instructions:
-
-![WorldGeneratorDefinitionLessBiomOffset](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/1d587074-86ce-47a7-933e-87e9ec28e6ff)
-![WorldBiomOffset2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/d3129af2-848e-4030-b6f8-4ad72a06bb94)
-# Chunk Block Size
-This is one of the most critical initial settings that ideally should not be edited once a decision is made. It concerns the number of blocks per chunk and indirectly affects everything else. Changing this setting will corrupt your save data. To summarize its effects:
-
-## CPU Stack
-Processing more or fewer blocks directly impacts memory requirements during generation. For example, switching from 323232 to 646464 increases the thread stack's memory requirement by 6–7 times. Failure to adjust this in the generator results in a stack overflow. Larger stack requirements also mean larger CPU cache requirements, increasing the likelihood of cache loss and slowing down the CPU.
-
-## Block overheat
-Then why make the chunk bigger at all? One reason for this would be, for example, the overhead when generating. While you have just set 32 blocks, we are working with 34 blocks in the background. Why is that? Unfortunately, it is not so easy to access the data of the neighboring chunks because it simply takes too long. But since we inevitably need the neighboring chunks while rendering, we decided after some thought to simply include these edge blocks in the calculation. Which means that smaller chunks produce more superfluous data.
-
-## Visibility checks
-Another problem with small chunks is the constant checks. Constant checks with smaller chunks waste CPU resources, particularly if there are many chunks on the map or a large field of view is used.
-
-## Terraforming
-
-Here's a revised version:
-
-Let's delve into another topic: terraforming. What does it entail for the generator? Well, under certain circumstances, it involves a significant amount of work in a crucial area of the map. Keep in mind, we're dealing with high-quality chunks here, and collision detection is active. This translates to a substantial workload that needs to be completed in minimal time. Hence, it's logical to avoid using every single chunk as a basis. Instead, consider using smaller chunks, such as 24 or 16 blocks, and then switch to larger chunks, like 64 blocks, in the distance. This approach helps manage the workload more efficiently, ensuring smoother terraforming processes.
-
-## Conclusion
-Finding the optimal chunk size is subjective. In our case, 32x32x32 is optimal, balancing size and performance. However, it's best to test and decide based on your requirements.
-
-# Base Block Size
-This setting, fortunately, is less complicated than "[Chunk Block Size](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#chunk-block-size)". It determines the block size when reading "[FastNoise2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki#fastnoise2)", affecting the actual size in UE units on the map. 
-Practically, if the noise says the mountain has a height of 20000 units, then it will remain 20000 units. It doesn't matter whether your blocks are 10, 50 or 100 units in scale, you will just get more or less blocks in the end.
-Any change here will clear your cache and render your save unusable due to environmental inconsistencies.
-
-Reducing by 100 units:
-
-![WorldGeneratorDefinition2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/c1dd3b19-57b3-4d57-86ae-c9a9ad6320a6)
-
-Reducing by 25 units
-
-![WorldGeneratorDefinitionBaseBlockSize](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/96b5a3f8-8d44-452b-9eda-06f0721add69)
-
-# Noise Scale 
+## Noise Scale 
 Gives the possibility to edit the input coordinates to the noise generator, in combination with the actor scale you can then edit the block density on an axis without having to change the noise command, trigger for the idea was the realization of the hexagon, because it does not fit into a square grid.
 ![XYFlat](https://github.com/user-attachments/assets/957a3a0f-aff2-47bc-b593-a79d1a4c686c)
 ![ZFlat](https://github.com/user-attachments/assets/696cd4cc-ce4f-4206-8ace-4ca83dff6c8f)
-
-# Axis Behavior X Y Z
-This setting alters chunk loading behavior, allowing you to simulate 2.5D behavior. Here are the options:
-
-## Infinity
-A virtually infinite map (Integer and File system limit) that tracks the player is the standard behavior. Setting boundaries is necessary if limits are desired.
-
-## ZeroOriantation
-Axes set to this value do not follow the player, allowing for slightly larger maps with visible limits.
-
-![WorldGeneratorDefinitionAxeZeroOrientation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/60e47c39-7f01-45f8-9c3a-cd3a9e4c026f)
-
-## SingleChunk
-When active, only a chunk of the largest stage is rendered, suitable for compact scenes in 2.5D games.
-
-![WorldGeneratorDefinitionSingleChunk](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/c0f88a98-7ab1-444f-b519-82e4b6a7af12)
 
 # Shape Painting
 Here you can adjust ocean related stats.
