@@ -106,9 +106,11 @@ Here you can adjust ocean related stats.
 
 ## Generate Ocean Flat
 If enabled, the ocean will only be a flat surface, recommendable is the world isn’t round.
+![WaterFlat](https://github.com/user-attachments/assets/9f9970e2-063f-4be3-a53a-ee752ec423e4)
 
 ## Generate Ocean Around Center
 If enabled, the ocean will go around the center, recommended if the world is round.
+![WaterBall](https://github.com/user-attachments/assets/cae25787-c6c3-4875-86d9-147f09512216)
 
 ## Starting Ocean Height
 As the name suggest, this will change the Z-height or radius around the center of the world generator, of the ocean.
