@@ -75,7 +75,7 @@ When active, only a chunk of the largest stage is rendered, suitable for compact
 
 ![WorldGeneratorDefinitionSingleChunk](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/c0f88a98-7ab1-444f-b519-82e4b6a7af12)
 
-#Shaping
+# Shaping
 
 ## Gen Only Test
 This is a special input for testing noise scripts. Once a value is entered here, the generator will only generate exactly this noise pattern on the next start. This allows you to see what the generator would actually output at that moment.
