@@ -161,6 +161,9 @@ It can also be specified whether the affected chunks should be reloaded. This fu
 
 ## Block Custom Value
 
+Block Custom Value refers to extra data stored for each generated block. Its default can be set in the WorldGenerator Class Defaults. It can be found in the Chunk World Cache Tab as Custom Feature Default Data.
+As long as a Block wasnt changed, it will be considered as default. Custom Value can be used to store different important Values, like HP, Armor, DMG or the regarding Mesh to switch to.
+
 ### Get Block Custom Value/Values
 
 To get specific Block Custom Value/Values, we have two types of functions. One for the automatic highest detail Level, and the other for a specific detail Level.
@@ -177,6 +180,29 @@ After giving relevant Block World Pos, Custom Number Data and Custom Number Inde
 This function takes some time in the game thread if not specific Async and should not be called too frequently. The recalculation of chunks does not happen in the game thread and is usually completes after a few milliseconds.
 
 ![SetCustomValue](https://github.com/user-attachments/assets/b84dfef4-b81e-450f-8eef-c8c81f8dd147)
+
+## Generate Pos Array
+
+To make it easier to generate a Block World Pos Array, we currently offer between 4 different approaches.
+
+### Corners
+
+Gives every Pos from one corner to the other 
+
+### Extrude
+
+Gives every Pos, in regard of the extrude, with a center Block. The extrude will be mirrored.
+0|0|0 Extrude will give the center Block (1x1x1), while 1|1|1 will give a cube of 27 (3x3x3) Block Pos. Likewise 3|1|1 will give a cuboid with 63 (7x3x3) Block Pos.
+
+### Octahedron
+
+Gives every Pos in a Shape of a Octahedron. Corner Distance refers to the distance from the center Block to each Corner.
+
+### Sphere
+
+Gives every Pos in a Shape of a Sphere.
+
+![GenerateBlockWorldPos](https://github.com/user-attachments/assets/284c0715-7da0-42c4-868a-acabe6987590)
 
 ## Get Block Values By Chunk World Pos Level
 
