@@ -57,55 +57,6 @@ If this variable is false, the "[Chunk World Hit](https://github.com/EnginFirest
 
 # Functions
 
-## Block World Pos To Block Chunk Pos
-
-Converts an absolute block world coordinate to a relative block chunk coordinate (the block position in the corresponding chunk).
-
-![BlockWorldPosToBlockChunkPos](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/3a938e9b-5fd0-42c7-b882-96369cf42011)
-
-## Block Chunk Pos To Block World Pos
-
-Converts a relative block chunk coordinate to an absolute block world coordinate (the position of the block in the world).
-
-![BlockChunkPosToBlockWorldPos](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/074af6f6-910a-4eb8-813e-93725f964bf5)
-
-## Block World Pos To Chunk Grid Pos
-
-Converts an absolute block world coordinate to an absolute chunk world coordinate (the chunk grid position during saving and loading).
-
-![BlockWorldPosToChunkPos](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/cc146906-4513-43ce-af08-9f5c98098976)
-
-## Chunk Grid Pos To Block World Pos
-
-Converts an absolute chunk world coordinate to an absolute block world coordinate (the starting point of the chunk in blocks).
-
-![ChunkPosToBlockWorldPos](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/462e841c-81bd-4337-87f8-1a92fc2f0f6e)
-
-## Block Chunk Pos To Block Chunk Index
-
-Converts a relative block chunk coordinate to a block chunk index (the index of the block in the chunk's saved array).
-
-![BlockChunkPosToBlockChunkIndex](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/15ca8eab-54b6-4d91-b7ea-e8dbbfde3a89)
-
-## Block Chunk Index To Block Chunk Pos
-
-Converts a block chunk index to a relative block chunk coordinate (the block position in the corresponding chunk).
-
-![BlockChunkIndexToBlockChunkPos](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/427b89ab-8313-46c2-ae4b-c5674c3580dd)
-
-## Material To Material Index
-
-Converts a material reference to a material index (the index is used for saving and loading a material). You'll need this function to determine the index of the material you want to overwrite a block with.
-
-![MaterialToMaterialIndex](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/f8be9057-a683-4b30-a00a-e53dbaef6535)
-
-## Material Index To Material
-
-Converts a material index to a material reference (the actual material from UE used to render the mesh). 
-This function is necessary to find out which material corresponds to which index in the save files.
-
-![MaterialIndexToMaterial](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/1d16db49-9fa1-4f03-8721-9242672c5cac)
-
 ## Get Chunk World Hit By Hit Result
 
 Converts a UE "Hit Result" to a "[Chunk World Hit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#chunk-world-hit)". 
@@ -113,6 +64,42 @@ Note! As far as we know, this will only work with a trace hit function, as a col
 If there are any problems, the function will always return "Check Success" false.
 
 ![GetChunkWorldHitByHitResult](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/ec6cc90d-f571-44c0-a284-4a201e95930a)
+
+## Convert Functions
+
+### UE World Pos || Block World Pos
+
+Will convert a certain UE World Pos to the Block World Pos, or the other way around.
+Please note that converting the Block World Pos to UE World Pos might need some adjustments to get the exact Block Position one might want.
+
+![UEWorldPosConvert](https://github.com/user-attachments/assets/fd6ea4cf-fba6-4dff-96ff-85b24b8db16a)
+
+### Block World Pos || Block Chunk Pos
+
+Will convert an absolute Block World coordinate to a relative block Chunk coordinate (the block position in the corresponding chunk) or the other way around.
+
+![BlockChunkPosConvert](https://github.com/user-attachments/assets/0957cdf3-6445-4407-a7d8-4ee07e0fc979)
+
+### Block World Pos || Chunk Grid Pos
+
+Will convert an absolute Block World coordinate to an absolute Chunk World coordinate (the chunk grid position during saving and loading) or the other way around.
+
+![BlockChunkGridPosConvert](https://github.com/user-attachments/assets/98a1d657-4369-49ed-b318-8b79a0eabeea)
+
+### Block Chunk Pos To Block Chunk Index
+
+Will convert a relative Block Chunk coordinate to a Block Chunk Index (the index of the block in the chunk's saved array) or the other way around.
+
+![BlockChunkIndexConvert](https://github.com/user-attachments/assets/75f0d920-43e3-41ef-becd-e0643e84a8cf)
+
+### Material/Mesh || Index
+
+Converts a material or mesh reference to a index (the index is used for saving and loading a material or mesh). You'll need this function to determine the index of the material you want to overwrite a block with. 
+This works the other way around too, via index input and the affiliated material or mesh output.
+
+Reminder: For this function to work correctly, one needs to set the materials and mesh in the World Def, via the uncheking of "Only Transparant Usage" in the Painting Tab, or the output index might be -1 even if valid input.
+
+![MaterialMeshConvert](https://github.com/user-attachments/assets/0d367296-3e6c-4a0b-951c-3e400d09dc87)
 
 ## Block Value
 
