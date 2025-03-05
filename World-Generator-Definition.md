@@ -160,7 +160,13 @@ To set the Collision Type to be used. With that it is possible to seperate betwe
 
 # World Meshes
 
+![Mesh](https://github.com/user-attachments/assets/c815c257-0c7a-4d15-88d1-aad3ec608c87)
+
 Here you can add suitable Meshs regarding your World Generator. Once added, the Mesh can be used in the "[Mesh Id](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#mesh-id)" section of the "[World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table)". Pleas do not forget, to enable Meshs in "[World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table)" to be able to view them.
+
+## Bevel Z Offset
+
+If a slope below the mesh is detected, it will adjust itself by the Offset to avoide flying mesh. (Currently has no rotate around a point function)
 
 ## Mesh Id, Mesh, Mesh Type
 
@@ -169,6 +175,23 @@ Within those you are able to select the to be used Mesh and Mesh Type and can gi
 ## Offset
 
 Suitable for cases of distortion. Meaning, if the world is flat but rotated, but the Mesh not. Or if certain Mesh should float and others don't without changing the properties of a Mesh all the time.
+
+## Random Position Offset
+
+Will randomly move the mesh by the offset. This can be positiv or negativ.
+
+## Random Rotation Step Size
+
+This will determine the step size of the random rotation. Meaning if 90 is typed in. It will rotate by 0|90|180|270 degree randomly. If one wants complete random rotation, one can use a rotation of 1. This will include every integer up to 360. THis can be positiv or negativ.
+
+## Random Max Rotation Steps
+
+This will limit the Rotation Steps up to the set number. Meaning if the Rotation Step Size is 5 and the Max Rotation Steps is 10, the Rotation will be from -50 to 50 degree.
+0 means no limit, or from -360 to 360.
+
+## Random Scale Offset
+
+Will randomly add to the scale of the mesh. 50 equals to 50% max size increase. Meaning the mesh can be found with a size  between 100% and 150%. To avoide a mesh having 0% size, this function does not decrease, but only increase the size.
 
 ## Rotate to Point, Point
 
