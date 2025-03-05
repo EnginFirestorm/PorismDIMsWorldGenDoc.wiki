@@ -199,3 +199,9 @@ If enabled, the Mesh will rotate around a specific Point, which can be specified
 
 ![Normal](https://github.com/user-attachments/assets/6c4dc064-eaf6-46b2-943c-b52789884dc8)
 ![Rotation](https://github.com/user-attachments/assets/8d47c27c-53c7-4e44-8e6c-570e8cf10393)
+
+# Random Mesh Selector
+
+Missing img
+
+This gives the possibility, to set a variaty of mesh and their own weight to be selected from.
