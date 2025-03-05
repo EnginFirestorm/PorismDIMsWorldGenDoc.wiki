@@ -1,10 +1,12 @@
 On this page, we'll delve deeper into the variable "[World Gen Def Type](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#world-gen-def-type)" (WorldGenDef) in the Chunk World section. This serves as an extensive information package containing all relevant data for generating your surface. Essentially, all the variables following influence the appearance of the generator result, with most altering or potentially disrupting your game data upon modification. Hence, it's crucial to proceed with caution and understand the repercussions, especially in the case of early access or preset maps.
 
-![WorldGeneratorDefinitionParams](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/134731934/8bb51398-69dd-4a69-b9ab-7f0763ed84b8)
+![EveryOne](https://github.com/user-attachments/assets/4fedd879-5240-42ed-b488-c345a0e6da1c)
 
 Now let's explore the variables:
 
 # Biome Checks
+
+![BiomeChecks](https://github.com/user-attachments/assets/634599e5-7b50-4803-87ff-9c133657933c)
 
 ## World Biomes DT (BiomeDualData)
 Moving on to the second DataTable, this pertains solely to the generator, with all settings within affecting data generation. Changes here will inevitably alter block locations in the game. Fortunately, all changes are reversible since cache data is stored separately from save data. When modifying this DataTable, only the cache gets automatically overwritten. Resetting, everything will revert to the old results.
@@ -21,6 +23,8 @@ When removing a layer in the instructions:
 ![WorldBiomOffset2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/d3129af2-848e-4030-b6f8-4ad72a06bb94)
 
 # Chunk Behavior
+
+![ChunkBehaviour](https://github.com/user-attachments/assets/0ebd03a0-3743-4fdd-85eb-27a0cddf7179)
 
 ## World Chunks DT (ChunkDataParams)
 This section expects you to create a DataTable to control behavior when reading the generator results. With two exceptions, most settings within this DataTable are safe to modify, as they don't influence the generation process itself. If you're seeking optical, physical, or performance-related settings, this is the place to be.
@@ -77,6 +81,8 @@ When active, only a chunk of the largest stage is rendered, suitable for compact
 
 # Shaping
 
+![Shaping](https://github.com/user-attachments/assets/3cce408c-10fb-41cf-b707-e678bfdebeb2)
+
 ## Gen Only Test
 This is a special input for testing noise scripts. Once a value is entered here, the generator will only generate exactly this noise pattern on the next start. This allows you to see what the generator would actually output at that moment.
 
@@ -102,6 +108,9 @@ Gives the possibility to edit the input coordinates to the noise generator, in c
 ![ZFlat](https://github.com/user-attachments/assets/696cd4cc-ce4f-4206-8ace-4ca83dff6c8f)
 
 # Shape Painting
+
+![Shapepainting](https://github.com/user-attachments/assets/088309d1-bb3b-426b-8bad-b05c622a7120)
+
 Here you can adjust ocean related stats.
 
 ## Generate Ocean Flat
@@ -113,7 +122,8 @@ If enabled, the ocean will go around the center, recommended if the world is rou
 ![WaterBall](https://github.com/user-attachments/assets/cae25787-c6c3-4875-86d9-147f09512216)
 
 ## Starting Ocean Height
-As the name suggest, this will change the Z-height or radius around the center of the world generator, of the ocean.
+As the name suggest, this will change the Z-height or radius around the center of the world generator, of the ocean. 
+If the ocean is flat, it is recomended to select a starting height which has a smooth transistions bewteen different chunk sizes, to avoid steps in the ocean. In the case of the Micro Builder example, 0 or -64 would work.
 
 ## Ocean Default Material
 Here you can switch the material, which will be used by the ocean.
@@ -123,12 +133,17 @@ It is only relevant if you are using a "[Multi Material](https://github.com/Engi
 
 # Painting
 
+![Painting](https://github.com/user-attachments/assets/c1abce90-da5b-42d6-a3fa-b76da131e081)
+
 ## Only Transparent Usage
 If enabled, the "[World Material Defs](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-material-defs)" should only include transparent materials. (It is not necessary to define all materials of the generator)
 
-If deactivated, you must define every material which you want to use with the biome list, or terraforming system.
+If deactivated, you must define every material which you want to use with the biome list, or terraforming system. This is recomended to avoid conflicts with Index Convertion between Biomes. Meaning if the Materials are only defined in the Biome List, the Index might change depending on the Biome, resulting in problems while converting Material to Index or the other way around. 
 
 # World Material Defs
+
+![Material](https://github.com/user-attachments/assets/a539fcb6-d0d9-402b-9425-d8d8751ec114)
+
 Here you can set up all useable materials. Depending on the previous setting, it will require all materials or only the transparent ones.
 
 ## Material
@@ -140,8 +155,8 @@ Only relevant while using a "[Multi Material](https://github.com/EnginFirestorm/
 ## Support Transparency
 If enabled, the surrounding block surfaces will also be generated even while they are overlapped with this "Transparent Material".
 
-## Collision Profile Name, Collision Enabled
-Will be supported in future versions
+## Collision Profile Name and Collision Enabled
+To set the Collision Type to be used. With that it is possible to seperate between different states of matter
 
 # World Meshes
 
