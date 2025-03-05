@@ -53,7 +53,7 @@ Keep this in mind if you want to, for example, avoid double mining a block. In t
 ## Check Success
 If this variable is false, the "[Chunk World Hit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#chunk-world-hit)" was unsuccessful, and you don't need to work with the remaining data, as it's unusable. The cause could be the state of the World Generator, for example, if it's stopped or if there's a critical lock because the chunk is currently being edited. In such cases, waiting is usually the only solution.
 
-![ChunkWorldHit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/321248d5-723b-48ec-a74b-ae7651617b45)
+![BreakChunkHit](https://github.com/user-attachments/assets/271a078b-aa9a-4259-8aa2-8ad35f950707)
 
 # Functions
 
