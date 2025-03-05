@@ -146,7 +146,7 @@ And lastly Flag for extra infos.
 
 To get specific Mesh Data/Datas, we have two types of functions. One for the automatic highest detail Level, and the other for a specific detail Level.
 After giving relevant Block World Pos, one will receive the regarding Mesh Data.
-The array index from the Block World Pos is the same as in the returned Mesh Data array, so one can seperate each Material Index and Position.
+The array index from the Block World Pos is the same as in the returned Mesh Data array, so one can seperate each Mesh Data and Position.
 
 ![GetMeshData](https://github.com/user-attachments/assets/a40d1654-6085-435f-b666-5bd8d45a4980)
 
@@ -158,6 +158,25 @@ After giving relevant Block World Pos and mesh Data, the affiliated Blocks will 
 It can also be specified whether the affected chunks should be reloaded. This function takes some time in the game thread if not specific Async and should not be called too frequently. The recalculation of chunks does not happen in the game thread and is usually completes after a few milliseconds.
 
 ![SetMeshData](https://github.com/user-attachments/assets/80995b5c-d1d9-4add-8d16-aac485c95fab)
+
+## Block Custom Value
+
+### Get Block Custom Value/Values
+
+To get specific Block Custom Value/Values, we have two types of functions. One for the automatic highest detail Level, and the other for a specific detail Level.
+After giving relevant Block World Pos and the associated Custom Data Index, one will receive the regarding Block Custom Data.
+The array index from the Block World Pos is the same as in the returned Block Custom Value array, so one can seperate each Block Custom Data and Position.
+
+![GetCustomValue](https://github.com/user-attachments/assets/d7a72faa-536b-471b-bdde-37539adb2de7)
+
+### Set Block Custom Value/Values
+
+To set specific Block Custom Value/Values, if multile Blocks are affected, one can choose between Async or not.
+After giving relevant Block World Pos, Custom Number Data and Custom Number Index, the affiliated Blocks Custom Number Index will be overwritten.
+
+This function takes some time in the game thread if not specific Async and should not be called too frequently. The recalculation of chunks does not happen in the game thread and is usually completes after a few milliseconds.
+
+![SetCustomValue](https://github.com/user-attachments/assets/b84dfef4-b81e-450f-8eef-c8c81f8dd147)
 
 ## Get Block Values By Chunk World Pos Level
 
