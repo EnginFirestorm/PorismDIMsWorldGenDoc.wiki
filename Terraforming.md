@@ -61,9 +61,12 @@ If this variable is false, the "[Chunk World Hit](https://github.com/EnginFirest
 
 Converts a UE "Hit Result" to a "[Chunk World Hit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#chunk-world-hit)". 
 Note! As far as we know, this will only work with a trace hit function, as a collision hit doesn't contain all the information about the mesh, so it's not possible to determine the block using this function. The conversion can also only succeed if the trace actually hit the World Generator mesh. 
+
+Location gives the opportunity to switch between two styles of convertion and is recomended for Bevel or Crumple to more accuratly tell which Block was hit. Meanwhile for native Cubic it is recommended to uncheck Location to get the right Block.
+
 If there are any problems, the function will always return "Check Success" false.
 
-![GetChunkWorldHitByHitResult](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/ec6cc90d-f571-44c0-a284-4a201e95930a)
+![GetChunkWorldHit](https://github.com/user-attachments/assets/2eabde6d-a3cb-4169-b3e0-5ca45718a9fe)
 
 ## Convert Functions
 
