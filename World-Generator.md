@@ -131,6 +131,15 @@ The absolute or relative directory where cache data is stored. Use separate fold
 ## Save Target
 Similar to "[Cache Target](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#cache-target)", but for data caused by terraforming. If transferring a map with the same seed between computers, copying this folder alone is sufficient, as the cache only speeds up gameplay and can be regenerated on any computer.
 
+## Auto Save and Manual Save
+On default Auto Save is enabled in the generator, but if one wants to chose when the generator saves, it is possible to deavtivate the automatic save function. One can find it in the Class Defaults of the "World Generator" in the "Chunk World Cache" Tab, or via a boolean Node of the Generator.
+
+If disabled, the Generator wont save automatically anymore. Meaning the "Manual Save" Function is required to be used.
+
+![ManualSave](https://github.com/user-attachments/assets/991199ad-c510-4bb1-9a9e-ed2e727bf431)
+
+Please remember: Saving the generator clears garbage too. If no Manual Save is used for to long, the performance will drop.
+
 # Chunk World Debug
 
 Contains everything related to debugging.
