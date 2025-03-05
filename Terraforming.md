@@ -120,17 +120,24 @@ Accesses the specified block world coordinate in the storage data. This takes so
 
 ![GetBlockValueByBlockWorldPos](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/ba1c78f1-a213-4a87-a05e-ff1adeb5290c)
 
-## Get Block Value By Block World Pos Level
+## Block Value
 
-Similar to "[Get Block Value By Block World Pos](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#get-block-value-by-block-world-pos)", but here you can also query from other detail levels.
+### Get Block Value/Values
 
-![GetBlockValueByBlockWorldPosLevel](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2f18a62b-0950-44e0-802b-f40b2fe7057b)
+To get specific block value / values, we have two types of functions. One for the automatic highest detail Level, and the other for a specific detail Level.
+After giving relevant Block World Pos, one will receive the regarding Material Index.
+The array index from the Block World Pos is the same as in the returned Material Index array, so one can seperate each Material Index and Position.
 
-## Set Block Value/Values By Block World Pos
+![GetBlockValue](https://github.com/user-attachments/assets/9bdb8ab0-b50e-4ae9-8c2e-40a6abb347dc)
 
-Overwrites a one or multible blocks using the block world coordinate in the storage. It can also be specified whether the affected chunks should be reloaded. This function takes some time in the game thread if not specific Async and should not be called too frequently. The recalculation of chunks does not happen in the game thread and is usually completes after a few milliseconds.
+### Set Block Value/Values
 
-![SetBlockValueByBlockWorldPosCombo](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/4810c183-914d-48b5-9cbb-3bcede9113d7)
+To set specific block value / values, if multile BLocks are affected, one can choose between Async and not.
+After giving relevant Block World Pos and Material Index, the affiliated Blocks will be overwritten. -1 meaning air.
+
+It can also be specified whether the affected chunks should be reloaded. This function takes some time in the game thread if not specific Async and should not be called too frequently. The recalculation of chunks does not happen in the game thread and is usually completes after a few milliseconds.
+
+![SetBlockValue](https://github.com/user-attachments/assets/9c07405d-ddb5-4494-a748-b4a800db9981)
 
 ## Get Block Values By Chunk World Pos Level
 
