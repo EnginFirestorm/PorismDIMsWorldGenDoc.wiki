@@ -114,17 +114,11 @@ If there are any problems, the function will always return "Check Success" false
 
 ![GetChunkWorldHitByHitResult](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/ec6cc90d-f571-44c0-a284-4a201e95930a)
 
-## Get Block Value By Block World Pos
-
-Accesses the specified block world coordinate in the storage data. This takes some time in the game thread and should not be queried too extensively. (A function for querying lists will be created later.) This function can only be applied to already generated areas and will return 0 if the area has not yet been prepared. Only the highest detail level is queried. Accordingly, you will also get 0 even if the area was once visually displayed. If you need to check a remote position, it's best to always set a "[Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker)" to that position first to generate the area.
-
-![GetBlockValueByBlockWorldPos](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/ba1c78f1-a213-4a87-a05e-ff1adeb5290c)
-
 ## Block Value
 
 ### Get Block Value/Values
 
-To get specific block value / values, we have two types of functions. One for the automatic highest detail Level, and the other for a specific detail Level.
+To get specific Block Value/Values, we have two types of functions. One for the automatic highest detail Level, and the other for a specific detail Level.
 After giving relevant Block World Pos, one will receive the regarding Material Index.
 The array index from the Block World Pos is the same as in the returned Material Index array, so one can seperate each Material Index and Position.
 
@@ -132,12 +126,38 @@ The array index from the Block World Pos is the same as in the returned Material
 
 ### Set Block Value/Values
 
-To set specific block value / values, if multile BLocks are affected, one can choose between Async and not.
+To set specific Block Value/Values, if multile Blocks are affected, one can choose between Async or not.
 After giving relevant Block World Pos and Material Index, the affiliated Blocks will be overwritten. -1 meaning air.
 
 It can also be specified whether the affected chunks should be reloaded. This function takes some time in the game thread if not specific Async and should not be called too frequently. The recalculation of chunks does not happen in the game thread and is usually completes after a few milliseconds.
 
 ![SetBlockValue](https://github.com/user-attachments/assets/9c07405d-ddb5-4494-a748-b4a800db9981)
+
+## Mesh Data
+
+The struct with which every mesh in the generator can be added and viewed. 
+Mesh Id refers to the mesh itself, -1 meaning air.
+Pos, Rot and Scale refere to the affiliated offsets relative to the Block Pos and Center of the Mesh.
+And lastly Flag for extra infos.
+
+![MeshData](https://github.com/user-attachments/assets/d3c3682c-fffd-4414-9059-1f527a301ae4)
+
+### Get Mesh Data/Datas
+
+To get specific Mesh Data/Datas, we have two types of functions. One for the automatic highest detail Level, and the other for a specific detail Level.
+After giving relevant Block World Pos, one will receive the regarding Mesh Data.
+The array index from the Block World Pos is the same as in the returned Mesh Data array, so one can seperate each Material Index and Position.
+
+![GetMeshData](https://github.com/user-attachments/assets/a40d1654-6085-435f-b666-5bd8d45a4980)
+
+### Set Mesh Data/Datas
+
+To set specific Mesh Data/Datas, if multile Blocks are affected, one can choose between Async or not.
+After giving relevant Block World Pos and mesh Data, the affiliated Blocks will be overwritten.
+
+It can also be specified whether the affected chunks should be reloaded. This function takes some time in the game thread if not specific Async and should not be called too frequently. The recalculation of chunks does not happen in the game thread and is usually completes after a few milliseconds.
+
+![SetMeshData](https://github.com/user-attachments/assets/80995b5c-d1d9-4add-8d16-aac485c95fab)
 
 ## Get Block Values By Chunk World Pos Level
 
