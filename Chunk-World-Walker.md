@@ -1,8 +1,20 @@
 The "[Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker)" Interface is an extension for your essential player-relevant actors. It gives you the ability to register an actor in the World Generator (ChunkWorld) so that the generator begins to track it. The effect of tracking is that the generator generates and maintains missing chunks around the actor at regular intervals.
 
+![Interface](https://github.com/user-attachments/assets/829b9cb5-b5ff-4d15-86f2-ac5b2b907a75)
+
 Typical use cases for the interface include all actors that rely on a permanent simulation of their environment and must not degenerate, such as players and perhaps buildings, boss enemies, or vehicles. It may be necessary to consider an oversized actor separately to ensure that collisions remain loaded even if the player moves away.
 
 Now, let's delve into the functions of the interface:
+
+# Walker Position Info
+
+This will give the chance to obtain Info regarding the Position of the current Chunk World Walker.
+
+Such Infos are the Chunk itself, Detail Level, Block Chunk Index, Block Chunk Pos, Chunk Grid Pos and Block World Pos
+
+It can be used to for example check if the current Chunk the Walker is at is ready, via the Detail Level.
+
+![BreakWalkerInfo](https://github.com/user-attachments/assets/9f3eb95c-115b-4e0b-9201-6d39f9dc3cee)
 
 # Get View Distance Multiplier
 
