@@ -133,7 +133,7 @@ It is only relevant if you are using a "[Multi Material](https://github.com/Engi
 
 # Painting
 
-![Painting](https://github.com/user-attachments/assets/c1abce90-da5b-42d6-a3fa-b76da131e081)
+![Painting](https://github.com/user-attachments/assets/cbdbf495-1c45-42c9-9e5f-3f2065c56c67)
 
 ## Only Transparent Usage
 If enabled, the "[World Material Defs](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-material-defs)" should only include transparent materials. (It is not necessary to define all materials of the generator)
@@ -202,6 +202,14 @@ If enabled, the Mesh will rotate around a specific Point, which can be specified
 
 # Random Mesh Selector
 
-Missing img
+![RandomMesh](https://github.com/user-attachments/assets/17b9e87f-4c47-4270-a664-8a4210dabd67)
 
 This gives the possibility, to set a variaty of mesh and their own weight to be selected from.
+
+## Mesh Entry
+
+In this section, one can define which Mesh Id should be used, and the weight will raise the chance of it being selected.
+
+For example. If one would have a Tree with Weight 1 and Grass with Weight 100. The Tree would have the chance of 1/101 to be selected. Meanwhile the Grass has the chance of 100/101.
+
+With this methode one can make multiple different mixes of Mesh which can be used for different Grass, Flowers or overall Flora.
