@@ -179,3 +179,35 @@ Returns the number of defined chunk detail layers/LODs. This corresponds to the 
 Please note, this function works correctly only when the generator is running.
 
 ![GetChunkLayerCount](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2abb7e13-aa97-4536-8429-5260b279d701)
+
+# OnChunk Events
+
+![OnChunkEvents](https://github.com/user-attachments/assets/f8383313-4293-423c-9a22-703394b31b47)
+
+Gives the possibility to react to certain Chunk Events
+Via the Detail Level and the Chunk Block World Pos one is able to accuratly tell, which Chunk was generated.
+
+## OnChunkCreate
+
+This event gives the oportunity to react to the creation of a Chunk
+The New Mesh Instances can be used to interact with the Spawned Mesh or to spawn Actors depending on the Mesh.
+
+Warning: This event is Async. It is recommended to use a delay function before any major changes.
+
+## OnChunkDelete
+
+This event gives the oportunity to react to the deletion of a Chunk
+
+Warning: This event is Async. It is recommended to use a delay function before any major changes.
+
+## OnChunkVisibilityChange
+
+This event gives the oportunity to react to the Visibility Change of a Chunk.
+Meaning it will too refere to its visibility as output. 
+
+## OnChunkUpdate
+
+This event gives the oportunity to react to the update of a Chunk
+The New Mesh Instances can be used to interact with the Spawned Mesh or to spawn Actors depending on the Mesh.
+
+Warning: This event is Async. It is recommended to use a delay function before any major changes.
