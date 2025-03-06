@@ -128,7 +128,7 @@ It can also be specified whether the affected chunks should be reloaded. This fu
 The struct with which every mesh in the generator can be added and viewed. 
 Mesh Id refers to the mesh itself, -1 meaning air.
 Pos, Rot and Scale refere to the affiliated offsets relative to the Block Pos and Center of the Mesh.
-And lastly Flag for extra infos.
+And lastly Flag for extra optional information to this specific mesh. (You can write in it what you like to)
 
 ![MeshData](https://github.com/user-attachments/assets/d3c3682c-fffd-4414-9059-1f527a301ae4)
 
