@@ -193,11 +193,3 @@ Gives every Pos in a Shape of a Octahedron. Corner Distance refers to the distan
 Gives every Pos in a Shape of a Sphere.
 
 ![GenerateBlockWorldPos](https://github.com/user-attachments/assets/284c0715-7da0-42c4-868a-acabe6987590)
-
-## Get Block Values By Chunk World Pos Level
-
-One way to retrieve a complete chunk dataset, which also includes the edge blocks, outputs not just 32x32x32 but 34x34x34. "[Block Chunk Pos To Block Chunk Index](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#block-chunk-pos-to-block-chunk-index)" can then be used to determine the index. In the example, 1x1x1 to 33x33x33 are visible.
-
-It is definitely worth noting that this function is not to be taken lightly. In our example, nearly 40k integers are output, which is too much for the game thread to process in a blueprint within a single frame. If you are programming with C++, please avoid this function and use DriveCache->Read or DriveSave->Read directly (see function body as an example).
-
-![GetBlockValuesByChunkGridPosLevel](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/0f3ce407-50d4-418f-82e2-10bdc4d8f356)
