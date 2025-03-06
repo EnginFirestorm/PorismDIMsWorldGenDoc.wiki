@@ -10,7 +10,7 @@ Now, let's delve into the functions of the interface:
 
 This will give the chance to obtain Info regarding the Position of the current Chunk World Walker.
 
-Such Infos are the ["Chunk"](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#chunk) itself, ["Detail Level"](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#detail-level), ["Block Chunk Index"](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#block-chunk-index), ["Block Chunk Pos"](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#block-chunk-pos), ["Chunk Grid Pos"](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#chunk-grid-pos) and ["Block World Pos"](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#block-world-pos).
+Such Infos are the "[Chunk](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#chunk)" itself, "[Detail Level](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#detail-level)", "[Block Chunk Index](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#block-chunk-index)", "[Block Chunk Pos](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#block-chunk-pos)", "[Chunk Grid Pos](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#chunk-grid-pos)" and "[Block World Pos](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#block-world-pos)".
 It can be used to for example check if the current Chunk the Walker is at is ready, via the Detail Level.
 
 ![BreakWalkerInfo](https://github.com/user-attachments/assets/9f3eb95c-115b-4e0b-9201-6d39f9dc3cee)
