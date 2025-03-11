@@ -193,3 +193,10 @@ Gives every Pos in a Shape of a Octahedron. Corner Distance refers to the distan
 Gives every Pos in a Shape of a Sphere.
 
 ![GenerateBlockWorldPos](https://github.com/user-attachments/assets/284c0715-7da0-42c4-868a-acabe6987590)
+
+## Report Functions
+
+Gives the count of each material / mesh found in a chunk.
+This function can be called with or without specific detail Level.
+
+![ReportFunction](https://github.com/user-attachments/assets/b24d99a7-26ac-4439-94a3-a770bf733219)
