@@ -196,7 +196,7 @@ Gives every Pos in a Shape of a Sphere.
 
 ## Report Functions
 
-Gives the count of each material / mesh found in a chunk.
+Gives the count of each material / mesh index found in a chunk.
 This function can be called with or without specific detail Level.
 
 ![ReportFunction](https://github.com/user-attachments/assets/b24d99a7-26ac-4439-94a3-a770bf733219)
