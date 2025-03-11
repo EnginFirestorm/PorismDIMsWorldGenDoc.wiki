@@ -46,4 +46,4 @@ The Infinity Square Cone, even though it sounds hard, is mostly the same as the 
 The only difference is, that the multiplier in each position output now has a meaning, since each Z multiplier will be filled in the end too. To form the shape of a 45° Square Cone, one needs to apply the same size to Z as well as X and Y. But Z will stay positive in all multiplier.
 Now, if one would change the Z Offset, one could directly affect the height of the Square Cone peak.
 
-![InfinitySquareConeNoise](https://github.com/user-attachments/assets/fc191898-10b1-41c6-b703-abd552f5d2e6)
+![InfinitySquareConeNoise](https://github.com/user-attachments/assets/ce4f1212-bfc7-48c1-b627-55d71198c3c3)
