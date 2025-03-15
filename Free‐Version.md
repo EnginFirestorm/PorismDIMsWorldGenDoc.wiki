@@ -10,18 +10,19 @@ Another important point, the Free Version will only get better over time, not wo
 
 Also important, whether you are using the Free Version or the Full Version, you are warmly welcome on our Discord. We appreciate all bug reports and suggestions and ideas for improvements. https://discord.gg/GfNJUjvGM9
 
-## Now, to briefly address the current limitations:
+# Now, to briefly address the current limitations:
 
-### Network Replication
+## Network Replication
 The Full Version includes integrated synchronization for terraforming and the associated save data. If you do not require terraforming, this makes no difference to you.
-### Cache Drive Save
+## Cache Drive Save
 The Full Version can save already generated chunks on the hard drive and in memory, which significantly speeds up the chunk loading depending on hardware and generator settings by 5 to 20 times. The Free Version can only save in memory and loses the data after a restart. (This does not affect save files, of course.)
-### Generator Cache
+## Generator Cache
 The Full Version has an additional cache to speed up complex tasks such as placing grass with advanced surface control.
 
-### Other limitations
+## Other limitations
 The following limitations are more related to the calibration of the generators and are visible in the UI in Unreal:
 
+### Generator Related
 "[Chunk World Per](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-per)": 
 This is only for performance fine-tuning options.
 
@@ -31,6 +32,9 @@ With these settings, you would normally configure the number of threads and the 
 "[Max Cache Mem Use](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#max-cache-mem-use)": 
 This is limited to 512 MB, which is enough to cover a large part of the game area in most games, with challenges arising only in large open worlds.
 
+"[On Chunk Events](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#onchunk-events)": Events, that give the opportunity to react to certain chunk Events.
+
+### Biome Related
 "[Use Soft Normals](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#use-soft-normals)": 
 Makes mesh edges appear rounded.
 
@@ -43,10 +47,20 @@ Gives the possibility to edit the input coordinates to the noise generator, in c
 "[Biome Hidden](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#biome-hidden)":
 Gives the possibility to temporarily hide biomes to get a better filtered view.
 
-"[Offset](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#offset)": Gives the possibility to rearrange a mesh model.
-
 "[CubicX2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#cubicx2)": Only SoftNormal is supported in combination with the other features, in the Free-Version. It is not possible, to deactivate SoftNormal in the Free-Version. Also, it is not possible, like with Cubic, to fine-tune the calibrations.
 
 "[Gen Template Detail level](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#gen-template-detail-level)": This allows, for an earlier LOD Level usage in regard of the noise. Meaning, the detail level of the blocks will stay the same, even thought it looks bigger.
 
+### Block Related
+"[Offset](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#offset)": Gives the possibility to rearrange a mesh model.
+
+"[Random Position Offset](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#random-position-offset)", "[Random Max Rotation Steps](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#random-max-rotation-steps)", "[Random Scale Offset](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#random-scale-offset)": Gives the opportunity to add random modifications to spawned mesh.
+
+"[Random Mesh Selector](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#random-mesh-selector)" Will add a new array, to use mesh from. Will randomly select one of the mesh in the array, with a higher chance for mesh with more weight.
+
+"[Block Custom Value](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#block-custom-value)": Gives the opportunity to have an array of custom Values for each Block Position. Makes it much easier to implement stats like HP, Armor or other numbers to switch between states.
+
+
+
+# Important to know
 Please feel free to also take a look at the [Home](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki) section as well, as it contains important information about the general product.
