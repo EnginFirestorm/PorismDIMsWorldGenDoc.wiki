@@ -52,7 +52,7 @@ Gives the possibility to temporarily hide biomes to get a better filtered view.
 "[Gen Template Detail level](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#gen-template-detail-level)": This allows, for an earlier LOD Level usage in regard of the noise. Meaning, the detail level of the blocks will stay the same, even thought it looks bigger.
 
 ### Block Related
-"[Offset](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#offset)": Gives the possibility to rearrange a mesh model.
+"[Offset](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#offset)", "[Bevel Z Offset](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#bevel-z-offset)": Gives the possibility to rearrange a mesh model overall or if it is on a slope
 
 "[Random Position Offset](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#random-position-offset)", "[Random Max Rotation Steps](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#random-max-rotation-steps)", "[Random Scale Offset](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#random-scale-offset)": Gives the opportunity to add random modifications to spawned mesh.
 
