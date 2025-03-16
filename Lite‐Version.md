@@ -2,20 +2,20 @@ Hi and welcome to the PorismDIMsWorldGenerator Wiki!
 
 First of all, thank you for your interest in our product.
 
-To briefly address this part of the documentation, as the title suggests, this section is about the Free Version of the generator and the differences it has compared to the Full Version.
+To briefly address this part of the documentation, as the title suggests, this section is about the Lite Version of the generator and the differences it has compared to the Full Version.
 
-To clarify one point in advance, the Free Version is a fully functional product, allowing you to create a game just as you would with the Full Version. We have simply removed some features that are primarily needed for larger games, while trying to ensure the development process remains mostly unaffected. This way, you can test the product at your leisure and decide to upgrade seamlessly just before release.
+To clarify one point in advance, the Lite Version is a fully functional product, allowing you to create a game just as you would with the Full Version. We have simply removed some features that are primarily needed for larger games, while trying to ensure the development process remains mostly unaffected. This way, you can test the product at your leisure and decide to upgrade seamlessly just before release.
 
-Another important point, the Free Version will only get better over time, not worse. Everything we have intended to provide will remain available.
+Another important point, the Lite Version will only get better over time, not worse. Everything we have intended to provide will remain available.
 
-Also important, whether you are using the Free Version or the Full Version, you are warmly welcome on our Discord. We appreciate all bug reports and suggestions and ideas for improvements. https://discord.gg/GfNJUjvGM9
+Also important, whether you are using the Lite Version or the Full Version, you are warmly welcome on our Discord. We appreciate all bug reports and suggestions and ideas for improvements. https://discord.gg/GfNJUjvGM9
 
 # Now, to briefly address the current limitations:
 
 ## Network Replication
 The Full Version includes integrated synchronization for terraforming and the associated save data. If you do not require terraforming, this makes no difference to you.
 ## Cache Drive Save
-The Full Version can save already generated chunks on the hard drive and in memory, which significantly speeds up the chunk loading depending on hardware and generator settings by 5 to 20 times. The Free Version can only save in memory and loses the data after a restart. (This does not affect save files, of course.)
+The Full Version can save already generated chunks on the hard drive and in memory, which significantly speeds up the chunk loading depending on hardware and generator settings by 5 to 20 times. The Lite Version can only save in memory and loses the data after a restart. (This does not affect save files, of course.)
 ## Generator Cache
 The Full Version has an additional cache to speed up complex tasks such as placing grass with advanced surface control.
 
@@ -47,7 +47,7 @@ Gives the possibility to edit the input coordinates to the noise generator, in c
 "[Biome Hidden](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#biome-hidden)":
 Gives the possibility to temporarily hide biomes to get a better filtered view.
 
-"[CubicX2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#cubicx2)": Only SoftNormal is supported in combination with the other features, in the Free-Version. It is not possible, to deactivate SoftNormal in the Free-Version. Also, it is not possible, like with Cubic, to fine-tune the calibrations.
+"[CubicX2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#cubicx2)": Only SoftNormal is supported in combination with the other features, in the Lite-Version. It is not possible, to deactivate SoftNormal in the Lite-Version. Also, it is not possible, like with Cubic, to fine-tune the calibrations.
 
 "[Gen Template Detail level](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#gen-template-detail-level)": This allows, for an earlier LOD Level usage in regard of the noise. Meaning, the detail level of the blocks will stay the same, even thought it looks bigger.
 
