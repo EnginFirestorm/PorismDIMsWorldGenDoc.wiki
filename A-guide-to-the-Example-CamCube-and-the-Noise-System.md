@@ -1,0 +1,136 @@
+# About
+This guide will start with an overall overview about Noise and different kinds of Noise, which will be important later on.
+For everyone only interested in the Unreal Aspects. Please skip to Chapter “CamCube”
+
+
+# Noise
+A phenomenon officially recognized and studied after Albert Einstein’s Brownian Motion. Even though at that time, it was mostly considered a nuisance. It didn't take long to find a usage via the White Noise Vector, or Random Vector.
+This random vector now can be considered the foundation of most random function. Because of its semi predictability, it was perfect for generation of random values with no connection or whatsoever.
+And this semi predictability is the major aspect of every Noise. Considering every important information and factor is known, an exact replica of a Noise can be replicated. And this perfectly describes the semi state. As long as one doesn't know every detail of a Noise, it can be considered random.
+
+## Important Noise Types
+Following a list of some important Noise.
+
+### Perlin
+One of the major Noise which found its usage in many different World Generators. Even though it still has a considerably random output, it has a smooth property too. And that's why it was considered perfect for terrain generation. But it has a major flaw. It's needed performance while in higher dimensions.
+
+[Pictures Perlin 2D]
+
+### Simplex
+This Noise was created to counter the flaw of Perlin Noise. Its unique System while Coordinate Skewing provides a more efficient version in higher dimensions. Even though at cost of less organic appearance.
+
+[Pictures Simplex 2D]
+
+### Worley Noise
+Or called Cellular Noise is another unique exemplar of different Noise. Because of its cell looking appearance and structure, it can greatly enhance the possibilities of world generation. But because of its larger performance consumption, it should be used accordingly. While using it, it is possible to switch between different distance functions and value functions.
+
+Since its usage is more complex than the others, I will delve deeper in its functions.
+
+First, there are mostly three different distance types and four different values. Following now, the application of Cellular Noise.
+Voronoi Diagram: Each and every distance function can be better described in the corresponding Voronoi diagram. But first, a Voronoi diagram showcases the growth of different points placed in a specified space. For example, a 2D plane. And a distance function can be considered a growth function. If, for example, one places 20 points on a 2D plane. Every cycle, all pixels (or voxels in a 3D Space) will check, via a distance function, which point is the nearest. And if the nearest point is found, the unit will be claimed by it. Adding a max distance requirement, will show their respective form for better context.
+
+[Pictures Voronoi Diagram]
+
+Now the different distance types:
+Euclidean Distance: Just the normal distance between two points
+Manhattan Distance: A diamond shaped distance
+Chebyshev Distance: Or called MaxAxis, a square shaped distance
+
+Afterward, to complete the Noise, a value function will be applied. Since it seems that the FastNoise2 System doesn't support different value functions, this will be optional.
+
+But normally if one considers F1 as the nearest distance, and F2 as the second nearest, those most used would be the value functions:
+
+value = F1
+value = F2 - F1
+value = min(F1,F2,F3)
+value = 0.5 * (F1 + F2)
+
+[Pictures Worly Noise]
+
+# CamCube (May Change over time)
+This example was specifically made to show and analyze different changes.
+The corresponding map has 8 different positioned cameras, four each for Surface and Fully generated pictures.
+
+[Pictures Overall CamCube]
+
+Which all can be used via the made widget.
+The widget has two different buttons. A “Make Pictures” button and a “Regenerate World” button. If the “Make Pictures” button is pressed, the listed number of cams will snap a picture of the scene. To lower the snapped pictures, one can write a filter in the “Search for String in Camera” area. The last area “Save with Extra” will change the Name of the saved image. The image can be found in the corresponding project folder.
+
+[Pictures Widget]
+
+For the following guide, pictures from the “CamCube” example will be used. Furthermore, I will separate the guide in 3 Sections. Simple Modification, Advanced Modification and Examples. This guide will use the current Blueprint System. To access, just copy or create a Biome Blueprint and click on the regarding function.
+
+# Simple Modification
+
+As shown through the previous three Noise Types. Perlin, Simplex and Cellular Euclidean Squared. All of those can be generated and shown via a simple singular node. 
+
+[Pictures Perlin,Simplex,Cellular]
+
+## Scaling
+Even though Perlin, somewhat, isn't clearly visible. The other two are. The reason for that can be wrong scaling or translation. If we for example add another node, it is possible to adjust the regarding scaling to for example a 2 or 10x smaller demonstration of the Noise.
+
+[Pictures Perlin scaled]
+
+With a now scaled Perlin, slight differences can be seen between Perlin and Simplex. Even though both share the same idea, Perlin looks more organic. While Simplex is much more efficient in regard to higher dimension usage. As downside, it's missing impurities. Simplex Noise often results in more regular, rounded patterns, almost like capsule-shaped gradients. Still, it's only a small price to pay for a more efficient usage. But for now we will further work with the Perlin and modify each of the axis.
+
+[Pictures x,y,z scale]
+
+## Noise on a plane
+To further showcase some other simple modifications, we first combine the Noise with a horizontal plane. This plane has the property to be considered a separation of space. Two axis stretch to infinity, while the last axis, in this case Z, only stretches downwards.
+
+[Pictures horizontal plane]
+
+Now we can combine the Noise and Plane via an add node and generate a new output. The process behind is pretty simple. Every smallest Unit of the Noise will be applied to every smallest unit of the corresponding space. So if a Noise function for example returns a scalar or a vector (1, 0, 1) at position (100, 100, 0), and we use that value to modify the position or height of geometry, the resulting output might shift or deform geometry accordingly.
+
+[Pictures modified plane]
+
+Interesting is, that we now only have the modified plane without any useless Noise traces. The reason is, Noise itself is only a modifier. But if we add something existing, like a plane. The output favorably only shows the modified existing plane. We can use that to showcase some other modifications.
+
+## Translation
+That's why we will now follow with the offset or translation. Just like the scale previously, we can too apply a translation in each axis. It is important to know where this translation will be applied. If applied after the add node. Everything will move. But if applied before, for example a Z translation between Noise and add, we are able to change the whole output.
+
+[Pictures translation plane]
+
+## Rotation
+The same goes for rotation. Yaw, Pitch, Roll or Horizontal, Vertical, Roll are our main factors. If we apply those again only at the Noise before the add node, as expected, while Yaw represents the earlier modified plane. Pitch and Roll generate a completely different plane. Reason for that is, while the Noise gets rotated around a specific axis. Those before visible Noise parameters now have changed too because of the rotation.
+
+[Pictures rotation plane]
+
+## Max & Min
+After understanding scale, translation and rotation. The next operations are max and min. Before going into more detail about their function. First max on the left, and min on the right of the horizontal plane and the modified plane.
+
+[Pictures max min]
+
+The interesting thing about those two is, that at first glance they seem switched. Normally, max prefers the higher value and min the lower. Even though it does not seem like it, that's exactly what is happening. The reason why it does still seem switched is because of the specified value being considered in the max or min. One could think about this number as the x, y and z value of each unit. But especially in higher dimensions, much performance is wasted with extra max and min statements for each axis. So the important value is more like visibility. Meaning, if the unit is a block or empty.
+
+This can especially be seen in the FastNoise2 application.
+
+[Pictures FastNoise2]
+
+While the horizontal plane can be considered a separation of Black (0) and White (1) with a border in between. Each max and min have more of their representative grayscale levels. Looking back at the previous 3D max and min. Considering, max chooses the highest number and everything above the horizontal plane has a value high enough to be considered air, it only makes sense to cut off everything above the plane. Following the same for min.
+
+## Resonance
+And as a last simple modification. Resonance between two Noise. Previously, we experimented with only one Noise and a horizontal plane. What if we now use two modified horizontal planes and add them together?
+
+[Pictures Planes to Merge]
+
+Figuring those two. A modified Perlin plane and a MaxAxis Cellular plane. Adding them together will add their point value together to create an interference. This interference may be constructive or destructive. Creating following statements:
+
+In places where Perlin is low and Cellular is high, the result is medium or high.
+In places where both are low, the result is low.
+In places where they cancel or form ridges with drops, you get sudden cliffs or tunnels.
+
+[Pictures Merged Planes]
+
+Now in some cases this might work to our favor and others not. For the second case, another solution might work, using max and min for those two modified planes. Using such a method may create a pattern like approach suitable for the current project.
+
+[Pictures Max and Min between Planes]
+
+Now finally, after changing the scale of one of these, we can create our first pretty interesting noise. A modern looking city in the mountains.
+
+[Pictures Small Example]
+
+To finalize this first chapter. Even with only simple modification, it is possible to create fascinating terrain. The only important thing to look out for is, as while making a game, the order of task and functions. As told before, we can create three different scenarios only adding a translation, scale or rotation to or before an add node. With that in mind. Chapter 1 is concluded.
+
+# To be continued
+Please stay tuned for the next Chapter regarding more advanced Manipulation.
