@@ -14,8 +14,8 @@ Following a list of some important Noise.
 ### Perlin
 One of the major Noise which found its usage in many different World Generators. Even though it still has a considerably random output, it has a smooth property too. And that's why it was considered perfect for terrain generation. But it has a major flaw. It's needed performance while in higher dimensions.
 
-<img width="500" height="500" alt="Perlin0,01Scale" src="https://github.com/user-attachments/assets/b41a5431-910f-4df2-9853-45ec2f357843" />
-<img width="500" height="500" alt="Perlin0,5Scale" src="https://github.com/user-attachments/assets/93e107c0-8dcd-404d-b924-863fa57f5ba8" />
+<img width="300" height="300" alt="Perlin0,01Scale" src="https://github.com/user-attachments/assets/b41a5431-910f-4df2-9853-45ec2f357843" />
+<img width="300" height="300" alt="Perlin0,5Scale" src="https://github.com/user-attachments/assets/93e107c0-8dcd-404d-b924-863fa57f5ba8" />
 
 ### Simplex
 This Noise was created to counter the flaw of Perlin Noise. Its unique System while Coordinate Skewing provides a more efficient version in higher dimensions. Even though at cost of less organic appearance.
@@ -76,9 +76,9 @@ For the following guide, pictures from the “CamCube” example will be used. F
 
 As shown through the previous three Noise Types. Perlin, Simplex and Cellular Euclidean Squared. All of those can be generated and shown via a simple singular node. 
 
-<img width="330" height="300" alt="Screenshot_NoiseX1" src="https://github.com/user-attachments/assets/71066c18-592a-47e5-bfc8-992d79a64709" />
-<img width="330" height="300" alt="Screenshot_SimplexX1" src="https://github.com/user-attachments/assets/5010ea59-4ded-48d6-addc-2504a36856df" />
-<img width="330" height="300" alt="Screenshot_CellNoise" src="https://github.com/user-attachments/assets/7a9d2d7a-f2e7-4213-a6d3-da83e34bfcd9" />
+<img width="220" height="200" alt="Screenshot_NoiseX1" src="https://github.com/user-attachments/assets/71066c18-592a-47e5-bfc8-992d79a64709" />
+<img width="220" height="200" alt="Screenshot_SimplexX1" src="https://github.com/user-attachments/assets/5010ea59-4ded-48d6-addc-2504a36856df" />
+<img width="220" height="200" alt="Screenshot_CellNoise" src="https://github.com/user-attachments/assets/7a9d2d7a-f2e7-4213-a6d3-da83e34bfcd9" />
 
 ## Scaling
 Even though Perlin, somewhat, isn't clearly visible. The other two are. The reason for that can be wrong scaling or translation. If we for example add another node, it is possible to adjust the regarding scaling to for example a 2 or 10x smaller demonstration of the Noise.
@@ -88,9 +88,9 @@ Even though Perlin, somewhat, isn't clearly visible. The other two are. The reas
 
 With a now scaled Perlin, slight differences can be seen between Perlin and Simplex. Even though both share the same idea, Perlin looks more organic. While Simplex is much more efficient in regard to higher dimension usage. As downside, it's missing impurities. Simplex Noise often results in more regular, rounded patterns, almost like capsule-shaped gradients. Still, it's only a small price to pay for a more efficient usage. But for now we will further work with the Perlin and modify each of the axis.
 
-<img width="330" height="300" alt="Screenshot_X10" src="https://github.com/user-attachments/assets/f499f0d7-a8d1-44aa-8013-2528d9366ca7" />
-<img width="330" height="300" alt="Screenshot_Y10" src="https://github.com/user-attachments/assets/1e8829c3-16cb-421c-9394-f68862d60879" />
-<img width="330" height="300" alt="Screenshot_Z10" src="https://github.com/user-attachments/assets/bdd30c81-71d6-48a8-a326-a251c8809ed3" />
+<img width="220" height="200" alt="Screenshot_X10" src="https://github.com/user-attachments/assets/f499f0d7-a8d1-44aa-8013-2528d9366ca7" />
+<img width="220" height="200" alt="Screenshot_Y10" src="https://github.com/user-attachments/assets/1e8829c3-16cb-421c-9394-f68862d60879" />
+<img width="220" height="200" alt="Screenshot_Z10" src="https://github.com/user-attachments/assets/bdd30c81-71d6-48a8-a326-a251c8809ed3" />
 
 ## Noise on a plane
 To further showcase some other simple modifications, we first combine the Noise with a horizontal plane. This plane has the property to be considered a separation of space. Two axis stretch to infinity, while the last axis, in this case Z, only stretches downwards.
