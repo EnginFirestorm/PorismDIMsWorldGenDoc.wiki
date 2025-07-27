@@ -14,12 +14,14 @@ Following a list of some important Noise.
 ### Perlin
 One of the major Noise which found its usage in many different World Generators. Even though it still has a considerably random output, it has a smooth property too. And that's why it was considered perfect for terrain generation. But it has a major flaw. It's needed performance while in higher dimensions.
 
-[Pictures Perlin 2D]
+<img width="500" height="500" alt="Perlin0,01Scale" src="https://github.com/user-attachments/assets/b41a5431-910f-4df2-9853-45ec2f357843" />
+<img width="500" height="500" alt="Perlin0,5Scale" src="https://github.com/user-attachments/assets/93e107c0-8dcd-404d-b924-863fa57f5ba8" />
 
 ### Simplex
 This Noise was created to counter the flaw of Perlin Noise. Its unique System while Coordinate Skewing provides a more efficient version in higher dimensions. Even though at cost of less organic appearance.
 
-[Pictures Simplex 2D]
+<img width="500" height="500" alt="SImplex0,01Scale" src="https://github.com/user-attachments/assets/fea54e99-21dc-42aa-a4fc-9554b6cdfcee" />
+<img width="500" height="500" alt="Simplex1Scale" src="https://github.com/user-attachments/assets/bedd3fd1-9fbd-4be0-9dc2-6de656bed08d" />
 
 ### Worley Noise
 Or called Cellular Noise is another unique exemplar of different Noise. Because of its cell looking appearance and structure, it can greatly enhance the possibilities of world generation. But because of its larger performance consumption, it should be used accordingly. While using it, it is possible to switch between different distance functions and value functions.
@@ -29,7 +31,9 @@ Since its usage is more complex than the others, I will delve deeper in its func
 First, there are mostly three different distance types and four different values. Following now, the application of Cellular Noise.
 Voronoi Diagram: Each and every distance function can be better described in the corresponding Voronoi diagram. But first, a Voronoi diagram showcases the growth of different points placed in a specified space. For example, a 2D plane. And a distance function can be considered a growth function. If, for example, one places 20 points on a 2D plane. Every cycle, all pixels (or voxels in a 3D Space) will check, via a distance function, which point is the nearest. And if the nearest point is found, the unit will be claimed by it. Adding a max distance requirement, will show their respective form for better context.
 
-[Pictures Voronoi Diagram]
+<img width="300" height="300" alt="DistanceEuc" src="https://github.com/user-attachments/assets/ab2ef4fe-d431-46f3-8504-fb5783f4577c" />
+<img width="300" height="300" alt="DistanceMan" src="https://github.com/user-attachments/assets/68b73859-c8d0-4815-a7d3-113e9fd482b6" />
+<img width="300" height="300" alt="DistanceChe" src="https://github.com/user-attachments/assets/b989ac7f-3556-4502-885d-455b8baf6ba2" />
 
 Now the different distance types:
 Euclidean Distance: Just the normal distance between two points
@@ -48,18 +52,23 @@ value = min(F1,F2,F3)
 
 value = 0.5 * (F1 + F2)
 
-[Pictures Worly Noise]
+Here the 4 different values with Euclidean Distance:
+
+<img width="250" height="250" alt="Value1" src="https://github.com/user-attachments/assets/f3595eeb-053a-4f44-869f-21b9fe878bcd" />
+<img width="250" height="250" alt="Value2" src="https://github.com/user-attachments/assets/1b6727af-e12a-4e0a-b3ce-434e430cdcf0" />
+<img width="250" height="250" alt="value3" src="https://github.com/user-attachments/assets/f7d3e495-810b-459b-8491-cbe87617f338" />
+<img width="250" height="250" alt="value4" src="https://github.com/user-attachments/assets/7cd03bfe-7057-4dd4-8d3d-aad826c7459a" />
 
 # CamCube (May Change over time)
 This example was specifically made to show and analyze different changes.
 The corresponding map has 8 different positioned cameras, four each for Surface and Fully generated pictures.
 
-[Pictures Overall CamCube]
+<img width="1000" height="400" alt="CamCubeCams" src="https://github.com/user-attachments/assets/4e6d3887-5440-4b7f-bd6f-71fd4f11fe22" />
 
 Which all can be used via the made widget.
 The widget has two different buttons. A “Make Pictures” button and a “Regenerate World” button. If the “Make Pictures” button is pressed, the listed number of cams will snap a picture of the scene. To lower the snapped pictures, one can write a filter in the “Search for String in Camera” area. The last area “Save with Extra” will change the Name of the saved image. The image can be found in the corresponding project folder.
 
-[Pictures Widget]
+<img width="1000" height="500" alt="CamCubeWidget" src="https://github.com/user-attachments/assets/3700dfad-5eaf-4ebb-a535-13269765a538" />
 
 For the following guide, pictures from the “CamCube” example will be used. Furthermore, I will separate the guide in 3 Sections. Simple Modification, Advanced Modification and Examples. This guide will use the current Blueprint System. To access, just copy or create a Biome Blueprint and click on the regarding function.
 
@@ -67,16 +76,21 @@ For the following guide, pictures from the “CamCube” example will be used. F
 
 As shown through the previous three Noise Types. Perlin, Simplex and Cellular Euclidean Squared. All of those can be generated and shown via a simple singular node. 
 
-[Pictures Perlin,Simplex,Cellular]
+<img width="330" height="300" alt="Screenshot_NoiseX1" src="https://github.com/user-attachments/assets/71066c18-592a-47e5-bfc8-992d79a64709" />
+<img width="330" height="300" alt="Screenshot_SimplexX1" src="https://github.com/user-attachments/assets/5010ea59-4ded-48d6-addc-2504a36856df" />
+<img width="330" height="300" alt="Screenshot_CellNoise" src="https://github.com/user-attachments/assets/7a9d2d7a-f2e7-4213-a6d3-da83e34bfcd9" />
 
 ## Scaling
 Even though Perlin, somewhat, isn't clearly visible. The other two are. The reason for that can be wrong scaling or translation. If we for example add another node, it is possible to adjust the regarding scaling to for example a 2 or 10x smaller demonstration of the Noise.
 
-[Pictures Perlin scaled]
+<img width="330" height="300" alt="Screenshot_NoiseX2" src="https://github.com/user-attachments/assets/22573b2a-5378-4831-97c1-00a7a75d57dd" />
+<img width="330" height="300" alt="Screenshot_NoiseX10" src="https://github.com/user-attachments/assets/73b7e6f5-d8de-46f2-a5f5-0710c787a3c1" />
 
 With a now scaled Perlin, slight differences can be seen between Perlin and Simplex. Even though both share the same idea, Perlin looks more organic. While Simplex is much more efficient in regard to higher dimension usage. As downside, it's missing impurities. Simplex Noise often results in more regular, rounded patterns, almost like capsule-shaped gradients. Still, it's only a small price to pay for a more efficient usage. But for now we will further work with the Perlin and modify each of the axis.
 
-[Pictures x,y,z scale]
+<img width="330" height="300" alt="Screenshot_X10" src="https://github.com/user-attachments/assets/f499f0d7-a8d1-44aa-8013-2528d9366ca7" />
+<img width="330" height="300" alt="Screenshot_Y10" src="https://github.com/user-attachments/assets/1e8829c3-16cb-421c-9394-f68862d60879" />
+<img width="330" height="300" alt="Screenshot_Z10" src="https://github.com/user-attachments/assets/bdd30c81-71d6-48a8-a326-a251c8809ed3" />
 
 ## Noise on a plane
 To further showcase some other simple modifications, we first combine the Noise with a horizontal plane. This plane has the property to be considered a separation of space. Two axis stretch to infinity, while the last axis, in this case Z, only stretches downwards.
