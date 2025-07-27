@@ -41,8 +41,11 @@ Afterward, to complete the Noise, a value function will be applied. Since it see
 But normally if one considers F1 as the nearest distance, and F2 as the second nearest, those most used would be the value functions:
 
 value = F1
+
 value = F2 - F1
+
 value = min(F1,F2,F3)
+
 value = 0.5 * (F1 + F2)
 
 [Pictures Worly Noise]
