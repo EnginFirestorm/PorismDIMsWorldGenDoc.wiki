@@ -2,6 +2,7 @@
 This guide will start with an overall overview about Noise and different kinds of Noise, which will be important later on.
 For everyone only interested in the Unreal Aspects. Please skip to Chapter “CamCube”
 
+Further More. Thise guide is still under construction. Much now missing information will be added later on. Thank you for your patience!
 
 # Noise
 A phenomenon officially scientifically recognized and studied after Albert Einstein’s Brownian Motion. Even though at that time, it was mostly considered a nuisance. It didn't take long to find a usage via the White Noise Vector, or Random Vector.
