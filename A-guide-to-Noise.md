@@ -122,8 +122,8 @@ The same goes for rotation. Yaw, Pitch, Roll or Horizontal, Vertical, Roll are o
 ## Max & Min
 After understanding scale, translation and rotation. The next operations are max and min. Before going into more detail about their function. First max on the left, and min on the right of the horizontal plane and the modified plane.
 
-<img width="220" height="200" alt="Screenshot_PerlinMax" src="https://github.com/user-attachments/assets/ebf650df-f869-4434-8063-dbd2c4468131" />
-<img width="220" height="200" alt="Screenshot_PerlinMin" src="https://github.com/user-attachments/assets/f70f3093-bec0-4a68-9438-acdcaaf8578c" />
+<img width="330" height="300" alt="Screenshot_PerlinMax" src="https://github.com/user-attachments/assets/ebf650df-f869-4434-8063-dbd2c4468131" />
+<img width="330" height="300" alt="Screenshot_PerlinMin" src="https://github.com/user-attachments/assets/f70f3093-bec0-4a68-9438-acdcaaf8578c" />
 
 The interesting thing about those two is, that at first glance they seem switched. Normally, max prefers the higher value and min the lower. Even though it does not seem like it, that's exactly what is happening. The reason why it does still seem switched is because of the specified value being considered in the max or min. One could think about this number as the x, y and z value of each unit. But especially in higher dimensions, much performance is wasted with extra max and min statements for each axis. So the important value is more like visibility. Meaning, if the unit is a block or empty.
 
