@@ -95,41 +95,51 @@ With a now scaled Perlin, slight differences can be seen between Perlin and Simp
 ## Noise on a plane
 To further showcase some other simple modifications, we first combine the Noise with a horizontal plane. This plane has the property to be considered a separation of space. Two axis stretch to infinity, while the last axis, in this case Z, only stretches downwards.
 
-[Pictures horizontal plane]
+<img width="660" height="600" alt="Screenshot_HorizontalPlane" src="https://github.com/user-attachments/assets/1c251a8a-1f27-4e84-99f8-391a196a3ac6" />
 
-Now we can combine the Noise and Plane via an add node and generate a new output. The process behind is pretty simple. Every smallest Unit of the Noise will be applied to every smallest unit of the corresponding space. So if a Noise function for example returns a scalar or a vector (1, 0, 1) at position (100, 100, 0), and we use that value to modify the position or height of geometry, the resulting output might shift or deform geometry accordingly.
+Now we can combine the Noise and Plane via an add node and generate a new output. The process behind is pretty simple. Every smallest Unit of the Noise will be applied to every smallest unit of the corresponding space. So if a Noise function for example returns a scalar or a vector (1, 0, 1) at position (100, 100, 0), and we use that value to modify the position or height of geometry, the resulting output might shift or deform geometry accordingly. Following Perlin, Simplex and CellularValue MaxAxis:
 
-[Pictures modified plane]
+<img width="220" height="200" alt="Screenshot_Perlin" src="https://github.com/user-attachments/assets/30de209f-b24a-4591-b724-abfe76587bcb" />
+<img width="220" height="200" alt="Screenshot_Simplex" src="https://github.com/user-attachments/assets/0984b861-7b3f-414c-b3b5-5348f7565b69" />
+<img width="220" height="200" alt="Screenshot_MaxAxis" src="https://github.com/user-attachments/assets/c80f89e3-766d-4264-b050-de6e0a3ef58c" />
 
 Interesting is, that we now only have the modified plane without any useless Noise traces. The reason is, Noise itself is only a modifier. But if we add something existing, like a plane. The output favorably only shows the modified existing plane. We can use that to showcase some other modifications.
 
 ## Translation
 That's why we will now follow with the offset or translation. Just like the scale previously, we can too apply a translation in each axis. It is important to know where this translation will be applied. If applied after the add node. Everything will move. But if applied before, for example a Z translation between Noise and add, we are able to change the whole output.
 
-[Pictures translation plane]
+<img width="220" height="200" alt="Screenshot_PerlinXT" src="https://github.com/user-attachments/assets/876cbcde-31dd-4911-8a93-c66633084537" />
+<img width="220" height="200" alt="Screenshot_PerlinYT" src="https://github.com/user-attachments/assets/72857fac-7c67-4f11-b6ee-36616bd399c5" />
+<img width="220" height="200" alt="Screenshot_PerlinZT" src="https://github.com/user-attachments/assets/68bed77d-9b30-4fbe-86fc-0837a937d015" />
 
 ## Rotation
 The same goes for rotation. Yaw, Pitch, Roll or Horizontal, Vertical, Roll are our main factors. If we apply those again only at the Noise before the add node, as expected, while Yaw represents the earlier modified plane. Pitch and Roll generate a completely different plane. Reason for that is, while the Noise gets rotated around a specific axis. Those before visible Noise parameters now have changed too because of the rotation.
 
-[Pictures rotation plane]
+<img width="220" height="200" alt="Screenshot_PerlinYaw" src="https://github.com/user-attachments/assets/6e6f32cf-ec15-43c9-bbd4-07c77f63f493" />
+<img width="220" height="200" alt="Screenshot_PerlinPitch" src="https://github.com/user-attachments/assets/3cf4a0a1-d17b-47ea-9b53-5a3a9e619b42" />
+<img width="220" height="200" alt="Screenshot_PerlinRoll" src="https://github.com/user-attachments/assets/885041f6-9086-4945-9c05-e21277ae43e8" />
 
 ## Max & Min
 After understanding scale, translation and rotation. The next operations are max and min. Before going into more detail about their function. First max on the left, and min on the right of the horizontal plane and the modified plane.
 
-[Pictures max min]
+<img width="220" height="200" alt="Screenshot_PerlinMax" src="https://github.com/user-attachments/assets/ebf650df-f869-4434-8063-dbd2c4468131" />
+<img width="220" height="200" alt="Screenshot_PerlinMin" src="https://github.com/user-attachments/assets/f70f3093-bec0-4a68-9438-acdcaaf8578c" />
 
 The interesting thing about those two is, that at first glance they seem switched. Normally, max prefers the higher value and min the lower. Even though it does not seem like it, that's exactly what is happening. The reason why it does still seem switched is because of the specified value being considered in the max or min. One could think about this number as the x, y and z value of each unit. But especially in higher dimensions, much performance is wasted with extra max and min statements for each axis. So the important value is more like visibility. Meaning, if the unit is a block or empty.
 
 This can especially be seen in the FastNoise2 application.
 
-[Pictures FastNoise2]
+<img width="200" height="250" alt="FastNoise2max" src="https://github.com/user-attachments/assets/4d1bcb9f-08d9-41e0-83fb-01d1dbdb8cb8" />
+<img width="200" height="200" alt="Horizontal" src="https://github.com/user-attachments/assets/d8295243-5ac8-4112-bba2-8f8e83511114" />
+<img width="200" height="250" alt="FastNoise2min" src="https://github.com/user-attachments/assets/71d05ffa-e67a-4a45-9d36-cf4b9c66a249" />
 
 While the horizontal plane can be considered a separation of Black (0) and White (1) with a border in between. Each max and min have more of their representative grayscale levels. Looking back at the previous 3D max and min. Considering, max chooses the highest number and everything above the horizontal plane has a value high enough to be considered air, it only makes sense to cut off everything above the plane. Following the same for min.
 
 ## Resonance
 And as a last simple modification. Resonance between two Noise. Previously, we experimented with only one Noise and a horizontal plane. What if we now use two modified horizontal planes and add them together?
 
-[Pictures Planes to Merge]
+<img width="330" height="300" alt="Screenshot_Perlin" src="https://github.com/user-attachments/assets/30de209f-b24a-4591-b724-abfe76587bcb" />
+<img width="330" height="300" alt="Screenshot_MaxAxis" src="https://github.com/user-attachments/assets/c80f89e3-766d-4264-b050-de6e0a3ef58c" />
 
 Figuring those two. A modified Perlin plane and a MaxAxis Cellular plane. Adding them together will add their point value together to create an interference. This interference may be constructive or destructive. Creating following statements:
 
@@ -137,15 +147,16 @@ In places where Perlin is low and Cellular is high, the result is medium or high
 In places where both are low, the result is low.
 In places where they cancel or form ridges with drops, you get sudden cliffs or tunnels.
 
-[Pictures Merged Planes]
+<img width="660" height="600" alt="Screenshot_PerlinAndMaxAxis" src="https://github.com/user-attachments/assets/e3dd7ff0-9edc-4589-af74-8cf3fed8ac18" />
 
 Now in some cases this might work to our favor and others not. For the second case, another solution might work, using max and min for those two modified planes. Using such a method may create a pattern like approach suitable for the current project.
 
-[Pictures Max and Min between Planes]
+<img width="330" height="300" alt="Screenshot_PerlinMaxAxisMax" src="https://github.com/user-attachments/assets/6732646b-f69d-4961-8898-a1a0d05c1d6b" />
+<img width="330" height="300" alt="Screenshot_PerlinMaxAxisMin" src="https://github.com/user-attachments/assets/a7e1e87e-d6f8-4e98-8eb9-b08f95ac79a6" />
 
 Now finally, after changing the scale of one of these, we can create our first pretty interesting noise. A modern looking city in the mountains.
 
-[Pictures Small Example]
+<img width="660" height="600" alt="Screenshot_PerlinMaxAxisMinScale" src="https://github.com/user-attachments/assets/26099875-a332-4114-865f-80f87d0e54e0" />
 
 To finalize this first chapter. Even with only simple modification, it is possible to create fascinating terrain. The only important thing to look out for is, as while making a game, the order of task and functions. As told before, we can create three different scenarios only adding a translation, scale or rotation to or before an add node. With that in mind. Chapter 1 is concluded.
 
