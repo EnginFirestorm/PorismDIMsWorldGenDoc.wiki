@@ -41,9 +41,8 @@ Euclidean Distance: Just the normal distance between two points
 Manhattan Distance: A diamond shaped distance
 Chebyshev Distance: Or called MaxAxis, a square shaped distance
 
-Afterward, to complete the Noise, a value function will be applied. Since it seems that the FastNoise2 System doesn't support different value functions, this will be optional.
-
-But normally if one considers F1 as the nearest distance, and F2 as the second nearest, those most used would be the value functions:
+Afterward, to complete the Noise, a value function will be applied.
+If one considers F1 as the nearest distance, and F2 as the second nearest, those most used would be the value functions:
 
 value = F1
 
