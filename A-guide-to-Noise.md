@@ -176,7 +176,7 @@ value = 0.5 * (F1 + F2)
 
 But first, what exactly is the Value Index? It represents the n nearest value. 0 being the default or nearest. 1 being the second nearest and 2 the third. So if we consider 0 being equal to F1 and logically 1 equal F2 and 2 equal F3, we can build our own value function using the different Nodes.
 
-[Pictures Different Value Functions]
+<img width="800" height="400" alt="ValueFunctions" src="https://github.com/user-attachments/assets/f22d2cbe-166e-4650-a1c6-138c46b21f71" />
 
 ### Jitter Modifier
 With that, we are now able to use all normal functionality of the normal Cellular Noise and can go into more detail with a Factor we will from now on see more often. The Jitter Modifier. Its default is set to 1 and its function represents the random offset applied to a point in a certain cell.
@@ -184,37 +184,46 @@ With that, we are now able to use all normal functionality of the normal Cellula
 The Worley Noise example previously went into more detail about the functionality of the Voronoi diagram. To create one, first points most be placed into a certain space. Afterward, those Points grow with a set distance function and form the Voronoi output.
 The Cellular Value Node does nearly the same with one sole difference, which we can see in the FastNoise2 Tool while setting a Jitter Modifier of 0.
 
-[Pictures Jitter Modifier 0 Noise Tool and Other]
+<img width="300" height="425" alt="CellValue0Jitter" src="https://github.com/user-attachments/assets/3688f5e2-2a1a-4c62-bf36-a35db242fafc" />
+<img width="330" height="300" alt="Screenshot_0Jitter" src="https://github.com/user-attachments/assets/3a2e6acd-d968-499b-a8ec-3868e845306d" />
 
 As can clearly be seen. While having no random offset, a perfect Grid will be generated. Meaning, while in the only Voronoi example, Points were placed randomly, those same points are now first placed in a grid and afterward moved via a random offset or Jitter Modifier. The default 1 in this case can be regarded as a maximum offset of 0.5 in every axis. While every grid cell is only 1 unit, the point can move to every possible location in the grid cell. Lowering the Modifier will lower the random offset. Likewise, making it higher will move the points farther away.
 
-[Pictures Jitter Modifier 5 Noise Tool and Other]
+<img width="300" height="425" alt="CellValue5Jitter" src="https://github.com/user-attachments/assets/d9ec461a-59a4-42fa-8534-6d8972dc1705" />
+<img width="330" height="300" alt="Screenshot_5Jitter0" src="https://github.com/user-attachments/assets/8f91165d-ca40-4bcd-965e-5e7568fe6d6a" />
 
 Naturally, it is recommended to stay below everything higher than 1, since the grid unit is only 1. The reason for that are the possibilities of generating artifacts, which can be seen in the weird combination of a visible grid and other structures.
 
 ### Cellular Distance
 Moving on from Cellular Value to Cellular Distance Node. The major difference from both is. Cellular Value can be considered a Voronoi diagram, since it outputs the value of the nearest point. While, Cellular Distance outputs the distance to the nearest point, which in the end results in a grayscale texture. Such can be seen in the previous Worley Noise Value functions.
 
-[Pictures CellDistance 0 - 1]
+<img width="300" height="450" alt="CellDist0-1" src="https://github.com/user-attachments/assets/b5e7c8e0-e449-453a-bf44-2a78b303b3f9" />
+<img width="330" height="300" alt="Screenshot_CellDist0-10" src="https://github.com/user-attachments/assets/4556e036-101a-4098-a176-96de8722ca56" />
 
 As for everyone struggling to generate anything with that Node. Outputs like following won't generate anything without extra modifiers. As stated at min and max. The brighter the texture, the more likely it will be air. So if even the darkest gray in such a texture can be considered air, no block will be generated. Because of that, another subtract Node will be required. In the example of the Plugin, a subtract Node with Float 1 was applied.
 
-[Pictures CellDistance0 and Subtract]
+<img width="300" height="450" alt="CellDist0" src="https://github.com/user-attachments/assets/236aef32-be2e-430b-86fa-7d917fb955b0" />
+<img width="330" height="300" alt="Screenshot_CellDist0Sub1" src="https://github.com/user-attachments/assets/590617ee-5c74-4001-beff-4626b922409e" />
 
 With that in mind, we have three other inputs. Distance Index 0, Distance Index 1 and Return Type. Distance Index 0 and 1 are two inputs regarding the distance to the n nearest point. Again, 0 being the nearest point distance and 1 the second nearest. Return Type on the other hand can be set to just output Distance Index 0 or a simple modification of Distance Index 0 with Distance Index 1. Such can be addition, subtraction, multiplication and division.
 
 ### Cellular Lookup
 And lastly, Cellular Lookup. Unlike the other Cellular Nodes, the Cellular Lookup Node doesn't directly generate noise. Instead, it creates an internal Voronoi diagram. How it works is quite simple. It again uses the Jitter Modifier to make a Voronoi diagram and afterward takes a sample of each cell region from the input Noise, and converts the whole region with that sample.
 
-[Pictures SimplexLookUp0.1f]
+<img width="300" height="220" alt="SimplexLookUp0,1f" src="https://github.com/user-attachments/assets/d6456022-6499-4b53-82c9-3e3f314c63b6" />
+<img width="330" height="300" alt="Screenshot_SimplexLookUp0,1f0" src="https://github.com/user-attachments/assets/a626f0d5-0b99-4633-94f2-239d6d51e987" />
 
 Now to the frequency modifier. To best explain this, please look at the following images demonstrating it going from 0.12 to 0.18 in steps of 0.02.
 
-[Pictures LookUp0.12f to 0.18f]
+<img width="150" height="225" alt="LookUp0,12f" src="https://github.com/user-attachments/assets/82a4c966-ec77-4ff5-9569-ec6ae7050a91" />
+<img width="150" height="225" alt="LookUp0,14" src="https://github.com/user-attachments/assets/d4b59aba-59e6-4638-a62a-1cd1b4df5cf9" />
+<img width="150" height="225" alt="LookUp0,16" src="https://github.com/user-attachments/assets/ed034bda-95e1-4fe5-a9d3-3ab669d814cd" />
+<img width="150" height="225" alt="LookUp0,18" src="https://github.com/user-attachments/assets/0c9ec3e6-dd77-4321-9e21-6aa48c9c42c1" />
 
 As can be seen, the higher the frequency, the less smooth it becomes. While for example, at a frequency of 1 it already can be considered random.
 
-[Pictures SimplexLookUp1f]
+<img width="300" height="220" alt="SimplexLookUp1f" src="https://github.com/user-attachments/assets/f433d017-21c9-43de-8b69-64325d70e6b3" />
+<img width="330" height="300" alt="Screenshot_SimplexLookUp1f0" src="https://github.com/user-attachments/assets/5573139a-3c1e-4d33-97f9-28fcfd1009ef" />
 
 # To be continued
 Please stay tuned for the next Chapter regarding more advanced Manipulation.
