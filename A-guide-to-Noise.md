@@ -160,5 +160,61 @@ Now finally, after changing the scale of one of these, we can create our first p
 
 To finalize this first chapter. Even with only simple modification, it is possible to create fascinating terrain. The only important thing to look out for is, as while making a game, the order of task and functions. As told before, we can create three different scenarios only adding a translation, scale or rotation to or before an add node. With that in mind. Chapter 1 is concluded.
 
+# Advanced Modifications
+After completing simple modifications, we will now further delve deeper into more advanced manipulations.
+
+## Cellular Nodes
+Starting with the three Cellular Nodes. Before, we used Cellular Value and the corresponding distance type. Now we will continue with the different parameters and the two other Cellular Nodes.
+
+### Value Functions
+As mentioned before in the chapter Noise, Worley (Cellular) Noise uses one of the different value functions to alter the final output. While the Cellular Value Node doesn't expose a built-in setting to switch between different value functions (like F1, F2 - F1, etc.), you can approximate them using the Value Index input. You can combine multiple Value Index outputs using math nodes to replicate known cellular functions.
+
+value = F1
+value = F2 - F1
+value = min(F1,F2,F3)
+value = 0.5 * (F1 + F2)
+
+But first, what exactly is the Value Index? It represents the n nearest value. 0 being the default or nearest. 1 being the second nearest and 2 the third. So if we consider 0 being equal to F1 and logically 1 equal F2 and 2 equal F3, we can build our own value function using the different Nodes.
+
+[Pictures Different Value Functions]
+
+### Jitter Modifier
+With that, we are now able to use all normal functionality of the normal Cellular Noise and can go into more detail with a Factor we will from now on see more often. The Jitter Modifier. Its default is set to 1 and its function represents the random offset applied to a point in a certain cell.
+
+The Worley Noise example previously went into more detail about the functionality of the Voronoi diagram. To create one, first points most be placed into a certain space. Afterward, those Points grow with a set distance function and form the Voronoi output.
+The Cellular Value Node does nearly the same with one sole difference, which we can see in the FastNoise2 Tool while setting a Jitter Modifier of 0.
+
+[Pictures Jitter Modifier 0 Noise Tool and Other]
+
+As can clearly be seen. While having no random offset, a perfect Grid will be generated. Meaning, while in the only Voronoi example, Points were placed randomly, those same points are now first placed in a grid and afterward moved via a random offset or Jitter Modifier. The default 1 in this case can be regarded as a maximum offset of 0.5 in every axis. While every grid cell is only 1 unit, the point can move to every possible location in the grid cell. Lowering the Modifier will lower the random offset. Likewise, making it higher will move the points farther away.
+
+[Pictures Jitter Modifier 5 Noise Tool and Other]
+
+Naturally, it is recommended to stay below everything higher than 1, since the grid unit is only 1. The reason for that are the possibilities of generating artifacts, which can be seen in the weird combination of a visible grid and other structures.
+
+### Cellular Distance
+Moving on from Cellular Value to Cellular Distance Node. The major difference from both is. Cellular Value can be considered a Voronoi diagram, since it outputs the value of the nearest point. While, Cellular Distance outputs the distance to the nearest point, which in the end results in a grayscale texture. Such can be seen in the previous Worley Noise Value functions.
+
+[Pictures CellDistance 0 - 1]
+
+As for everyone struggling to generate anything with that Node. Outputs like following won't generate anything without extra modifiers. As stated at min and max. The brighter the texture, the more likely it will be air. So if even the darkest gray in such a texture can be considered air, no block will be generated. Because of that, another subtract Node will be required. In the example of the Plugin, a subtract Node with Float 1 was applied.
+
+[Pictures CellDistance0 and Subtract]
+
+With that in mind, we have three other inputs. Distance Index 0, Distance Index 1 and Return Type. Distance Index 0 and 1 are two inputs regarding the distance to the n nearest point. Again, 0 being the nearest point distance and 1 the second nearest. Return Type on the other hand can be set to just output Distance Index 0 or a simple modification of Distance Index 0 with Distance Index 1. Such can be addition, subtraction, multiplication and division.
+
+### Cellular Lookup
+And lastly, Cellular Lookup. Unlike the other Cellular Nodes, the Cellular Lookup Node doesn't directly generate noise. Instead, it creates an internal Voronoi diagram. How it works is quite simple. It again uses the Jitter Modifier to make a Voronoi diagram and afterward takes a sample of each cell region from the input Noise, and converts the whole region with that sample.
+
+[Pictures SimplexLookUp0.1f]
+
+Now to the frequency modifier. To best explain this, please look at the following images demonstrating it going from 0.12 to 0.18 in steps of 0.02.
+
+[Pictures LookUp0.12f to 0.18f]
+
+As can be seen, the higher the frequency, the less smooth it becomes. While for example, at a frequency of 1 it already can be considered random.
+
+[Pictures SimplexLookUp1f]
+
 # To be continued
 Please stay tuned for the next Chapter regarding more advanced Manipulation.
