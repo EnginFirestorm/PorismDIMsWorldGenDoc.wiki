@@ -308,5 +308,6 @@ As can be seen, the higher the frequency, the less smooth it becomes. While for 
 <img width="330" height="300" alt="Screenshot_SimplexLookUp1f0" src="https://github.com/user-attachments/assets/5573139a-3c1e-4d33-97f9-28fcfd1009ef" />
 
 # To be continued
-Please stay tuned for the next Chapter regarding more advanced Manipulation.
-Plus, for more information about FastNoise2, feel free to visit the official [FastNoise2 Git](https://github.com/Auburn/FastNoise2).
+Please stay tuned for the next Chapter regarding more Advanced Manipulation.
+
+Plus, for more information about FastNoise2, feel free to visit the official [FastNoise2 Git](https://github.com/Auburn/FastNoise2) or even sponsoring it. It has been a huge help in creating this plugin.
