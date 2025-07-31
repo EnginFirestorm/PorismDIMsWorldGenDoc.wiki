@@ -117,8 +117,6 @@ Below are visual examples using thresholds: 0.69 (radius 2), 0.7 (radius 3), 0.7
 <img width="150" height="140" alt="0,71Constant" src="https://github.com/user-attachments/assets/cb8c0bba-1b02-4254-bdcd-26ce9591ce1e" />
 <img width="165" height="150" alt="Screenshot_2Constant" src="https://github.com/user-attachments/assets/bad2d288-9076-46e1-a859-869272beaf5b" />
 
-Remember, those sizes can be different depending on the distance function used, so it's recommended to test before that.
-
 ## Position Output
 Likely the most used in this guide because of its infinite output. We can use it to generate plane like structures, ideal for all kind of landscapes and such. To generate such, we just need to limit the regarding axis. For example, setting z to 1, will limit height and create a plane at height 0 stretching to negative infinity. Setting it to -1 will mirror it. This too can be moved via the offset.
 
