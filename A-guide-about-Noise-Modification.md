@@ -24,6 +24,12 @@ This Noise was created to counter the flaw of Perlin Noise. Its unique System wh
 <img width="300" height="300" alt="SImplex0,01Scale" src="https://github.com/user-attachments/assets/fea54e99-21dc-42aa-a4fc-9554b6cdfcee" />
 <img width="300" height="300" alt="Simplex1Scale" src="https://github.com/user-attachments/assets/bedd3fd1-9fbd-4be0-9dc2-6de656bed08d" />
 
+## Value
+A type of noise that produces a slightly blocky or pixelated look. It works by first creating a grid where each point holds a random value. For each pixel, the four surrounding grid points are used as corners. Their values are then blended using smooth interpolation, resulting in a continuous output called Value Noise.
+
+<img width="300" height="300" alt="ValueNoise25GridSize" src="https://github.com/user-attachments/assets/e3ba3551-2216-494c-8eec-4c7158f4fc1b" />
+<img width="300" height="300" alt="ValueNoise1GridSize" src="https://github.com/user-attachments/assets/02f65a9e-d97c-49d7-8f74-8a8c6ee4f95e" />
+
 ### Worley Noise
 Or called Cellular Noise is another unique exemplar of different Noise. Because of its cell looking appearance and structure, it can greatly enhance the possibilities of world generation. But because of its larger performance consumption, it should be used accordingly. While using it, it is possible to switch between different distance functions and value functions.
 
@@ -147,11 +153,12 @@ Be warned. Since its output is purely random it can't be scaled, so solely gener
 
 # Simple Modification
 
-As shown through the previous three Noise Types. Perlin, Simplex and Cellular Euclidean Squared. All of those can be generated and shown via a simple singular node. 
+As shown through the previous three Noise Types. Perlin, Simplex, Value and Cellular Euclidean Squared. All of those can be generated and shown via a simple singular node. 
 
-<img width="220" height="200" alt="Screenshot_NoiseX1" src="https://github.com/user-attachments/assets/71066c18-592a-47e5-bfc8-992d79a64709" />
-<img width="220" height="200" alt="Screenshot_SimplexX1" src="https://github.com/user-attachments/assets/5010ea59-4ded-48d6-addc-2504a36856df" />
-<img width="220" height="200" alt="Screenshot_CellNoise" src="https://github.com/user-attachments/assets/7a9d2d7a-f2e7-4213-a6d3-da83e34bfcd9" />
+<img width="165" height="150" alt="Screenshot_NoiseX1" src="https://github.com/user-attachments/assets/71066c18-592a-47e5-bfc8-992d79a64709" />
+<img width="165" height="150" alt="Screenshot_SimplexX1" src="https://github.com/user-attachments/assets/5010ea59-4ded-48d6-addc-2504a36856df" />
+<img width="165" height="150" alt="Screenshot_CellNoise" src="https://github.com/user-attachments/assets/7a9d2d7a-f2e7-4213-a6d3-da83e34bfcd9" />
+<img width="165" height="150" alt="Screenshot_ValueNoise" src="https://github.com/user-attachments/assets/2b2dfdcd-c61e-4161-a2f9-918441003002" />
 
 ## Scaling
 Even though Perlin, somewhat, isn't clearly visible. The other two are. The reason for that can be wrong scaling or translation. If we for example add another node, it is possible to adjust the regarding scaling to for example a 2 or 10x smaller demonstration of the Noise.
