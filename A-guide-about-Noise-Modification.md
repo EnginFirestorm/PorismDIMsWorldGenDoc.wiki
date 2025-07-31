@@ -161,7 +161,7 @@ As shown through the previous three Noise Types. Perlin, Simplex, Value and Cell
 <img width="165" height="150" alt="Screenshot_ValueNoise" src="https://github.com/user-attachments/assets/2b2dfdcd-c61e-4161-a2f9-918441003002" />
 
 ## Scaling
-Even though Perlin, somewhat, isn't clearly visible. The other two are. The reason for that can be wrong scaling or translation. If we for example add another node, it is possible to adjust the regarding scaling to for example a 2 or 10x smaller demonstration of the Noise.
+Even though Perlin, somewhat, isn't clearly visible. The others mostly are. The reason for that can be wrong scaling or translation. If we for example add another node, it is possible to adjust the regarding scaling to for example a 2 or 10x smaller demonstration of the Noise.
 
 <img width="330" height="300" alt="Screenshot_NoiseX2" src="https://github.com/user-attachments/assets/22573b2a-5378-4831-97c1-00a7a75d57dd" />
 <img width="330" height="300" alt="Screenshot_NoiseX10" src="https://github.com/user-attachments/assets/73b7e6f5-d8de-46f2-a5f5-0710c787a3c1" />
