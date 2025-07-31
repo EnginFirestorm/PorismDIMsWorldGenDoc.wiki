@@ -91,12 +91,16 @@ This node outputs a constant value and is useful in many cases, such as controll
 ## Checkerboard
 Generates a checkerboard pattern by alternating values in a grid. You can control the size of the pattern using the scale input. Below are examples with sizes ranging from 0.5 to 1.5.
 
-[Pictures Different Sizes]
+<img width="220" height="200" alt="Screenshot_0,5Checkerboard0" src="https://github.com/user-attachments/assets/24b79d9a-fbeb-4676-bbfd-400d9c89a17a" />
+<img width="220" height="200" alt="Screenshot_1Checkerboard0" src="https://github.com/user-attachments/assets/9338f247-42f1-4fca-8f73-78a6765a1124" />
+<img width="220" height="200" alt="Screenshot_1,5Checkerboard0" src="https://github.com/user-attachments/assets/52a30870-5bda-49f1-9ee9-43070718dec9" />
 
 ## Sine Wave
 Outputs a sine wave pattern. You can control its frequency and amplitude to create smooth wave-like structures. Below are examples with different size values from 0.5 to 1.5.
 
-[Pictures Different Sizes]
+<img width="220" height="200" alt="Screenshot_0,5Sin0" src="https://github.com/user-attachments/assets/f7bcd527-d6e4-4cd3-8025-eced962d27b9" />
+<img width="220" height="200" alt="Screenshot_1Sin0" src="https://github.com/user-attachments/assets/145cfb66-cc9d-4755-acaf-5133932ec62e" />
+<img width="220" height="200" alt="Screenshot_1,5Sin0" src="https://github.com/user-attachments/assets/a77ecf5c-3210-428b-a5dd-61db8aa1b180" />
 
 ## Distance To Point
 A simple node which outputs a specific Distance Function. Those can be mostly seen in the chapter about Worley Noise, with two extra. The two extra functions are:
@@ -108,20 +112,34 @@ Using those functions, we can create specific shapes, like a sphere, cube or oth
 
 Below are visual examples using thresholds: 0.69 (radius 2), 0.7 (radius 3), 0.71 (radius 4), and 2 (radius ~133). Always test thresholds per distance function, as results may vary.
 
-[Pictures Different Sizes]
+<img width="150" height="175" alt="0,69Constant" src="https://github.com/user-attachments/assets/9f34827c-eea2-4741-b77f-c003e9b4a06d" />
+<img width="150" height="140" alt="0,7Constant" src="https://github.com/user-attachments/assets/1330f1ad-d393-4b2b-aad0-89c279ecde2b" />
+<img width="150" height="140" alt="0,71Constant" src="https://github.com/user-attachments/assets/cb8c0bba-1b02-4254-bdcd-26ce9591ce1e" />
+<img width="165" height="150" alt="Screenshot_2Constant" src="https://github.com/user-attachments/assets/bad2d288-9076-46e1-a859-869272beaf5b" />
 
 Remember, those sizes can be different depending on the distance function used, so it's recommended to test before that.
 
 ## Position Output
 Likely the most used in this guide because of its infinite output. We can use it to generate plane like structures, ideal for all kind of landscapes and such. To generate such, we just need to limit the regarding axis. For example, setting z to 1, will limit height and create a plane at height 0 stretching to negative infinity. Setting it to -1 will mirror it. This too can be moved via the offset.
 
-[Pictures Different Single Axis]
+<img width="330" height="300" alt="Screenshot_PositionX10" src="https://github.com/user-attachments/assets/a76da9e3-cb85-4685-8ee7-e0a95ba1962a" />
+<img width="330" height="300" alt="Screenshot_PositionX-10" src="https://github.com/user-attachments/assets/c79ffe3d-b7ea-4f90-b8af-164bcf7706b3" />
+
+<img width="330" height="300" alt="Screenshot_PositionY10" src="https://github.com/user-attachments/assets/8615cfad-dbc3-45c6-bdad-0a94037a8be2" />
+<img width="330" height="300" alt="Screenshot_PositionY-10" src="https://github.com/user-attachments/assets/7a84e982-676a-4795-b580-e7e050bb1182" />
+
+<img width="330" height="300" alt="Screenshot_PositionZ10" src="https://github.com/user-attachments/assets/f97981c0-0d30-4f71-a3df-a8a9afa94713" />
+<img width="330" height="300" alt="Screenshot_PositionZ-10" src="https://github.com/user-attachments/assets/5599770d-9710-4fdc-bd2f-b82b0bb0d8d8" />
 
 Interesting too is, that with a combination of multiple axis, the output can be rotated. And only then, while rotating it, the absolute multiplier of every axis becomes important. Even though we wrote 1 into each axis, we could too have written 100 without changing the output.
 
 Now, while changing multiple axis, it determines the strength of an axis. Following four Screenshots resembling (1,1,0);(1,1,1);(2,1,0);(4,2,1)
 
 [Pictures Different Axis]
+<img width="165" height="150" alt="Screenshot_PositionX1Y10" src="https://github.com/user-attachments/assets/7ba64a68-fe01-4692-9e8a-55998bfbc68b" />
+<img width="165" height="150" alt="Screenshot_PositionX1Y1Z10" src="https://github.com/user-attachments/assets/de8bcd4c-6650-4030-b3cf-e4d12df8d4a8" />
+<img width="165" height="150" alt="Screenshot_PositionX2Y10" src="https://github.com/user-attachments/assets/c98667e1-7746-4d74-891c-56a7854dbd2b" />
+<img width="165" height="150" alt="Screenshot_PositionX4Y2Z10" src="https://github.com/user-attachments/assets/2946b29a-8438-4658-8730-51181885da61" />
 
 Later on we will mostly use a Position Output of (0,0,1) for generation on a plane.
 
@@ -151,7 +169,7 @@ With a now scaled Perlin, slight differences can be seen between Perlin and Simp
 <img width="220" height="200" alt="Screenshot_Z10" src="https://github.com/user-attachments/assets/bdd30c81-71d6-48a8-a326-a251c8809ed3" />
 
 ## Noise on a plane
-To further showcase some other simple modifications, we first combine the Noise with a horizontal plane. This plane has the property to be considered a separation of space. Two axis stretch to infinity, while the last axis, in this case Z, only stretches downwards.
+To further showcase some other simple modifications, we first combine the Noise with a Position Output (0,0,1). This Output (Will be called Plane from now on.) has the property to be considered a separation of space. Two axis stretch to infinity, while the last axis, in this case Z, only stretches downwards.
 
 <img width="660" height="600" alt="Screenshot_HorizontalPlane" src="https://github.com/user-attachments/assets/1c251a8a-1f27-4e84-99f8-391a196a3ac6" />
 
