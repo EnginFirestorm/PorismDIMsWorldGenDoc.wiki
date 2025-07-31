@@ -151,6 +151,8 @@ A simple Noise generating random output. Can be quite interesting to use as an a
 
 Be warned. Since its output is purely random it can't be scaled, so solely generating it without context can be extremely performance heavy because optimization is not really possible.
 
+<img width="660" height="600" alt="Screenshot_WhiteNoise" src="https://github.com/user-attachments/assets/17ddda24-cada-43f9-b7a5-c7d4f078a02c" />
+
 # Simple Modification
 
 As shown through the previous three Noise Types. Perlin, Simplex, Value and Cellular Euclidean Squared. All of those can be generated and shown via a simple singular node. 
