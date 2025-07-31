@@ -70,7 +70,65 @@ The widget has two different buttons. A “Make Pictures” button and a “Rege
 
 <img width="1000" height="500" alt="CamCubeWidget" src="https://github.com/user-attachments/assets/3700dfad-5eaf-4ebb-a535-13269765a538" />
 
-For the following guide, pictures from the “CamCube” example will be used. Furthermore, I will separate the guide in 3 Sections. Simple Modification, Advanced Modification and Examples. This guide will use the current Blueprint System. To access, just copy or create a Biome Blueprint and click on the regarding function.
+For the following guide, pictures from the “CamCube” example will used quite often. Furthermore, I will separate the guide in 4 Sections. Basic Generators, Simple Modification, Advanced Modification and Examples. This guide will use the current Blueprint System. To access, just copy or create a Biome Blueprint and click on the regarding function.
+
+# Basic Generators
+Before starting, let's take a quick look at some Basic Generators from FastNoise2.
+First, what exactly is a basic generator? Basic generator can be defined as a simple foundation or an atomic part. For example: 
+
+Constant: Just a Constant 
+Checkerboard: Simple Pattern
+Sine Wave: Classic Function
+Distance To Point: Simple Distance Field
+Position Output: Raw Coordinate Data
+White Noise: Random Simple Noise
+
+And since some of them will be important later on, we will go through each of them.
+
+## Constant
+This node outputs a constant value and is useful in many cases, such as controlling Jitter or blending values in a graph.
+
+## Checkerboard
+Generates a checkerboard pattern by alternating values in a grid. You can control the size of the pattern using the scale input. Below are examples with sizes ranging from 0.5 to 1.5.
+
+[Pictures Different Sizes]
+
+## Sine Wave
+Outputs a sine wave pattern. You can control its frequency and amplitude to create smooth wave-like structures. Below are examples with different size values from 0.5 to 1.5.
+
+[Pictures Different Sizes]
+
+## Distance To Point
+A simple node which outputs a specific Distance Function. Those can be mostly seen in the chapter about Worley Noise, with two extra. The two extra functions are:
+
+Euclidean Squared: Just Euclidean but squared for better and easier usage.
+Hybrid: A combination of Euclidean and Manhattan.
+
+Using those functions, we can create specific shapes, like a sphere, cube or other and move them via the inputs. Its size can be set by subtracting a constant. The minimum requirement to make its size bigger is 0.68 each further unit (0.01) will be equal to another radius unit. Meaning 0.7 is equal to a radius of 3 excluding the center.
+
+Below are visual examples using thresholds: 0.69 (radius 2), 0.7 (radius 3), 0.71 (radius 4), and 2 (radius ~133). Always test thresholds per distance function, as results may vary.
+
+[Pictures Different Sizes]
+
+Remember, those sizes can be different depending on the distance function used, so it's recommended to test before that.
+
+## Position Output
+Likely the most used in this guide because of its infinite output. We can use it to generate plane like structures, ideal for all kind of landscapes and such. To generate such, we just need to limit the regarding axis. For example, setting z to 1, will limit height and create a plane at height 0 stretching to negative infinity. Setting it to -1 will mirror it. This too can be moved via the offset.
+
+[Pictures Different Single Axis]
+
+Interesting too is, that with a combination of multiple axis, the output can be rotated. And only then, while rotating it, the absolute multiplier of every axis becomes important. Even though we wrote 1 into each axis, we could too have written 100 without changing the output.
+
+Now, while changing multiple axis, it determines the strength of an axis. Following four Screenshots resembling (1,1,0);(1,1,1);(2,1,0);(4,2,1)
+
+[Pictures Different Axis]
+
+Later on we will mostly use a Position Output of (0,0,1) for generation on a plane.
+
+## White Noise
+A simple Noise generating random output. Can be quite interesting to use as an alternative for the constant or other use cases requiring pure random.
+
+Be warned. Since its output is purely random it can't be scaled, so solely generating it without context can be extremely performance heavy because optimization is not really possible.
 
 # Simple Modification
 
