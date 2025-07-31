@@ -310,7 +310,7 @@ As can be seen, the higher the frequency, the less smooth it becomes. While for 
 <img width="330" height="300" alt="Screenshot_SimplexLookUp1f0" src="https://github.com/user-attachments/assets/5573139a-3c1e-4d33-97f9-28fcfd1009ef" />
 
 ## Fractal
-In this section, we’ll look at three types of fractal modifiers in FastNoise2: FBm, Ridged, and Ping Pong. While they share most of the same control parameters, they differ significantly in how they process the input noise. Because of that, I will first go into more detail about the shared features and factors, and afterward showcase the differences in more detail.
+In this section, we’ll look at three types of fractal modifiers: FBm, Ridged, and Ping Pong. While they share most of the same control parameters, they differ significantly in how they process the input noise. Because of that, I will first go into more detail about the shared features and factors, and afterward showcase the differences in more detail.
 
 ### Shared Features
 Beginning with the main point of such a fractal. Fractals work by layering multiple iterations (We will call those echos later on) of the input noise, often referred to as octaves, each with changing frequency and amplitude. 
