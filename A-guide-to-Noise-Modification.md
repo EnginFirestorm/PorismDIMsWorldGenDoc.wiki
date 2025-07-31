@@ -112,7 +112,7 @@ Using those functions, we can create specific shapes, like a sphere, cube or oth
 
 Below are visual examples using thresholds: 0.69 (radius 2), 0.7 (radius 3), 0.71 (radius 4), and 2 (radius ~133). Always test thresholds per distance function, as results may vary.
 
-<img width="150" height="175" alt="0,69Constant" src="https://github.com/user-attachments/assets/9f34827c-eea2-4741-b77f-c003e9b4a06d" />
+<img width="130" height="140" alt="0,69Constant" src="https://github.com/user-attachments/assets/9f34827c-eea2-4741-b77f-c003e9b4a06d" />
 <img width="150" height="140" alt="0,7Constant" src="https://github.com/user-attachments/assets/1330f1ad-d393-4b2b-aad0-89c279ecde2b" />
 <img width="150" height="140" alt="0,71Constant" src="https://github.com/user-attachments/assets/cb8c0bba-1b02-4254-bdcd-26ce9591ce1e" />
 <img width="165" height="150" alt="Screenshot_2Constant" src="https://github.com/user-attachments/assets/bad2d288-9076-46e1-a859-869272beaf5b" />
@@ -135,7 +135,6 @@ Interesting too is, that with a combination of multiple axis, the output can be 
 
 Now, while changing multiple axis, it determines the strength of an axis. Following four Screenshots resembling (1,1,0);(1,1,1);(2,1,0);(4,2,1)
 
-[Pictures Different Axis]
 <img width="165" height="150" alt="Screenshot_PositionX1Y10" src="https://github.com/user-attachments/assets/7ba64a68-fe01-4692-9e8a-55998bfbc68b" />
 <img width="165" height="150" alt="Screenshot_PositionX1Y1Z10" src="https://github.com/user-attachments/assets/de8bcd4c-6650-4030-b3cf-e4d12df8d4a8" />
 <img width="165" height="150" alt="Screenshot_PositionX2Y10" src="https://github.com/user-attachments/assets/c98667e1-7746-4d74-891c-56a7854dbd2b" />
