@@ -309,3 +309,4 @@ As can be seen, the higher the frequency, the less smooth it becomes. While for 
 
 # To be continued
 Please stay tuned for the next Chapter regarding more advanced Manipulation.
+Plus, for more information about FastNoise2, feel free to visit the official [FastNoise2 Git](https://github.com/Auburn/FastNoise2).
