@@ -160,11 +160,13 @@ As shown through the previous three Noise Types. Perlin, Simplex, Value and Cell
 <img width="165" height="150" alt="Screenshot_CellNoise" src="https://github.com/user-attachments/assets/7a9d2d7a-f2e7-4213-a6d3-da83e34bfcd9" />
 <img width="165" height="150" alt="Screenshot_ValueNoise" src="https://github.com/user-attachments/assets/2b2dfdcd-c61e-4161-a2f9-918441003002" />
 
-## Scaling
+## Domain Axis Scale
 Even though Perlin, somewhat, isn't clearly visible. The others mostly are. The reason for that can be wrong scaling or translation. If we for example add another node, it is possible to adjust the regarding scaling to for example a 2 or 10x smaller demonstration of the Noise.
 
 <img width="330" height="300" alt="Screenshot_NoiseX2" src="https://github.com/user-attachments/assets/22573b2a-5378-4831-97c1-00a7a75d57dd" />
 <img width="330" height="300" alt="Screenshot_NoiseX10" src="https://github.com/user-attachments/assets/73b7e6f5-d8de-46f2-a5f5-0710c787a3c1" />
+
+Important to know is, that scaling can be considered somewhat switched. Making the factor bigger, will make the visualization of the Noise smaller. Following the same, with making the factor smaller, will increase the size of the visualization.
 
 With a now scaled Perlin, slight differences can be seen between Perlin and Simplex. Even though both share the same idea, Perlin looks more organic. While Simplex is much more efficient in regard to higher dimension usage. As downside, it's missing impurities. Simplex Noise often results in more regular, rounded patterns, almost like capsule-shaped gradients. Still, it's only a small price to pay for a more efficient usage. But for now we will further work with the Perlin and modify each of the axis.
 
@@ -185,14 +187,14 @@ Now we can combine the Noise and Plane via an add node and generate a new output
 
 Interesting is, that we now only have the modified plane without any useless Noise traces. The reason is, Noise itself is only a modifier. But if we add something existing, like a plane. The output favorably only shows the modified existing plane. We can use that to showcase some other modifications.
 
-## Translation
+## Domain Offset
 That's why we will now follow with the offset or translation. Just like the scale previously, we can too apply a translation in each axis. It is important to know where this translation will be applied. If applied after the add node. Everything will move. But if applied before, for example a Z translation between Noise and add, we are able to change the whole output.
 
 <img width="220" height="200" alt="Screenshot_PerlinXT" src="https://github.com/user-attachments/assets/876cbcde-31dd-4911-8a93-c66633084537" />
 <img width="220" height="200" alt="Screenshot_PerlinYT" src="https://github.com/user-attachments/assets/72857fac-7c67-4f11-b6ee-36616bd399c5" />
 <img width="220" height="200" alt="Screenshot_PerlinZT" src="https://github.com/user-attachments/assets/68bed77d-9b30-4fbe-86fc-0837a937d015" />
 
-## Rotation
+## Domain Rotate
 The same goes for rotation. Yaw, Pitch, Roll or Horizontal, Vertical, Roll are our main factors. If we apply those again only at the Noise before the add node, as expected, while Yaw represents the earlier modified plane. Pitch and Roll generate a completely different plane. Reason for that is, while the Noise gets rotated around a specific axis. Those before visible Noise parameters now have changed too because of the rotation.
 
 <img width="220" height="200" alt="Screenshot_PerlinYaw" src="https://github.com/user-attachments/assets/6e6f32cf-ec15-43c9-bbd4-07c77f63f493" />
