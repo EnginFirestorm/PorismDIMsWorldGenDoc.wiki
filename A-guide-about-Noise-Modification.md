@@ -24,7 +24,7 @@ This Noise was created to counter the flaw of Perlin Noise. Its unique System wh
 <img width="300" height="300" alt="SImplex0,01Scale" src="https://github.com/user-attachments/assets/fea54e99-21dc-42aa-a4fc-9554b6cdfcee" />
 <img width="300" height="300" alt="Simplex1Scale" src="https://github.com/user-attachments/assets/bedd3fd1-9fbd-4be0-9dc2-6de656bed08d" />
 
-## Value
+### Value
 A type of noise that produces a slightly blocky or pixelated look. It works by first creating a grid where each point holds a random value. For each pixel, the four surrounding grid points are used as corners. Their values are then blended using smooth interpolation, resulting in a continuous output called Value Noise.
 
 <img width="300" height="300" alt="ValueNoise25GridSize" src="https://github.com/user-attachments/assets/e3ba3551-2216-494c-8eec-4c7158f4fc1b" />
