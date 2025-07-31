@@ -309,6 +309,87 @@ As can be seen, the higher the frequency, the less smooth it becomes. While for 
 <img width="300" height="220" alt="SimplexLookUp1f" src="https://github.com/user-attachments/assets/f433d017-21c9-43de-8b69-64325d70e6b3" />
 <img width="330" height="300" alt="Screenshot_SimplexLookUp1f0" src="https://github.com/user-attachments/assets/5573139a-3c1e-4d33-97f9-28fcfd1009ef" />
 
+## Fractal
+In this section, we’ll look at three types of fractal modifiers in FastNoise2: FBm, Ridged, and Ping Pong. While they share most of the same control parameters, they differ significantly in how they process the input noise. Because of that, I will first go into more detail about the shared features and factors, and afterward showcase the differences in more detail.
+
+### Shared Features
+Beginning with the main point of such a fractal. Fractals work by layering multiple iterations (We will call those echos later on) of the input noise, often referred to as octaves, each with changing frequency and amplitude. 
+
+The major four factors each of them shares, do mostly the same, independent in whatever node they are located. Following those said factors:
+
+Gain: Controls the amplitude (intensity) of each successive octave. Higher gain means more influence from later octaves.
+
+Weight Strength: Applies a weighting effect to earlier octaves, influencing the overall balance of the final output. Often set to 0 for a more neutral blend.
+
+Octaves: The number of noise layers applied. More octaves result in more detail, but also increase computational cost.
+
+Lacunarity: Controls how much the frequency increases with each octave. A lacunarity of 2 doubles the frequency with each layer.
+
+Any additional parameters specific to a certain fractal type will be explained in their respective sections. Furthermore, said fractals will be showcased with a modified Perlin plane. If not said otherwise, the default parameters will be:
+
+Gain: 0.75
+
+Weight Strength: 0
+
+Octaves: 3
+
+Lacunarity: 2
+
+### FBm
+The most simple of the three. Its purpose is to just apply the same noise multiple times. This can be used to create pretty smooth natural landscape for all purposes.
+
+[Pictures Default FBm]
+
+### Ridged
+Ridged fractals also layer noise like FBm, but with a key difference. The noise value is inverted and offset before being added, which in results creates more sharp valley, peaks and canyons. This can to be used to create vein like structures.
+
+[Pictures Default Ridged]
+
+### Ping Pong
+As the name suggest, Ping Pong applies a mirrored threshold effect that repeatedly reflects the noise values between a fixed range, creating wavy patterns. This produces a metallic, rippling look, like light reflecting off crumpled foil or water. These created waves can be set via the extra factor Ping Pong Strength, as default 2.
+
+[Pictures Default Ping Pong]
+
+To further show the difference between the modifications of each factor. The three fractals will be showcased in the following order: FBm, Ridged, Ping Pong. AS said before. If a factor is not stated, the default will be considered.
+
+[Pictures Default Every Fractal]
+
+### Gain
+Gain: 0.5
+
+[Pictures Gain 0.5]
+
+Gain: 1.0
+
+[Pictures Gain 1]
+
+### Weighted Strength
+Weighted Strength: 0.5
+
+[Pictures Weighted Strength 0.5]
+
+Weighted Strength: 1.0
+
+[Pictures Weighted Strength 1]
+
+### Octaves
+Octaves: 5
+
+[Pictures Octaves 5]
+
+Octaves: 8
+
+[Pictures Octaves 8]
+
+### Lacunarity
+Lacunarity: 1.0
+
+[Pictures Lacunarity 1]
+
+Lacunarity: 3.0
+
+[Pictures Lacunarity 3]
+
 # To be continued
 Please stay tuned for the next Chapter regarding more Advanced Manipulation.
 
