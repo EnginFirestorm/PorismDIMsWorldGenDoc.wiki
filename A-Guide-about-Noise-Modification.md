@@ -353,7 +353,7 @@ As the name suggest, Ping Pong applies a mirrored threshold effect that repeated
 <img width="300" height="450" alt="PingPongfastNoise" src="https://github.com/user-attachments/assets/b29dbe49-ea04-4730-82e9-6d192111e6b3" />
 <img width="330" height="300" alt="Screenshot_DefaultPingPong0" src="https://github.com/user-attachments/assets/808cb67d-5ffe-4b10-abf9-e6109fae6ac9" />
 
-To further show the difference between the modifications of each factor. The three fractals will be showcased in the following order: FBm, Ridged, Ping Pong. AS said before. If a factor is not stated, the default will be considered.
+To further show the difference between the modifications of each factor. The three fractals will be showcased in the following order: FBm, Ridged, Ping Pong. As said before. If a factor is not stated, the default will be considered.
 
 <img width="220" height="200" alt="Screenshot_DefaultFBm0" src="https://github.com/user-attachments/assets/c4870b5f-2696-4cd9-9152-529075a52e14" />
 <img width="220" height="200" alt="Screenshot_DefaultRidged0" src="https://github.com/user-attachments/assets/7c8efc38-e1df-4369-bda0-1674361f04ec" />
