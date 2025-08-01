@@ -74,7 +74,7 @@ The widget has two different buttons. A “Make Pictures” button and a “Rege
 
 <img width="1000" height="500" alt="CamCubeWidget" src="https://github.com/user-attachments/assets/3700dfad-5eaf-4ebb-a535-13269765a538" />
 
-For the following guide, pictures from the “CamCube” example will used quite often. Furthermore, I will separate the guide in 4 Sections. Basic Generators, Simple Modification, Advanced Modification and Examples. This guide will use the current Blueprint System. To access, just copy or create a Biome Blueprint and click on the regarding function.
+For the following guide, pictures from the “CamCube” example will used quite often. Furthermore, I will separate the guide in 4 Sections. Basic Generators, Simple Modification and Advanced Modification as for Examples will be descirbed in more detail in a nother Tab. This guide will use the current Blueprint System. To access it, just copy or create a Biome Blueprint and click on the regarding function.
 
 # Basic Generators
 Before starting, let's take a quick look at some Basic Generators from FastNoise2.
