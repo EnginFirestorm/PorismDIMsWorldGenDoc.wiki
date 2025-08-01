@@ -2,8 +2,6 @@
 This guide will start with an overall overview about Noise and different kinds of Noise, which will be important later on.
 For everyone only interested in the Unreal Aspects. Please skip to Chapter “CamCube”
 
-Further More. Thise guide is still under construction. Much now missing information will be added later on. Thank you for your patience!
-
 # Noise
 A phenomenon officially scientifically recognized and studied after Albert Einstein’s Brownian Motion. Even though at that time, it was mostly considered a nuisance. It didn't take long to find a usage via the White Noise Vector, or Random Vector.
 This random vector now can be considered the foundation of most random function. Because of its semi predictability, it was perfect for generation of random values with no connection or whatsoever.
@@ -442,7 +440,37 @@ Frequency 0.25 and 1
 <img width="330" height="300" alt="Screenshot_DomainWarp0,25F0" src="https://github.com/user-attachments/assets/023cf806-7f97-4c1e-ae88-f673d60637aa" />
 <img width="330" height="300" alt="Screenshot_DomainWarp1F0" src="https://github.com/user-attachments/assets/e0a8951a-2ac8-44a2-ab36-31b8a0edb38d" />
 
-# To be continued
-Please stay tuned for the next Chapter regarding more Advanced Manipulation.
+## Further Modifications
+In this final section, we’ll look at several miscellaneous nodes, useful tools and modifiers that don’t fit cleanly into earlier categories, but are helpful in many cases.
+
+### Dimension
+This node allows you to either add or remove dimensions from a noise signal. For example, you can convert a 3D noise into 2D, or expand 2D noise into 4D. In FastNoise2, many nodes support a fourth dimension (W), often used for animation or time-based transitions. However, because our plugin doesn’t support runtime biome changes, we’ve disabled the W dimension for simplicity. Still, the Dimension node allows you to work with 1D, 2D, 3D, or even 4D noise, though the fourth dimension (W) currently cannot be modified.
+
+### Generator Cache
+While this node doesn’t modify the noise itself, it stores (or caches) the result of a noise graph at that point. Since complex graphs can be computationally expensive to evaluate repeatedly, using a Generator Cache can significantly improve performance, especially when reusing the same noise in multiple places.
+Since the Cache is locally created, its most optimal usage, is if a certain Node is used multiple times in a singular graph.
+
+### Remap
+This node is pretty useful for rescaling values from one range to another. Its only limitation is that it requires you to know (or estimate) the minimum and maximum of the input values. Especially if a value needs to be changed into a more optimal usage case. For example, if one wants the exact same opposite of a current output. It can be reached with the remap function and an input of, for example: (0,1) to (1,0). This will in the end flip dark and bright values, or Blocks and Air.
+
+### Terrace
+The Terrace node transforms smooth noise into stepped layers, creating plateau-like structures. With the factor multiplier, one can set the step interval to be taken, and with Smoothness, the sharpness of those same steps. Perfect to make an ideal Golf Course!
+
+To show this in more detail. The default will be a Multiplier: 3 and Smoothness: 1
+
+<img width="660" height="600" alt="Screenshot_DefaultTerrace0" src="https://github.com/user-attachments/assets/a423fcb4-18bb-4da9-beb7-78c0621f4749" />
+
+With Multiplier 1 and 5
+
+<img width="330" height="300" alt="Screenshot_Terrace1M0" src="https://github.com/user-attachments/assets/fa4dc798-4169-42a7-bd92-d57106c45815" />
+<img width="330" height="300" alt="Screenshot_Terrace5M0" src="https://github.com/user-attachments/assets/2eb5fee3-62b4-43ea-8b8d-ead049c143ae" />
+
+And Smoothness 0 and 2
+
+<img width="330" height="300" alt="Screenshot_Terrace0S0" src="https://github.com/user-attachments/assets/ed97ebc9-8e1f-452a-92b7-59f864c3957d" />
+<img width="330" height="300" alt="Screenshot_Terrace2S0" src="https://github.com/user-attachments/assets/951010d1-2333-4b46-8b79-a0bb68e4a0c3" />
+
+# After word
+This roughly concludes this overall guide. Since going into more detail about many of the functions and modifications took more space than approximated, further examples will be showcased in their own Tab for an easier separation and usage.
 
 Plus, for more information about FastNoise2, feel free to visit the official [FastNoise2 Git](https://github.com/Auburn/FastNoise2) or even sponsoring it. It has been a huge help in creating this plugin.
