@@ -414,9 +414,9 @@ Lacunarity: 3.0
 ### Ping Pong Strength (Only Ping Pong Fractal)
 Ping Pong Strength from 1 to 3
 
-<img width="220" height="200" alt="Screenshot_1PPStrength0" src="https://github.com/user-attachments/assets/0dd0404f-7df6-4d8a-b060-446ebb263920" />
+<img width="220" height="200" alt="Screenshot_1PPStrength0" src="https://github.com/user-attachments/assets/ae2fbbb4-e611-4d16-8859-c18320ce436a" />
 <img width="220" height="200" alt="Screenshot_DefaultPingPong0" src="https://github.com/user-attachments/assets/bf6927fb-86d4-45d9-a680-edd78c28e0b7" />
-<img width="220" height="200" alt="Screenshot_3PPStrength0" src="https://github.com/user-attachments/assets/d975fd7b-32f4-4201-95ef-e20223101c31" />
+<img width="220" height="200" alt="Screenshot_3PPStrength0" src="https://github.com/user-attachments/assets/27c28582-6cee-4f6f-be36-bc76686daef7" />
 
 # To be continued
 Please stay tuned for the next Chapter regarding more Advanced Manipulation.
