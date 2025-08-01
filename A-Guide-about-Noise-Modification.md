@@ -338,39 +338,46 @@ Lacunarity: 2
 ### FBm
 The most simple of the three. Its purpose is to just apply the same noise multiple times. This can be used to create pretty smooth natural landscape for all purposes.
 
-[Pictures Default FBm]
+<img width="300" height="450" alt="FBmFastNoise" src="https://github.com/user-attachments/assets/91085d9d-1928-4c5a-b86a-8cc7e1ff62ef" />
+<img width="330" height="300" alt="Screenshot_DefaultFBm0" src="https://github.com/user-attachments/assets/e11ba311-da2c-4393-b4e7-5e1d319697e0" />
 
 ### Ridged
 Ridged fractals also layer noise like FBm, but with a key difference. The noise value is inverted and offset before being added, which in results creates more sharp valley, peaks and canyons. This can to be used to create vein like structures.
 
-[Pictures Default Ridged]
+<img width="300" height="450" alt="RidgedFastNoise" src="https://github.com/user-attachments/assets/f39f9f0f-202c-4cd4-8958-16d184256826" />
+<img width="330" height="300" alt="Screenshot_DefaultRidged0" src="https://github.com/user-attachments/assets/e583dc51-b6e9-42eb-928e-7bbd2fc04a1c" />
 
 ### Ping Pong
 As the name suggest, Ping Pong applies a mirrored threshold effect that repeatedly reflects the noise values between a fixed range, creating wavy patterns. This produces a metallic, rippling look, like light reflecting off crumpled foil or water. These created waves can be set via the extra factor Ping Pong Strength, as default 2.
 
-[Pictures Default Ping Pong]
+<img width="300" height="450" alt="PingPongfastNoise" src="https://github.com/user-attachments/assets/b29dbe49-ea04-4730-82e9-6d192111e6b3" />
+<img width="330" height="300" alt="Screenshot_DefaultPingPong0" src="https://github.com/user-attachments/assets/808cb67d-5ffe-4b10-abf9-e6109fae6ac9" />
 
 To further show the difference between the modifications of each factor. The three fractals will be showcased in the following order: FBm, Ridged, Ping Pong. AS said before. If a factor is not stated, the default will be considered.
 
-[Pictures Default Every Fractal]
+<img width="220" height="200" alt="Screenshot_DefaultFBm0" src="https://github.com/user-attachments/assets/c4870b5f-2696-4cd9-9152-529075a52e14" />
+<img width="220" height="200" alt="Screenshot_DefaultRidged0" src="https://github.com/user-attachments/assets/7c8efc38-e1df-4369-bda0-1674361f04ec" />
+<img width="220" height="200" alt="Screenshot_DefaultPingPong0" src="https://github.com/user-attachments/assets/bf6927fb-86d4-45d9-a680-edd78c28e0b7" />
 
 ### Gain
 Gain: 0.5
 
-[Pictures Gain 0.5]
+<img width="220" height="200" alt="Screenshot_0,5GFBm0" src="https://github.com/user-attachments/assets/f4e347df-fef9-45be-954c-d0421edf6e35" />
+<img width="220" height="200" alt="Screenshot_0,5GRidged0" src="https://github.com/user-attachments/assets/dd7d69a6-68bc-4d9a-a1ec-22ca15fb0164" />
+<img width="220" height="200" alt="Screenshot_0,5GPP0" src="https://github.com/user-attachments/assets/51a6e339-b851-41c0-9f99-ce2c57f983d1" />
 
 Gain: 1.0
 
-[Pictures Gain 1]
+<img width="220" height="200" alt="Screenshot_1GFBm0" src="https://github.com/user-attachments/assets/1f2b7712-21bd-46d5-9887-87b0e913d9aa" />
+<img width="220" height="200" alt="Screenshot_1GRidged0" src="https://github.com/user-attachments/assets/872e7fda-8601-4b7b-8e0b-6ca53459a875" />
+<img width="220" height="200" alt="Screenshot_1GPP0" src="https://github.com/user-attachments/assets/4ed2c865-46b5-4c84-99f8-c5b4250642c7" />
 
 ### Weighted Strength
 Weighted Strength: 0.5
 
-[Pictures Weighted Strength 0.5]
 
 Weighted Strength: 1.0
 
-[Pictures Weighted Strength 1]
 
 ### Octaves
 Octaves: 5
