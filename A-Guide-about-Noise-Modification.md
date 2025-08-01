@@ -418,6 +418,30 @@ Ping Pong Strength from 1 to 3
 <img width="220" height="200" alt="Screenshot_DefaultPingPong0" src="https://github.com/user-attachments/assets/bf6927fb-86d4-45d9-a680-edd78c28e0b7" />
 <img width="220" height="200" alt="Screenshot_3PPStrength0" src="https://github.com/user-attachments/assets/27c28582-6cee-4f6f-be36-bc76686daef7" />
 
+## Domain Warp
+Domain warping is one of the final, manipulation techniques in our toolkit. Typically, when sampling noise, we provide input coordinates (e.g., X, Y, Z). But what if we distort those coordinates before feeding them into the noise function? That’s exactly what domain warping does. One could think of it like adding a function around the coordinates f(x,y,z) to enhance the input. This technique can produce more dynamic, flowing, or swirled patterns, ideal for simulating turbulence, fluid motion, or natural terrain variation.
+
+FastNoise2 typically supports multiple types of domain warping, but due to current limitations, only the Domain Warp Gradient node is available or stable in our workflow.
+
+### Domain Warp Gradient
+Domain Warp Gradient offsets the input coordinates using a directional gradient, typically derived from another noise or gradient function, to distort the original input. This can create effects like swirls, waves, or turbulence depending on how it’s configured. 
+
+The key parameters are Warp Amplitude (default: 1.0) and Warp Frequency (default: 0.5).
+
+<img width="660" height="600" alt="Screenshot_DefaultDomainWarp0" src="https://github.com/user-attachments/assets/30f350c2-9fee-4405-869c-301395e58d2f" />
+
+Increasing the Warp Amplitude intensifies how far the input coordinates are displaced, making the distortion more pronounced. Raising the Warp Frequency, on the other hand, increases how rapidly the distortion changes across space, leading to tighter, more frequent warps.
+
+Warp Amplitude 0.5 and 2
+
+<img width="330" height="300" alt="Screenshot_DomainWarp0,5A0" src="https://github.com/user-attachments/assets/21519cb7-d76f-4227-a859-65becda5a4c9" />
+<img width="330" height="300" alt="Screenshot_DomainWarp2A0" src="https://github.com/user-attachments/assets/e1af048d-82cf-4174-a941-7cac8e3a9bdf" />
+
+Frequency 0.25 and 1
+
+<img width="330" height="300" alt="Screenshot_DomainWarp0,25F0" src="https://github.com/user-attachments/assets/023cf806-7f97-4c1e-ae88-f673d60637aa" />
+<img width="330" height="300" alt="Screenshot_DomainWarp1F0" src="https://github.com/user-attachments/assets/e0a8951a-2ac8-44a2-ab36-31b8a0edb38d" />
+
 # To be continued
 Please stay tuned for the next Chapter regarding more Advanced Manipulation.
 
