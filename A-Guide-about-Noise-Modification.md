@@ -411,6 +411,13 @@ Lacunarity: 3.0
 <img width="220" height="200" alt="Screenshot_3LRidged0" src="https://github.com/user-attachments/assets/2d0a9262-0479-4bbc-9a75-d1436cd6c854" />
 <img width="220" height="200" alt="Screenshot_3LPP0" src="https://github.com/user-attachments/assets/ba1ca3f2-6d17-4410-a96d-fc217136c2c6" />
 
+### Ping Pong Strength (Only Ping Pong Fractal)
+Ping Pong Strength from 1 to 3
+
+<img width="220" height="200" alt="Screenshot_1PPStrength0" src="https://github.com/user-attachments/assets/0dd0404f-7df6-4d8a-b060-446ebb263920" />
+<img width="220" height="200" alt="Screenshot_DefaultPingPong0" src="https://github.com/user-attachments/assets/bf6927fb-86d4-45d9-a680-edd78c28e0b7" />
+<img width="220" height="200" alt="Screenshot_3PPStrength0" src="https://github.com/user-attachments/assets/d975fd7b-32f4-4201-95ef-e20223101c31" />
+
 # To be continued
 Please stay tuned for the next Chapter regarding more Advanced Manipulation.
 
