@@ -325,7 +325,7 @@ Octaves: The number of noise layers applied. More octaves result in more detail,
 
 Lacunarity: Controls how much the frequency increases with each octave. A lacunarity of 2 doubles the frequency with each layer.
 
-Any additional parameters specific to a certain fractal type will be explained in their respective sections. Furthermore, said fractals will be showcased with a modified Perlin plane. If not said otherwise, the default parameters will be:
+Any additional parameters specific to a certain fractal type will be explained in their respective sections. Furthermore, said fractals will be showcased with a Perlin input and a later added Positon Output (0,0,1). If not said otherwise, the default parameters will be:
 
 Gain: 0.75
 
