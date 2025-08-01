@@ -375,27 +375,41 @@ Gain: 1.0
 ### Weighted Strength
 Weighted Strength: 0.5
 
+<img width="220" height="200" alt="Screenshot_0,5WSFBm0" src="https://github.com/user-attachments/assets/e3d35432-f8a4-4583-9150-685715c8fac0" />
+<img width="220" height="200" alt="Screenshot_0,5WSRidged0" src="https://github.com/user-attachments/assets/be9ce055-61b4-40f4-9612-a2ca9c87e9a6" />
+<img width="220" height="200" alt="Screenshot_0,5WSPP0" src="https://github.com/user-attachments/assets/d9ea8fe0-84fa-463c-928a-559ce52b83d5" />
 
 Weighted Strength: 1.0
 
+<img width="220" height="200" alt="Screenshot_1WSFBm0" src="https://github.com/user-attachments/assets/1e766720-4587-449c-9734-9df6ba6e02bb" />
+<img width="220" height="200" alt="Screenshot_1WSRidged0" src="https://github.com/user-attachments/assets/e22f34d4-55b5-4039-bf0b-c5cef100fffe" />
+<img width="220" height="200" alt="Screenshot_1WSPP0" src="https://github.com/user-attachments/assets/04d487fd-2f9a-476b-8ed8-cf7a5ab35d19" />
 
 ### Octaves
 Octaves: 5
 
-[Pictures Octaves 5]
+<img width="220" height="200" alt="Screenshot_5OFBm0" src="https://github.com/user-attachments/assets/2a8e926e-e8ab-49bd-b7c1-ab0a5afc901c" />
+<img width="220" height="200" alt="Screenshot_5ORidged0" src="https://github.com/user-attachments/assets/e8824efc-84aa-4aee-9412-4c3decfa7b76" />
+<img width="220" height="200" alt="Screenshot_5OPP0" src="https://github.com/user-attachments/assets/aaa68552-1edd-490b-87b6-b58ee1dffe8b" />
 
 Octaves: 8
 
-[Pictures Octaves 8]
+<img width="220" height="200" alt="Screenshot_8OFBm0" src="https://github.com/user-attachments/assets/21879036-0404-4110-9808-324920f425b4" />
+<img width="220" height="200" alt="Screenshot_8ORidged0" src="https://github.com/user-attachments/assets/81807f70-fe56-4056-8cfb-1f29fda7cf56" />
+<img width="220" height="200" alt="Screenshot_8OPP0" src="https://github.com/user-attachments/assets/5bc0cf4e-3536-4087-873e-c657f529bf2e" />
 
 ### Lacunarity
 Lacunarity: 1.0
 
-[Pictures Lacunarity 1]
+<img width="220" height="200" alt="Screenshot_1LFBm0" src="https://github.com/user-attachments/assets/beafad0b-5bba-4738-ab1c-e1f1c027ee45" />
+<img width="220" height="200" alt="Screenshot_1LRidged0" src="https://github.com/user-attachments/assets/ad293f91-903e-4bf0-bc07-c469f3123b0f" />
+<img width="220" height="200" alt="Screenshot_1LPP0" src="https://github.com/user-attachments/assets/94fbd3bb-72b9-4389-ad52-90e32dac8fb4" />
 
 Lacunarity: 3.0
 
-[Pictures Lacunarity 3]
+<img width="220" height="200" alt="Screenshot_3LFBm0" src="https://github.com/user-attachments/assets/31eb4093-4fde-4846-afe7-197b02023789" />
+<img width="220" height="200" alt="Screenshot_3LRidged0" src="https://github.com/user-attachments/assets/2d0a9262-0479-4bbc-9a75-d1436cd6c854" />
+<img width="220" height="200" alt="Screenshot_3LPP0" src="https://github.com/user-attachments/assets/ba1ca3f2-6d17-4410-a96d-fc217136c2c6" />
 
 # To be continued
 Please stay tuned for the next Chapter regarding more Advanced Manipulation.
