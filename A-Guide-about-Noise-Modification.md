@@ -3,7 +3,7 @@ This guide will start with an overall overview about Noise and different kinds o
 For everyone only interested in the Unreal Aspects. Please skip to Chapter “CamCube”
 
 # Noise
-A phenomenon officially scientifically recognized and studied after Albert Einstein’s Brownian Motion. Even though at that time, it was mostly considered a nuisance. It didn't take long to find a usage via the White Noise Vector, or Random Vector.
+A phenomenon officially scientifically recognized and studied after Albert Einstein’s Brownian Motion (Discovered by Robert Brown 1827). Even though at that time, it was mostly considered a nuisance. It didn't take long to find a usage via the White Noise Vector, or Random Vector.
 This random vector now can be considered the foundation of most random function. Because of its semi predictability, it was perfect for generation of random values with no connection or whatsoever.
 And this semi predictability is the major aspect of every Noise. Considering every important information and factor is known, an exact replica of a Noise can be replicated. And this perfectly describes the semi state. As long as one doesn't know every detail of a Noise, it can be considered random.
 
