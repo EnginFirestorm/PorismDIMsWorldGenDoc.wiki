@@ -2,17 +2,31 @@
 
 Since the Noise System can be quite overwhelming as it is. It is recommended to use the regarding feature "[Gen Only Test](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#gen-only-test)" in the "[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)". This will enable only showing the specific Noise, which can be quite helpful.
 
+# Important to Know!
+The Noise System can be overwhelming at first. To simplify your workflow, it's recommended to use the "[Gen Only Test](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#gen-only-test)" feature in the "[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)". This setting allows you to display only the specific Noise being worked on, which is especially useful when testing or debugging.
+
+Most of the examples provided later will focus on specific steps taken to reach an output. If you're looking for a deeper understanding of Noise Modifications, refer to “[A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification)”.
+
 ## Reminder
-Be careful while testing Noise. Certain Noise can Crash Unreal, if they need too much RAM to be visible. Those specific Noises should only be used as such, where one is not able to see them. For example, as Material Noise.
+Be cautious when testing certain types of Noise. Some, such as White Noise or highly detailed Noise, can cause Unreal Engine to crash due to excessive RAM usage. These types of Noise should only be used for internal checks or operations that do not require visual representation.
 
-## Difference of Biome and Domain in the Noise
-The Biome is the in the end Generated World one is able to see. Cliffs, Mountains, Deserts are all Biomes.
-The Domain is the area, where something will be generated. It is the opposite of the Biome. Everywhere the Domain is Empty, something will be generated.
+# Difference between Biome and Domain in the Noise System
+A Biome represents the visible parts of the generated world—such as cliffs, mountains, or deserts.
 
-## How to know if one is inside or outside a Noise?
-To know this, one first needs to visit a wall of the made Noise. From the outside, it will mostly just look like a plane wall, or terrain, depending on the circumstances. But on the inside, there will mostly be two signs.
-First, the wall will be invisible. It only has a material on one side, meaning it can only be seen from that side.
-Secondly, there will probably be chunk fragments. Chunk fragments are mostly flying single materials, which may be created between chunks. From the outside, they can't be seen. But from the inside they can.
+A Domain, on the other hand, defines the area where the map is allowed to generate. Think of it like a boundary; it prevents biome generation beyond its range.
+
+The key difference between Biome and Domain lies in their output behavior. As described in the “[Max & Min](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification#max--min)” section:
+
+A low output results in a Block.
+A high output results in Air.
+
+A Biome is only visible when the output is low, whereas a Domain requires a high output to generate its Biome within its boundaries.
+
+# How to Tell if You're Inside or Outside a Noise
+To determine whether you're inside or outside a Noise, inspect one of its walls. From the outside, it usually appears as a flat wall or terrain, depending on the context. From the inside, there are typically two indicators:
+
+One-sided material (if not changed otherwise), The wall, is invisible from the inside because the material is only applied to one face.
+Chunk fragments, These are floating pieces of material that may appear between chunks. Those are normally created by the “[Render Chunk Border](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#render-chunk-border)” feature to ensure a connection between different LOD. They are visible from the inside, but not from the outside.
 
 ![HowToKnowIfInside](https://github.com/user-attachments/assets/e369a0ea-cb0a-4552-9812-58584fdfe332)
 
