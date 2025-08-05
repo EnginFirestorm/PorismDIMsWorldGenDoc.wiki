@@ -22,6 +22,7 @@ A Biome is only visible when the output is low, whereas a Domain requires a high
 To determine whether you're inside or outside a Noise, inspect one of its walls. From the outside, it usually appears as a flat wall or terrain, depending on the context. From the inside, there are typically two indicators:
 
 One-sided material (if not changed otherwise), The wall, is invisible from the inside because the material is only applied to one face.
+
 Chunk fragments, These are floating pieces of material that may appear between chunks. Those are normally created by the “[Render Chunk Border](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#render-chunk-border)” feature to ensure a connection between different LOD. They are visible from the inside, but not from the outside.
 
 ![HowToKnowIfInside](https://github.com/user-attachments/assets/e369a0ea-cb0a-4552-9812-58584fdfe332)
