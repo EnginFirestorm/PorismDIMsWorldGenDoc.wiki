@@ -1,7 +1,3 @@
-# Important to know!
-
-Since the Noise System can be quite overwhelming as it is. It is recommended to use the regarding feature "[Gen Only Test](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#gen-only-test)" in the "[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)". This will enable only showing the specific Noise, which can be quite helpful.
-
 # Important to Know!
 The Noise System can be overwhelming at first. To simplify your workflow, it's recommended to use the "[Gen Only Test](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#gen-only-test)" feature in the "[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)". This setting allows you to display only the specific Noise being worked on, which is especially useful when testing or debugging.
 
