@@ -6,7 +6,7 @@ Most of the examples provided later will focus on specific steps taken to reach 
 ## Reminder
 Be cautious when testing certain types of Noise. Some, such as "[White Noise](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification#white-noise)" or highly detailed Noise, can cause Unreal Engine to crash due to excessive RAM usage. These types of Noise should only be used for internal checks or operations that do not require visual representation.
 
-# Difference between Biome and Domain in the Noise System
+## Difference between Biome and Domain in the Noise System
 A Biome represents the visible parts of the generated world—such as cliffs, mountains, or deserts.
 
 A Domain, on the other hand, defines the area where the map is allowed to generate. Think of it like a boundary; it prevents biome generation beyond its range.
@@ -18,7 +18,7 @@ A high output results in Air.
 
 A Biome is only visible when the output is low, whereas a Domain requires a high output to generate its Biome within its boundaries.
 
-# How to Tell if You're Inside or Outside a Noise
+## How to Tell if You're Inside or Outside a Noise
 To determine whether you're inside or outside a Noise, inspect one of its walls. From the outside, it usually appears as a flat wall or terrain, depending on the context. From the inside, there are typically two indicators:
 
 One-sided material (if not changed otherwise), The wall, is invisible from the inside because the material is only applied to one face.
