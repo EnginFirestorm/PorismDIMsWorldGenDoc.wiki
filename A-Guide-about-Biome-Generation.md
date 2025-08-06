@@ -100,6 +100,8 @@ For the final enhancement of the surface, we introduce roughness using the Cellu
 
 With that, our surface biome is complete. Now we'll move on to the mountain, which will be created using a separate Biome and Domain to improve performance.
 
+<img width="800" height="450" alt="SurfaceIslandPy" src="https://github.com/user-attachments/assets/4832c140-e04b-4963-a9fa-0ded38890804" />
+
 ### Volcano Mountain
 We start by creating two spheres. A wider sphere for the base. A taller sphere for the peak. These are combined using a Smooth Min, with adjusted offsets for better positioning. The final shape is multiplied by 5 to give it more impact and elevation over the previous surface.
 
@@ -112,6 +114,12 @@ Next, we carve out a hole at the top to resemble a volcano crater. To do that, w
 To match the surface style, apply the same enhancement layer (Cellular Hybrid + Domain Warp) to the mountain.
 
 <img width="800" height="450" alt="Screenshot_MountainFull" src="https://github.com/user-attachments/assets/d8e51bd2-8f05-438e-a474-f7de5447227a" />
+
+And with that, we now too have completed the mountain Biome.
+
+<img width="800" height="450" alt="MountainIslandPy" src="https://github.com/user-attachments/assets/bb38bb21-fad6-41dd-bf88-51e4392f4651" />
+<img width="800" height="450" alt="MountainHoleAndDetailsIslandPy" src="https://github.com/user-attachments/assets/e4772e9a-1104-4c05-8176-c68cddee9f4a" />
+<img width="800" height="450" alt="MountainReturnIslandPy" src="https://github.com/user-attachments/assets/516edd0e-c10b-4dee-a995-30c24e343985" />
 
 ### Finalizing the Biome
 Now that the Biome's structure is complete, we move on to materials and mesh. First we will apply the main material across the entire Biome. Afterward  the volcano will be split into two sections. Gray for the mountain body and Black for the top.
