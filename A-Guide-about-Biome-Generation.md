@@ -28,33 +28,45 @@ Chunk fragments, These are floating pieces of material that may appear between c
 ![HowToKnowIfInside](https://github.com/user-attachments/assets/e369a0ea-cb0a-4552-9812-58584fdfe332)
 
 # Example Domain Shapes
-## Infinity Square Prism
-Needed: 4x Position output
+Now that we've covered the difference between a Domain and a Biome, let's explore some common, all-purpose Domain shapes that you can use in your World Generator.
 
-![InfinitySquarePrism](https://github.com/user-attachments/assets/4ee75e5e-e415-4756-bc08-301c63f4f8be)
+## Square Prism
+The first on the list is a prism in the form of a square. It can be created using four different Position Outputs to form the square's borders. Depending on the rotation, two of its sides will stretch to infinity. You can control which sides stretch by setting their corresponding values to 0 in all four Position Outputs.
 
-To generate a Domain in the form of a Square Prism stretching to infinity, one just needs to use 4 Position Output, and connect them via three Min functions.
-Depending on the direction one wants it to stretch, this output will not be filled.
-For example, if it should have infinity height, Z will not be used.
+<img width="1100" height="619" alt="Screenshot_SquarePrismDomain" src="https://github.com/user-attachments/assets/e72227f8-3d44-4ce2-8911-ce517bf22727" />
+<img width="1100" height="619" alt="Screenshot_SquarePrismDomain2" src="https://github.com/user-attachments/assets/460355ff-5e97-4b35-9888-dd65f762c12a" />
+<img width="2580" height="1310" alt="SquarePrismBP" src="https://github.com/user-attachments/assets/ce4557fd-725a-4be0-a93f-d5e5be300ffb" />
 
-As for the other 4 Position Output. Each will be filled with one plane it needs to create.
-The Offset resembles where the plane should be and the multiplier, of the same offset, should have the same symbol as the offset.
-The values set here will be the new Default of the function. Meaning future scale multiplier will change the offset.
+## Square Cone
+The Square Cone is very similar to the Square Prism. It also uses four Position Outputs, but with the key difference of a second axis multiplier. This second axis must be set consistently across all four Position Outputs to maintain the correct form.
 
-For this example, the size of the multiplier won't change anything,
-since the multiplier affects the direction and rotation of the plane.
+<img width="1100" height="619" alt="Screenshot_SquareConeDomain" src="https://github.com/user-attachments/assets/e6c66a43-5b7b-47be-bc38-2102b35b1f92" />
+<img width="1100" height="619" alt="Screenshot_SquareConeDomain2" src="https://github.com/user-attachments/assets/2e354b55-1ddf-4c31-986f-516dd2eb8221" />
+<img width="2778" height="1547" alt="SquareConeBP" src="https://github.com/user-attachments/assets/6bc1ae59-cec6-467f-9218-0fee8bdcf952" />
 
-![InfinitySquarePrismNoise](https://github.com/user-attachments/assets/59e3e627-8454-4241-8a6e-83b2af0a1617)
+## Cube
+To remove the infinite stretch on any axis and fully enclose the shape, you can transform the Square Prism into a Cube. This is done by adding two more Position Outputs, creating borders in the remaining directions.
 
-## Infinity Square Cone
-Needed: 4x Position output
+<img width="1100" height="619" alt="Screenshot_CubeDomain" src="https://github.com/user-attachments/assets/0a9d261c-bb54-4c27-b633-9f4039e9d043" />
+<img width="1100" height="619" alt="Screenshot_CubeDomain2" src="https://github.com/user-attachments/assets/4905d6dc-9f99-48a0-a4eb-074c6dbfa9f6" />
+<img width="2891" height="1563" alt="CubeBP" src="https://github.com/user-attachments/assets/ae9ef9d8-5274-45e4-8327-bd55cc9b8c56" />
 
-![InfinitySquareConePeak](https://github.com/user-attachments/assets/23106d85-f4a8-4b7a-9d40-1473816649f2)
-![InfinitySquareConeSide](https://github.com/user-attachments/assets/da160c16-5b36-478d-9535-985ba41d13f7)
+## Sphere
+If you’re aiming to create a planet-like or asteroid-like shape, a Sphere is the perfect choice. The key is how you use the Distance to Point function. Normally, you might subtract a constant from Distance to Point. For a sphere, reverse the operation: subtract Distance to Point from a constant. This inversion flips the output and creates a rounded, closed domain ideal for spherical shapes.
 
-The Infinity Square Cone, even though it sounds hard, is mostly the same as the "[Infinity Square Prism](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Creating-Blueprint-Noise#infinity-square-prism)".
+<img width="1100" height="619" alt="Screenshot_SphereDomain" src="https://github.com/user-attachments/assets/6ed9ce43-7236-410f-a148-c5d08f8bc165" />
+<img width="2562" height="1273" alt="SphereBP" src="https://github.com/user-attachments/assets/729e48aa-9c12-43fb-85f9-24559d8a46f5" />
 
-The only difference is, that the multiplier in each position output now has a meaning, since each Z multiplier will be filled in the end too. To form the shape of a 45° Square Cone, one needs to apply the same size to Z as well as X and Y. But Z will stay positive in all multiplier.
-Now, if one would change the Z Offset, one could directly affect the height of the Square Cone peak.
+## Shell
+As the name suggests, the Shell Domain allows you to create a hollow, shell-like structure. To do this:
 
-![InfinitySquareConeNoise](https://github.com/user-attachments/assets/ce4f1212-bfc7-48c1-b627-55d71198c3c3)
+Define an outer and inner shape.
+
+Use a Max function for one and a Min for the other.
+
+Subtract Max from Min to create the shell effect.
+
+In the example, this technique is used to generate a spherical shell, but it can be applied to many other shapes as well.
+
+<img width="1100" height="619" alt="Screenshot_ShellDomain" src="https://github.com/user-attachments/assets/093b2b57-9399-4352-bc5b-2a084b46a65b" />
+<img width="2750" height="1414" alt="ShellBP" src="https://github.com/user-attachments/assets/cbd1e992-86e2-4925-8201-1f95bbaa0031" />
