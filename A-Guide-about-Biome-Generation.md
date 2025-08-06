@@ -6,6 +6,8 @@ Most of the examples provided later will focus on specific steps taken to reach 
 ## Reminder
 Be cautious when testing certain types of Noise. Some, such as "[White Noise](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification#white-noise)" or highly detailed Noise, can cause Unreal Engine to crash due to excessive RAM usage. These types of Noise should only be used for internal checks or operations that do not require visual representation.
 
+If a Image can not be read. Please open it in another Tab. The most images were downscaled for Wiki format.
+
 ## Difference between Biome and Domain in the Noise System
 A Biome represents the visible parts of the generated world—such as cliffs, mountains, or deserts.
 
