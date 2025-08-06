@@ -70,3 +70,50 @@ In the example, this technique is used to generate a spherical shell, but it can
 
 <img width="800" height="450" alt="Screenshot_ShellDomain" src="https://github.com/user-attachments/assets/093b2b57-9399-4352-bc5b-2a084b46a65b" />
 <img width="800" height="400" alt="ShellBP" src="https://github.com/user-attachments/assets/cbd1e992-86e2-4925-8201-1f95bbaa0031" />
+
+# Example Biome
+Now that we've covered the foundations of Noise Modification and Domain Usage, let's dive into creating a complete Biome.
+
+## IslandPy
+This first example generates a flying island. It uses two Biomes with multiple Domains. One Biome generates the surface. The other creates a volcano-shaped mountain.
+
+To showcase all details, this example does not use LOD. For use in a runtime setting, it’s highly recommended to enable LOD and tweak the chunk size for optimal performance.
+
+<img width="800" height="450" alt="Screenshot_IslandPy" src="https://github.com/user-attachments/assets/23a57ba0-f508-4f72-bef0-eda36731dfaf" />
+
+### Surface
+We begin with the surface and its Domain. The Surface Domain is a mix of a Square Prism and Square Cone, creating a hopper-like area where the Biome will be rendered. Adding a Position Output gives us the basic visible structure.
+
+<img width="800" height="450" alt="Screenshot_SurfaceDomain" src="https://github.com/user-attachments/assets/08681a8d-39ca-45b6-aed6-3b1b822e2b58" />
+
+Next, we add terrain features using the Terrace Node. This will be filled with Input: Perlin Noise, Multiplier: 5 and Smoothness: 1. This creates step-shaped hills, which are added to the Position Output.
+
+<img width="800" height="450" alt="Screenshot_SurfaceTerrace" src="https://github.com/user-attachments/assets/264de02b-f45f-427e-92dd-f8025c9e24fe" />
+
+To make the terrain more natural, we blend the terrace with a FBm. This again will be filled with the same Perlin, Value: 0.75, Weighted Strength: 0.5, Octaves: 3 and Lacunarity: 2. We combine the FBm and Terrace using a Min Node, and then add it to the Position Output.
+
+<img width="800" height="450" alt="Screenshot_SurfaceFBmTerrace" src="https://github.com/user-attachments/assets/b4fa5b0d-64d4-49aa-95fd-a82aebb6da93" />
+
+For the final enhancement of the surface, we introduce roughness using the Cellular Value Hybrid. This will be multiplied by 0.015 to keep the effect subtle and scaled by 5 for broader impact. To make it less predictable, we apply a Domain Warp with Amplitude: 1.5 and Frequency: 1.0.
+
+<img width="800" height="450" alt="Screenshot_SurfaceFull" src="https://github.com/user-attachments/assets/3e0c70f1-82df-4cd0-a8a8-34ab87ac0ac7" />
+
+With that, our surface biome is complete. Now we'll move on to the mountain, which will be created using a separate Biome and Domain to improve performance.
+
+### Volcano Mountain
+We start by creating two spheres. A wider sphere for the base. A taller sphere for the peak. These are combined using a Smooth Min, with adjusted offsets for better positioning. The final shape is multiplied by 5 to give it more impact and elevation over the previous surface.
+
+<img width="800" height="450" alt="Screenshot_SoloMountain" src="https://github.com/user-attachments/assets/c32d8cb0-857d-40de-9897-e6f7683f0fbf" />
+
+Next, we carve out a hole at the top to resemble a volcano crater. To do that, we first create a Domain Sphere, scale and translate it to align with the crater's position, use a Max with the original mountain before the translation and apply a Min Float to the mountain for a smoother transition.
+
+<img width="800" height="450" alt="Screenshot_SoloMountainHole" src="https://github.com/user-attachments/assets/923e70cc-24ad-45ee-9173-c82bad4a3c32" />
+
+To match the surface style, apply the same enhancement layer (Cellular Hybrid + Domain Warp) to the mountain.
+
+<img width="800" height="450" alt="Screenshot_MountainFull" src="https://github.com/user-attachments/assets/d8e51bd2-8f05-438e-a474-f7de5447227a" />
+
+### Finalizing the Biome
+Now that the Biome's structure is complete, we move on to materials and mesh. First we will apply the main material across the entire Biome. Afterward  the volcano will be split into two sections. Gray for the mountain body and Black for the top.
+
+Additional materials and mesh are later applied using, CheckTopLayerZ-P (for layering) and White Noise (for a scattered/sprinkled effect)
