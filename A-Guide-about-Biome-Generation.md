@@ -135,52 +135,64 @@ Additional materials and mesh are later applied using, CheckTopLayerZ-P (for lay
 This second example generates a desert arena with an extra flying island in the center. It uses multiple Biomes: two that are material based and two that are modification based. Together, these Biomes shape the desert, add a cut, enhance the height, and finally place the floating island.
 As before, the example does not make use of LOD in order to show all details clearly. For runtime use, enabling LOD and adjusting the chunk size is recommended for better performance.
 
-[Desert Arena Full]
+<img width="800" height="450" alt="Screenshot_DesertArenaFull" src="https://github.com/user-attachments/assets/ba56dbb6-6e5f-45a3-9da5-950d3074e47a" />
 
 ### Surface
 The foundation begins with a prism-shaped Domain, which makes it possible to adjust the height dynamically along the borders. Once the Domain is set up, the surface is formed using a mixture of Ridged Simplex 2 and FBm Perlin. This combination produces a strange, egg-like landscape, which might not look appealing on its own but serves as a strong base for Domain Warp effects.
 
-[DesertArenaSurfaceOnlyEggland]
+<img width="800" height="450" alt="Screenshot_DesertArenaSurfaceOnlyEggland" src="https://github.com/user-attachments/assets/3585043d-7f6c-4ebc-be92-c9daea7312b9" />
 
 A Domain Warp is then applied to the terrain, producing flowing, flower petal–shaped waves that spread across the entire arena.
 
-[DesertArenaSurfaceOnlyFlowerPetal]
+<img width="800" height="450" alt="Screenshot_DesertArenaSurfaceOnlyFlowerPetal" src="https://github.com/user-attachments/assets/a5bc2860-89e7-4080-8bbe-aea54b584edd" />
 
 To make the dunes appear more natural and detailed, a Cellular Distance function is added as a final touch. This extra layer of detail makes the surface look more organic and adds depth to the desert floor.
 
-[DesertArenaSurfaceOnly]
-[BPNodes for DesertArenaSurfaceOnly]
+<img width="800" height="450" alt="Screenshot_DesertArenaSurfaceOnly" src="https://github.com/user-attachments/assets/c3ca883a-e19c-48d0-ab14-2680fb2a9e05" />
+
+<img width="800" height="450" alt="DesertArenaSurfaceOnlyBP1" src="https://github.com/user-attachments/assets/56bab1b3-850a-4c3d-8f10-787d6861ce80" />
+<img width="800" height="450" alt="DesertArenaSurfaceOnlyBP2" src="https://github.com/user-attachments/assets/b8c92d10-8fa5-4671-9c21-04ebe67a0c16" />
+<img width="800" height="450" alt="DesertArenaSurfaceOnlyBP3" src="https://github.com/user-attachments/assets/e47980c8-b792-434d-9a09-58ee9203a4d5" />
 
 ### Cut
 To give the map a stronger sense of variation, a V-shaped cut with steps is introduced, carving out a river valley. To keep the cut from dominating the terrain too much, a Max Float is applied to filter for air, and a Multiply Float is used to strengthen only the intended areas.
 
-[DesertArenaOnlySurfaceAndCutLineTopDown]
+<img width="800" height="450" alt="Screenshot_DesertArenaOnlySurfaceAndCutLineTopDown" src="https://github.com/user-attachments/assets/46dfdb72-52c5-4667-8fc0-3c69a72fbd0c" />
 
 While the cut works functionally, its straight edges look artificial. To make it blend more naturally into the environment, the same Ridged Simplex 2 and Domain Warp used on the surface are applied here as well. This transforms the cut into something more organic and believable.
 
-[DesertArenaSurfaceOnlyAndCutTopDown]
-[BPNodes for DesertArenaSurfaceOnlyAndCutTopDown]
+<img width="800" height="450" alt="Screenshot_DesertArenaSurfaceOnlyAndCutTopDown" src="https://github.com/user-attachments/assets/2c5a073b-fd54-42dc-9c45-e55b7c0827a4" />
+
+<img width="800" height="450" alt="DesertArenaCutBP1" src="https://github.com/user-attachments/assets/0e3bb55a-6368-4e5d-98d6-fa28c2b7ce0d" />
+<img width="800" height="450" alt="DesertArenaCutBP2" src="https://github.com/user-attachments/assets/2e9947d4-9489-4b36-95c1-db1f8c808dd8" />
+<img width="800" height="450" alt="DesertArenaCutBP3" src="https://github.com/user-attachments/assets/93436a2d-ef1d-4038-817e-98f61d2a9e58" />
 
 ### Height Enhancement
 The arena shape is reinforced with an additional height adjustment that spreads smoothly from the center to the borders. This is created by translating the height into a Biome, applying a Max Float of -1, and multiplying the result by itself. The squared multiplication generates rounded, smooth walls around the edges of the arena.
 
 It is important to make these adjustments carefully. Since the function multiplies its own result, even small number changes will scale up exponentially and have a large impact on the overall shape.
 
-[DesertArenaNoMatAndIsland]
-[BPNodes for DesertArenaNoMatAndIsland]
+<img width="800" height="450" alt="Screenshot_DesertArenaNoMatAndIsland" src="https://github.com/user-attachments/assets/a2898bc6-6c44-4f58-b2b5-831c95cefeac" />
+
+<img width="800" height="450" alt="DesertArenaHeightBP1" src="https://github.com/user-attachments/assets/cde9d632-cf4d-41b4-a2cd-a91cbbae3fc1" />
+<img width="800" height="450" alt="DesertArenaHeightBP2" src="https://github.com/user-attachments/assets/d790254e-8485-47e0-b4a1-35379e15b8bb" />
 
 ### Island
 The final structure is a flying island that hovers above the arena. It begins with a scaled sphere, which is then combined with a noise-based terrain to cut away the top half. Together with the earlier cut, this produces two loosely circular islands suspended above the desert.
 
-[DesertArenaNoMatRoundIsland]
+<img width="800" height="450" alt="Screenshot_DesertArenanNoMatRoundIsland" src="https://github.com/user-attachments/assets/2000071c-eb3f-439c-82bb-de6639a9973b" />
 
 To move away from a perfectly circular look, a Cellular Value Scape is applied to the island. This adds irregular details and makes the shape feel more natural.
 
-[DesertArenaNoMatTopDown]
-[DesertArenaNoMat]
-[BPNodes for DesertArenaNoMat]
+<img width="800" height="450" alt="Screenshot_DesertArenanNoMatTopDown" src="https://github.com/user-attachments/assets/a0e019c5-2109-4ae7-aae7-da3a21848d9e" />
+<img width="800" height="450" alt="Screenshot_DesertArenaNoMat" src="https://github.com/user-attachments/assets/28b35f2b-ca08-42d1-b77c-86597632e4d9" />
+
+<img width="800" height="450" alt="DesertArenaIslandBP1" src="https://github.com/user-attachments/assets/c71065f4-4f61-4c11-a6a1-d2a1a4147489" />
+<img width="800" height="450" alt="DesertArenaIslandBP2" src="https://github.com/user-attachments/assets/8c24eb30-c6c8-43b1-8ade-55cdd4c54ff4" />
+<img width="800" height="450" alt="DesertArenaIslandBP3" src="https://github.com/user-attachments/assets/00a39069-a554-4e3e-97d0-e89edb4eb839" />
 
 ### Finalizing the Biome
 With the geometry finished, the desert arena is brought to life with materials and meshes. First, each layer receives suitable materials, which are then enhanced with mesh assignments on the upper layers. Finally, the materials are enriched with additional sources to create the intended desert style, blending the layers together into the final result.
 
-[DesertArenaSpecialIMG]
+<img width="800" height="450" alt="Screenshot_DesertArena" src="https://github.com/user-attachments/assets/d1b90d1f-9c6c-4592-aada-1e300796dd25" />
+<img width="800" height="450" alt="Screenshot_DesertArena1" src="https://github.com/user-attachments/assets/0bf3532c-ec14-470f-ad0b-d893e2c9de5d" />
