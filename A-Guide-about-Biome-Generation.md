@@ -130,3 +130,57 @@ Additional materials and mesh are later applied using, CheckTopLayerZ-P (for lay
 
 <img width="800" height="450" alt="Screenshot_IslandPyView1" src="https://github.com/user-attachments/assets/7f6b87ab-f614-4eb2-a773-ebbd8469a090" />
 <img width="800" height="450" alt="Screenshot_IslandPyView2" src="https://github.com/user-attachments/assets/a0476a42-086c-4873-88b1-b2ef0d9414db" />
+
+##Desert Arena
+This second example generates a desert arena with an extra flying island in the center. It uses multiple Biomes: two that are material based and two that are modification based. Together, these Biomes shape the desert, add a cut, enhance the height, and finally place the floating island.
+As before, the example does not make use of LOD in order to show all details clearly. For runtime use, enabling LOD and adjusting the chunk size is recommended for better performance.
+
+[Desert Arena Full]
+
+### Surface
+The foundation begins with a prism-shaped Domain, which makes it possible to adjust the height dynamically along the borders. Once the Domain is set up, the surface is formed using a mixture of Ridged Simplex 2 and FBm Perlin. This combination produces a strange, egg-like landscape, which might not look appealing on its own but serves as a strong base for Domain Warp effects.
+
+[DesertArenaSurfaceOnlyEggland]
+
+A Domain Warp is then applied to the terrain, producing flowing, flower petal–shaped waves that spread across the entire arena.
+
+[DesertArenaSurfaceOnlyFlowerPetal]
+
+To make the dunes appear more natural and detailed, a Cellular Distance function is added as a final touch. This extra layer of detail makes the surface look more organic and adds depth to the desert floor.
+
+[DesertArenaSurfaceOnly]
+[BPNodes for DesertArenaSurfaceOnly]
+
+### Cut
+To give the map a stronger sense of variation, a V-shaped cut with steps is introduced, carving out a river valley. To keep the cut from dominating the terrain too much, a Max Float is applied to filter for air, and a Multiply Float is used to strengthen only the intended areas.
+
+[DesertArenaOnlySurfaceAndCutLineTopDown]
+
+While the cut works functionally, its straight edges look artificial. To make it blend more naturally into the environment, the same Ridged Simplex 2 and Domain Warp used on the surface are applied here as well. This transforms the cut into something more organic and believable.
+
+[DesertArenaSurfaceOnlyAndCutTopDown]
+[BPNodes for DesertArenaSurfaceOnlyAndCutTopDown]
+
+### Height Enhancement
+The arena shape is reinforced with an additional height adjustment that spreads smoothly from the center to the borders. This is created by translating the height into a Biome, applying a Max Float of -1, and multiplying the result by itself. The squared multiplication generates rounded, smooth walls around the edges of the arena.
+
+It is important to make these adjustments carefully. Since the function multiplies its own result, even small number changes will scale up exponentially and have a large impact on the overall shape.
+
+[DesertArenaNoMatAndIsland]
+[BPNodes for DesertArenaNoMatAndIsland]
+
+### Island
+The final structure is a flying island that hovers above the arena. It begins with a scaled sphere, which is then combined with a noise-based terrain to cut away the top half. Together with the earlier cut, this produces two loosely circular islands suspended above the desert.
+
+[DesertArenaNoMatRoundIsland]
+
+To move away from a perfectly circular look, a Cellular Value Scape is applied to the island. This adds irregular details and makes the shape feel more natural.
+
+[DesertArenaNoMatTopDown]
+[DesertArenaNoMat]
+[BPNodes for DesertArenaNoMat]
+
+### Finalizing the Biome
+With the geometry finished, the desert arena is brought to life with materials and meshes. First, each layer receives suitable materials, which are then enhanced with mesh assignments on the upper layers. Finally, the materials are enriched with additional sources to create the intended desert style, blending the layers together into the final result.
+
+[DesertArenaSpecialIMG]
