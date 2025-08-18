@@ -131,7 +131,7 @@ Additional materials and mesh are later applied using, CheckTopLayerZ-P (for lay
 <img width="800" height="450" alt="Screenshot_IslandPyView1" src="https://github.com/user-attachments/assets/7f6b87ab-f614-4eb2-a773-ebbd8469a090" />
 <img width="800" height="450" alt="Screenshot_IslandPyView2" src="https://github.com/user-attachments/assets/a0476a42-086c-4873-88b1-b2ef0d9414db" />
 
-##Desert Arena
+## Desert Arena
 This second example generates a desert arena with an extra flying island in the center. It uses multiple Biomes: two that are material based and two that are modification based. Together, these Biomes shape the desert, add a cut, enhance the height, and finally place the floating island.
 As before, the example does not make use of LOD in order to show all details clearly. For runtime use, enabling LOD and adjusting the chunk size is recommended for better performance.
 
