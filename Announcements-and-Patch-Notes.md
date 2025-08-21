@@ -30,6 +30,7 @@ Even though I already announced the “A Guide about Noise Modification” I wou
 So if you are interested, you can check them out.
 
 [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification)
+
 [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation)
 
 ## Changes
