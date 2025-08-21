@@ -9,8 +9,11 @@ Since we saw that some people wanted a more efficient Minecraft only use case, w
 To show a better first impression and give some guidance on how to use the Noise System, new example content was added. Those specific are:
 
 CamCube (A test scenario made to easily showcase noise modifications)
+
 DomainExample (A test scenario to showcase different domain types)
+
 IslandPy (A map example of a flying island with a volcano)
+
 DesertArena (A map example of a desert pressed in the ground with a flying island)
 
 Further added example content is a widget, made to snap pictures from place camera actors. Will mostly be updated in the future with more features. And more SpawnNosie examples. Those are required to equally distribute material over the map. I found a more efficient version for equal distribution. Please remember to change the seed for different distribution.
