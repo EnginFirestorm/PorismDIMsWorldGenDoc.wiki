@@ -1,19 +1,35 @@
+# Blueprint Noise Editor
+
 As the title suggests, this is an integrated noise editor within the plugin that can seamlessly communicate with other blueprints. It is important to mention that this also applies to runtime in the final build.
 
 With this editor, you can easily change the noise parameters and then start the generator. Due to this, you could also allow players to have some degree of control over the world creation.
 
 ![Noise](https://github.com/user-attachments/assets/96065f3c-c005-44be-aeaa-becefd128e68)
 
-To briefly touch on the nodes, these correspond exactly to those of the original FastNoise Editor, plus some extras, and there are no deviations in their functionality.
-https://github.com/Auburn/FastNoise2/wiki
+Under the hood, the editor is implemented as a Blueprint-scriptable class, `UFastNoiseEditor`, that wraps [FastNoise2](https://github.com/Auburn/FastNoise2/wiki). You subclass it in a Blueprint and override the `GetNoiseRef` event to return the final noise graph you want to use. The nodes available inside that Blueprint are Blueprint-Pure functions that mirror the FastNoise2 node palette, plus a handful of extras. Their behaviour is identical to the FastNoise2 originals — if you already know that editor, there is nothing new to learn about what the nodes *do*.
 
 ![Nodes](https://github.com/user-attachments/assets/8862d46a-f645-47d8-aaf5-01f7c9964c1c)
 
+Related pages:
+
+- [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)
+- [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table)
+- [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification)
+
+---
+
+## How the editor works
+
+- Create a Blueprint class derived from `UFastNoiseEditor`.
+- Inside that Blueprint, call the exposed Blueprint-Pure functions (listed below) to assemble a FastNoise node graph. Each function returns an `FNodeLink`.
+- In the overridden `GetNoiseRef` event, return the `FNodeLink` that represents the **root** of your graph.
+- Assign that Blueprint class to the appropriate `*BP` field on a biome, instruction, or template entry (see [How it integrates](#how-it-integrates) below).
+
 Regarding the use of the editor within the plugin, as you can already see, Floats and Int64 are typically used as inputs and outputs in the nodes.
 
-While Floats are actual numbers, Int64s are more like references and pointers rather than numbers in the traditional sense. To avoid complicating matters further, remember that only Noise Nodes should be connected via Int64 (as in the example).
+While Floats are actual numbers, Int64s are more like references and pointers rather than numbers in the traditional sense. To avoid complicating matters further, remember that only Noise Nodes should be connected via Int64 (as in the example). Conceptually, an `FNodeLink` is a **reference** to a FastNoise node, not a scalar — you can feed the same `FNodeLink` output into several downstream functions to form a **DAG** (directed acyclic graph), where one expensive generator is shared by multiple consumers.
 
-Disregarding this rule would definitely cause the generator to crash!
+Disregarding this rule (connecting a non-noise value into an Int64 / `FNodeLink` input) would definitely cause the generator to crash!
 
 ![Error](https://github.com/user-attachments/assets/59a03589-18d6-4d68-8990-0099dda0f306)
 
@@ -22,7 +38,7 @@ To go into testing, this can be easily done with the help of [Gen Only Test](htt
 ![Inputs](https://github.com/user-attachments/assets/89c177ef-c809-406f-8028-6a1ae377b272)
 
 Here's an important note: All specified float numbers typically refer to 10,000 Unreal units, which equates to 100 blocks under normal circumstances, as long as you don't intentionally distort the scaling.
-For example, here we have a Domain Noise with a radius of 3,000 blocks and the center point at X -2100, Y 2100, Z 0 below
+For example, here we have a Domain Noise with a radius of 3,000 blocks and the center point at X -2100, Y 2100, Z 0 below.
 
 ![Domain](https://github.com/user-attachments/assets/0335e78c-c98d-4efd-939b-32bec73cc910)
 
@@ -32,10 +48,157 @@ Further examples for the editor can be found here.
 
 ![Beispiele](https://github.com/user-attachments/assets/95488619-bf57-4861-a301-ce621283c01d)
 
-And now to some minor inconveniences, which one may encounter right now: (Those will be fixed in the upcoming patches.)
+---
 
-- Starting the generator without giving an input in the noise-editor of a used biome will result in a crash.
-  Just make sure, to check if everything is tidied up and connected as it should be, especially the return node!
+## The node palette
 
-- Be aware of the colors of the nodes! Editing a bright green input in the field may result in a crash!
-  Just remember, if you want to change a light green input, use a constant. Then connect the constant with the light green node, as in the examples!
+There are **49 Blueprint-Pure functions** exposed by `UFastNoiseEditor`, grouped into six categories below. Every one returns an `FNodeLink`; the inputs are a mix of `FNodeLink` (for chaining noise), `float` / `FVector` (for numeric parameters), and a few enums.
+
+### Basic generators (6)
+
+Entry-point nodes that do not take any noise input — they synthesise a field from coordinates alone. Use one of these at the start of every graph.
+
+- **Checkerboard** — alternating 0/1 pattern, size controllable. Handy for debugging axis alignment.
+- **Constant** — a fixed value. Useful as a placeholder while you wire things up and as a safe fallback return.
+- **DistanceToPoint** — distance from the sampled position to a world-space anchor. Builds spheres, islands, falloffs.
+- **PositionOutput** — outputs the raw coordinate along a chosen axis. Great for height-based thresholding.
+- **SineWave** — periodic wave along an axis.
+- **White** — pure white noise.
+
+### Blend operations (21)
+
+Combine two noise sources or a noise source and a scalar. Every "Float" variant of these takes a constant float instead of a second noise input — use it when you only want to bias the signal rather than mix two fields.
+
+- **Add**, **AddFloat**
+- **Subtract**, **SubtractFloat**
+- **Multiply**, **MultiplyFloat**
+- **Divide**, **DivideFloat**
+- **Fade**, **FadeFloat** (smoothstep blend)
+- **Max**, **MaxFloat**
+- **MaxSmooth**, **MaxSmoothFloat** (continuous soft-max)
+- **Min**, **MinFloat**
+- **MinSmooth**, **MinSmoothFloat** (continuous soft-min)
+- **PowFloat**, **PowFloatFloat**, **PowInt**
+
+Use **MaxSmooth / MinSmooth** rather than hard Max / Min whenever you need gradients to stay continuous across the boundary (avoids hard creases in terrain).
+
+### Coherent noise (8)
+
+The classic named noise functions. All are smooth, gradient-friendly, and tileable at native frequency. Pick one based on the look you want:
+
+- **OpenSimplex2** — lightweight, modern replacement for classic Simplex. Recommended default.
+- **OpenSimplex2S** — a smoother variant of OpenSimplex2 with reduced directional bias.
+- **Perlin** — classic Perlin noise.
+- **Simplex** — classic Simplex noise.
+- **Value** — value (interpolated lattice) noise. Cheaper, slightly blockier look.
+- **CellularDistance** — Voronoi distance-to-cell field.
+- **CellularLookup** — returns the value of another noise sampled at the Voronoi cell centre.
+- **CellularValue** — per-cell constant value.
+
+### Domain warping (1)
+
+- **DomainWarpGradient** — perturbs the input coordinate with a noise vector before sampling. Use to break up the too-regular look of pure coherent noise.
+
+### Fractals (3)
+
+Octave-accumulation wrappers. Feed a coherent noise node into a fractal node to build terrain-scale features out of small-scale noise.
+
+- **FractalFBm** — Fractal Brownian Motion. Classic "terrain" look.
+- **FractalPingPong** — triangle-wave folded fractal. Produces ridgy, zigzag terrain.
+- **FractalRidged** — inverted-absolute fractal. Produces mountain ridges, canyons.
+
+### Modifiers (10)
+
+Transforms that operate on a noise node. Chain several modifiers together to reshape, rescale, or dimension-swap a graph.
+
+- **AddDimension** — lift a 2D noise into 3D by duplicating along an axis.
+- **DomainAxisScale** — scale the sample coordinate per axis.
+- **DomainOffset** — offset the sample coordinate.
+- **DomainRotate** — rotate the sample coordinate.
+- **DomainScale** — uniform scale of the sample coordinate.
+- **GeneratorCache** — memoise a sub-graph so multiple downstream consumers do not each re-evaluate it. See [Caching with GeneratorCache](#caching-with-generatorcache) below.
+- **Remap** — map a value range `[fromMin, fromMax]` to `[toMin, toMax]`.
+- **RemoveDimension** — collapse a 3D graph down to 2D.
+- **SeedOffset** — shift the seed used by the sub-graph (quick way to get uncorrelated variations of the same setup).
+- **Terrace** — quantise to discrete steps with controllable smoothness. Great for stepped terrain and plateaus.
+
+---
+
+## Input/output conventions
+
+- **`FNodeLink`** — a reference-style struct wrapping an `FNode*`. Think of it as the "wire" between noise nodes. Feeding the same `FNodeLink` into several downstream functions creates a **DAG** — the upstream node is evaluated once and re-used.
+- **`float`** — a numeric parameter (scale, frequency, amplitude, offset).
+- **`FVector`** — a 3D parameter (offsets, scale axes, anchor points).
+- **Enums** used by various nodes:
+  - `FastNoiseDistanceFunction` — `Euclidean`, `EuclideanSquared`, `Manhattan`, `Hybrid`, `MaxAxis`.
+  - `FastNoiseReturnType` — `Index0`, `Index0Add1`, `Sub1`, `Mul1`, `Div1`.
+  - `FastNoiseDim` — `X`, `Y`, `Z`, `W` (used by `AddDimension` / `RemoveDimension` and axis-specific modifiers).
+
+Int64 pins you see in the graph correspond internally to `FNodeLink` handles. Only ever wire Int64 outputs to Int64 inputs — never cast from an arbitrary integer.
+
+---
+
+## How it integrates
+
+Every place in the plugin that accepts a noise field exposes a **`*BP` property** where you can assign your `UFastNoiseEditor` Blueprint subclass. The plugin instantiates that class at generation time and pulls the graph from `GetNoiseRef`.
+
+The integration points:
+
+- **[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) fields:**
+  - `WorldBiomeOffsetXBP`, `WorldBiomeOffsetYBP`, `WorldBiomeOffsetZBP` — per-axis biome offset fields for warping biome boundaries.
+  - `WorldGenBP` — the global cross-biome shaping noise (used with `World Gen`).
+  - `GenOnlyTestBP` — the debug field that replaces all noise with this single graph for testing (paired with `Gen Only Test`).
+- **`FBiomeDualData` fields** — each row of the [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table):
+  - `DomainBP` — biome-domain noise (the inward-facing "where does this biome live" field).
+  - `DualSwitchBP` — secondary generator switch noise.
+  - `GenABP`, `GenBBP` — the two primary terrain-generation noises per biome.
+- **`FBiomeInstruction.BubbleGenBP`** — per-instruction noise override used by material / mesh instructions inside a biome.
+- **`FBiomeTemplateEntry.SpawnNoiseBP`** — spawn-probability field for individual template entries within a biome.
+
+### Runtime flow
+
+When generation starts, for each of those `*BP` fields the plugin:
+
+1. Instantiates the Blueprint class (for example `BubbleGenRun` from `BubbleGenBP`).
+2. Calls `GetNoiseRef()` on it to obtain the `FNodeLink`.
+3. Extracts the compiled FastNoise2 SmartNode from the link.
+4. Evaluates the graph per voxel as needed during chunk generation (density, material, spawn probability, offset, etc.).
+
+Because everything is a Blueprint class, these graphs are **live at runtime in packaged builds** — which is how you expose noise parameters to the player for procedurally re-generated worlds. Hook the BP's public variables to a UI, call `StartGenerator`, and the player's choices propagate.
+
+---
+
+## Caching with `GeneratorCache`
+
+If the same sub-graph is referenced by multiple downstream consumers, FastNoise2 will normally evaluate it once per consumer per sample. For expensive sub-graphs (fractals stacked on top of cellular noise, heavy domain warps, and so on) this can be a significant performance hit.
+
+Wrap the shared output in a `GeneratorCache()` node and FastNoise2 will memoise the evaluation: one computation, shared across every reader. Good candidates:
+
+- A "base terrain height" field that is sampled by both the density function and several biome checks.
+- An expensive Voronoi lookup that feeds both the material selector and the spawn field.
+
+Do not blanket-cache everything — caching cheap sub-graphs costs more than it saves.
+
+---
+
+## Common pitfalls
+
+And now to some minor inconveniences, which one may encounter right now. The first two are historical warnings preserved from earlier releases; the rest are general pitfalls of building noise graphs.
+
+- **Empty graph.** Starting the generator without giving an input in the noise-editor of a used biome will result in a crash. Make sure everything is tidied up and connected as it should be — **especially the return node**. If you need a safe placeholder, return `Constant(0)` rather than leaving `GetNoiseRef` empty.
+
+- **Bright-green (light-green) inputs.** Be aware of the colors of the nodes! Editing a bright-green input in the field may result in a crash. If you want to change a light-green input, use a constant. Then connect the constant with the light-green node, as in the examples.
+
+- **Returning a null `FNodeLink`.** Any path through your BP that ends up returning an `FNodeLink` whose inner `FNode*` is null will segfault at evaluation time. Always return at least `Constant(0)` from `GetNoiseRef`.
+
+- **Circular references.** FastNoise2 assumes a **directed acyclic graph**. Do not feed a node's output back into one of its own ancestors — you will get an infinite loop at evaluation time.
+
+- **Blueprint garbage-collected during generation.** The plugin holds a `TObjectPtr` to the runtime instance during a generation pass. Do not manually destroy or `MarkPendingKill` your BP instance while generation is in flight — dangling pointers in the graph will crash.
+
+- **Excessive graph complexity.** A graph with thousands of layered nodes evaluated per voxel can produce severe stalls, because every voxel re-walks the graph. Profile with [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats) and cache hot sub-graphs with `GeneratorCache()` before expanding further.
+
+- **Float precision at large coordinates.** At very large world offsets (beyond roughly 10,000 Unreal units in one axis) single-precision floats start dropping resolution and noise patterns can visibly degrade. Normalise upstream with `DomainScale()` so the graph effectively samples in the `[-1000, 1000]` range regardless of where in the world you are.
+
+- **Null inputs to blend ops.** `Add`, `Multiply`, and the other blend nodes do not validate their inputs at Blueprint compile time — wiring a null `FNodeLink` into one will crash during evaluation. Always chain blend ops from an actual generator node.
+
+A further, hands-on walk-through of shaping graphs for specific terrain effects lives in [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification).

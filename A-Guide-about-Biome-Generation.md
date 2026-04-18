@@ -126,7 +126,7 @@ And with that, we now too have completed the mountain Biome.
 ### Finalizing the Biome
 Now that the Biome's structure is complete, we move on to materials and mesh. First we will apply the main material across the entire Biome. Afterward  the volcano will be split into two sections. Gray for the mountain body and Black for the top.
 
-Additional materials and mesh are later applied using, CheckTopLayerZ-P (for layering) and White Noise (for a scattered/sprinkled effect)
+Additional materials and mesh are later applied using the `TopLayer` [ScanType](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#scan-type) (for layering — formerly called "CheckTopLayer Z-P" in the pre-12-array system) and White Noise (for a scattered/sprinkled effect)
 
 <img width="800" height="450" alt="Screenshot_IslandPyView1" src="https://github.com/user-attachments/assets/7f6b87ab-f614-4eb2-a773-ebbd8469a090" />
 <img width="800" height="450" alt="Screenshot_IslandPyView2" src="https://github.com/user-attachments/assets/a0476a42-086c-4873-88b1-b2ef0d9414db" />

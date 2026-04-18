@@ -1,27 +1,26 @@
-# Missing file (Solved)
-![Error](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/01acda67-19bd-45db-8b11-84bec93249e7)
-A short warning in advance, there is still a bug that is quite difficult to solve at the moment, as new versions of the plugin have to be uploaded for this.
-You can easily solve it by moving the following file:
+# Stability during save operations
 
-![CheckFolder](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/80d8f0cd-6cf9-41ef-8575-04b20380eba6)
+Unreal may occasionally crash while saving a level or project that contains a running generator. The root cause is that Unreal pauses and serializes the actor while the generator's worker threads are still active, which those threads don't tolerate.
 
-If the file is missing here, you can copy it from the following location, that will solve it.
+Workarounds:
 
-![FoundLib](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/299e053c-aa52-47c7-9513-c000b9695dda)
+- Stop the generator (`Stop Gen` on the actor) before saving, then start it again afterward. Wait for `Is Running` to return false before the save.
+- For scheduled saves in-game, call [Manual Save](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#cache-management) on the generator, then let it finish before your Unreal save.
 
-# Stability problem 
-Unreal may crash during certain actions. This is usually related to the saving of files that are used by the generator.
+We continue to work on this on our side — every thread interaction has to be handled individually — so expect improvements in future patches.
 
-The cause is that the generator instance is processed by Unreal when saving and does not like this at all due to the active multi-threading.
+---
 
-This is all solvable, but takes time, as each constellation has to be checked separately.
+# Re-compilation required after some updates
 
-Workaround for you is to shut down the generator before saving data and then start it manually.
+When the plugin is updated to a version that includes changes to the bundled FastNoise2 framework, Unreal's build system doesn't always detect this. New functions may be missing, or the plugin may fail to load.
 
-# Problem after Update 
-It is necessary to clean up the UE5 project after some updates. 
-(Delete binaries, build and intermediate)
+Fix: **delete the project's `Binaries`, `Build`, and `Intermediate` folders**, then relaunch Unreal so it rebuilds everything from scratch. Safe to do whenever a plugin update behaves oddly.
 
-UE5 does not correctly recognize that the FastNoise2 framework has been adapted.
+---
 
-If this step is omitted, new functions may be missing or the plugin may even crash.
+# Reporting new issues
+
+If you hit something not listed here, please report it on the Discord: https://discord.gg/GfNJUjvGM9
+
+The more context the better — crash logs (`Saved/Logs/`), reproduction steps, and the generator settings involved all help us narrow things down quickly.

@@ -1,76 +1,179 @@
-In this section, we will now take a closer look at the "[Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#block-tools)" variable, which you are able to find in the "[World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table)" (ChunkDataParams).
+Two properties on each row of the [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) control block rendering: **Chunk Type** (which geometry template) and **Block Tools** (a blueprint class that holds per-layer feature toggles for that template).
 
-This always refers to the neighboring variable "[Chunk Type](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#chunk-type)". In order to take a step further to fully understand the meaning and purpose: We always use "[Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#block-tools)" when we are dealing with individual settings which cannot simply be supported by every "[Chunk Type](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#chunk-type)". Such things happen in situations, where the setting/function is dependent on the polygon orientation or is simply too complicated to implement / can not work efficiently.
+This page covers every Chunk Type variant, the features available on each, and the properties you can tweak on the associated Block Tools class.
 
-Since the functions work individually as mentioned, we will now also provide our own explanations and pictures below for all “[Chunk Type](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#chunk-type)” types to clarify those more deeply:
+> **Tip**: Most users configure these from the LOD section of the [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window). The window auto-creates a Blueprint wrapper for `UChunkBlock` subclasses on Save, so per-layer tweaks survive editor restarts.
 
-# ChunkCubic/CubicBlock
-As probably one of the most popular render strategies, the "[ChunkCubic/CubicBlock](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#chunkcubiccubicblock)" class. With its iconic look also offers the most advantages in terms of performance while playing. Its little preparation time stems from the small number of polygons a block can hold. That's why it is also very efficient at rendering large areas and has a lot of potential for extra functions too.
+## At a glance
+
+| Chunk Type | Visual style | Block Tools class | Configurable options | Typical use |
+|---|---|---|---|---|
+| `ChunkBasic` | Plain cube blocks | `UBasicBlock` | — | Minecraft-style blocks, max performance |
+| `ChunkCubic` | Cube blocks with optional bevels / crumple | `UCubicBlock` | Bevels, Crumple, Soft Normals, ReNormal, Polygon Orientation | General-purpose voxel worlds |
+| `ChunkHexagonal` | Hex prism blocks | `UHexagonalBlock` | — | Honeycomb-style terrain |
+| `ChunkSmooth` | Smoothed / deformed surfaces | `USmoothBlock` | Polygon Density, Crumple, Soft Normals, Refine Passes | Organic / natural terrain, marching-cubes feel |
+
+All four chunk types share the plugin's common cache and memory system, so you can mix them across LODs (e.g., Smooth in the near layer, Cubic in the mid layer, Basic in the distance) and swap them at runtime by restarting the generator.
+
+---
+
+# ChunkBasic
+
+The simplest cubic variant — plain axis-aligned cube blocks with no optional features. Optimized for maximum performance: polygon reduction ratio is notably better than ChunkCubic because there's no bevel or crumple overhead to work around.
+
+Use ChunkBasic when you want a pure Minecraft-style look and you're willing to forgo bevels / crumple for the best possible performance — typically on larger worlds, fast-paced games, or distant LOD layers.
+
+The associated Block Tools class is `UBasicBlock`. It has **no configurable properties** — ChunkBasic uses a fixed geometry path.
+
+### Collision recommendation
+
+`CollisionType = Box` (greedy box merge) on the [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#collision-type). ChunkBasic's axis-aligned geometry is exactly what greedy box merge is built for, and it yields the cheapest possible collision bodies.
+
+---
+
+# ChunkCubic
+
+Classic cube-shaped voxel blocks with 6 axis-aligned faces and a menu of optional visual features: bevels (angled edges), crumple (randomized vertex offsets), soft normals (smoothed lighting across faces), re-normal (lighting correction after deformation), and a polygon-orientation flip. A safe default for most projects.
 
 ![CubicDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/9ae65a4d-430a-40b8-919b-35df7ef4b572)
 ![CubicChunk](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/60da69da-48d8-4eea-a9bd-728f5cd614cb)
 
+The associated Block Tools class is `UCubicBlock`.
 
 ## Crumple
-A good alternative if you want more than just blocks. This function adds random offsets to the individual vertices. This will allow you to make the surface uneven and not just visually. The offsets of course also has effect on collisions too.
 
-### Crumple Limit
-Gives you the possibility to determine the maximum width of the offset. The specification is always given as a percentage of the block size.
-
-### Crumple Seed
-A random deviation of the start points. Feel free to change them, if you don't like the current lineup or want to experiment with it.
+When enabled, applies random per-vertex offsets to block corners, making the surface appear imperfect and irregular. Purely visual / collision; doesn't modify saved data, so it can be toggled without breaking saves.
 
 ![CubicChunkCrumple](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/ee27adf7-305c-4a56-a82c-b89802a4930d)
 
+### Crumple Limit
+
+Maximum offset, as a percentage of the block size. Default `0.2`. Higher values produce more visible roughness.
+
+### Crumple Seed
+
+Deterministic seed for the offsets, in Unreal units. Default `1`. Change it when you want a different arrangement of randomness while keeping the same limit and block size.
 
 ## Bevels
-The solution against sharp corners of your blocks. When activated, it will move the outer corners towards the center of the block and the inner corners further away. This allows you to create angled corners at which you even can walk over, depending on the character settings.
 
-### Bevels Limit
-As the same as with "[Crumple Limit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#crumple-limit)", the limits of "[Bevels](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#bevels)" can also be changed with percentages, with the only difference of negative values. Those can be applied too for a visual change or even a whole different concept.
+Cuts outer corners of blocks toward the center and extends inner corners outward, producing chamfered edges. Gives the silhouette a less blocky feel — you can even walk up the angled slopes depending on character movement settings.
 
 ![CubicChunkBevels](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/551a9722-cde6-40f9-b2a3-507d6234dcb5)
+
+Bevels prevent vertex-buffer optimization (they add geometry the optimizer would otherwise remove), so enabling this has a small memory cost in exchange for the visual improvement.
+
+### Bevels Limit
+
+Bevel magnitude as a percentage of block edge size. Default `0.33`. Negative values are allowed too for unusual looks:
+
 ![CubicChunkNBevels](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/0f72dc37-2b13-4b89-8751-d1b4aa74e185)
 
-
 ## Re Normal
-After the last two functions vertex manipulation, it is also important to have a solution to correct the normal alignment, which can be done via this function. But never forget to check if you really need it. Sometimes the unpredictable chaos can be a hidden gem.
 
-### Re Normal Limit
-This will offer you the possibility of using a mixture between the old- and corrected normal version.
+Recalculates surface normals after Bevel / Crumple have moved the vertices. Without it, lighting on the modified surface can look flat or broken. Turn it off only if you *want* the raw-chaos look.
 
 ![CubicChunkReNormal](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/03af1276-9785-4223-b941-8228fe302602)
 
+Note: the vertex-buffer optimizer (on the LOD) subtly changes the visible effect of ReNormal, so if ReNormal isn't giving you the look you expect, try toggling optimization on / off for a comparison.
+
+### Re Normal Limit
+
+Blend factor between the old and the corrected normals. Default `0.5`. `1` = fully corrected; `0` = original normals; intermediate values mix.
 
 ## Use Soft Normals
-If you prefer a completely different style, this might also be a solution. With it, you can get rid of the sharp edges. You will even need fewer computer resources, as we now need less vertexes. Just remember to not use it with "[Re Normal](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools#re-normal)" since those both aren't compatible. Which, to be honest, would also be unnecessary.
+
+Smooths normals across block boundaries, producing rounded, continuous shading. Uses fewer vertices (memory savings) at the cost of a more organic, less "blocky" look. Runs at a small extra generation cost.
 
 ![CubicChunkSoft](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/4098e7bb-6908-4db5-92ba-939f24eaafe4)
 ![CubicChunkAll](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/43dc81fd-47fb-4293-986b-a66478d608b3)
 
+## Polygon Orientation
+
+Flips the quad-diagonal selection for beveled faces. This mostly affects how shading interpolates across the angled surfaces — a subtle visual tweak. If beveled surfaces look wrong on the lighting side you care about, try toggling this.
+
+## Limitations to keep in mind
+
+- **Bevels disables vertex-buffer optimization.** A small memory cost, not a deal-breaker.
+- **Extreme bevel or crumple values combined with soft normals can produce artifacts.** If you see shading pops, try lowering the limits or disabling one of the effects.
+
+---
+
 # ChunkHexagonal
-A little special, but certainly a very good foundation for many great games. Take in the scenery and decide for yourself.
+
+Hexagonal prism blocks — each block is a 6-sided column. Creates a distinctive honeycomb terrain look. Useful for strategy-style games, magic / arcane aesthetics, or any project that wants a non-square grid.
 
 ![Unbenannt](https://github.com/user-attachments/assets/610b3cc4-555f-4bd3-aa3c-f3db021406e8)
 
-# CubicX2
-A more detailed version of Cubic. The same rules apply, as to Cubic, with the only difference of Bevel being mandatory.
-Now following, with examples, of the different mixtures:
+The associated Block Tools class is `UHexagonalBlock`. It has **no configurable properties** — hex blocks use a fixed geometry path. Hexagonal topology is already fairly complex (each block has more neighbors than a cube), so the plugin keeps configuration minimal here.
 
-## BevelX2
-![Bevel](https://github.com/user-attachments/assets/132f4c5f-e876-45e4-a609-b9b66dc4f877)
+### Collision recommendation
 
-## Bevel ReNormalX2
-![Bevel ReNormal](https://github.com/user-attachments/assets/e666be1f-8cbd-4144-856c-e473c60bb1d9)
+Two specialized collision types exist for hex chunks:
 
-## Bevel ReNormal CrumpleX2
-![Bevel ReNormal Crumple](https://github.com/user-attachments/assets/fb13ae37-d229-4c2a-8309-4b8b7eb7e1f5)
+- **`HexBox`** — 3 rotated box primitives per hex column. Fastest; requires a roughly equilateral shape (≈10 % X/Y scale ratio tolerance).
+- **`HexBox5`** — 5 box primitives per hex column. Works with non-equilateral hex geometry at the cost of more collision bodies per chunk.
 
-## Bevel SoftNormalX2
-![Bevel SoftNormal](https://github.com/user-attachments/assets/7ee03ad5-548f-4e80-95f7-bd8aa9e37266)
+`Convex` also works as a fallback but is more expensive.
 
-## Bevel SoftNormal CrumpleX2
-![Bevel SoftNormal Crumple](https://github.com/user-attachments/assets/dac7ffd0-0784-4281-8c29-7077ccc8888b)
+---
 
-## Bevel ReNormal SoftNormal CrumpleX2
-![Bevel ReNormal SoftNormal Crumple](https://github.com/user-attachments/assets/d38bcbe0-bed0-4d14-a650-dd6795f538e7)
+# ChunkSmooth
+
+A smooth-surface variant that uses a grid of corner + face + edge vertices to produce rounded, organic terrain — think marching cubes rather than discrete voxels. Well suited for natural landscapes, caves, and anything that should not look "blocky" up close.
+
+The associated Block Tools class is `USmoothBlock`.
+
+## Poly Density
+
+Controls how many triangles each block face can emit, via the `EPolyDensity` enum:
+
+- **`Density2x`** — 2 triangles, corners only. Cheapest; blockiest.
+- **`Density4x`** (default) — 4 triangles, corners + face centers. Good balance.
+- **`Density8x`** — 8 triangles, corners + faces + edges. Highest detail, highest cost.
+
+Increase this on the finest LOD where quality matters; decrease on distant LODs.
+
+## Refine Passes
+
+Number of vertex-grid refinement passes, 1–16 (default `4`). More passes = smoother surfaces at the cost of more generation time. Each pass adjusts vertex positions based on neighboring material boundaries to soften the transitions.
+
+## Crumple
+
+Same concept as in ChunkCubic — random per-vertex offsets for irregular appearance. Visual-only; doesn't affect saved data.
+
+### Crumple Limit
+
+Offset magnitude as a percentage of block size, clamped `0.0`–`1.0`. Default `0.2`.
+
+### Crumple Seed
+
+Deterministic seed. Default `1.0`.
+
+## Use Soft Normals
+
+Same concept as in ChunkCubic. Produces rounded lighting across faces, with a memory saving from fewer duplicated vertices. Default `false`.
+
+## Fragment stability note
+
+Because ChunkSmooth surfaces span multiple neighboring blocks in non-obvious ways (a single smooth surface might involve corners from 8 blocks), material-level [FragmentStability](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-material-defs) has a slightly different effect here — the flood-fill considers both block occupancy and the generated surface. If you're using fragmentation on smooth terrain, test carefully.
+
+---
+
+# How Chunk Type and Block Tools relate
+
+- **Chunk Type** (the enum on [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#chunk-type)) selects the geometry template.
+- **Block Tools** is the class that holds per-LOD feature toggles. It has to be a subclass of the partner class for the chosen Chunk Type:
+  - `ChunkBasic` → `UBasicBlock` (empty)
+  - `ChunkCubic` → `UCubicBlock` (full feature set)
+  - `ChunkHexagonal` → `UHexagonalBlock` (empty)
+  - `ChunkSmooth` → `USmoothBlock` (density, crumple, soft normals, refine passes)
+- You can subclass the base Block Tools classes in Blueprint or C++ if you want custom defaults or extra fields for your own code.
+- When Block Tools is still a native C++ class at Save time, the [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window) auto-creates a Blueprint wrapper so per-layer property overrides are preserved between editor sessions.
+
+---
+
+# See also
+
+- [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) — parent configuration that uses these per LOD.
+- [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) — base block size and global chunk options.
+- [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window) — recommended way to edit these classes.
