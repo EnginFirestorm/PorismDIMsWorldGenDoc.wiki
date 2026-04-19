@@ -29,19 +29,7 @@ From C++ you can call `SWorldGenConfigWindow::OpenWindow()` or `SWorldGenConfigW
 
 The window is a three-column splitter with a toolbar on top. Column widths are saved between sessions, so once you tune the layout it stays tuned.
 
-```
-┌────────────────────────────────────────────────────────────────────┐
-│  Toolbar: [WorldGenDef Class Picker] ..................... [Save] │
-├────────────┬──────────────────────────┬────────────────────────────┤
-│            │                          │                            │
-│  Left:     │        Middle:           │         Right:             │
-│            │                          │                            │
-│ Navigation │  List / detail view of   │  Array or property editor  │
-│   Tree     │  the selected category   │  for the sub-selection     │
-│   (30%)    │          (35%)           │           (35%)            │
-│            │                          │                            │
-└────────────┴──────────────────────────┴────────────────────────────┘
-```
+<img width="2000" height="900" alt="WorldDefConfig" src="https://github.com/user-attachments/assets/50aa8fb3-e510-452e-85d2-f49a401fb77a" />
 
 You can drag the splitters to resize each column to your liking.
 
@@ -80,11 +68,11 @@ The tree structure exists to prevent you from getting lost; each root narrows th
 
 Selecting **World** in the tree shows all `UWorldGenDef` root properties in the middle panel, grouped logically:
 
-- **World Properties** — World Name, Description, Seed, World Type (enum), World Scale.
-- **Biome Configuration** — Biomes DataTable reference, Biome Offset X/Y/Z noise pickers, and three buttons: *Export Internal to DataTable*, *Import DT to Internal*, *Disconnect DataTable*.
-- **Block Type Configuration** — WorldBlockType (Basic / Cubic / Hexagonal / Smooth) and BlockTools (`UChunkBlock` subclass). See [Chunk Type and Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools) for background.
-- **Mesh & Material Lists** — Quick access to WorldMaterialDefs, WorldMeshes, WorldTemplates, selectors, DecoMeshes and DecoBindings. Clicking any of these jumps you into the relevant Resources sub-category.
-- **Chunk Configuration** — WorldChunksDT reference, the internal WorldChunks fallback array, and Import / Disconnect buttons.
+
+**General** Chunk Block Size, Base Block Size, Axis Behavior or Chunk and Biome DataTable.
+**Shaping** World Gen, Noise Scale and Offset and Gen Only Test.
+**Ocean** Ocean Flat, Around, Height and Material.
+And last but not least, **Biome Offsets** and **Planet Mode**.
 
 The right panel in the World section is usually empty, or displays the details of whichever sub-property you just clicked.
 
@@ -171,7 +159,7 @@ Below the header is a tree of 13 expandable stages. The first 12 are instruction
 |  11   | Branch B – Mesh 2                | Cross-chunk scans   |
 |  12   | Templates                        | Cross-chunk         |
 
-Refer to [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation) for a conceptual walk-through of what each stage represents and why the split between Universal, Branch A and Branch B exists.
+Refer to [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation) for a conceptual walk-through.
 
 Each expanded stage contains a tree of instructions (stages 0-11) or template entries (stage 12). Every row has:
 
