@@ -4,7 +4,7 @@ The World Generator provides three complementary debug views, each with a slight
 2. **Debug Stats editor mode** — selected from the Mode dropdown in the top-left of the viewport (see [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes)). Displays the full `FChunkWorldDebugStats` struct in a dedicated panel and auto-switches target when you hover over different ChunkWorld actors.
 3. **Blueprint API** — `GetDebugStats(out FChunkWorldDebugStats)` returns the structured data (per-layer `FChunkLayerStats` array, per-cache `FCacheManagerStats` array, thread counts, view-range factor). A legacy `ReadDebugStats(out …)` call returns the same data but as separate output arrays.
 
-![Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/134731934/18a34c98-2ea2-49a7-a3d6-8337522419b9)
+<img width="1179" height="740" alt="Debug" src="https://github.com/user-attachments/assets/170b54c5-162d-4981-9973-4b437ef03bde" />
 
 The rest of this page covers both the HUD counters (what you read from the text overlay) and the struct fields (what Blueprint code receives). Many concepts map 1:1 between the two, but a few exist only in one or the other.
 
