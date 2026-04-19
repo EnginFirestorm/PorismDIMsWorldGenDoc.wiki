@@ -21,6 +21,8 @@ All four chunk types share the plugin's common cache and memory system, so you c
 
 The simplest cubic variant — plain axis-aligned cube blocks with no optional features. Optimized for maximum performance: polygon reduction ratio is notably better than ChunkCubic because there's no bevel or crumple overhead to work around.
 
+<img width="1100" height="600" alt="Screenshot_2Basic" src="https://github.com/user-attachments/assets/fb90cd3a-6a35-43e4-90a9-374340844d05" />
+
 Use ChunkBasic when you want a pure Minecraft-style look and you're willing to forgo bevels / crumple for the best possible performance — typically on larger worlds, fast-paced games, or distant LOD layers.
 
 The associated Block Tools class is `UBasicBlock`. It has **no configurable properties** — ChunkBasic uses a fixed geometry path.
@@ -102,7 +104,7 @@ Flips the quad-diagonal selection for beveled faces. This mostly affects how sha
 
 Hexagonal prism blocks — each block is a 6-sided column. Creates a distinctive honeycomb terrain look. Useful for strategy-style games, magic / arcane aesthetics, or any project that wants a non-square grid.
 
-![Unbenannt](https://github.com/user-attachments/assets/610b3cc4-555f-4bd3-aa3c-f3db021406e8)
+<img width="1100" height="600" alt="Screenshot_2Hexagon" src="https://github.com/user-attachments/assets/8bc4825e-c5ae-4479-a114-31398cc4f8a5" />
 
 The associated Block Tools class is `UHexagonalBlock`. It has **no configurable properties** — hex blocks use a fixed geometry path. Hexagonal topology is already fairly complex (each block has more neighbors than a cube), so the plugin keeps configuration minimal here.
 
@@ -120,6 +122,9 @@ Two specialized collision types exist for hex chunks:
 # ChunkSmooth
 
 A smooth-surface variant that uses a grid of corner + face + edge vertices to produce rounded, organic terrain — think marching cubes rather than discrete voxels. Well suited for natural landscapes, caves, and anything that should not look "blocky" up close.
+
+<img width="1100" height="600" alt="Screenshot_2Smooth2xRefine2" src="https://github.com/user-attachments/assets/5e7d4b9b-5a76-43c9-90b4-a9205e286f35" />
+<img width="1100" height="600" alt="Screenshot_2Smooth8xRefine8SmoothNormal" src="https://github.com/user-attachments/assets/3c42adec-b528-4bcf-b9b9-49d692f353fa" />
 
 The associated Block Tools class is `USmoothBlock`.
 
