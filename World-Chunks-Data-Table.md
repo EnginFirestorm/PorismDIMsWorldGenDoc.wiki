@@ -187,7 +187,7 @@ blocks. Enables smooth color and texture transitions across block boundaries.
 
 <img width="1500" height="600" alt="MultiMat" src="https://github.com/user-attachments/assets/62ff09ac-cb8f-4ef0-8f0f-120a7e3a0576" />
 
-<img width="1920" height="1080" alt="Screenshot_MultiMaterial" src="https://github.com/user-attachments/assets/bd8c814d-8144-4fb1-81f1-a11da87e9837" />
+<img width="1500" height="500" alt="Screenshot_MultiMaterial" src="https://github.com/user-attachments/assets/bd8c814d-8144-4fb1-81f1-a11da87e9837" />
 
 Use only `WorldPosition` or `LocalPosition` nodes in the multi-material — texture coordinates won't work the usual way, as they carry packed block-index data instead.
 
