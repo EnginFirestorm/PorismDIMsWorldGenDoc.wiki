@@ -182,18 +182,18 @@ Render [Deco Meshes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wik
 
 ## bUseMultiMaterial
 
-Switches this layer to multi-material mode. Uses **one material** per chunk, and the material receives extra info via UV channels about neighboring blocks. Enables smooth color and texture transitions across block boundaries.
+Switches this layer to multi-material mode. Uses **one material** per chunk, and the material receives extra info via UV channels about neighboring 
+blocks. Enables smooth color and texture transitions across block boundaries.
 
-An example with only two polygons per side:
+<img width="1500" height="600" alt="MultiMat" src="https://github.com/user-attachments/assets/62ff09ac-cb8f-4ef0-8f0f-120a7e3a0576" />
 
-![MultiMaterialBlocks](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2a9d2db8-4f0c-4903-b9c4-5e7d36855a09)
-
-![MultiMaterial](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/28296530-d4e5-4bb0-b9d2-d20ee7ecf0c4)
-![MultiMaterialIntern](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/a0f88d20-1a91-4ceb-82ce-689b28b4d8eb)
+<img width="1920" height="1080" alt="Screenshot_MultiMaterial" src="https://github.com/user-attachments/assets/bd8c814d-8144-4fb1-81f1-a11da87e9837" />
 
 Use only `WorldPosition` or `LocalPosition` nodes in the multi-material — texture coordinates won't work the usual way, as they carry packed block-index data instead.
 
 The multi-material itself is built by the [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools#material-converter-window) (Material Converter Window), which creates a master material wired to 256 slots via the `ChunkMaterialBlend` expression.
+
+It is important to note, that water needs to be configurated manually. Please view the fluid multi-material example.
 
 ## bUseSimpleMaterial
 
