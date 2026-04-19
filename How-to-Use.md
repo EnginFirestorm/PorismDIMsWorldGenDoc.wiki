@@ -2,11 +2,13 @@
 
 The plugin ships with a demo map and a pre-configured `ChunkWorld` actor. The fastest way to try the plugin is to open that map, or drag the actor into a map of your own.
 
-![PluginLocation](https://github.com/user-attachments/assets/46093bbc-0698-4484-972d-24e604cd73f7)
+![PluginLocation](https://github.com/user-attachments/assets/7259a625-da5e-44bf-9668-cd6c040e0920)
+
+![PluginMaps](https://github.com/user-attachments/assets/ed561213-f100-4324-b1c2-6439ba1e1b0e)
 
 The actor runs in the editor as well as at runtime — no Play-in-Editor required for a first look. Press **Try Start Gen** on the actor, and chunks start generating immediately.
 
-![GenStart](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/bb18363e-c5b3-41a6-a543-8e42805bf385)
+<img width="600" height="900" alt="EditorMap" src="https://github.com/user-attachments/assets/ada9ce66-d7c9-4f7a-b62b-67ce0ee2ad2d" />
 
 > **Before you hit issues**, glance at the [Known bugs and solutions](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Known-bug-and-solutions) page. A few recurring environment issues are worth knowing about upfront.
 
@@ -41,10 +43,9 @@ Once registered, the character can respond to interface messages like [Get Traci
 
 # Optional: terraforming
 
-The demo character includes a "destroy block" action on the right mouse button — good inspiration for your own mining / building systems. It's only three nodes in the Destroy Block area of the Blueprint:
+The demo character includes multiple "block" actions — good inspiration for your own mining / building systems. It covers the overall process and handling of multiple generators and modes.
 
-![Laser](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/c3408da1-5b96-43be-b268-c930b5ee9d5e)
-![Laser2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/3f105178-2ca9-4481-8281-b51c87f7e7a5)
+<img width="2000" height="1000" alt="CharForm" src="https://github.com/user-attachments/assets/5da8359f-cf41-4427-8345-043fad0a8a49" />
 
 See the [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming) page for the full API.
 
@@ -58,7 +59,7 @@ Not every game wants to ship the demo `FirstPersonCharacter`. Here's how to add 
 
 In World Settings, change the default pawn class to the character you want:
 
-![ChangePawnClass](https://github.com/user-attachments/assets/ad069de6-683f-468f-b602-b3e336205515)
+<img width="2000" height="450" alt="FirstPerson" src="https://github.com/user-attachments/assets/35d66714-d253-4d77-9630-5234fa38fe84" />
 
 ## 2. Add the Chunk World Walker interface
 
@@ -69,12 +70,11 @@ Open the character Blueprint, go to Class Settings → Interfaces, and add **Chu
 
 ## 3. Grab the core nodes from the demo
 
-Open the demo `FirstPersonCharacter` in the Plugins folder and copy the **GetTheGenerator** and **EventTick** graph sections. These are reusable nodes for locating the generator and updating the walker's state.
+Open the demo `FirstPersonCharacter` in the Plugins folder and copy some Nodes of the **GetTheGenerator**, **Multiplayer**, and **EventTick** graph sections. These are reusable nodes for locating the generator and updating the walker's state.
 
-![DemoCharacter](https://github.com/user-attachments/assets/afb4c1e6-8cf8-4b03-b5f2-0a89d077d370)
-![WhichSpots](https://github.com/user-attachments/assets/9fc885d0-549e-41cf-b5d2-01e620d90b98)
-![GetTheGenerator](https://github.com/user-attachments/assets/71ee0373-1843-4704-8a61-3968a90bc9b0)
-![EventTick](https://github.com/user-attachments/assets/682a0803-e838-4dd2-bb41-7045f2e474b4)
+<img width="2000" height="1000" alt="CharGetTheGenerator" src="https://github.com/user-attachments/assets/f502c34b-67bb-4b82-aaa8-ec275c5d2e64" />
+<img width="2000" height="900" alt="CharSetMultiplayer" src="https://github.com/user-attachments/assets/faaf11bf-d337-42e3-8ba6-bcbe29034a45" />
+<img width="2000" height="1000" alt="CharTick" src="https://github.com/user-attachments/assets/0ac3fbdd-47bc-44c5-b18c-e3a351fad19e" />
 
 ## 4. Paste and wire up
 
