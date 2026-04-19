@@ -29,7 +29,7 @@ From C++ you can call `SWorldGenConfigWindow::OpenWindow()` or `SWorldGenConfigW
 
 The window is a three-column splitter with a toolbar on top. Column widths are saved between sessions, so once you tune the layout it stays tuned.
 
-<img width="2000" height="750" alt="WorldDefConfig" src="https://github.com/user-attachments/assets/50aa8fb3-e510-452e-85d2-f49a401fb77a" />
+<img width="1500" height="600" alt="WorldDefConfig" src="https://github.com/user-attachments/assets/50aa8fb3-e510-452e-85d2-f49a401fb77a" />
 
 You can drag the splitters to resize each column to your liking.
 
