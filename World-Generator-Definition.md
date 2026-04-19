@@ -42,7 +42,7 @@ DataTable with rows of type `FChunkDataParams`. Each row is one LOD layer. See [
 
 ## Chunk Block Size
 
-Number of blocks per chunk on each axis. The default 32×32×32 is a tested sweet spot; before changing it, understand the implications:
+Number of blocks per chunk on each axis. Before changing it, understand the implications:
 
 ### CPU Stack
 
@@ -59,10 +59,6 @@ Small chunks mean more chunks overall, which means more per-frame visibility / s
 ### Terraforming
 
 Smaller chunks are cheaper to rebuild when a block changes, because the mesh update is local. This argues for *smaller* chunks on the finest (gameplay) LOD — 24³ or 16³ — and larger chunks on distant LODs.
-
-### Bottom line
-
-32³ is a good default. Adjust only after measuring. **Changing this invalidates cache.**
 
 ## Base Block Size
 
