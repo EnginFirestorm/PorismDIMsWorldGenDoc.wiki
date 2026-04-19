@@ -45,7 +45,7 @@ Once registered, the character can respond to interface messages like [Get Traci
 
 The demo character includes multiple "block" actions — good inspiration for your own mining / building systems. It covers the overall process and handling of multiple generators and modes.
 
-<img width="2000" height="1000" alt="CharForm" src="https://github.com/user-attachments/assets/5da8359f-cf41-4427-8345-043fad0a8a49" />
+<img width="1500" height="500" alt="CharForm" src="https://github.com/user-attachments/assets/5da8359f-cf41-4427-8345-043fad0a8a49" />
 
 See the [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming) page for the full API.
 
@@ -59,7 +59,7 @@ Not every game wants to ship the demo `FirstPersonCharacter`. Here's how to add 
 
 In World Settings, change the default pawn class to the character you want:
 
-<img width="2000" height="450" alt="FirstPerson" src="https://github.com/user-attachments/assets/35d66714-d253-4d77-9630-5234fa38fe84" />
+<img width="1500" height="200" alt="FirstPerson" src="https://github.com/user-attachments/assets/35d66714-d253-4d77-9630-5234fa38fe84" />
 
 ## 2. Add the Chunk World Walker interface
 
@@ -72,9 +72,9 @@ Open the character Blueprint, go to Class Settings → Interfaces, and add **Chu
 
 Open the demo `FirstPersonCharacter` in the Plugins folder and copy some Nodes of the **GetTheGenerator**, **Multiplayer**, and **EventTick** graph sections. These are reusable nodes for locating the generator and updating the walker's state.
 
-<img width="2000" height="1000" alt="CharGetTheGenerator" src="https://github.com/user-attachments/assets/f502c34b-67bb-4b82-aaa8-ec275c5d2e64" />
-<img width="2000" height="900" alt="CharSetMultiplayer" src="https://github.com/user-attachments/assets/faaf11bf-d337-42e3-8ba6-bcbe29034a45" />
-<img width="2000" height="1000" alt="CharTick" src="https://github.com/user-attachments/assets/0ac3fbdd-47bc-44c5-b18c-e3a351fad19e" />
+<img width="1500" height="500" alt="CharGetTheGenerator" src="https://github.com/user-attachments/assets/f502c34b-67bb-4b82-aaa8-ec275c5d2e64" />
+<img width="1500" height="400" alt="CharSetMultiplayer" src="https://github.com/user-attachments/assets/faaf11bf-d337-42e3-8ba6-bcbe29034a45" />
+<img width="1500" height="500" alt="CharTick" src="https://github.com/user-attachments/assets/0ac3fbdd-47bc-44c5-b18c-e3a351fad19e" />
 
 ## 4. Paste and wire up
 
