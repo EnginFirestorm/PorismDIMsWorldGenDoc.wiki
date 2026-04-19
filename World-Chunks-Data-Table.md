@@ -163,7 +163,7 @@ If true, this layer's geometry participates in Lumen / Distance Fields. Disable 
 
 When active, transparent materials / material indices in this layer get extra polygons behind them so the rest of the surface doesn't show through. Requires entries in [Transparent Materials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-material-defs) on the WorldGenDef.
 
-<img width="1500" height="900" alt="Transp" src="https://github.com/user-attachments/assets/a1df38ee-fc18-4b3b-869e-200762899ccc" />
+<img width="1500" height="800" alt="Transp" src="https://github.com/user-attachments/assets/a1df38ee-fc18-4b3b-869e-200762899ccc" />
 
 ## Render Chunk Border
 
