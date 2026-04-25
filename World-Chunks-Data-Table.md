@@ -1,4 +1,4 @@
-The World Chunks DataTable (row type `FChunkDataParams`) is the list of **LOD layers** the generator uses. Each row describes **one detail level** — how large the chunks are on that level, what geometry and features they support, and how the layer behaves in relation to collisions, shadows, and materials.
+The World Chunks DataTable holds the list of **LOD layers** the generator uses. Each row describes **one detail level** — how large the chunks are on that level, what geometry and features they support, and how the layer behaves in relation to collisions, shadows, and materials.
 
 Understanding the generator begins with the concept of layers. The lowest-detail layer (row 0) is the farthest from the player and serves as the structural base; the highest-detail layer (last row) is right around the player and represents the actual gameplay surface. Layers in between are used as intermediate LODs, similar to a mip chain.
 
@@ -46,16 +46,16 @@ All Chunk Types share a common cache and memory system, so you can mix them acro
 
 ## Block Tools
 
-A separate blueprint class (subclass of `UChunkBlock`) that configures the optional features of the chosen Chunk Type — bevels, crumple, soft normals, polygon density, and so on. Each Chunk Type has its own Block Tools class:
+A separate Blueprint class that configures the optional features of the chosen Chunk Type — bevels, crumple, soft normals, polygon density, and so on. Each Chunk Type has its own Block Tools class:
 
-- `ChunkBasic` → `UBasicBlock` (no configurable options)
-- `ChunkCubic` → `UCubicBlock` (bevels, crumple, soft normals, re-normal, polygon orientation)
-- `ChunkHexagonal` → `UHexagonalBlock` (no configurable options)
-- `ChunkSmooth` → `USmoothBlock` (polygon density, crumple, soft normals, refine passes)
+- **ChunkBasic** → Basic Block (no configurable options)
+- **ChunkCubic** → Cubic Block (bevels, crumple, soft normals, re-normal, polygon orientation)
+- **ChunkHexagonal** → Hexagonal Block (no configurable options)
+- **ChunkSmooth** → Smooth Block (polygon density, crumple, soft normals, refine passes)
 
 Settings exposed here differ by Chunk Type because not every feature applies to every geometry style. See [Chunk Type and Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools) for the full property-by-property reference.
 
-> **Note**: If you leave this set to a native C++ class (`UChunkBlock` etc.), the [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window) will auto-create a Blueprint wrapper on Save, so that per-instance property overrides survive editor restarts.
+> **Note**: If you leave this set to a native C++ class, the [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window) will auto-create a Blueprint wrapper on Save, so that per-instance property overrides survive editor restarts.
 
 ---
 
@@ -128,7 +128,7 @@ The Unreal collision profile (e.g., `BlockAll`, `NoCollision`). Let's you choose
 
 ## Collision Enabled
 
-`ECollisionEnabled`: `NoCollision`, `QueryOnly`, `PhysicsOnly`, or `QueryAndPhysics`. Most voxel games want `QueryAndPhysics` on the active gameplay layer.
+The Unreal collision-enabled mode: *No Collision*, *Query Only*, *Physics Only*, or *Query And Physics*. Most voxel games want *Query And Physics* on the active gameplay layer.
 
 ## Collision Type
 
@@ -173,13 +173,13 @@ Extra polygons at chunk borders so adjacent layers of different LOD fit together
 
 Whether ISM instances are rendered on this layer. Usually enabled everywhere — when disabled, meshes from [World Meshes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-meshes) won't appear on this LOD.
 
-## bEnableDecoMeshes
+## Enable Deco Meshes
 
 Render [Deco Meshes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) (grass, flowers, other decorations) on polygon surfaces in this layer. Typically only on the finest layer.
 
-> In the Details Panel this toggle is grouped under **DecoMeshes** (its `UPROPERTY` `Category`), not under "Shape Features" — if you're scrolling the editor panel, look for it in a section of its own.
+> In the Details Panel this toggle is grouped under **Deco Meshes**, not under "Shape Features" — if you're scrolling the editor panel, look for it in a section of its own.
 
-## bUseMultiMaterial
+## Use Multi Material
 
 Switches this layer to multi-material mode. Uses **one material** per chunk, and the material receives extra info via UV channels about neighboring 
 blocks. Enables smooth color and texture transitions across block boundaries.
@@ -190,17 +190,17 @@ blocks. Enables smooth color and texture transitions across block boundaries.
 
 Use only `WorldPosition` or `LocalPosition` nodes in the multi-material — texture coordinates won't work the usual way, as they carry packed block-index data instead.
 
-The multi-material itself is built by the [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools#material-converter-window) (Material Converter Window), which creates a master material wired to 256 slots via the `ChunkMaterialBlend` expression.
+The multi-material itself is built by the [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) (Material Converter Window), which creates a master material wired to 256 slots via the **Chunk Material Blend** expression.
 
 It is important to note, that water needs to be configurated manually. Please view the fluid multi-material example.
 
-## bUseSimpleMaterial
+## Use Simple Material
 
-Use solid-color materials (based on each material's `SimplifiedColor`) instead of per-vertex materials. Useful for very distant LODs where texture detail would be wasted.
+Use solid-color materials (based on each material's *Simplified Color*) instead of per-vertex materials. Useful for very distant LODs where texture detail would be wasted.
 
-## bEnableDirectionCull / DirectionCullTolerance / DirectionCullRegenThreshold
+## Direction Culling
 
-If enabled, back-facing triangles are culled based on the current camera direction when the chunk is built. The tolerance is a dot-product threshold: **`0.0`** = only front-facing triangles (a 90° cone around the view direction), **`-1.0`** = keep everything (culling effectively disabled). Default `-0.5`. The regen threshold controls when a significant camera-direction change triggers a re-mesh (default `0.5`).
+If **Enable Direction Cull** is on, back-facing triangles are culled based on the current camera direction when the chunk is built. **Direction Cull Tolerance** is a dot-product threshold: 0.0 = only front-facing triangles (a 90° cone around the view direction), −1.0 = keep everything (culling effectively disabled). Default −0.5. **Direction Cull Regen Threshold** controls when a significant camera-direction change triggers a re-mesh (default 0.5).
 
 Only useful on layers with lots of polygons that are often out of view (e.g., the inside of a planet). Adds mesh rebuild cost on camera motion.
 
@@ -249,10 +249,10 @@ Polygon and memory counts multiply fast across layers. A few rules of thumb:
 
 ---
 
-# See also
+# Where to go next
 
-- [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator) — the actor that consumes this DT.
-- [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) — references this DT in `WorldChunksDT`.
-- [Chunk Type and Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools) — per-geometry-type options.
-- [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window) — visual editor for this DT.
-- [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) — builds the multi-material shader for `bUseMultiMaterial`.
+- **The actor that consumes this table**: [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator).
+- **Where the table is referenced**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) — uses this table for the LOD list.
+- **Per-geometry-type options**: [Chunk Type and Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools).
+- **Visual editor for this table**: [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window) — recommended.
+- **Multi-material shader**: [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) — builds the master material for *Use Multi Material*.

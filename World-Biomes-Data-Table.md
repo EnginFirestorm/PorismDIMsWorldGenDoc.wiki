@@ -427,10 +427,10 @@ This mode is useful for features that should *add* to existing terrain — cliff
 
 ![SurfaceChange](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/c559f936-fce5-4293-a9c1-25abf2484178)
 
-# See also
+# Where to go next
 
-- [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) — the global side of the configuration (materials, meshes, random selectors, templates, deco bindings, ocean defaults).
-- [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor) — the recommended noise authoring workflow.
-- [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window) — the editor UI for authoring biomes, instructions, and templates without touching the raw DataTable.
-- [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation) — conceptual walkthrough of how biomes fit together.
-- [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification) — patterns and anti-patterns for the noise strings you feed into Domain, DualSwitch, GenA, GenB, SpawnNoise, and BubbleGen.
+- **Global configuration**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) — materials, meshes, random selectors, templates, deco bindings, ocean defaults.
+- **Authoring noise visually**: [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor) — the recommended noise workflow.
+- **The visual biome editor**: [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window) — for authoring biomes, instructions, and templates without touching the raw DataTable.
+- **Conceptual walkthrough**: [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation) — how biomes fit together.
+- **Patterns for the noise fields**: [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification) — what to feed into Domain, Dual Switch, Gen A, Gen B, Spawn Noise, and Bubble Gen.

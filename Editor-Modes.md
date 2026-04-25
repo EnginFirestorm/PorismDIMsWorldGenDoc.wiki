@@ -6,18 +6,9 @@ All three are activated the same way: open the **Mode selector** in the top-left
 
 | Mode | Mode ID | What it is for |
 |------|---------|----------------|
-| ChunkWorld Brush (Modular) | `EM_ChunkWorldBrushModular` | Paint, erase, and replace voxels/meshes interactively. |
+| ChunkWorld Brush (Modular) | `EM_ChunkWorldBrushModular` | Paint, erase, and replace voxels and meshes interactively. |
 | Template Tool (Modular) | `EM_ChunkWorldTemplateModular` | Extract voxel regions into reusable assets and place them back. |
 | ChunkWorld Debug Stats | `EM_ChunkWorldDebugStats` | Live read-out of cache, threading, and layer stats for any hovered ChunkWorld. |
-
-All three modes are built on a **modular architecture** — they share foundational modules such as hover detection, input state tracking, scroll-offset handling, and preview-core management, and layer their own feature modules on top. You do not need to know anything about the modules to use the tools, but the architecture is described briefly at the bottom of the page for anyone who wants to extend the system.
-
-Related pages:
-
-- [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator)
-- [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming)
-- [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats)
-- [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools)
 
 ---
 
@@ -46,7 +37,7 @@ Each settings section is collapsible — collapse the ones you are not currently
 | `Shift + MouseWheel` | Adjust brush size. |
 | `Ctrl + MouseWheel` | Adjust scroll offset (vertical height of the brush relative to the hovered surface). |
 
-The *Control Hints* panel at the bottom of the toolkit always shows these bindings so you do not need to memorise them.
+The *Control Hints* panel at the bottom of the toolkit always shows these bindings, so you do not need to memorise them.
 
 ## Brush Shape
 
@@ -72,7 +63,7 @@ Controls what the brush actually writes. The toolkit auto-hides the *Mesh Select
 | **Mesh Only** | Places (or removes) mesh instances. Voxels are untouched. | Decorating finished terrain with rocks, props, foliage, architectural pieces. |
 | **Material & Mesh** | Both at once — writes the selected material into the voxel and drops the selected mesh at the same location. | Compound building blocks (for example a "wooden plank" voxel that always carries the plank mesh). |
 
-Erasing is achieved by applying an *empty* (air) material and/or no mesh — the Operation module handles the three-way paint / erase / replace logic based on the current selection.
+Erasing is achieved by applying an *empty* (air) material and/or no mesh — the operation logic handles the three-way paint / erase / replace decision based on the current selection.
 
 ## Material Selection
 
@@ -106,7 +97,7 @@ Use this when you need to paint in the air above terrain (for example, tree cano
 
 ## Live preview
 
-As you move the cursor with the mode active, a **preview actor** is spawned on the fly showing exactly what the next `Ctrl + LMB` will produce — same shape, same material, same mesh, same offsets. The preview is a throwaway ChunkWorldCore actor managed by the shared PreviewCore module; it is destroyed when the mode exits.
+As you move the cursor with the mode active, a **preview actor** is spawned on the fly showing exactly what the next `Ctrl + LMB` will produce — same shape, same material, same mesh, same offsets. The preview is destroyed when the mode exits.
 
 The **wireframe visualization** draws a coloured outline around the affected voxels:
 
@@ -126,7 +117,7 @@ The **wireframe visualization** draws a coloured outline around the affected vox
 
 # Template Tool (Modular)
 
-The Template Tool is for reusable, transform-aware chunks of world. Extract a region once into a `UChunkStructureTemplate` asset, then drop it back in anywhere (even in a different level), rotated or mirrored as needed.
+The Template Tool is for reusable, transform-aware chunks of world. Extract a region once into a structure template asset, then drop it back in anywhere (even in a different level), rotated or mirrored as needed.
 
 **Mode ID:** `EM_ChunkWorldTemplateModular`
 **Activation:** Mode selector → *Template Tool (Modular)*.
@@ -151,12 +142,12 @@ The toolkit knows whether you are in *extract* or *place* intent based on which 
 2. Move to the opposite corner (diagonal, any axis) and press `Ctrl + RMB`. The box now spans from A to B.
 3. In the **Region Selection** panel you can fine-tune the corner coordinates numerically if you need exact bounds.
 4. Open **Template Extract**, type a name for the new asset, and click **Extract**.
-5. A new `.uasset` of type `UChunkStructureTemplate` is written to the Content Browser at the configured path. The blocks, meshes, and asset references inside the region are all captured.
+5. A new template asset is written to the Content Browser at the configured path. The blocks, meshes, and asset references inside the region are all captured.
 6. The tool **auto-arms** the newly extracted template for placement — you can immediately start dropping copies without having to pick it from the asset browser.
 
 ## Workflow — placing a template
 
-1. In **Template Place**, pick an existing `UChunkStructureTemplate` asset (or rely on auto-arm from a recent extract).
+1. In **Template Place**, pick an existing template asset (or rely on auto-arm from a recent extract).
 2. Click **Arm**. The tool switches into placement mode and the preview actor shows the template footprint under your cursor.
 3. Adjust **Transform** as needed:
    - **Rotation X / Y / Z** in 90° steps (0, 90, 180, 270).
@@ -164,11 +155,11 @@ The toolkit knows whether you are in *extract* or *place* intent based on which 
 4. Move the cursor to the target anchor location — the preview updates in real time.
 5. Press `Ctrl + LMB` to place.
 
-You can keep placing as many copies as you like without re-arming. Change the transform in between placements to get rotated / mirrored variants from the same template.
+You can keep placing as many copies as you like without re-arming. Change the transform in between placements to get rotated or mirrored variants from the same template.
 
 ## Preview Core
 
-Placement preview uses the shared PreviewCore module — the same system that drives the Brush preview — so what you see is a real voxelisation of what you would commit, not an approximation. Enable/disable it from the Preview Core section and tweak its dimensions if the template is much larger than the default preview bounds.
+Placement preview uses the same system that drives the Brush preview, so what you see is a real voxelisation of what you would commit, not an approximation. Enable or disable it from the Preview Core section and tweak its dimensions if the template is much larger than the default preview bounds.
 
 ---
 
@@ -208,53 +199,22 @@ See the dedicated [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorl
 
 ---
 
-# The `UChunkStructureTemplate` asset
+# Templates as assets
 
-Every template you extract is a `UChunkStructureTemplate`. These assets are **world-agnostic** — you can extract from world A and place into world B, provided B has the required materials / meshes (or auto-remapping succeeds against B's tables).
+Every template extracted by the Template Tool becomes a regular asset in your Content Browser, just like a Static Mesh or Material. A few practical implications worth knowing:
 
-## Stored data
-
-| Field | Type | Purpose |
-|-------|------|---------|
-| `SizeInBlocks` | `FIntVector` | Bounding box in block units. |
-| `Blocks` | `TArray<FBlockTemplateEntry>` | Relative block positions + material indices (into `MaterialRefMap`). |
-| `Meshes` | `TArray<FMeshTemplateEntry>` | Relative mesh positions + a per-instance `FMeshData`. |
-| `MaterialRefMap` | `TArray<TSoftObjectPtr<UMaterialInterface>>` | Material assets referenced by the template, indexed by template-local material IDs. |
-| `MeshRefMap` | `TArray<TSoftObjectPtr<UStaticMesh>>` | Mesh assets referenced by the template, indexed by template-local mesh IDs. |
-
-## Key API
-
-If you want to drive templates from code:
-
-- `CaptureMappingFromWorld(World)` — build `MaterialRefMap` / `MeshRefMap` from a source world's asset tables. Called automatically by the editor mode during extraction.
-- `IsMappingCompatibleWithWorld(World)` — returns `true` if every soft reference in the template resolves to an entry in the target world's tables.
-- `ValidateAndRemapForWorld(World, OutReport) -> int32` — validates the mapping and auto-remaps internal IDs to match the target world. Returns the number of remapped indices.
-- `FillFromWorldRegion(World, Min, Max)` — populate the template from a block-world region (extract).
-- `PlaceIntoWorld(World, Anchor, OutReport, bRefresh, bValidateAndRemap)` — drop the template into a world at the given anchor.
-- `CreateRuntimeInstance(Source, Outer)` — static factory that copies a template into a transient runtime instance. Use this when you want to mutate a template at runtime without touching the original asset (e.g., randomising a layout per-session).
-- `GetMaterialAssetByTemplateId(MaterialId)` / `GetMeshAssetByTemplateId(MeshId)` — Blueprint-pure helpers that look an internal template ID up in the soft-reference map and return the actual `UMaterialInterface*` / `UStaticMesh*`. Useful for building previews or UI tooltips before placement.
-
-## Practical implications
-
-- **Share templates across projects.** Because the asset references are soft, you can save a folder of templates alongside shared assets and reuse them in any world that has those assets.
-- **Cross-world placement.** If world B's material table has the needed materials but in a different order, `ValidateAndRemapForWorld` fixes the indices for you. If assets are outright missing, the report tells you which ones.
-- **Version control friendly.** A template is a single `.uasset`; you can branch, diff, and review them like any other asset.
+- **Share templates across projects.** Asset references inside templates are soft, so you can save a folder of templates alongside shared assets and reuse them in any world that has those assets.
+- **Cross-world placement.** If world B's material table has the needed materials but in a different order, the template auto-remaps the indices for you. If assets are outright missing, the placement report tells you which ones.
+- **Version control friendly.** A template is a single asset file; you can branch, diff, and review them like any other asset.
 
 ---
 
-# Modular architecture (advanced)
+## Where to go next
 
-Each editor mode is composed from small, independent modules. You do not need to know any of this to use the tools, but if you want to extend behaviour or write your own mode, here is the mental model.
+- **Configuring chunk shapes and materials**: [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) — the source the brush picker filters against.
+- **Runtime equivalents**: [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming) — the same edits but from Blueprint at runtime.
+- **Performance monitoring**: [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats) — what the Debug Stats mode displays, in detail.
+- **Custom shaders for voxels**: [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) — the material expressions that make the painted materials look right.
+- **The world generator itself**: [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator) — the actor the editor modes operate on.
 
-The **shared foundation** modules are reused across modes:
-
-- *HoverDetection* — ray-traces the viewport cursor against ChunkWorlds and exposes `PreviewBlockPosition` and `PreviewBlockNormal` to the other modules.
-- *InputState* — tracks modifier keys (Ctrl / Shift / Alt) so every other module can query modal state without subscribing to the raw input system.
-- *ScrollOffset* — turns `Ctrl + MouseWheel` into a consistent height offset signal.
-- *PreviewCore* — spawns and manages the temporary preview actor that both Brush and Template tools use for real-time visualisation.
-
-On top of this foundation, the **Brush** layers in modules for shape, mode, operation, preview styling, edge-detection wireframes, continuous application, material/mesh selection, and mesh-data config. The **Template Tool** layers in region selection, extraction, placement, transform, and shared wireframe drawing.
-
-All in all, the Brush composes more than a dozen modules and the Template tool a similar set — each module is a self-contained class, so adding (say) a new brush shape means writing one new module that participates in the shape selection UI, without touching the rest of the system.
-
-If you only use the tools as shipped, ignore all of this and have fun sculpting.
+If you only use the tools as shipped, ignore the internals and have fun sculpting.

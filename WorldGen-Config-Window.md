@@ -324,12 +324,11 @@ The window covers the overwhelming majority of configuration cases, but a few ta
 
 For those, fall back to the standard editors as usual. The Config Window's Save step cooperates with them: any change you make to the underlying structs from elsewhere is visible the next time you open the window.
 
-# See Also
+# Where to go next
 
-- [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) — property-by-property reference for the WorldGenDef itself.
-- [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table) — biome row structure (`FBiomeDualData`).
-- [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) — LOD layer row structure (`FChunkDataParams`).
-- [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor) — the alternative to FastNoise2 Base64 strings used by the dual noise picker.
-- [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) — including the Material Converter that works alongside multi-material groups.
-- [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation) — conceptual primer on the 13-stage pipeline.
-- [Chunk Type and Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools) — background on the Block Type Configuration section.
+- **The underlying class**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) — property-by-property reference for the WorldGenDef itself.
+- **Biome row structure**: [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table).
+- **LOD layer row structure**: [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) and [Chunk Type and Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools) for the per-LOD geometry options.
+- **Authoring noise visually**: [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor) — the alternative to FastNoise2 Base64 strings used by the dual noise picker.
+- **Multi-material setup**: [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) — the Material Converter that works alongside multi-material groups.
+- **Biome pipeline concepts**: [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation) — primer on the 13-stage pipeline.

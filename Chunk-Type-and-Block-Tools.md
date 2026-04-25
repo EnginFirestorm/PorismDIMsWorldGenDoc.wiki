@@ -177,8 +177,8 @@ Because ChunkSmooth surfaces span multiple neighboring blocks in non-obvious way
 
 ---
 
-# See also
+# Where to go next
 
-- [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) — parent configuration that uses these per LOD.
-- [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) — base block size and global chunk options.
-- [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window) — recommended way to edit these classes.
+- **The parent configuration**: [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) — uses these per LOD.
+- **Base block size and global chunk options**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition).
+- **Recommended visual editor**: [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window) — auto-creates Blueprint wrappers for the Block Tools classes on Save.

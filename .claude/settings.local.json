@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"C:/Users/EnginFirestorm/.claude/skills/ue-plugin-doc\")",
+      "Bash(cp \"C:/Users/EnginFirestorm/PorismDIMsWorldGen/.claude/skills/ue-plugin-doc/SKILL.md\" \"C:/Users/EnginFirestorm/.claude/skills/ue-plugin-doc/SKILL.md\")",
+      "Read(//c/Users/EnginFirestorm/.claude/skills/**)",
+      "Bash(cp \"C:/Users/EnginFirestorm/.claude/skills/ue-plugin-doc/SKILL.md\" \"C:/Users/EnginFirestorm/PorismDIMsWorldGen/.claude/skills/ue-plugin-doc/SKILL.md\")",
+      "Read(//c/Users/EnginFirestorm/PorismDIMsWorldGen/.claude/skills/ue-plugin-doc/**)"
+    ]
+  }
+}

@@ -196,3 +196,12 @@ With the geometry finished, the desert arena is brought to life with materials a
 
 <img width="800" height="450" alt="Screenshot_DesertArena" src="https://github.com/user-attachments/assets/d1b90d1f-9c6c-4592-aada-1e300796dd25" />
 <img width="800" height="450" alt="Screenshot_DesertArena1" src="https://github.com/user-attachments/assets/0bf3532c-ec14-470f-ad0b-d893e2c9de5d" />
+
+---
+
+## Where to go next
+
+- **The noise building blocks behind these biomes**: [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification).
+- **The data structure that holds biomes**: [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table).
+- **Authoring the noise visually in Blueprint**: [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor).
+- **Editing biomes through the visual UI**: [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window) — the recommended way to assemble biome instructions and templates.

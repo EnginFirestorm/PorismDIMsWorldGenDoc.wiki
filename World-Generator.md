@@ -1,13 +1,13 @@
-The **ChunkWorld** is the actor you drop into your level to bring the voxel world to life. It is the central hub of the plugin: it owns the worker threads, schedules generation tasks, talks to the disk cache, dispatches terraform edits, and tells the renderer where chunks belong in world space. Because it is an ordinary `AActor`, you can spawn several instances side by side — different seeds, different `WorldGenDef`s, different scales — and they operate independently.
+The **ChunkWorld** is the actor you drop into your level to bring the voxel world to life. It is the central hub of the plugin: it owns the worker threads, schedules generation tasks, talks to the disk cache, dispatches terraform edits, and tells the renderer where chunks belong in world space. Because it is an ordinary actor, you can spawn several instances side by side — different seeds, different World Generator Definitions, different scales — and they operate independently.
 
-The actor you place is always `AChunkWorld`, but under the hood there is a four-level inheritance chain. Every level adds a feature set, and knowing which level a property belongs to helps you understand when it applies:
+The actor you place is always **ChunkWorld**, but under the hood there is a four-level inheritance chain. Every level adds a feature set on top of the previous one. Knowing which level a property belongs to helps you understand when it applies, and which level to pick as a parent class when you extend the world generator with your own Blueprint or C++ subclass:
 
-- **AChunkWorldCore** — core chunk generation, worker threads, mesh component creation. Use this class if you are writing a custom subclass for a small, fixed-size world that never streams.
-- **AChunkWorldBase** — adds save/load, networking, chunk-lifecycle events, and per-block custom data on top of Core. Good fit for small worlds with persistence and multiplayer.
-- **AChunkWorldShell** — adds streaming, LOD, walkers, and automatic refresh on top of Base. Use this if you need a large world but all data comes in via transfer or terraforming (no procedural generation).
-- **AChunkWorld** — adds the full generation pipeline, disk cache, and startup templates on top of Shell. This is the class you will use 99% of the time.
+- **ChunkWorldCore** — core chunk generation, worker threads, mesh component creation. Pick this as parent for a small, fixed-size world that never streams.
+- **ChunkWorldBase** — adds save/load, networking, chunk-lifecycle events, and per-block custom data on top of Core. A good fit for small worlds with persistence and multiplayer.
+- **ChunkWorldShell** — adds streaming, LOD, walkers, and automatic refresh on top of Base. Pick this if you need a large world but all data comes in via transfer or terraforming (no procedural generation).
+- **ChunkWorld** — adds the full generation pipeline, disk cache, and startup templates on top of Shell. This is the class you will use 99% of the time, and the one we'll focus on below.
 
-All properties documented below live on `AChunkWorld` unless the "Level" note marks them otherwise.
+All properties documented below live on **ChunkWorld** unless the "Level" note marks them otherwise.
 
 ![Demo](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/5a1da2ca-5b8a-4dae-8004-017f527c2a92)
 
@@ -27,91 +27,91 @@ The seed drives every deterministic noise lookup in the world. Two generators wi
 
 ## World Gen Def Type
 
-This is a `TSubclassOf<UWorldGenDef>` pointing at the class that defines noise layers, biomes, materials, meshes, and rendering behaviour. The generator instantiates the class into the `WorldGenDef` runtime object during `StartGen()`. See [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) for what goes inside.
+This points at the World Gen Def class that defines noise layers, biomes, materials, meshes, and rendering behaviour. The generator instantiates the class into the runtime World Gen Def instance during `StartGen()`. See [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) for what goes inside.
 
-The indirection between **type** (a class) and **instance** (an object) exists so you can swap in a completely different set of world rules by assigning a new class here — e.g. an overworld `WorldGenDef` vs. a cave-system `WorldGenDef` — without touching the actor itself. Swapping `WorldGenDefType` after a save has been written can corrupt block indices, because material and mesh indices are baked into save files. Always stop the generator before changing this, and consider `ValidateSaveMapping()` / `RemapSaveIndices()` if the new def reuses an old save folder.
+The indirection between **type** (a class) and **instance** (an object) exists so you can swap in a completely different set of world rules by assigning a new class here — e.g. an overworld definition vs. a cave-system definition — without touching the actor itself. Swapping the type after a save has been written can corrupt block indices, because material and mesh indices are baked into save files. Always stop the generator before changing this, and consider calling `ValidateSaveMapping()` / `RemapSaveIndices()` if the new definition reuses an old save folder.
 
 ## World Gen Def
 
-This is the **runtime instance** of `WorldGenDefType`, auto-created when `StartGen()` runs. You normally do not assign it — it is populated for you. It is exposed so that Blueprint and C++ code can read configuration back (block sizes, material list, LOD count, etc.) without going through the class default object.
+This is the **runtime instance** of the World Gen Def Type, auto-created when `StartGen()` runs. You normally do not assign it — it is populated for you. It is exposed so that Blueprint and C++ code can read configuration back (block sizes, material list, LOD count, etc.) without going through the class default object.
 
-If you need to patch values at runtime (for example, overriding a texture list from a mod), the safe window is inside `OnClientReceiveWorldGenDef` on the client, or right after calling `StartGen()` on the server before the first chunks complete. Writing to it after the world is populated does not retroactively change generated terrain.
+If you need to patch values at runtime (for example, overriding a texture list from a mod), the safe window is inside the `OnClientReceiveWorldGenDef` event on the client, or right after calling `StartGen()` on the server before the first chunks complete. Writing to it after the world is populated does not retroactively change generated terrain.
 
 ## Mesh Component
 
-`MeshComponent` is a `TSubclassOf<UChunkComponent>` used to instantiate the mesh components that render chunks. For the vast majority of projects you leave this on the default class. The one reason to override it is if you are extending `UChunkComponent` itself — to add custom collision channels, custom decals, or project-specific rendering logic — in which case you point this at your subclass.
+**Mesh Component** is the chunk component class used to instantiate the mesh components that render chunks. For the vast majority of projects you leave this on the default class. The one reason to override it is if you are extending the chunk component itself — to add custom collision channels, custom decals, or project-specific rendering logic — in which case you point this at your subclass.
 
 ## Component Count
 
-Defines how many `UChunkComponent` instances the generator allocates up front. Each component can render one chunk at a time, and they are recycled as the view window moves. `ComponentCount` has a minimum of **2** for a reason: one component is usually locked by the render thread while another is being prepared, so going below two causes stalls.
+Defines how many chunk component instances the generator allocates up front. Each component can render one chunk at a time, and they are recycled as the view window moves. **Component Count** has a minimum of **2** for a reason: one component is usually locked by the render thread while another is being prepared, so going below two causes stalls.
 
 Increasing this value adds parallelism in the rendering pipeline — a component is idle while another uploads vertex data — but costs memory per component. For large worlds with high LOD counts, 4–8 is a reasonable range. For a tiny test scene, the default of 2 is fine. If you see chunks visibly "popping" in late, try bumping this up before touching thread counts.
 
 ## Root Mesh Component
 
-A plain `UStaticMeshComponent` used as the actor's root. Chunk components sync their transforms from it, so moving the ChunkWorld actor moves the whole world. You generally do not touch this property — assign a root mesh in the Blueprint derived from `AChunkWorld` if you want a placeholder visible in the editor when the generator is stopped.
+A plain Static Mesh Component used as the actor's root. Chunk components sync their transforms from it, so moving the ChunkWorld actor moves the whole world. You generally do not touch this property — assign a root mesh in the Blueprint derived from ChunkWorld if you want a placeholder visible in the editor when the generator is stopped.
 
 ## Startup Structure Template
 
-A `TSoftObjectPtr` to a template asset. If set, the template is placed at block-world position `(0, 0, 0)` the moment `StartGen()` finishes spinning up. This is the cleanest way to drop a player spawn pad, a tutorial house, or a starter structure without having to poll for the chunk at the origin to exist first.
+A soft reference to a structure template asset. If set, the template is placed at block-world position `(0, 0, 0)` the moment `StartGen()` finishes spinning up. This is the cleanest way to drop a player spawn pad, a tutorial house, or a starter structure without having to poll for the chunk at the origin to exist first.
 
-Because it is a soft pointer, the asset is loaded only when the property is used, so you can reference heavy templates without paying the memory cost on cook. If you need to apply the template manually (e.g. after clearing a save), call `ApplyStartupTemplateCentered()`.
+Because it is a soft reference, the asset is loaded only when the property is used, so you can reference heavy templates without paying the memory cost on cook. If you need to apply the template manually (e.g. after clearing a save), call `ApplyStartupTemplateCentered()`.
 
-> *In the Details Panel this lives under the `ChunkWorldTemplate` category, not World Gen Def.*
+> *In the Details Panel this lives under the **Chunk World Template** category, not World Gen Def.*
 
 ## Max Deferred ISM Updates Per Frame
 
-`MaxDeferredISMUpdatesPerFrame` (default **4**) caps how many Instanced Static Mesh rebuilds can run in a single frame for non-`LastLayer` LODs. The `LastLayer` (highest detail) is always processed immediately — this budget applies only to the lower-detail LODs where popping is acceptable.
+**Max Deferred ISM Updates Per Frame** (default **4**) caps how many Instanced Static Mesh rebuilds can run in a single frame for non-LastLayer LODs. The LastLayer (highest detail) is always processed immediately — this budget applies only to the lower-detail LODs where popping is acceptable.
 
 Tune this down (1–2) if you see frame spikes when the view crosses LOD boundaries. Tune it up (8+) on strong desktop hardware to resolve LOD changes faster at the cost of occasional hitches. Setting this to `0` disables the budget entirely and processes every queued ISM update per frame — fine for editor but almost never what you want at runtime.
 
 ## Max Deferred Chunk Destructions Per Frame
 
-`MaxDeferredChunkDestructionsPerFrame` (default **256**) limits chunk destruction work per frame. Destroying a chunk involves tearing down render resources, freeing ISM slots, and potentially returning collision bodies to the pool — all of which can spike the game thread if batched too aggressively.
+**Max Deferred Chunk Destructions Per Frame** (default **256**) limits chunk destruction work per frame. Destroying a chunk involves tearing down render resources, freeing ISM slots, and potentially returning collision bodies to the pool — all of which can spike the game thread if batched too aggressively.
 
-`LastLayer` destructions are prioritized inside this budget (they free up fine-detail resources and components your player is about to re-enter). If you see frame drops right after moving quickly through terrain, reduce this number; if you see memory bloat because old chunks aren't being released fast enough, raise it.
+LastLayer destructions are prioritized inside this budget (they free up fine-detail resources and components your player is about to re-enter). If you see frame drops right after moving quickly through terrain, reduce this number; if you see memory bloat because old chunks aren't being released fast enough, raise it.
 
 ## ISM Pool Growth Per Miss
 
-`ISMPoolGrowthPerMiss` (default **4**) controls how aggressively the ISM collision-body pool grows when it runs out of free bodies. Each "miss" (a chunk wants a collision body but none is free) grows the pool by this many slots.
+**ISM Pool Growth Per Miss** (default **4**) controls how aggressively the ISM collision-body pool grows when it runs out of free bodies. Each "miss" (a chunk wants a collision body but none is free) grows the pool by this many slots.
 
 `1` is a gentle learner — the pool settles on the true steady-state size over many misses, wasting little memory. `4` is an aggressive learner — it jumps to a comfortable size quickly, trading a little memory overhead for faster convergence. Use higher values if your world has bursty chunk-activity patterns (e.g. teleporting, fast vehicles).
 
 ## Max Deferred Collision Setups Per Frame
 
-`MaxDeferredCollisionSetupsPerFrame` (default **16**) governs how many chunks can have their collision bodies initialized per frame for non-`LastLayer` LODs. Collision setup involves PhysX/Chaos body creation and can be one of the heavier per-chunk costs.
+**Max Deferred Collision Setups Per Frame** (default **16**) governs how many chunks can have their collision bodies initialized per frame for non-LastLayer LODs. Collision setup involves PhysX/Chaos body creation and can be one of the heavier per-chunk costs.
 
 If your game uses physics-heavy objects that spawn on top of newly-created chunks, a higher number ensures collision is ready sooner. If you are CPU-bound on the game thread, lower this.
 
 ## Max Merged Proxy GPU Inits Per Frame
 
-`MaxMergedProxyGPUInitsPerFrame` (default **8**) limits GPU resource initialization work per frame for MergedProxy chunks. MergedProxies are only used on **parent** chunks (the lower-LOD aggregates), not on `LastLayer`, so this budget controls the rate at which distant terrain fills in after you move.
+**Max Merged Proxy GPU Inits Per Frame** (default **8**) limits GPU resource initialization work per frame for MergedProxy chunks. MergedProxies are only used on **parent** chunks (the lower-LOD aggregates), not on LastLayer, so this budget controls the rate at which distant terrain fills in after you move.
 
 Raise this if distant terrain pops in too slowly for your taste. Lower it on GPU-bound platforms (mobile, low-end integrated) where those initializations are the frame-time culprit.
 
 ## Max Ray Tracing Segments
 
-`MaxRayTracingSegments` (default **32000**) is a hard cap on the total number of ray-tracing segments the world may emit at any one time. The Shader Binding Table (SBT) has a finite size, and exceeding it causes a crash — especially on drivers that do not fall back gracefully.
+**Max Ray Tracing Segments** (default **32000**) is a hard cap on the total number of ray-tracing segments the world may emit at any one time. The Shader Binding Table (SBT) has a finite size, and exceeding it causes a crash — especially on drivers that do not fall back gracefully.
 
 Set to `0` to disable the cap entirely, but only do so if you have measured your worst-case scene and know it fits. Keep an eye on the RT segment count in [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats) — if it is steadily near the limit, either reduce view range, reduce LOD count, or turn RT off for the far LODs.
 
 ## Max Instances Per ISM
 
-`MaxInstancesPerISM` (default **2048**) is the maximum number of instances an Instanced Static Mesh component will hold before a new ISM is spawned alongside it. Larger numbers mean fewer draw calls (good for GPU) but longer per-instance update times (bad if you edit instances often). The default is a reasonable balance; raise to 4096+ for dense forest biomes, lower to 512 if you terraform individual instances a lot.
+**Max Instances Per ISM** (default **2048**) is the maximum number of instances an Instanced Static Mesh component will hold before a new ISM is spawned alongside it. Larger numbers mean fewer draw calls (good for GPU) but longer per-instance update times (bad if you edit instances often). The default is a reasonable balance; raise to 4096+ for dense forest biomes, lower to 512 if you terraform individual instances a lot.
 
 ## Virtual Thread Stack
 
-`VirtualThreadStack` (default **32 MiB**) is the stack size allocated to each worker thread for temporary buffers used during noise evaluation, meshing, and biome interpolation. The reason this is explicit is that some very-deep recursive noise setups (fractal octaves, warped domains) can blow a default 1 MiB stack.
+**Virtual Thread Stack** (default **32 MiB**) is the stack size allocated to each worker thread for temporary buffers used during noise evaluation, meshing, and biome interpolation. The reason this is explicit is that some very-deep recursive noise setups (fractal octaves, warped domains) can blow a default 1 MiB stack.
 
 If you see crashes with "stack overflow" after a noise editor change, double this value. If you are running on memory-constrained platforms and your noise graphs are simple, halving it saves a little per worker thread.
 
 ## Save Arena Size
 
-`SaveArenaSize` (default **1 MiB**) is the pool-allocator arena that backs `DriveSave` and `MeshSave` buffers — the in-memory structures that hold pending save data before it is written to disk. Pool allocators are faster than global `malloc/free` for the bursty allocation patterns of save I/O.
+**Save Arena Size** (default **1 MiB**) is the pool-allocator arena that backs the in-memory save buffers — the structures that hold pending save data before it is written to disk. Pool allocators are faster than ad-hoc allocations for the bursty allocation patterns of save I/O.
 
 If you terraform huge volumes in a single frame and see save-related stalls or allocator failures, raise this. The default is enough for typical per-block edits.
 
-> *In the Details Panel this property lives under the `ChunkWorldMemory` category, alongside `CacheArenaSize` and `CustomDataArenaSize`.*
+> *In the Details Panel this property lives under the **Chunk World Memory** category, alongside Cache Arena Size and Custom Data Arena Size.*
 
 ---
 
@@ -645,14 +645,14 @@ After this event returns, `StartGen()` proceeds and the world comes online. Subs
 
 ---
 
-# Related Pages
+# Where to go next
 
-- [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) — the class that defines terrain, biomes, materials, meshes, LOD, and template rules.
-- [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) — data table format for chunk type and block definitions.
-- [Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker) — the interface any actor implements to drive chunk streaming around its position.
-- [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming) — conceptual model and common recipes for reading and writing blocks at runtime.
-- [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats) — field-by-field breakdown of the on-screen HUD and `FChunkWorldDebugStats`.
-- [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window) — editor window for tuning and inspecting a generator's configuration.
+- **The class that defines what gets generated**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) — terrain, biomes, materials, meshes, LOD, and template rules.
+- **Chunk and block configuration**: [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) — the data table format for chunk type and block definitions.
+- **Streaming around an actor**: [Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker) — the interface any actor implements to drive chunk streaming around its position.
+- **Reading and writing blocks at runtime**: [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming) — conceptual model and common recipes.
+- **Performance monitoring**: [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats) — field-by-field breakdown of the on-screen HUD.
+- **The visual editor for everything above**: [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window).
 
 ---
 

@@ -1,8 +1,8 @@
-The World Generator provides three complementary debug views, each with a slightly different set of fields:
+Debug data is available in three places, each with a slightly different set of fields:
 
-1. **Text overlay** — rendered on top of the viewport when `ShowDebugData` is enabled (see [World Generator Features](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-features)). Shows a handful of the most important **aggregated, formatted** counters (`MeshPoints`, `PolyCount`, `PosInBlocks`, `Blocks/s`, ray-tracing segments, etc.). These are display-only strings, not struct fields.
-2. **Debug Stats editor mode** — selected from the Mode dropdown in the top-left of the viewport (see [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes)). Displays the full `FChunkWorldDebugStats` struct in a dedicated panel and auto-switches target when you hover over different ChunkWorld actors.
-3. **Blueprint API** — `GetDebugStats(out FChunkWorldDebugStats)` returns the structured data (per-layer `FChunkLayerStats` array, per-cache `FCacheManagerStats` array, thread counts, view-range factor). A legacy `ReadDebugStats(out …)` call returns the same data but as separate output arrays.
+1. **Text overlay** — rendered on top of the viewport when *Show Debug Data* is enabled (see [World Generator Features](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-features)). Shows a handful of the most important aggregated, formatted counters (Mesh Points, Poly Count, Pos In Blocks, Blocks/s, ray-tracing segments, etc.). These are display-only strings.
+2. **Debug Stats editor mode** — selected from the Mode dropdown in the top-left of the viewport (see [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes)). Displays the full debug stats struct in a dedicated panel and auto-switches target when you hover over different ChunkWorld actors.
+3. **Blueprint API** — `GetDebugStats` returns the structured data (per-layer stats array, per-cache stats array, thread counts, view-range factor). A legacy `ReadDebugStats` call returns the same data but as separate output arrays.
 
 <img width="1179" height="740" alt="Debug" src="https://github.com/user-attachments/assets/170b54c5-162d-4981-9973-4b437ef03bde" />
 
@@ -14,7 +14,7 @@ The rest of this page covers both the HUD counters (what you read from the text 
 
 ## ChunkTasksOpen
 
-The number of chunks currently queued for generation or mesh rebuild. In the HUD this is shown as a single aggregated counter; in the struct (`FChunkWorldDebugStats::ChunkTasksOpen`) it is a `TArray<int32>` with one entry per LOD layer, which gives you per-layer insight from Blueprint. Should stay well below 100 in normal play. Consistently over 100 means the generator is falling behind, typically because the player is moving too fast for the current view range / thread count.
+The number of chunks currently queued for generation or mesh rebuild. In the HUD this is shown as a single aggregated counter; in the Blueprint struct it is a per-LOD-layer array, which gives you per-layer insight from Blueprint. Should stay well below 100 in normal play. Consistently over 100 means the generator is falling behind, typically because the player is moving too fast for the current view range / thread count.
 
 ## Threads
 
@@ -78,7 +78,7 @@ Current speed of the editor camera / first walker, measured in [Base Block Size]
 
 # Cache Stats
 
-The plugin ships multiple cache managers: `DriveCache`, `MeshCache`, `DriveSave`, `MeshSave`, and one or more `CustomSave` managers (one per custom-data slot, if you use custom per-block data). Each reports its own stats — either aggregated in the text overlay, or as individual `FCacheManagerStats` entries in the struct's `CacheStats` array.
+The plugin ships multiple cache managers: **DriveCache**, **MeshCache**, **DriveSave**, **MeshSave**, and one or more **CustomSave** managers (one per custom-data slot, if you use custom per-block data). Each reports its own stats — either aggregated in the text overlay, or as individual entries in the struct's cache stats array.
 
 ## ActiveCache
 
@@ -109,14 +109,14 @@ The Debug Stats editor mode adds a second tier of detail not available in the te
 - `MaterialCounts` — a map of material index → block count (aggregated). Useful for telemetry or to find sink materials that aren't used.
 - `CollisionProfileVariations` — list of collision profile / enabled combinations on this layer, with the chunk count using each.
 
-Per-cache (`FCacheManagerStats`) you see:
+Per cache, you see:
 
-- `CacheName` — cache identifier (`DriveCache`, `MeshCache`, `DriveSave`, `MeshSave`, or one of the `CustomSave` slots).
-- `ReadCount` / `WriteCount` (`int32`).
-- `RAMSize` (`int64`, **bytes**) — block-data-only RAM, used for the cleanup threshold comparison against [Max Cache Mem Use](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-cache).
-- `TotalMemorySize` (`int64`, **bytes**) — full OS footprint, including arena overhead.
-- `CacheFileCount` (`int32`) — number of cache files currently resident in RAM.
-- `ArenaCount` (`int32`) — pool-allocator arenas in use.
+- **Cache Name** — cache identifier (DriveCache, MeshCache, DriveSave, MeshSave, or one of the CustomSave slots).
+- **Read Count** / **Write Count**.
+- **RAM Size** (in bytes) — block-data-only RAM, used for the cleanup threshold comparison against [Max Cache Mem Use](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-cache).
+- **Total Memory Size** (in bytes) — full OS footprint, including arena overhead.
+- **Cache File Count** — number of cache files currently resident in RAM.
+- **Arena Count** — pool-allocator arenas in use.
 
 The MiB values in the text overlay are these same numbers divided by 1048576 for readability.
 
@@ -124,10 +124,10 @@ The MiB values in the text overlay are these same numbers divided by 1048576 for
 
 # Top-level struct fields
 
-The remaining fields on `FChunkWorldDebugStats` sit at the top level rather than nested inside a layer or cache entry:
+The remaining fields on the debug stats struct sit at the top level rather than nested inside a layer or cache entry:
 
-- **`ThreadCounts`** (`TArray<int32>`) — three integers in order: `[TaskCount, TaskSecCount, TaskFileCount]`. Same numbers as the `Threads` triplet in the HUD but delivered as an array for Blueprint code.
-- **`ViewRangeFactor`** (`float`) — the dynamic view-range multiplier currently in effect. Driven automatically by the `TargetFrameTime` / `FrameViewRangeFactor` settings on the [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-per) actor. In steady play with no frame-budget issues it sits near 1.0. Persistent values below 1.0 mean the adaptation is shrinking the view range to hit the target frame rate — consider increasing thread counts, lowering LOD sector counts, or improving your cache hit rate.
+- **Thread Counts** — three integers in order: `[Pri, Sec, File]`. Same numbers as the `Threads` triplet in the HUD but delivered as an array for Blueprint code.
+- **View Range Factor** — the dynamic view-range multiplier currently in effect. Driven automatically by the *Target Frame Time* / *Frame View Range Factor* settings on the [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-per) actor. In steady play with no frame-budget issues it sits near 1.0. Persistent values below 1.0 mean the adaptation is shrinking the view range to hit the target frame rate — consider increasing thread counts, lowering LOD sector counts, or improving your cache hit rate.
 
 ---
 
@@ -145,8 +145,8 @@ For deeper analysis, open **Unreal Insights** and filter for plugin threads — 
 
 ---
 
-# See also
+## Where to go next
 
-- [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator) — the actor owning the debug toggles and returning the stats struct.
-- [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) — per-LOD settings that show up in the per-layer breakdown.
-- [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes) — the ChunkWorld Debug Stats editor mode.
+- **The actor and its debug toggles**: [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator) — owns the debug flags and returns the stats struct.
+- **Per-LOD settings behind the layer breakdown**: [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table).
+- **The viewport hover mode**: [Editor Modes — ChunkWorld Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes#chunkworld-debug-stats).

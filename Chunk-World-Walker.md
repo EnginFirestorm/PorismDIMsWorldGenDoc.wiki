@@ -19,15 +19,15 @@ You register walkers at runtime via [Add Chunk World Walker](https://github.com/
 
 # Interface Functions
 
-Implement these on your actor's Blueprint (or C++ class) and wire them up as the generator needs. All four functions are declared `BlueprintNativeEvent` — C++ overrides must use the `_Implementation` suffix.
+Implement these on your actor's Blueprint (or C++ class) and wire them up as the generator needs.
 
 ## Walker Position Info
 
-`WalkerPositionInfo(FChunkWorldWalkerInfo chunkWorldWalkerInfo)` — **receiver, not a getter.** This is an event the generator calls on your walker each time it re-evaluates that walker's streaming window. Your implementation stores the struct (or reacts to it) — you never return anything from here.
+**Walker Position Info** is a **receiver, not a getter.** This is an event the generator calls on your walker each time it re-evaluates that walker's streaming window. Your implementation stores the struct (or reacts to it) — you never return anything from here.
 
-The struct (`FChunkWorldWalkerInfo`) carries the walker's current position in voxel terms: `Chunk` (an `FChunkRef`), `DetailLevel`, `BlockChunkIndex`, `BlockChunkPos`, `ChunkGridPos`, and `BlockWorldPos`. It is the walker-specific subset of [Chunk World Hit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#chunk-world-hit) — same position/layer fields, but without material / mesh references (which only make sense for a concrete hit) and without `ChunkWasReadyToUse` / `CheckSuccess`.
+The struct carries the walker's current position in voxel terms: the chunk reference, *Detail Level*, *Block Chunk Index*, *Block Chunk Pos*, *Chunk Grid Pos*, and *Block World Pos*. It is the walker-specific subset of [Chunk World Hit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#chunk-world-hit) — same position/layer fields, but without material / mesh references (which only make sense for a concrete hit) and without the *ChunkWasReadyToUse* / *CheckSuccess* hit-only flags.
 
-Typical uses on the receiving side: cache the last received `DetailLevel` (so you can check whether the walker currently stands on a fully-loaded layer), keep a HUD-readable `BlockWorldPos`, or drive gameplay logic that depends on chunk boundaries (e.g. "did I just cross into a new chunk?").
+Typical uses on the receiving side: cache the last received Detail Level (so you can check whether the walker currently stands on a fully-loaded layer), keep a HUD-readable Block World Pos, or drive gameplay logic that depends on chunk boundaries (e.g. "did I just cross into a new chunk?").
 
 ![BreakWalkerInfo](https://github.com/user-attachments/assets/9f3eb95c-115b-4e0b-9201-6d39f9dc3cee)
 
@@ -77,8 +77,8 @@ See [How to Use](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Ho
 
 ---
 
-# See also
+## Where to go next
 
-- [World Generator — Walker Management](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#walker-management) — `Add / Remove / Set Chunk World Walkers` functions.
-- [Terraforming — Chunk World Hit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#chunk-world-hit) — similar struct layout.
-- [How to Use](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/How-to-Use) — step-by-step walker setup on a player.
+- **Add / Remove / Set walkers from Blueprint**: [World Generator — Walker Management](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#walker-management).
+- **Step-by-step player setup**: [How to Use](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/How-to-Use) — wiring the walker interface into a custom character.
+- **Similar struct layout for raycast hits**: [Terraforming — Chunk World Hit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#chunk-world-hit).

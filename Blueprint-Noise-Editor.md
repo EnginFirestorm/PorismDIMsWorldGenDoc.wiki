@@ -1,20 +1,14 @@
 # Blueprint Noise Editor
 
-As the title suggests, this is an integrated noise editor within the plugin that can seamlessly communicate with other blueprints. It is important to mention that this also applies to runtime in the final build.
+An integrated noise editor that lives inside Blueprint itself — and is fully available at runtime in the packaged build, not just in the editor.
 
-With this editor, you can easily change the noise parameters and then start the generator. Due to this, you could also allow players to have some degree of control over the world creation.
+With this, you can easily change the noise parameters and then start the generator. You can even allow players to have some degree of control over the world creation, because the same Blueprint graphs that build your noise drive generation in the shipping game.
 
 ![Noise](https://github.com/user-attachments/assets/96065f3c-c005-44be-aeaa-becefd128e68)
 
 Under the hood, the editor is implemented as a Blueprint-scriptable class, `UFastNoiseEditor`, that wraps [FastNoise2](https://github.com/Auburn/FastNoise2/wiki). You subclass it in a Blueprint and override the `GetNoiseRef` event to return the final noise graph you want to use. The nodes available inside that Blueprint are Blueprint-Pure functions that mirror the FastNoise2 node palette, plus a handful of extras. Their behaviour is identical to the FastNoise2 originals — if you already know that editor, there is nothing new to learn about what the nodes *do*.
 
 ![Nodes](https://github.com/user-attachments/assets/8862d46a-f645-47d8-aaf5-01f7c9964c1c)
-
-Related pages:
-
-- [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)
-- [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table)
-- [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification)
 
 ---
 
@@ -25,11 +19,11 @@ Related pages:
 - In the overridden `GetNoiseRef` event, return the `FNodeLink` that represents the **root** of your graph.
 - Assign that Blueprint class to the appropriate `*BP` field on a biome, instruction, or template entry (see [How it integrates](#how-it-integrates) below).
 
-Regarding the use of the editor within the plugin, as you can already see, Floats and Int64 are typically used as inputs and outputs in the nodes.
+A quick note on pin types before we go further: nodes use Floats and Int64s as their inputs and outputs.
 
-While Floats are actual numbers, Int64s are more like references and pointers rather than numbers in the traditional sense. To avoid complicating matters further, remember that only Noise Nodes should be connected via Int64 (as in the example). Conceptually, an `FNodeLink` is a **reference** to a FastNoise node, not a scalar — you can feed the same `FNodeLink` output into several downstream functions to form a **DAG** (directed acyclic graph), where one expensive generator is shared by multiple consumers.
+Floats are actual numbers. **Int64s are more like references and pointers** rather than numbers in the traditional sense — they represent an `FNodeLink`, which is a **reference to a FastNoise node**. You can feed the same Int64 output into several downstream functions to form a DAG (directed acyclic graph), where one expensive generator is shared by multiple consumers. So: only ever wire Noise Nodes via Int64 inputs (as in the example).
 
-Disregarding this rule (connecting a non-noise value into an Int64 / `FNodeLink` input) would definitely cause the generator to crash!
+Disregarding this rule (connecting a non-noise value into an Int64 input) would definitely cause the generator to crash!
 
 ![Error](https://github.com/user-attachments/assets/59a03589-18d6-4d68-8990-0099dda0f306)
 
@@ -145,15 +139,15 @@ Every place in the plugin that accepts a noise field exposes a **`*BP` property*
 The integration points:
 
 - **[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) fields:**
-  - `WorldBiomeOffsetXBP`, `WorldBiomeOffsetYBP`, `WorldBiomeOffsetZBP` — per-axis biome offset fields for warping biome boundaries.
-  - `WorldGenBP` — the global cross-biome shaping noise (used with `World Gen`).
-  - `GenOnlyTestBP` — the debug field that replaces all noise with this single graph for testing (paired with `Gen Only Test`).
-- **`FBiomeDualData` fields** — each row of the [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table):
-  - `DomainBP` — biome-domain noise (the inward-facing "where does this biome live" field).
-  - `DualSwitchBP` — secondary generator switch noise.
-  - `GenABP`, `GenBBP` — the two primary terrain-generation noises per biome.
-- **`FBiomeInstruction.BubbleGenBP`** — per-instruction noise override used by material / mesh instructions inside a biome.
-- **`FBiomeTemplateEntry.SpawnNoiseBP`** — spawn-probability field for individual template entries within a biome.
+  - *World Biome Offset X/Y/Z BP* — per-axis biome offset fields for warping biome boundaries.
+  - *World Gen BP* — the global cross-biome shaping noise (used alongside *World Gen*).
+  - *Gen Only Test BP* — the debug field that replaces all noise with this single graph for testing (paired with *Gen Only Test*).
+- **Biome rows** in the [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table):
+  - *Domain BP* — biome-domain noise (the inward-facing "where does this biome live" field).
+  - *Dual Switch BP* — secondary generator switch noise.
+  - *Gen A BP*, *Gen B BP* — the two primary terrain-generation noises per biome.
+- **Biome instructions**: each instruction has a *Bubble Gen BP* field used as a per-instruction noise override for material / mesh placement inside a biome.
+- **Biome templates**: each template entry has a *Spawn Noise BP* field — the spawn-probability field for individual template entries within a biome.
 
 ### Runtime flow
 
@@ -168,7 +162,7 @@ Because everything is a Blueprint class, these graphs are **live at runtime in p
 
 ---
 
-## Caching with `GeneratorCache`
+## Caching with Generator Cache
 
 If the same sub-graph is referenced by multiple downstream consumers, FastNoise2 will normally evaluate it once per consumer per sample. For expensive sub-graphs (fractals stacked on top of cellular noise, heavy domain warps, and so on) this can be a significant performance hit.
 
@@ -193,7 +187,7 @@ And now to some minor inconveniences, which one may encounter right now. The fir
 
 - **Circular references.** FastNoise2 assumes a **directed acyclic graph**. Do not feed a node's output back into one of its own ancestors — you will get an infinite loop at evaluation time.
 
-- **Blueprint garbage-collected during generation.** The plugin holds a `TObjectPtr` to the runtime instance during a generation pass. Do not manually destroy or `MarkPendingKill` your BP instance while generation is in flight — dangling pointers in the graph will crash.
+- **Blueprint garbage-collected during generation.** The plugin holds a strong reference to the runtime instance during a generation pass, but do not manually destroy your BP instance while generation is in flight — dangling pointers in the graph will crash.
 
 - **Excessive graph complexity.** A graph with thousands of layered nodes evaluated per voxel can produce severe stalls, because every voxel re-walks the graph. Profile with [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats) and cache hot sub-graphs with `GeneratorCache()` before expanding further.
 
@@ -202,3 +196,12 @@ And now to some minor inconveniences, which one may encounter right now. The fir
 - **Null inputs to blend ops.** `Add`, `Multiply`, and the other blend nodes do not validate their inputs at Blueprint compile time — wiring a null `FNodeLink` into one will crash during evaluation. Always chain blend ops from an actual generator node.
 
 A further, hands-on walk-through of shaping graphs for specific terrain effects lives in [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification).
+
+---
+
+## Where to go next
+
+- **Hands-on noise authoring**: [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification) — concrete recipes for terrain effects.
+- **Building biomes with these noises**: [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation).
+- **Where the noises plug in**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) — global noise fields like *World Gen* and *Gen Only Test*.
+- **Per-biome noise fields**: [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table) — domain, dual switch, gen A / B, instruction noise.

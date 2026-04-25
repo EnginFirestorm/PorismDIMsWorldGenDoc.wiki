@@ -322,9 +322,9 @@ Before invoking transfer, call **`UWorldGenDef::IsCompatibleForTransfer(otherDef
 
 ---
 
-# See also
+# Where to go next
 
-- [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator) — actor that owns all these functions.
-- [Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker) — interface for actors whose position drives chunk streaming (and whose position info comes in a similar struct).
-- [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) — definitions of materials, meshes, and biomes whose indices you'll use here.
-- [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes) — in-editor Brush and Template tools for non-runtime terraforming.
+- **The actor that owns all these functions**: [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator).
+- **Streaming actors with similar position info**: [Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker) — interface for actors whose position drives chunk streaming.
+- **Material, mesh, and biome indices used here**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition).
+- **In-editor sculpting (non-runtime)**: [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes) — Brush and Template tools.
