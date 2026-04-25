@@ -3,13 +3,13 @@
 The plugin ships material-editing tooling that goes beyond what the stock Unreal material editor provides. Specifically, there are two things you get on top of the usual workflow:
 
 1. A dedicated **Material Converter Window** for turning Material Instances into Material Functions (and auto-generating the master material that binds them together for chunk-based multi-material rendering).
-2. Seven **custom Material Expression nodes** — building blocks that surface voxel-specific data (per-vertex material weights, polygon normals, triplanar UVs, mesh-relative bounds) to your shaders.
+2. Seven **custom Material Expression nodes**: building blocks that surface voxel-specific data (per-vertex material weights, polygon normals, triplanar UVs, mesh-relative bounds) to your shaders.
 
-You almost never need to wire these by hand — the Material Converter Window does the whole dance for you — but the pieces are exposed as normal material nodes so you can build custom networks when you need finer control.
+You almost never need to wire these by hand, the Material Converter Window does the whole dance for you, but the pieces are exposed as normal material nodes so you can build custom networks when you need finer control.
 
 ---
 
-# Part 1 — The Material Converter Window
+# Part 1, The Material Converter Window
 
 ## Opening the window
 
@@ -67,27 +67,27 @@ If you need to script any of this, the underlying work is done by a Blueprint-ca
 | `ConvertMaterialInstanceToFunction()` | One-shot MI → MF + MFI. |
 | `GenerateMasterMaterial()` | Build the master material with N slots and (optionally) blend logic. |
 | `BatchConvertMaterialInstances()` | Run `ConvertMaterialInstanceToFunction` across a set of MIs. |
-| `BuildMultiMaterialForGroup()` | Full end-to-end pipeline — scan inputs, convert, generate master, bind. |
+| `BuildMultiMaterialForGroup()` | Full end-to-end pipeline, scan inputs, convert, generate master, bind. |
 | `BindMaterialFunctionsToMaster()` | Wire existing Material Function Instances into a master's slot parameters. |
 
 Use `BuildMultiMaterialForGroup()` when you want a one-line "take these MIs and give me a ready-to-use master material" call.
 
 ---
 
-# Part 2 — Custom Material Expression nodes
+# Part 2, Custom Material Expression nodes
 
 All seven nodes appear in the normal material-editor palette under the plugin's category. Every node's inputs/outputs and when-to-use it are listed below.
 
 ---
 
-## 1. Chunk Material Blend — 256-slot multi-material selector
+## 1. Chunk Material Blend, 256-slot multi-material selector
 
 The core of chunk multi-material rendering. Reads packed per-vertex data out of the chunk vertex factory's TexCoords and exposes it as ordinary material-editor pins so downstream logic can blend.
 
 ### Inputs
 
-- `MaterialSlots[]` — up to **256** material-attribute inputs, one per available voxel material. Each slot is typically a Material Function that renders *that material* (its diffuse, roughness, normal, and so on).
-- Internally: 7 packed TexCoords from the chunk vertex factory supply per-vertex material IDs, per-corner blend weights, and barycentric coordinates. You do not have to wire these — the vertex factory does.
+- `MaterialSlots[]`: up to **256** material-attribute inputs, one per available voxel material. Each slot is typically a Material Function that renders *that material* (its diffuse, roughness, normal, and so on).
+- Internally: 7 packed TexCoords from the chunk vertex factory supply per-vertex material IDs, per-corner blend weights, and barycentric coordinates. You do not have to wire these, the vertex factory does.
 
 ### Outputs (27 total)
 
@@ -109,7 +109,7 @@ Multi-material voxel terrain where a single voxel can pull from a palette of up 
 
 ### Performance note
 
-ALL connected material functions are evaluated for EVERY pixel — this is standard shader-compiler behaviour, not a bug of the node. What matters for frame time is the **total unique-texture count and ALU cost** of the connected functions, not the slot count per se.
+ALL connected material functions are evaluated for EVERY pixel, this is standard shader-compiler behaviour, not a bug of the node. What matters for frame time is the **total unique-texture count and ALU cost** of the connected functions, not the slot count per se.
 
 - Cheap slots (shared atlas textures, simple UV math) scale fine to 256 slots.
 - Expensive slots (per-slot procedural noise, bespoke HLSL) can hit shader-compile timeouts or tank frame times long before 256.
@@ -118,7 +118,7 @@ Start with 8–16 slots, profile, and grow from there.
 
 ---
 
-## 2. Chunk Blend Alphas — cascading-lerp alpha converter
+## 2. Chunk Blend Alphas, cascading-lerp alpha converter
 
 Converts the four per-corner weights that **Chunk Material Blend** outputs into three cascading lerp alphas, ready to feed a chain of `Lerp` nodes for final color blending.
 
@@ -157,7 +157,7 @@ Repeat for V0, V1, V2, then blend the three results across the triangle with the
 
 ## 3. Mesh Relative Position
 
-Exposes the bounds of the mesh being rendered. Works with Static Meshes, Instanced Static Meshes (ISM), and Hierarchical ISM (HISM) — for ISM/HISM the bounds are **per-instance**.
+Exposes the bounds of the mesh being rendered. Works with Static Meshes, Instanced Static Meshes (ISM), and Hierarchical ISM (HISM), for ISM/HISM the bounds are **per-instance**.
 
 ### Inputs
 
@@ -174,7 +174,7 @@ None.
 ### When to use
 
 - Normalising UVs to a 0–1 range relative to the mesh's own size (useful for tri-planar and world-aligned patterns that should stay consistent regardless of mesh scale).
-- Object-size-adaptive procedurals — a small rock and a huge boulder can share the same shader and still look correct if you divide by `BoundsSize`.
+- Object-size-adaptive procedurals, a small rock and a huge boulder can share the same shader and still look correct if you divide by `BoundsSize`.
 
 ---
 
@@ -204,13 +204,13 @@ Both are computed from the same `ddx` / `ddy` derivatives; pick whichever pin ma
 
 ### When to use
 
-- **Triplanar mapping** — feed this into any of the **Triplanar Mapping** nodes below.
-- **Flat-shaded / faceted looks** — bypass per-vertex normal smoothing for a stylised voxel look.
-- **Cube-face axis detection** — combine with a `dot` against world axes to pick which face of a cube you are on and branch material logic accordingly.
+- **Triplanar mapping**: feed this into any of the **Triplanar Mapping** nodes below.
+- **Flat-shaded / faceted looks**: bypass per-vertex normal smoothing for a stylised voxel look.
+- **Cube-face axis detection**: combine with a `dot` against world axes to pick which face of a cube you are on and branch material logic accordingly.
 
 ---
 
-## 5. Triplanar Mapping Blend — smooth blend
+## 5. Triplanar Mapping Blend, smooth blend
 
 The standard high-quality triplanar setup: three axis UVs plus smoothly-interpolated blend weights.
 
@@ -247,11 +247,11 @@ Higher `Sharpness` → harder transitions between axes. Typical values:
 
 ### When to use
 
-High-quality voxel terrain where you want continuous texture transitions between faces — no visible seams on curved parts of the mesh, gradual handoff between top and side textures.
+High-quality voxel terrain where you want continuous texture transitions between faces, no visible seams on curved parts of the mesh, gradual handoff between top and side textures.
 
 ---
 
-## 6. Triplanar Mapping Hard — single-axis selection
+## 6. Triplanar Mapping Hard, single-axis selection
 
 Cheaper triplanar: picks the single dominant axis and returns one UV set.
 
@@ -271,7 +271,7 @@ A single UV for the dominant axis only.
 
 ---
 
-## 7. Triplanar Mapping Hard Multi — three UVs + binary weights
+## 7. Triplanar Mapping Hard Multi, three UVs + binary weights
 
 A hybrid between the two: you get per-axis UVs **and** per-axis weights, but the weights are binary (1 on the dominant axis, 0 elsewhere).
 
@@ -291,7 +291,7 @@ A hybrid between the two: you get per-axis UVs **and** per-axis weights, but the
 
 ### When to use
 
-- Custom blending logic on top of raw triplanar data — for example, smoothstep the binary weights yourself, or feed each axis through its own colour grading before selecting.
+- Custom blending logic on top of raw triplanar data, for example, smoothstep the binary weights yourself, or feed each axis through its own colour grading before selecting.
 - Per-axis effects such as grass on top, dirt on sides, rock on the bottom: sample three different textures with `UV_X/Y/Z`, colour-grade each, then combine with any logic you like using the binary weights as a selector or as the input to a custom smoothing function.
 
 ---
@@ -304,7 +304,7 @@ This is the end-to-end path from voxel geometry on the CPU to a shaded pixel on 
 2. **Chunk Material Blend** reads those TexCoords and picks up to four material slots (from the 256 available) for each of the triangle's three vertices. It outputs twelve material-attribute streams, twelve weights, and three barycentric values.
 3. **Chunk Blend Alphas** converts the weight groups into cascading lerp alphas (Alpha1, Alpha2, Alpha3 per vertex).
 4. A cascading chain of `Lerp` nodes blends the four materials of each vertex using those alphas, producing three intermediate material-attribute streams (one per vertex).
-5. The three barycentric outputs then interpolate those three streams across the triangle — smooth transitions between vertices.
+5. The three barycentric outputs then interpolate those three streams across the triangle, smooth transitions between vertices.
 6. On the sampling side, **Polygon Normal WS** provides the per-polygon normal that drives any of the triplanar variants (**Triplanar Mapping Blend**, **Hard**, or **Hard Multi**) so individual material functions in each slot can pull UVs without a seam regardless of the face's orientation.
 7. The final blended material attributes are wired into the master material's output.
 
@@ -338,13 +338,13 @@ PolygonNormalWS  +  AbsoluteWorldPosition
       Blended albedo / roughness / normal
 ```
 
-And finally, the practical takeaway: **all of this machinery is auto-generated for you by the Material Converter Window** described in Part 1. You rarely build the master material from scratch — you convert your MIs, press *Generate Master Material*, and drop the result onto the ChunkWorld. Building a master by hand is only needed when you want customisations that the generator does not expose (for example, a non-standard blend section or extra post-blend effects).
+And finally, the practical takeaway: **all of this machinery is auto-generated for you by the Material Converter Window** described in Part 1. You rarely build the master material from scratch, you convert your MIs, press *Generate Master Material*, and drop the result onto the ChunkWorld. Building a master by hand is only needed when you want customisations that the generator does not expose (for example, a non-standard blend section or extra post-blend effects).
 
 ---
 
 ## Where to go next
 
-- **Hooking the master material into your world**: [World Generator Definition — Multi-Material Groups](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#multi-material-groups) — where the generated master material gets registered.
-- **Per-LOD multi-material setup**: [World Chunks Data Table — multi-material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) — turning multi-material on per LOD layer.
+- **Hooking the master material into your world**: [World Generator Definition, Multi-Material Groups](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#multi-material-groups), where the generated master material gets registered.
+- **Per-LOD multi-material setup**: [World Chunks Data Table, multi-material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table), turning multi-material on per LOD layer.
 - **Visual editor for the whole pipeline**: [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window).
-- **Editor sculpting and material picking**: [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes) — the brush mode reads from the same material list.
+- **Editor sculpting and material picking**: [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes), the brush mode reads from the same material list.

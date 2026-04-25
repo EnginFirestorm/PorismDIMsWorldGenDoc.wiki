@@ -7,7 +7,7 @@ Workarounds:
 - Stop the generator (`Stop Gen` on the actor) before saving, then start it again afterward. Wait for `Is Running` to return false before the save.
 - For scheduled saves in-game, call [Manual Save](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#cache-management) on the generator, then let it finish before your Unreal save.
 
-We continue to work on this on our side — every thread interaction has to be handled individually — so expect improvements in future patches.
+We continue to work on this on our side, every thread interaction has to be handled individually, so expect improvements in future patches.
 
 ---
 
@@ -23,4 +23,4 @@ Fix: **delete the project's `Binaries`, `Build`, and `Intermediate` folders**, t
 
 If you hit something not listed here, please report it on the Discord: https://discord.gg/GfNJUjvGM9
 
-The more context the better — crash logs (`Saved/Logs/`), reproduction steps, and the generator settings involved all help us narrow things down quickly.
+The more context the better, crash logs (`Saved/Logs/`), reproduction steps, and the generator settings involved all help us narrow things down quickly.

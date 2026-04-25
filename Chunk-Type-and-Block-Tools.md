@@ -8,9 +8,9 @@ This page covers every Chunk Type variant, the features available on each, and t
 
 | Chunk Type | Visual style | Block Tools class | Configurable options | Typical use |
 |---|---|---|---|---|
-| `ChunkBasic` | Plain cube blocks | `UBasicBlock` | — | Minecraft-style blocks, max performance |
+| `ChunkBasic` | Plain cube blocks | `UBasicBlock` |, | Minecraft-style blocks, max performance |
 | `ChunkCubic` | Cube blocks with optional bevels / crumple | `UCubicBlock` | Bevels, Crumple, Soft Normals, ReNormal, Polygon Orientation | General-purpose voxel worlds |
-| `ChunkHexagonal` | Hex prism blocks | `UHexagonalBlock` | — | Honeycomb-style terrain |
+| `ChunkHexagonal` | Hex prism blocks | `UHexagonalBlock` |, | Honeycomb-style terrain |
 | `ChunkSmooth` | Smoothed / deformed surfaces | `USmoothBlock` | Polygon Density, Crumple, Soft Normals, Refine Passes | Organic / natural terrain, marching-cubes feel |
 
 All four chunk types share the plugin's common cache and memory system, so you can mix them across LODs (e.g., Smooth in the near layer, Cubic in the mid layer, Basic in the distance) and swap them at runtime by restarting the generator.
@@ -19,13 +19,13 @@ All four chunk types share the plugin's common cache and memory system, so you c
 
 # ChunkBasic
 
-The simplest cubic variant — plain axis-aligned cube blocks with no optional features. Optimized for maximum performance: polygon reduction ratio is notably better than ChunkCubic because there's no bevel or crumple overhead to work around.
+The simplest cubic variant, plain axis-aligned cube blocks with no optional features. Optimized for maximum performance: polygon reduction ratio is notably better than ChunkCubic because there's no bevel or crumple overhead to work around.
 
 <img width="1100" height="600" alt="Screenshot_2Basic" src="https://github.com/user-attachments/assets/fb90cd3a-6a35-43e4-90a9-374340844d05" />
 
-Use ChunkBasic when you want a pure Minecraft-style look and you're willing to forgo bevels / crumple for the best possible performance — typically on larger worlds, fast-paced games, or distant LOD layers.
+Use ChunkBasic when you want a pure Minecraft-style look and you're willing to forgo bevels / crumple for the best possible performance, typically on larger worlds, fast-paced games, or distant LOD layers.
 
-The associated Block Tools class is `UBasicBlock`. It has **no configurable properties** — ChunkBasic uses a fixed geometry path.
+The associated Block Tools class is `UBasicBlock`. It has **no configurable properties**: ChunkBasic uses a fixed geometry path.
 
 ### Collision recommendation
 
@@ -58,7 +58,7 @@ Deterministic seed for the offsets, in Unreal units. Default `1`. Change it when
 
 ## Bevels
 
-Cuts outer corners of blocks toward the center and extends inner corners outward, producing chamfered edges. Gives the silhouette a less blocky feel — you can even walk up the angled slopes depending on character movement settings.
+Cuts outer corners of blocks toward the center and extends inner corners outward, producing chamfered edges. Gives the silhouette a less blocky feel, you can even walk up the angled slopes depending on character movement settings.
 
 ![CubicChunkBevels](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/551a9722-cde6-40f9-b2a3-507d6234dcb5)
 
@@ -91,7 +91,7 @@ Smooths normals across block boundaries, producing rounded, continuous shading. 
 
 ## Polygon Orientation
 
-Flips the quad-diagonal selection for beveled faces. This mostly affects how shading interpolates across the angled surfaces — a subtle visual tweak. If beveled surfaces look wrong on the lighting side you care about, try toggling this.
+Flips the quad-diagonal selection for beveled faces. This mostly affects how shading interpolates across the angled surfaces, a subtle visual tweak. If beveled surfaces look wrong on the lighting side you care about, try toggling this.
 
 ## Limitations to keep in mind
 
@@ -102,18 +102,18 @@ Flips the quad-diagonal selection for beveled faces. This mostly affects how sha
 
 # ChunkHexagonal
 
-Hexagonal prism blocks — each block is a 6-sided column. Creates a distinctive honeycomb terrain look. Useful for strategy-style games, magic / arcane aesthetics, or any project that wants a non-square grid.
+Hexagonal prism blocks, each block is a 6-sided column. Creates a distinctive honeycomb terrain look. Useful for strategy-style games, magic / arcane aesthetics, or any project that wants a non-square grid.
 
 <img width="1100" height="600" alt="Screenshot_2Hexagon" src="https://github.com/user-attachments/assets/8bc4825e-c5ae-4479-a114-31398cc4f8a5" />
 
-The associated Block Tools class is `UHexagonalBlock`. It has **no configurable properties** — hex blocks use a fixed geometry path. Hexagonal topology is already fairly complex (each block has more neighbors than a cube), so the plugin keeps configuration minimal here.
+The associated Block Tools class is `UHexagonalBlock`. It has **no configurable properties**: hex blocks use a fixed geometry path. Hexagonal topology is already fairly complex (each block has more neighbors than a cube), so the plugin keeps configuration minimal here.
 
 ### Collision recommendation
 
 Two specialized collision types exist for hex chunks:
 
-- **`HexBox`** — 3 rotated box primitives per hex column. Fastest; requires a roughly equilateral shape (≈10 % X/Y scale ratio tolerance).
-- **`HexBox5`** — 5 box primitives per hex column. Works with non-equilateral hex geometry at the cost of more collision bodies per chunk.
+- **`HexBox`**: 3 rotated box primitives per hex column. Fastest; requires a roughly equilateral shape (≈10 % X/Y scale ratio tolerance).
+- **`HexBox5`**: 5 box primitives per hex column. Works with non-equilateral hex geometry at the cost of more collision bodies per chunk.
 
 `Convex` also works as a fallback but is more expensive.
 
@@ -121,7 +121,7 @@ Two specialized collision types exist for hex chunks:
 
 # ChunkSmooth
 
-A smooth-surface variant that uses a grid of corner + face + edge vertices to produce rounded, organic terrain — think marching cubes rather than discrete voxels. Well suited for natural landscapes, caves, and anything that should not look "blocky" up close.
+A smooth-surface variant that uses a grid of corner + face + edge vertices to produce rounded, organic terrain, think marching cubes rather than discrete voxels. Well suited for natural landscapes, caves, and anything that should not look "blocky" up close.
 
 <img width="1100" height="600" alt="Screenshot_2Smooth2xRefine2" src="https://github.com/user-attachments/assets/5e7d4b9b-5a76-43c9-90b4-a9205e286f35" />
 <img width="1100" height="600" alt="Screenshot_2Smooth8xRefine8SmoothNormal" src="https://github.com/user-attachments/assets/3c42adec-b528-4bcf-b9b9-49d692f353fa" />
@@ -132,9 +132,9 @@ The associated Block Tools class is `USmoothBlock`.
 
 Controls how many triangles each block face can emit, via the `EPolyDensity` enum:
 
-- **`Density2x`** — 2 triangles, corners only. Cheapest; blockiest.
-- **`Density4x`** (default) — 4 triangles, corners + face centers. Good balance.
-- **`Density8x`** — 8 triangles, corners + faces + edges. Highest detail, highest cost.
+- **`Density2x`**: 2 triangles, corners only. Cheapest; blockiest.
+- **`Density4x`** (default), 4 triangles, corners + face centers. Good balance.
+- **`Density8x`**: 8 triangles, corners + faces + edges. Highest detail, highest cost.
 
 Increase this on the finest LOD where quality matters; decrease on distant LODs.
 
@@ -144,7 +144,7 @@ Number of vertex-grid refinement passes, 1–16 (default `4`). More passes = smo
 
 ## Crumple
 
-Same concept as in ChunkCubic — random per-vertex offsets for irregular appearance. Visual-only; doesn't affect saved data.
+Same concept as in ChunkCubic, random per-vertex offsets for irregular appearance. Visual-only; doesn't affect saved data.
 
 ### Crumple Limit
 
@@ -160,7 +160,7 @@ Same concept as in ChunkCubic. Produces rounded lighting across faces, with a me
 
 ## Fragment stability note
 
-Because ChunkSmooth surfaces span multiple neighboring blocks in non-obvious ways (a single smooth surface might involve corners from 8 blocks), material-level [FragmentStability](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-material-defs) has a slightly different effect here — the flood-fill considers both block occupancy and the generated surface. If you're using fragmentation on smooth terrain, test carefully.
+Because ChunkSmooth surfaces span multiple neighboring blocks in non-obvious ways (a single smooth surface might involve corners from 8 blocks), material-level [FragmentStability](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-material-defs) has a slightly different effect here, the flood-fill considers both block occupancy and the generated surface. If you're using fragmentation on smooth terrain, test carefully.
 
 ---
 
@@ -179,6 +179,6 @@ Because ChunkSmooth surfaces span multiple neighboring blocks in non-obvious way
 
 # Where to go next
 
-- **The parent configuration**: [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) — uses these per LOD.
+- **The parent configuration**: [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table), uses these per LOD.
 - **Base block size and global chunk options**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition).
-- **Recommended visual editor**: [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window) — auto-creates Blueprint wrappers for the Block Tools classes on Save.
+- **Recommended visual editor**: [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window), auto-creates Blueprint wrappers for the Block Tools classes on Save.

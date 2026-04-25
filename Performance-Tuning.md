@@ -7,7 +7,7 @@ Why does our world generator have so many tuning knobs? Because different projec
 Before tuning, understand what's actually slow. Enable **Show Debug Data** in your ChunkWorld actor (see [World Generator Features](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-features)) and check the on-screen numbers:
 
 - **ChunkTasksOpen trending above 100?** The generator is falling behind. Either reduce view range, increase thread count, or check if you're moving too fast.
-- **Threads pegged at Max Pri Tasks / Max Sec Tasks?** You're CPU-bound on chunk generation. More threads won't help — reduce detail, shrink view range, or optimize your World Generator Definition.
+- **Threads pegged at Max Pri Tasks / Max Sec Tasks?** You're CPU-bound on chunk generation. More threads won't help, reduce detail, shrink view range, or optimize your World Generator Definition.
 - **Ray-tracing segments near the cap?** New chunks skip RT geometry to prevent crashes. Reduce the count or raise **Max Ray Tracing Segments**.
 - **MemoryCacheSize swelling?** Your view range is pulling in too much speculative data. Shrink **File Range** or reduce **Max Cache Mem Use**.
 
@@ -30,7 +30,7 @@ Your challenge: chunks must pop in instantly because the player covers vast dist
 
 1. **Increase primary worker threads.** More hands on high-priority chunks near the player.
    - Set **Max Pri Tasks** to the number of logical CPU cores minus 1 (e.g., 6 on a 8-core system).
-   - Default is 2 — this is safe but slow on modern hardware.
+   - Default is 2, this is safe but slow on modern hardware.
 
 2. **Warm the cache early.** File-task threads can pre-generate tiles ahead of the player.
    - Set **Max File Tasks** to 2–4. Each worker pre-generates batches (cache files) before the player arrives.
@@ -38,7 +38,7 @@ Your challenge: chunks must pop in instantly because the player covers vast dist
    - Test once: the first run will cache-miss and be slow; subsequent runs use cached tiles and are fast.
 
 3. **Tighten the primary zone.** Chunks within **Primary Range** (chunks of the finest LOD around the player) get top priority.
-   - Default is 2.0 — reasonable for walking speed.
+   - Default is 2.0, reasonable for walking speed.
    - For vehicles, 3.0–4.0 buys you more prep time before the player arrives.
    - **Caveat:** larger primary zones = more chunks in the high-priority queue, which can backfire if threads aren't scaled up.
 
@@ -180,7 +180,7 @@ Your challenge: manage ISM component and collision explosion without frame-time 
 1. **Consolidate materials in your mesh definitions.**
    - Use a shared material palette and instance parameters instead of unique materials per chunk.
    - Merge similar materials to reduce slot count per chunk.
-   - See your WorldGenDef's **World Mesh Material Defs** — less is more.
+   - See your WorldGenDef's **World Mesh Material Defs**: less is more.
 
 2. **Set ISM limits thoughtfully.**
    - **Max Instances Per ISM:** lower from 2048 to 1024 or even 512. More ISM components, but each is lighter to update.
@@ -197,7 +197,7 @@ Your challenge: manage ISM component and collision explosion without frame-time 
 5. **Monitor ray-tracing per-segment budget.**
    - Each material section counts as one RT segment. With multi-material chunks, segments add up fast.
    - **Max Ray Tracing Segments:** set to a safe value (16000–32000 depending on VRAM).
-   - If you hit the cap, new chunks skip RT geometry — set a lower cap if you see this warning, or reduce RT-enabled LODs.
+   - If you hit the cap, new chunks skip RT geometry, set a lower cap if you see this warning, or reduce RT-enabled LODs.
 
 6. **Increase cache to avoid regeneration.**
    - **Max Cache Mem Use:** 2048–4096 MiB. With multi-material chunks, regeneration is expensive.
@@ -246,7 +246,7 @@ Your challenge: prevent crashes from arena exhaustion, memory fragmentation, or 
 4. **Validate with stress tests.**
    - Run the generator for 2+ hours in a stress scenario (fast movement, lots of terraforming, frequent saves).
    - Watch Task Manager / Instruments for memory creep and thread deadlocks.
-   - If memory grows monotonically, you may have a cache eviction issue — check **Max Cache Mem Use**.
+   - If memory grows monotonically, you may have a cache eviction issue, check **Max Cache Mem Use**.
 
 5. **Enable chunk event validation (editor only).**
    - **Activate Chunk Update Events:** true during development. This triggers blueprint callbacks that can expose custom-code issues.
@@ -303,9 +303,9 @@ Your challenge: prevent crashes from arena exhaustion, memory fragmentation, or 
 
 ## Where to Go Next
 
-- **[Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats)** — Deep dive into every counter and what it means for your tuning.
-- **[World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator)** — Full reference for all ChunkWorld properties.
-- **[World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table)** — Per-LOD configuration (sector count, render range, block size).
-- **[Chunk-World-Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker)** — How to register movement sources that drive streaming.
-- **[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)** — Biomes, meshes, collisions, noise settings.
-- **[Frequently Asked Questions](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Frequently-Asked-Questions)** — Common performance problems and quick fixes.
+- **[Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats)**: Deep dive into every counter and what it means for your tuning.
+- **[World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator)**: Full reference for all ChunkWorld properties.
+- **[World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table)**: Per-LOD configuration (sector count, render range, block size).
+- **[Chunk-World-Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker)**: How to register movement sources that drive streaming.
+- **[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)**: Biomes, meshes, collisions, noise settings.
+- **[Frequently Asked Questions](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Frequently-Asked-Questions)**: Common performance problems and quick fixes.

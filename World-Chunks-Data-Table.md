@@ -1,4 +1,4 @@
-The World Chunks DataTable holds the list of **LOD layers** the generator uses. Each row describes **one detail level** — how large the chunks are on that level, what geometry and features they support, and how the layer behaves in relation to collisions, shadows, and materials.
+The World Chunks DataTable holds the list of **LOD layers** the generator uses. Each row describes **one detail level**: how large the chunks are on that level, what geometry and features they support, and how the layer behaves in relation to collisions, shadows, and materials.
 
 Understanding the generator begins with the concept of layers. The lowest-detail layer (row 0) is the farthest from the player and serves as the structural base; the highest-detail layer (last row) is right around the player and represents the actual gameplay surface. Layers in between are used as intermediate LODs, similar to a mip chain.
 
@@ -35,10 +35,10 @@ The geometric template for how blocks in this layer are rendered.
 
 The class template used for render and collision calculations. Set this to the desired geometry style:
 
-- `ChunkBasic` — Plain cube blocks, no optional features. Lowest cost; best polygon-optimization ratio. Minecraft-style look.
-- `ChunkCubic` — Cube blocks with optional bevels, crumple, soft normals, and re-normal. Safe general-purpose default.
-- `ChunkHexagonal` — Hexagonal prism blocks for honeycomb-style terrain.
-- `ChunkSmooth` — Smoothed / deformed surfaces built from corner + face + edge vertex grids. Great for organic terrain.
+- `ChunkBasic`: Plain cube blocks, no optional features. Lowest cost; best polygon-optimization ratio. Minecraft-style look.
+- `ChunkCubic`: Cube blocks with optional bevels, crumple, soft normals, and re-normal. Safe general-purpose default.
+- `ChunkHexagonal`: Hexagonal prism blocks for honeycomb-style terrain.
+- `ChunkSmooth`: Smoothed / deformed surfaces built from corner + face + edge vertex grids. Great for organic terrain.
 
 See [Chunk Type and Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools) for a full comparison and per-type settings.
 
@@ -46,7 +46,7 @@ All Chunk Types share a common cache and memory system, so you can mix them acro
 
 ## Block Tools
 
-A separate Blueprint class that configures the optional features of the chosen Chunk Type — bevels, crumple, soft normals, polygon density, and so on. Each Chunk Type has its own Block Tools class:
+A separate Blueprint class that configures the optional features of the chosen Chunk Type, bevels, crumple, soft normals, polygon density, and so on. Each Chunk Type has its own Block Tools class:
 
 - **ChunkBasic** → Basic Block (no configurable options)
 - **ChunkCubic** → Cubic Block (bevels, crumple, soft normals, re-normal, polygon orientation)
@@ -73,19 +73,19 @@ Range = SectorCount × BlockSizeMulti × BaseBlockSize × ChunkSizeMulti × Chun
 
 Example: `3 × 1 × 100 × 1 × 32 = 9,600 Unreal units`.
 
-Note: a high-detail chunk can only appear once the lower-detail chunk covering the same area has been hidden, and that only happens when the high-detail chunks fully cover it. So if SectorCount is 3 for a fine layer, visible range will usually be 2–3 chunks depending on the player position (because the parent layer covers a larger volume — e.g., a 32-block fine chunk vs. 64-block parent means you need 2×2×2 fine chunks to replace one parent).
+Note: a high-detail chunk can only appear once the lower-detail chunk covering the same area has been hidden, and that only happens when the high-detail chunks fully cover it. So if SectorCount is 3 for a fine layer, visible range will usually be 2–3 chunks depending on the player position (because the parent layer covers a larger volume, e.g., a 32-block fine chunk vs. 64-block parent means you need 2×2×2 fine chunks to replace one parent).
 
 ---
 
 # Chunk Shape
 
-These settings **change how the data is stored on disk and in cache**. Changing them will invalidate existing cache and save data — decide early.
+These settings **change how the data is stored on disk and in cache**. Changing them will invalidate existing cache and save data, decide early.
 
 ## Block Size Multi
 
-Absolute size of a block at this LOD, in Unreal units (type `double`, default `100`). This is the *actual* block edge length on screen — LOD 0 with `BlockSizeMulti = 400` renders blocks four times the size of LOD 3 with `BlockSizeMulti = 100`. The field is independent of [Base Block Size](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#base-block-size), which governs how noise coordinates map to world space.
+Absolute size of a block at this LOD, in Unreal units (type `double`, default `100`). This is the *actual* block edge length on screen, LOD 0 with `BlockSizeMulti = 400` renders blocks four times the size of LOD 3 with `BlockSizeMulti = 100`. The field is independent of [Base Block Size](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#base-block-size), which governs how noise coordinates map to world space.
 
-A larger value expands the chunk's spatial reach without increasing polygon count, but at the cost of collision accuracy — every 4th block becomes invisible at finer resolution if you jump by 4× between LODs.
+A larger value expands the chunk's spatial reach without increasing polygon count, but at the cost of collision accuracy, every 4th block becomes invisible at finer resolution if you jump by 4× between LODs.
 
 For a coherent LOD chain, values must nest cleanly in a ratio sequence (child-to-parent ratios of 2× or 4× work best). Common patterns with [Base Block Size](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#base-block-size) of 100 in a 4-layer setup:
 
@@ -134,10 +134,10 @@ The Unreal collision-enabled mode: *No Collision*, *Query Only*, *Physics Only*,
 
 Algorithm used to build collision bodies:
 
-- **Box** — Greedy box merge. Ideal for axis-aligned cubic geometry (Basic-style chunks).
-- **Convex** — Convex tetrahedra. Needed for beveled/crumpled/hexagonal geometry.
-- **HexBox** — 3 rotated box primitives per hex column. Fastest for equilateral hexagons (requires ~10% X/Y scale ratio).
-- **HexBox5** — 5 box primitives per hex column. Works with non-equilateral hexagons; higher body count.
+- **Box**: Greedy box merge. Ideal for axis-aligned cubic geometry (Basic-style chunks).
+- **Convex**: Convex tetrahedra. Needed for beveled/crumpled/hexagonal geometry.
+- **HexBox**: 3 rotated box primitives per hex column. Fastest for equilateral hexagons (requires ~10% X/Y scale ratio).
+- **HexBox5**: 5 box primitives per hex column. Works with non-equilateral hexagons; higher body count.
 
 ## Collision Size Offset
 
@@ -149,7 +149,7 @@ Size adjustment per collision body (scaled by block factor). Rarely needed; a sm
 
 ## Shadows
 
-Generates shadow-casting geometry. Used by ray tracing and standard shadow maps. If collisions are already enabled on this layer, the extra cost is minor — they share much of the build work.
+Generates shadow-casting geometry. Used by ray tracing and standard shadow maps. If collisions are already enabled on this layer, the extra cost is minor, they share much of the build work.
 
 ## Affect Lumen
 
@@ -171,13 +171,13 @@ Extra polygons at chunk borders so adjacent layers of different LOD fit together
 
 ## Render Instanced Meshs
 
-Whether ISM instances are rendered on this layer. Usually enabled everywhere — when disabled, meshes from [World Meshes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-meshes) won't appear on this LOD.
+Whether ISM instances are rendered on this layer. Usually enabled everywhere, when disabled, meshes from [World Meshes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-meshes) won't appear on this LOD.
 
 ## Enable Deco Meshes
 
 Render [Deco Meshes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) (grass, flowers, other decorations) on polygon surfaces in this layer. Typically only on the finest layer.
 
-> In the Details Panel this toggle is grouped under **Deco Meshes**, not under "Shape Features" — if you're scrolling the editor panel, look for it in a section of its own.
+> In the Details Panel this toggle is grouped under **Deco Meshes**, not under "Shape Features", if you're scrolling the editor panel, look for it in a section of its own.
 
 ## Use Multi Material
 
@@ -188,7 +188,7 @@ blocks. Enables smooth color and texture transitions across block boundaries.
 
 <img width="1500" height="500" alt="Screenshot_MultiMaterial" src="https://github.com/user-attachments/assets/bd8c814d-8144-4fb1-81f1-a11da87e9837" />
 
-Use only `WorldPosition` or `LocalPosition` nodes in the multi-material — texture coordinates won't work the usual way, as they carry packed block-index data instead.
+Use only `WorldPosition` or `LocalPosition` nodes in the multi-material, texture coordinates won't work the usual way, as they carry packed block-index data instead.
 
 The multi-material itself is built by the [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) (Material Converter Window), which creates a master material wired to 256 slots via the **Chunk Material Blend** expression.
 
@@ -229,7 +229,7 @@ Mirror of the Shape Collisions section, but for ISM instances (the meshes spawne
 
 ## Instanced Mesh Shadows
 
-Whether ISM instances cast shadows on this layer. Recommended on the two finest layers only — ISM shadows on coarser layers cost more than they contribute visually.
+Whether ISM instances cast shadows on this layer. Recommended on the two finest layers only, ISM shadows on coarser layers cost more than they contribute visually.
 
 ## Affect Lumen ISM
 
@@ -244,7 +244,7 @@ Polygon and memory counts multiply fast across layers. A few rules of thumb:
 - **Collisions and shadows only on the finest two layers.** Everything else is visual.
 - **Multi-material and deco meshes only on the finest layer(s)** unless you measure otherwise.
 - **Raise ChunkSizeMulti on coarser layers** (e.g., 2.0, 3.0) to have fewer chunks for a given range. That trades per-chunk work for fewer chunks. Often a big win.
-- **Watch for cache staleness.** Changing Chunk Block Size, Block Size Multi, or Chunk Size Multi invalidates the on-disk cache — the generator detects this via a checksum.
+- **Watch for cache staleness.** Changing Chunk Block Size, Block Size Multi, or Chunk Size Multi invalidates the on-disk cache, the generator detects this via a checksum.
 - **Monitor with [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats).** `MeshPoints` and `PolyCount` per layer are the fastest tells for where memory or GPU time is going.
 
 ---
@@ -252,7 +252,7 @@ Polygon and memory counts multiply fast across layers. A few rules of thumb:
 # Where to go next
 
 - **The actor that consumes this table**: [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator).
-- **Where the table is referenced**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) — uses this table for the LOD list.
+- **Where the table is referenced**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition), uses this table for the LOD list.
 - **Per-geometry-type options**: [Chunk Type and Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools).
-- **Visual editor for this table**: [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window) — recommended.
-- **Multi-material shader**: [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) — builds the master material for *Use Multi Material*.
+- **Visual editor for this table**: [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window), recommended.
+- **Multi-material shader**: [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools), builds the master material for *Use Multi Material*.

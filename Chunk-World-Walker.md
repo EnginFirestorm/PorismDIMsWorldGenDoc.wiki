@@ -1,4 +1,4 @@
-`ChunkWorldWalker` is a Blueprint interface you add to any actor that should **drive chunk streaming** — players, vehicles, AI bosses, oversized fixed structures, anything the world needs to be simulated around. When a walker is registered with the [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#walker-management), the generator loads and maintains chunks near it at regular intervals and unloads chunks that drift out of range.
+`ChunkWorldWalker` is a Blueprint interface you add to any actor that should **drive chunk streaming**, players, vehicles, AI bosses, oversized fixed structures, anything the world needs to be simulated around. When a walker is registered with the [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#walker-management), the generator loads and maintains chunks near it at regular intervals and unloads chunks that drift out of range.
 
 ![Interface](https://github.com/user-attachments/assets/829b9cb5-b5ff-4d15-86f2-ac5b2b907a75)
 
@@ -6,8 +6,8 @@
 
 Typical walkers are:
 
-- **Player characters / player-controllers** — obviously need the world around them.
-- **Vehicles** (cars, boats, spaceships) — especially at high speed, where "around the player" might lag behind because of how player-following works.
+- **Player characters / player-controllers**, obviously need the world around them.
+- **Vehicles** (cars, boats, spaceships), especially at high speed, where "around the player" might lag behind because of how player-following works.
 - **Large static installations** (bosses, floating islands, buildings) that must stay loaded while the player is elsewhere.
 - **Cameras** and spectator actors in multiplayer.
 
@@ -23,9 +23,9 @@ Implement these on your actor's Blueprint (or C++ class) and wire them up as the
 
 ## Walker Position Info
 
-**Walker Position Info** is a **receiver, not a getter.** This is an event the generator calls on your walker each time it re-evaluates that walker's streaming window. Your implementation stores the struct (or reacts to it) — you never return anything from here.
+**Walker Position Info** is a **receiver, not a getter.** This is an event the generator calls on your walker each time it re-evaluates that walker's streaming window. Your implementation stores the struct (or reacts to it), you never return anything from here.
 
-The struct carries the walker's current position in voxel terms: the chunk reference, *Detail Level*, *Block Chunk Index*, *Block Chunk Pos*, *Chunk Grid Pos*, and *Block World Pos*. It is the walker-specific subset of [Chunk World Hit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#chunk-world-hit) — same position/layer fields, but without material / mesh references (which only make sense for a concrete hit) and without the *ChunkWasReadyToUse* / *CheckSuccess* hit-only flags.
+The struct carries the walker's current position in voxel terms: the chunk reference, *Detail Level*, *Block Chunk Index*, *Block Chunk Pos*, *Chunk Grid Pos*, and *Block World Pos*. It is the walker-specific subset of [Chunk World Hit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#chunk-world-hit), same position/layer fields, but without material / mesh references (which only make sense for a concrete hit) and without the *ChunkWasReadyToUse* / *CheckSuccess* hit-only flags.
 
 Typical uses on the receiving side: cache the last received Detail Level (so you can check whether the walker currently stands on a fully-loaded layer), keep a HUD-readable Block World Pos, or drive gameplay logic that depends on chunk boundaries (e.g. "did I just cross into a new chunk?").
 
@@ -33,21 +33,21 @@ Typical uses on the receiving side: cache the last received Detail Level (so you
 
 ## Get View Distance Multiplier
 
-Returns an array of per-LOD multipliers for the walker's effective view distance. The array must have one entry per detail level (see [Get Chunk Layer Count](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#queries)) — any other length is ignored.
+Returns an array of per-LOD multipliers for the walker's effective view distance. The array must have one entry per detail level (see [Get Chunk Layer Count](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#queries)), any other length is ignored.
 
 Use cases:
 
 - A game settings slider (Low / Medium / High / Ultra render distance).
-- Adaptive FPS — average frame time feeds a multiplier that shrinks the distance when the game stutters.
+- Adaptive FPS, average frame time feeds a multiplier that shrinks the distance when the game stutters.
 - Different multipliers per LOD (e.g., aggressively trim the finest LOD but keep distant LODs wide).
 
-Don't subtract too aggressively. View range maps to a volume: a 50 % range reduction cuts load by roughly 87.5 %. And don't change it too fast — unloading and reloading chunks is its own cost.
+Don't subtract too aggressively. View range maps to a volume: a 50 % range reduction cuts load by roughly 87.5 %. And don't change it too fast, unloading and reloading chunks is its own cost.
 
 ![GetViewDistanceMultiplier](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/4f12301f-57b3-4cb7-bd4b-393d19d528bb)
 
 ## Get Tracing Vector
 
-The walker's view direction in world space. Chunks in the direction the walker is looking get priority — they'll be generated first and rebuilt more aggressively. In first-person games, use the camera's forward vector; in third-person, use the player's look-at; for AI, use the character's movement direction.
+The walker's view direction in world space. Chunks in the direction the walker is looking get priority, they'll be generated first and rebuilt more aggressively. In first-person games, use the camera's forward vector; in third-person, use the player's look-at; for AI, use the character's movement direction.
 
 ![GetTracingVector](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/5548b48e-30a6-451b-b504-e13982865e9f)
 
@@ -70,7 +70,7 @@ The minimum a walker must do:
 
 Optional, but recommended:
 
-5. Override `Get View Distance Multiplier` with an array of per-LOD multipliers — even if all 1.0 — so settings sliders can affect this walker.
+5. Override `Get View Distance Multiplier` with an array of per-LOD multipliers, even if all 1.0, so settings sliders can affect this walker.
 6. Use `Walker Position Info` to detect whether the walker stands in a fully loaded chunk before acting (e.g., don't let AI move across an unloaded section).
 
 See [How to Use](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/How-to-Use) for a complete worked example with a player character.
@@ -79,6 +79,6 @@ See [How to Use](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Ho
 
 ## Where to go next
 
-- **Add / Remove / Set walkers from Blueprint**: [World Generator — Walker Management](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#walker-management).
-- **Step-by-step player setup**: [How to Use](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/How-to-Use) — wiring the walker interface into a custom character.
-- **Similar struct layout for raycast hits**: [Terraforming — Chunk World Hit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#chunk-world-hit).
+- **Add / Remove / Set walkers from Blueprint**: [World Generator, Walker Management](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#walker-management).
+- **Step-by-step player setup**: [How to Use](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/How-to-Use), wiring the walker interface into a custom character.
+- **Similar struct layout for raycast hits**: [Terraforming, Chunk World Hit](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#chunk-world-hit).

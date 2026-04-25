@@ -6,7 +6,7 @@ The plugin ships with a demo map and a pre-configured `ChunkWorld` actor. The fa
 
 ![PluginMaps](https://github.com/user-attachments/assets/ed561213-f100-4324-b1c2-6439ba1e1b0e)
 
-The actor runs in the editor as well as at runtime — no Play-in-Editor required for a first look. Press **Try Start Gen** on the actor, and chunks start generating immediately.
+The actor runs in the editor as well as at runtime, no Play-in-Editor required for a first look. Press **Try Start Gen** on the actor, and chunks start generating immediately.
 
 <img width="600" height="900" alt="EditorMap" src="https://github.com/user-attachments/assets/ada9ce66-d7c9-4f7a-b62b-67ce0ee2ad2d" />
 
@@ -16,17 +16,17 @@ The actor runs in the editor as well as at runtime — no Play-in-Editor require
 
 # Starting the generator in a game
 
-The demo character starts the generator on Begin Play via a simple Blueprint call — `Start Gen` on the `ChunkWorld` actor reference. The example adds a multiplayer-aware guard so the server tells connected clients when the generator is up:
+The demo character starts the generator on Begin Play via a simple Blueprint call, `Start Gen` on the `ChunkWorld` actor reference. The example adds a multiplayer-aware guard so the server tells connected clients when the generator is up:
 
 ![GenInGameStart](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/ec5d447b-e79f-4447-bd11-1370f4042543)
 
-For single-player games, you can skip the multiplayer parts — a plain `Start Gen` is enough.
+For single-player games, you can skip the multiplayer parts, a plain `Start Gen` is enough.
 
 ---
 
 # Registering the player as a walker
 
-Things get a little more interesting with the Player Actor, which has two tasks at start-up — at least in a multiplayer-capable setup.
+Things get a little more interesting with the Player Actor, which has two tasks at start-up, at least in a multiplayer-capable setup.
 
 He has to register with the world generator as a [Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker). This is necessary so that the generator knows the playing field must be simulated around this Actor.
 
@@ -44,7 +44,7 @@ Once registered, the character can respond to interface messages like [Get Traci
 
 # Optional: terraforming
 
-The demo character includes multiple "block" actions — good inspiration for your own mining / building systems. It covers the overall process and handling of multiple generators and modes.
+The demo character includes multiple "block" actions, good inspiration for your own mining / building systems. It covers the overall process and handling of multiple generators and modes.
 
 <img width="1500" height="500" alt="CharForm" src="https://github.com/user-attachments/assets/5da8359f-cf41-4427-8345-043fad0a8a49" />
 
@@ -54,7 +54,7 @@ See the [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/w
 
 # Setting up your own playable character
 
-Not every game wants to ship the demo `FirstPersonCharacter`. Here's how to add a new playable character from scratch — in this case, a ThirdPersonCharacter.
+Not every game wants to ship the demo `FirstPersonCharacter`. Here's how to add a new playable character from scratch, in this case, a ThirdPersonCharacter.
 
 ## 1. Swap the default pawn
 
@@ -104,13 +104,13 @@ You now have a generator running with a character that streams chunks around it.
 
 - **World contents (terrain, materials, meshes, biomes).** The easiest entry point is the [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window). It's a dedicated Slate editor with thumbnails, drag-and-drop, a tree-based biome editor, and DataTable sync. Far more ergonomic than editing the underlying DataTables by hand.
 
-- **In-editor sculpting and templates.** Check the [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes) page for the Brush and Template tools — paint the world directly, extract regions as reusable template assets, and measure performance with the Debug Stats mode.
+- **In-editor sculpting and templates.** Check the [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes) page for the Brush and Template tools, paint the world directly, extract regions as reusable template assets, and measure performance with the Debug Stats mode.
 
 - **Materials and textures.** The plugin ships custom material expression nodes for voxel-specific needs (triplanar mapping, multi-material blending, polygon normal). The [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) window builds the master multi-material for you.
 
 - **Biomes and noise.** Start with [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation) and [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification). Then dive into the [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table) and [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor) reference pages.
 
-- **Runtime world modification.** [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming) covers reading and writing blocks, meshes, and custom per-block data at runtime — plus fragmentation and world transfer for more advanced scenarios.
+- **Runtime world modification.** [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming) covers reading and writing blocks, meshes, and custom per-block data at runtime, plus fragmentation and world transfer for more advanced scenarios.
 
 - **Performance tuning.** [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats) shows you what the generator is doing. Then revisit the per-LOD settings in the [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) and thread / cache settings on the [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator) actor.
 

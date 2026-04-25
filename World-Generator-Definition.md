@@ -1,6 +1,6 @@
-On this page, we'll delve deeper into the **World Generator Definition** — the place where every noise, material, mesh, template, biome reference, and LOD layout lives. The [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#world-gen-def-type) actor picks one of these as its definition and compiles a runtime instance from it when generation starts.
+On this page, we'll delve deeper into the **World Generator Definition**: the place where every noise, material, mesh, template, biome reference, and LOD layout lives. The [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#world-gen-def-type) actor picks one of these as its definition and compiles a runtime instance from it when generation starts.
 
-This is an extensive information package, so most variables on this class influence the appearance of the generator's results. A few of them — primarily anything that defines the data layout — will alter or potentially disrupt your game data when modified. We'll point those out as we go.
+This is an extensive information package, so most variables on this class influence the appearance of the generator's results. A few of them, primarily anything that defines the data layout, will alter or potentially disrupt your game data when modified. We'll point those out as we go.
 
 Most settings on this class influence the **appearance** of the generated world and can be changed without invalidating save files. A few settings (`Chunk Block Size`, `Base Block Size`, `Axis Behavior`) determine the **data layout** and will invalidate existing caches and saves if changed.
 
@@ -16,9 +16,9 @@ Most settings on this class influence the **appearance** of the generated world 
 
 ## World Biomes DT (BiomeDualData)
 
-DataTable holding your biome definitions — one row per biome. See [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table) for the full reference.
+DataTable holding your biome definitions, one row per biome. See [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table) for the full reference.
 
-The Config Window can keep biomes as an **inline array** instead of an external DataTable — whichever is more convenient. Toggling between the two modes is a one-click action.
+The Config Window can keep biomes as an **inline array** instead of an external DataTable, whichever is more convenient. Toggling between the two modes is a one-click action.
 
 ## World Biome Offset X / Y / Z
 
@@ -40,7 +40,7 @@ When you reduce an axis (say remove one layer of biome offset):
 
 ## World Chunks DT (ChunkDataParams)
 
-DataTable holding your LOD layer definitions — one row per layer. See [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) for the full reference. Like biomes, this can alternatively be an inline array in the Config Window.
+DataTable holding your LOD layer definitions, one row per layer. See [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) for the full reference. Like biomes, this can alternatively be an inline array in the Config Window.
 
 ## Chunk Block Size
 
@@ -52,7 +52,7 @@ Generation uses thread-local buffers proportional to chunk size. A jump from 32�
 
 ### Block Overhead
 
-Every chunk actually processes `ChunkBlockSize + 2` blocks on each axis — the extra blocks are needed to compute the borders correctly without cross-chunk fetches during mesh building. Smaller chunks therefore do **more** wasted work per block (relatively). 16³ chunks have roughly twice the overhead ratio of 32³.
+Every chunk actually processes `ChunkBlockSize + 2` blocks on each axis, the extra blocks are needed to compute the borders correctly without cross-chunk fetches during mesh building. Smaller chunks therefore do **more** wasted work per block (relatively). 16³ chunks have roughly twice the overhead ratio of 32³.
 
 ### Visibility Checks
 
@@ -60,16 +60,16 @@ Small chunks mean more chunks overall, which means more per-frame visibility / s
 
 ### Terraforming
 
-Smaller chunks are cheaper to rebuild when a block changes, because the mesh update is local. This argues for *smaller* chunks on the finest (gameplay) LOD — 24³ or 16³ — and larger chunks on distant LODs.
+Smaller chunks are cheaper to rebuild when a block changes, because the mesh update is local. This argues for *smaller* chunks on the finest (gameplay) LOD, 24³ or 16³, and larger chunks on distant LODs.
 
 ## Base Block Size
 
-Size of one block at detail level 0 (the finest LOD) in Unreal units. Affects how noise results map to actual sizes on the map — a noise value of 20,000 stays 20,000 world units whether your base block is 10, 25, 50, or 100.
+Size of one block at detail level 0 (the finest LOD) in Unreal units. Affects how noise results map to actual sizes on the map, a noise value of 20,000 stays 20,000 world units whether your base block is 10, 25, 50, or 100.
 
 ![WorldGeneratorDefinition2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/c1dd3b19-57b3-4d57-86ae-c9a9ad6320a6)
 ![WorldGeneratorDefinitionBaseBlockSize](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/96b5a3f8-8d44-452b-9eda-06f0721add69)
 
-**Changing this invalidates cache and save data** — the world's material distribution depends on it.
+**Changing this invalidates cache and save data**: the world's material distribution depends on it.
 
 ## Axis Behavior X / Y / Z
 
@@ -103,7 +103,7 @@ A special debug field. When a noise (string or Blueprint) is set here, `StartGen
 
 ## World Gen
 
-A FastNoise2-encoded string (or Blueprint reference) describing a **global** terrain shaping pass applied across all biomes. Use this for cross-biome features — continents, oceans, global cave systems — that would be expensive to duplicate in every biome domain.
+A FastNoise2-encoded string (or Blueprint reference) describing a **global** terrain shaping pass applied across all biomes. Use this for cross-biome features, continents, oceans, global cave systems, that would be expensive to duplicate in every biome domain.
 
 ![WorldGeneratorDefinition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/ee2a1d7f-6077-4c8e-8d72-fd14a68d1d71)
 ![WorldGenNote](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/c40fc111-edc1-4f53-ba82-ff6d8a0bad03)
@@ -124,7 +124,7 @@ A 3-vector that multiplies the coordinates fed into the noise generator, per axi
 
 ## Noise Coordinate Offset
 
-`NoiseCoordinateOffset` (`FIntVector`, default `(0, 0, 0)`) applies a global offset, in blocks, to every noise coordinate lookup. Shifts the entire generation result without affecting cache keys or chunk positions — useful for aligning a pre-authored noise graph to a specific in-world origin, or for small-nudge experiments without re-authoring the noise. For example, `(0, 0, 100)` shifts the terrain pattern upward by 100 blocks.
+`NoiseCoordinateOffset` (`FIntVector`, default `(0, 0, 0)`) applies a global offset, in blocks, to every noise coordinate lookup. Shifts the entire generation result without affecting cache keys or chunk positions, useful for aligning a pre-authored noise graph to a specific in-world origin, or for small-nudge experiments without re-authoring the noise. For example, `(0, 0, 100)` shifts the terrain pattern upward by 100 blocks.
 
 ![XYFlat](https://github.com/user-attachments/assets/957a3a0f-aff2-47bc-b593-a79d1a4c686c)
 ![ZFlat](https://github.com/user-attachments/assets/696cd4cc-ce4f-4206-8ace-4ca83dff6c8f)
@@ -151,7 +151,7 @@ When enabled, fills with water around a fixed center point. Use this for planeto
 
 ## Starting Ocean Height
 
-Z-height (for flat) or radius (for around-center) at which the ocean begins. For flat oceans, pick a starting height that sits cleanly on chunk size boundaries to avoid stepping artifacts — for example, with a 32³ chunk and 64-unit blocks, values like 0, -64, or -128 are fine.
+Z-height (for flat) or radius (for around-center) at which the ocean begins. For flat oceans, pick a starting height that sits cleanly on chunk size boundaries to avoid stepping artifacts, for example, with a 32³ chunk and 64-unit blocks, values like 0, -64, or -128 are fine.
 
 ## Ocean Default Material / Material Index
 
@@ -179,9 +179,9 @@ Limits how far the flood-fill connectivity check can travel. Higher values allow
 
 When enabled, [World Material Defs](#world-material-defs) only needs to contain transparent materials. Non-transparent materials are implicitly added from biome instructions.
 
-When **disabled**, you must register every material you plan to use — either for biomes or for terraforming — here in `WorldMaterialDefs`. This is the recommended setup for larger projects: it fixes the material indices globally and prevents surprises when the biome order changes.
+When **disabled**, you must register every material you plan to use, either for biomes or for terraforming, here in `WorldMaterialDefs`. This is the recommended setup for larger projects: it fixes the material indices globally and prevents surprises when the biome order changes.
 
-Hint: for terraforming support (setting blocks to arbitrary materials by index), materials must be in `WorldMaterialDefs` — otherwise the index could drift between sessions.
+Hint: for terraforming support (setting blocks to arbitrary materials by index), materials must be in `WorldMaterialDefs`: otherwise the index could drift between sessions.
 
 ## World Mesh Material Defs
 
@@ -189,7 +189,7 @@ Hint: for terraforming support (setting blocks to arbitrary materials by index),
 
 ## Deprecated arrays
 
-The following fields still exist on `UWorldGenDef` for backwards compatibility but are marked deprecated — don't use them in new work:
+The following fields still exist on `UWorldGenDef` for backwards compatibility but are marked deprecated, don't use them in new work:
 
 - `WorldMaterials`
 - `TransparentMaterials`
@@ -203,7 +203,7 @@ Their behaviour has been folded into [World Material Defs](#world-material-defs)
 
 ![Material](https://github.com/user-attachments/assets/a539fcb6-d0d9-402b-9425-d8d8751ec114)
 
-An array of `FMaterialDef` — the materials the generator knows about. Depending on the `Only Transparent Usage` setting, this holds only transparent materials or all materials used in the world.
+A list of material definitions: the materials the generator knows about. Depending on the *Only Transparent Usage* setting, this holds only transparent materials or all materials used in the world.
 
 ## Material
 
@@ -211,7 +211,7 @@ The `UMaterialInterface` asset applied to blocks of this material.
 
 ## Material Index
 
-Auto-assigned (usually the row index). Referenced everywhere — in biomes, in terraforming calls, in save data. Don't change it by hand; use the [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window) for safe reordering that updates all references.
+Auto-assigned (usually the row index). Referenced everywhere, in biomes, in terraforming calls, in save data. Don't change it by hand; use the [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window) for safe reordering that updates all references.
 
 ## Support Transparency
 
@@ -221,7 +221,7 @@ When true, neighboring faces are still drawn behind this block (see [Transparenc
 
 Fallback color used when a LOD has `bUseSimpleMaterial` enabled, or for distance-based simplification. The Config Window auto-samples this from the material thumbnail on Save.
 
-The actual material used for simplified rendering is a separate field on the WorldGenDef itself: **Simplified Base Material**. This material must expose a Vector Parameter named *BaseColor* — the generator sets that parameter to each block's Simplified Color at runtime. If left empty, the engine's default material is used and every block renders gray.
+The actual material used for simplified rendering is a separate field on the WorldGenDef itself: **Simplified Base Material**. This material must expose a Vector Parameter named *BaseColor*, the generator sets that parameter to each block's Simplified Color at runtime. If left empty, the engine's default material is used and every block renders gray.
 
 ## Collision Profile Name / Collision Enabled
 
@@ -235,10 +235,10 @@ Fine-grained controls for smooth-normal chunks. Locks the vertex X/Y/Z axis when
 
 Controls the material's role during world fragmentation (the `CheckAndFragmentWorld` function on [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator)):
 
-- **Stable** — structural; forms the connectivity backbone. Disconnected stable groups become separate fragments.
-- **Passive** — dragged along with touching fragments; no chaining to other non-stable materials.
-- **ChainSameType** — like Passive, but chains with same-material neighbors.
-- **ChainAny** — like Passive, but chains with any non-stable neighbor.
+- **Stable**: structural; forms the connectivity backbone. Disconnected stable groups become separate fragments.
+- **Passive**: dragged along with touching fragments; no chaining to other non-stable materials.
+- **ChainSameType**: like Passive, but chains with same-material neighbors.
+- **ChainAny**: like Passive, but chains with any non-stable neighbor.
 
 **Prefer Fragment** controls tie-breaking when a passive block touches both a stable neighbor and a fragment.
 
@@ -248,7 +248,7 @@ Controls the material's role during world fragmentation (the `CheckAndFragmentWo
 
 ![Mesh](https://github.com/user-attachments/assets/c815c257-0c7a-4d15-88d1-aad3ec608c87)
 
-An array of `FMeshEntry`. Each entry defines a mesh that can be placed into blocks via [biome instructions](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#instructions) or [terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#mesh-data). Meshes are drawn as ISM (Instanced Static Mesh) for efficiency.
+A list of mesh entries. Each entry defines a mesh that can be placed into blocks via [biome instructions](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#instructions) or [terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#mesh-data). Meshes are drawn as ISM (Instanced Static Mesh) for efficiency.
 
 ## Mesh Index / Mesh / Mesh Type
 
@@ -258,7 +258,7 @@ An array of `FMeshEntry`. Each entry defines a mesh that can be placed into bloc
 
 ## Offset
 
-Default `FTransform` applied to every instance (relative to the block's origin).
+Default transform (location, rotation, scale) applied to every instance, relative to the block's origin.
 
 ## Bevel Z Offset
 
@@ -270,9 +270,9 @@ Max random ± offset in block units. Breaks up grid patterns for grass and simil
 
 ## Random Rotation Step Size / Random Max Rotation Steps
 
-`RandomRotationStepSize` is the granularity — 90 → one of {0, 90, 180, 270}; 1 → any integer degree up to 360.
+`RandomRotationStepSize` is the granularity, 90 → one of {0, 90, 180, 270}; 1 → any integer degree up to 360.
 
-**Random Max Rotation Steps** caps the range — if Step Size is 5 and Max Steps is 10, final rotation is in [−50, 50]°. Use 0 for no cap (full rotation). (Note: this is a per-axis cap on [World Meshes](#world-meshes) — not the same as *Max Rotation Steps X/Y/Z* on [World Templates](#world-templates), which use a stepping mode instead.)
+**Random Max Rotation Steps** caps the range, if Step Size is 5 and Max Steps is 10, final rotation is in [−50, 50]°. Use 0 for no cap (full rotation). (Note: this is a per-axis cap on [World Meshes](#world-meshes), not the same as *Max Rotation Steps X/Y/Z* on [World Templates](#world-templates), which use a stepping mode instead.)
 
 ## Random Scale Offset
 
@@ -295,7 +295,7 @@ When true, uses the lower-level direct-instancing path instead of ISM components
 
 ## Fragment Stability / bPreferFragment
 
-Same semantics as on [World Material Defs](#world-material-defs). Meshes default to **Passive** — they're usually not load-bearing.
+Same semantics as on [World Material Defs](#world-material-defs). Meshes default to **Passive**: they're usually not load-bearing.
 
 ---
 
@@ -317,26 +317,26 @@ A list of structure template definitions. Templates are multi-block / multi-mesh
 
 Each entry defines:
 
-- **Template Id** — string ID you reference from biomes.
-- **Template** — soft reference to a structure template asset (extracted via the [Template editor mode](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes#templates-as-assets)).
-- **PlacementMode / MeshPlacementMode** — how air entries are handled during placement:
-  - `WithoutAir` — fill only where template has data (destructive to existing blocks/meshes, but keeps air untouched).
-  - `WithAir` — include air entries too (carves caves/clears meshes — fully destructive).
-  - `OnlyFillEmpty` — place only where the world is currently empty (additive).
-- **bBlocksClearMeshes** (default `true`) / **bMeshesClearBlocks** (default `false`) — cross-type clearing when blocks and meshes coexist.
-- **PlacementPriority** — lower value = placed first (helps when templates overlap).
-- **bForbidOverlap** — prevent other templates from spawning inside this one.
-- **AnchorOffset** — move the anchor away from the template center.
-- **Random rotation / mirror** — *Random Rotation X / Y / Z* (stepping mode: None, Step 90°, or Step 180° — this is a stepping mode, not the same concept as the per-step granularity in [World Meshes](#world-meshes)), *Max Rotation Steps X / Y / Z* (caps the number of steps taken), *Random Mirror X / Y / Z*.
-- **GroundCheckMode** (`EGroundCheckMode`) — controls how the foundation is validated before placement:
-  - `None` — skip ground validation entirely.
-  - `Center` — check only the anchor point. Ideal for trees and overlapping structures that do not need a foundation.
-  - `Corners` — check the four bounding-box corners. Good for small rectangular buildings.
-  - `Grid` — sample a grid of test points across the footprint with configurable `GridSpacing` (1 = every block). Use for large structures where you want to fail placement if any part is mid-air.
-- **Grid Spacing / HeightIgnoreThreshold / MaxFoundationDepth / DefaultFoundationMaterialIndex** — ground fill and tolerance parameters.
-- **DefaultGroundFilterIndices / InvertDefaultGroundFilter** — which materials count as valid ground.
-- **DefaultSurfaceIndicatorMaterialIndex** — the material used to mark "surface" for placement. −1 = air.
-- **bDefaultUse2DSurfaceNoise** — evaluate the spawn noise only at the topmost block of each XY column. Significantly cheaper for flat worlds.
+- **Template Id**: string ID you reference from biomes.
+- **Template**: soft reference to a structure template asset (extracted via the [Template editor mode](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes#templates-as-assets)).
+- **PlacementMode / MeshPlacementMode**: how air entries are handled during placement:
+  - `WithoutAir`: fill only where template has data (destructive to existing blocks/meshes, but keeps air untouched).
+  - `WithAir`: include air entries too (carves caves/clears meshes, fully destructive).
+  - `OnlyFillEmpty`: place only where the world is currently empty (additive).
+- **bBlocksClearMeshes** (default `true`) / **bMeshesClearBlocks** (default `false`), cross-type clearing when blocks and meshes coexist.
+- **PlacementPriority**: lower value = placed first (helps when templates overlap).
+- **bForbidOverlap**: prevent other templates from spawning inside this one.
+- **AnchorOffset**: move the anchor away from the template center.
+- **Random rotation / mirror**: *Random Rotation X / Y / Z* (stepping mode: None, Step 90°, or Step 180°, this is a stepping mode, not the same concept as the per-step granularity in [World Meshes](#world-meshes)), *Max Rotation Steps X / Y / Z* (caps the number of steps taken), *Random Mirror X / Y / Z*.
+- **GroundCheckMode** (`EGroundCheckMode`), controls how the foundation is validated before placement:
+  - `None`: skip ground validation entirely.
+  - `Center`: check only the anchor point. Ideal for trees and overlapping structures that do not need a foundation.
+  - `Corners`: check the four bounding-box corners. Good for small rectangular buildings.
+  - `Grid`: sample a grid of test points across the footprint with configurable `GridSpacing` (1 = every block). Use for large structures where you want to fail placement if any part is mid-air.
+- **Grid Spacing / HeightIgnoreThreshold / MaxFoundationDepth / DefaultFoundationMaterialIndex**: ground fill and tolerance parameters.
+- **DefaultGroundFilterIndices / InvertDefaultGroundFilter**: which materials count as valid ground.
+- **DefaultSurfaceIndicatorMaterialIndex**: the material used to mark "surface" for placement. −1 = air.
+- **bDefaultUse2DSurfaceNoise**: evaluate the spawn noise only at the topmost block of each XY column. Significantly cheaper for flat worlds.
 
 Biomes reference templates via [BiomeTemplates entries](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#templates), which can override several of these settings per biome.
 
@@ -354,7 +354,7 @@ Leaving this at the default is nearly always correct. Raise it only if you have 
 
 ## Custom Feature Default Data
 
-**Custom Feature Default Data** defines the default value of each [Block Custom Value](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#block-custom-value) slot. The array length must equal the number of custom feature slots you intend to use. As long as a block still holds the default value for a slot, it is compressed out of save data — so choosing sensible defaults (for example, 100 for "HP") keeps save files small until the player actually modifies those slots.
+**Custom Feature Default Data** defines the default value of each [Block Custom Value](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#block-custom-value) slot. The array length must equal the number of custom feature slots you intend to use. As long as a block still holds the default value for a slot, it is compressed out of save data, so choosing sensible defaults (for example, 100 for "HP") keeps save files small until the player actually modifies those slots.
 
 Changing this invalidates existing custom save data.
 
@@ -362,15 +362,15 @@ Changing this invalidates existing custom save data.
 
 # Deco Meshes &amp; Bindings
 
-Two additional arrays support **decorative meshes** — lightweight meshes (grass, flowers, leaves, pebbles) placed directly on block polygon surfaces. Decos are purely visual: no collision, no cache persistence. They regenerate on every chunk refresh.
+Two additional arrays support **decorative meshes**: lightweight meshes (grass, flowers, leaves, pebbles) placed directly on block polygon surfaces. Decos are purely visual: no collision, no cache persistence. They regenerate on every chunk refresh.
 
-- **World Deco Meshes** — list of decorative mesh entries. Each entry has a Static Mesh + transform + random-rotation / random-scale settings + a *Normal Mode* and *Normal Tolerance* (0–1). **Normal Mode** is a 9-way filter on the polygon's normal:
-  - `ZPlus` / `ZZero` / `ZMinus` — upward-facing / horizontal-sideways / downward-facing (Z axis).
-  - `XPlus` / `XZero` / `XMinus` — same split along the X axis.
-  - `YPlus` / `YZero` / `YMinus` — same split along the Y axis.
+- **World Deco Meshes**: list of decorative mesh entries. Each entry has a Static Mesh + transform + random-rotation / random-scale settings + a *Normal Mode* and *Normal Tolerance* (0–1). **Normal Mode** is a 9-way filter on the polygon's normal:
+  - `ZPlus` / `ZZero` / `ZMinus`: upward-facing / horizontal-sideways / downward-facing (Z axis).
+  - `XPlus` / `XZero` / `XMinus`: same split along the X axis.
+  - `YPlus` / `YZero` / `YMinus`: same split along the Y axis.
 
   `Zero` variants target near-vertical surfaces on that axis; `Plus`/`Minus` variants target faces actually pointing along the axis. `NormalTolerance` is the allowed deviation from the preferred value (0 = exact match only, 1 = accept any angle).
-- **Deco Binding List** — list of deco-to-material bindings. Each binding ties one or more material indices to a weighted list of deco meshes. Example: "on all grass materials, place grass-blade-A (weight 3), flower-B (weight 1), mushroom-C (weight 0.1)".
+- **Deco Binding List**: list of deco-to-material bindings. Each binding ties one or more material indices to a weighted list of deco meshes. Example: "on all grass materials, place grass-blade-A (weight 3), flower-B (weight 1), mushroom-C (weight 0.1)".
 
 Biomes can also [filter deco bindings](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#deco-binding-filter) locally (blacklist/whitelist) without changing the global bindings.
 
@@ -384,11 +384,11 @@ Set `bAlignToPolygonNormal` on the deco entry to true for "tilted to the surface
 
 Each group:
 
-- **GroupName** — display string.
+- **GroupName**: display string.
 - **BlendMode** (Opaque / Translucent / Masked / …).
-- **bTwoSided** — render both faces.
+- **bTwoSided**: render both faces.
 - **ShadingModel** (DefaultLit / SingleLayerWater / Subsurface / …).
-- **Generated Multi Material** — the final master material asset. Populated by the Material Converter Window.
+- **Generated Multi Material**: the final master material asset. Populated by the Material Converter Window.
 
 The [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools#material-converter-window) window is the recommended way to build these groups: it converts Material Instances into Material Functions, creates the master material, and wires everything to `ChunkMaterialBlend` automatically.
 
@@ -397,7 +397,7 @@ The [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wik
 ## Where to go next
 
 - **The actor that uses this class**: [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator).
-- **Configure biomes**: [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table) — the rows referenced in Biome Checks.
+- **Configure biomes**: [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table), the rows referenced in Biome Checks.
 - **Configure LOD layers**: [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table), and [Chunk Type and Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools) for per-LOD geometry options.
 - **Author noise graphs**: [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor).
 - **Build multi-material groups**: [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools).

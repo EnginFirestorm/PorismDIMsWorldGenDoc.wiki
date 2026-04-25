@@ -9,7 +9,7 @@ Be cautious when testing certain types of Noise. Some, such as "[White Noise](ht
 If a Image can not be read. Please open it in another Tab. The most images were downscaled for Wiki format.
 
 ## Difference between Biome and Domain in the Noise System
-A Biome represents the visible parts of the generated world—such as cliffs, mountains, or deserts.
+A Biome represents the visible parts of the generated world, such as cliffs, mountains, or deserts.
 
 A Domain, on the other hand, defines the area where the map is allowed to generate. Think of it like a boundary; it prevents biome generation beyond its range.
 
@@ -126,7 +126,7 @@ And with that, we now too have completed the mountain Biome.
 ### Finalizing the Biome
 Now that the Biome's structure is complete, we move on to materials and mesh. First we will apply the main material across the entire Biome. Afterward  the volcano will be split into two sections. Gray for the mountain body and Black for the top.
 
-Additional materials and mesh are later applied using the `TopLayer` [ScanType](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#scan-type) (for layering — formerly called "CheckTopLayer Z-P" in the pre-12-array system) and White Noise (for a scattered/sprinkled effect)
+Additional materials and mesh are later applied using the `TopLayer` [ScanType](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#scan-type) (for layering, formerly called "CheckTopLayer Z-P" in the pre-12-array system) and White Noise (for a scattered/sprinkled effect)
 
 <img width="800" height="450" alt="Screenshot_IslandPyView1" src="https://github.com/user-attachments/assets/7f6b87ab-f614-4eb2-a773-ebbd8469a090" />
 <img width="800" height="450" alt="Screenshot_IslandPyView2" src="https://github.com/user-attachments/assets/a0476a42-086c-4873-88b1-b2ef0d9414db" />
@@ -204,4 +204,4 @@ With the geometry finished, the desert arena is brought to life with materials a
 - **The noise building blocks behind these biomes**: [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification).
 - **The data structure that holds biomes**: [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table).
 - **Authoring the noise visually in Blueprint**: [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor).
-- **Editing biomes through the visual UI**: [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window) — the recommended way to assemble biome instructions and templates.
+- **Editing biomes through the visual UI**: [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window), the recommended way to assemble biome instructions and templates.
