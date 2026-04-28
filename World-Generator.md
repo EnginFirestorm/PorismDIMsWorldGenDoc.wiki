@@ -11,7 +11,7 @@ All properties documented below live on **ChunkWorld** unless the "Level" note m
 
 ![Demo](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/5a1da2ca-5b8a-4dae-8004-017f527c2a92)
 
-The generator is also the entry point for **terraforming exchanges**: reading and writing blocks at runtime, transferring regions between worlds, fragmenting floating islands, and applying templates. See the [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming) page for the full model; everything there ultimately routes through the functions on this actor.
+The generator is also the entry point for **terraforming exchanges**: reading and writing blocks at runtime, fragmenting floating islands, applying templates, and merging the loaded chunks of one ChunkWorld into another. See the [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming) page for the full model; everything there ultimately routes through the functions on this actor.
 
 ---
 

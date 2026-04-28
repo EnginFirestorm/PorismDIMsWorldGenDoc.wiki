@@ -303,7 +303,7 @@ The function returns a fragmentation result with the success flag, failure reaso
 
 # Transfer
 
-`TransferToWorld(targetWorld, sourceOriginInTarget, rotationAxis, bMirrorX/Y/Z, bRefreshChunks)` moves all loaded chunks from one generator to another with an optional transformation. Use cases: cutting a region out of a main world and moving it to a physics simulation, splitting worlds along player-defined seams, etc.
+`TransferToWorld(targetWorld, sourceOriginInTarget, rotationAxis, bMirrorX/Y/Z, bRefreshChunks)` moves **all loaded chunks** of the source ChunkWorld into the target generator, anchored at the given origin and optionally rotated or mirrored. It is a whole-generator merge, not a region copy: if you only want a subset of the source world to land in the target, clear the unwanted blocks on the source side first (or extract the region as a [Structure Template](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes#templates-as-assets) and place that). Common use cases: re-merging a [Fragmentation](#fragmentation) result back into the main world, moving a Shell-class scratch generator's contents into the live world after staging an edit, splitting and re-combining worlds along player-defined seams.
 
 **Rotation Axis** is a vector of 90° steps per axis, −3…+3.
 

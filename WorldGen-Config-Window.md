@@ -86,7 +86,7 @@ The right panel in the World section is usually empty, or displays the details o
 Expand the **Resources** root in the tree to reveal nine sub-categories. Each one manages a single array on the WorldGenDef.
 
 1. **Materials**: `WorldMaterialDefs`.
-2. **Multi-Material Groups**: groups of up to 256 materials used by the [Material Converter](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools#material-converter-window).
+2. **Multi-Material Groups**: groups of up to 256 materials each, with a *Build Multi-Material* button to generate the master material for the group.
 3. **Meshes**: `WorldMeshes`.
 4. **Material Selectors**: weighted-random material picks; their indices start at the `RandomMaterial` constant.
 5. **Mesh Selectors**: weighted-random mesh picks.
@@ -330,5 +330,5 @@ For those, fall back to the standard editors as usual. The Config Window's Save 
 - **Biome row structure**: [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table).
 - **LOD layer row structure**: [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) and [Chunk Type and Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools) for the per-LOD geometry options.
 - **Authoring noise visually**: [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor), the alternative to FastNoise2 Base64 strings used by the dual noise picker.
-- **Multi-material setup**: [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools), the Material Converter that works alongside multi-material groups.
+- **Multi-material setup**: [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) for the underlying expression nodes, plus the *Build Multi-Material* button on each Multi-Material group within this window.
 - **Biome pipeline concepts**: [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation), primer on the 13-stage pipeline.

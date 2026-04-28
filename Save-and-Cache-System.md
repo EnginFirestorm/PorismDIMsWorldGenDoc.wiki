@@ -111,7 +111,7 @@ Custom values survive LOD swaps and persist across sessions exactly like terrafo
 
 This is the part where save files can go wrong. Saves don't store asset paths, they store **indices** into the material list, mesh list, and biome list. So if you rename a material asset, or reorder the [World Material Defs](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-material-defs) list, the indices in your save files no longer point at the right things.
 
-The mapping file (a JSON next to the save data) is what makes recovery possible. It records the asset paths that each index pointed at when the save was written. If you change the project's asset layout afterward, you can use the repair functions to remap the indices to the new layout.
+The mapping file (a JSON next to the save data) is what makes recovery possible. It records the asset paths that each index pointed at when the save was written. If you change the project's asset layout afterward, the plugin gives you Blueprint-callable repair functions to validate and remap the indices, but it does not auto-repair. The choice of how to translate old indices to new ones is project-specific (replacing a material with a different one, merging two materials into one, dropping orphans), so you wire the repair into your own save-load flow and decide the policy yourself.
 
 ## Repair workflow
 

@@ -8,12 +8,12 @@ This page covers every Chunk Type variant, the features available on each, and t
 
 | Chunk Type | Visual style | Block Tools class | Configurable options | Typical use |
 |---|---|---|---|---|
-| `ChunkBasic` | Plain cube blocks | `UBasicBlock` |, | Minecraft-style blocks, max performance |
+| `ChunkBasic` | Plain cube blocks | `UBasicBlock` | (none) | Minecraft-style blocks, max performance |
 | `ChunkCubic` | Cube blocks with optional bevels / crumple | `UCubicBlock` | Bevels, Crumple, Soft Normals, ReNormal, Polygon Orientation | General-purpose voxel worlds |
-| `ChunkHexagonal` | Hex prism blocks | `UHexagonalBlock` |, | Honeycomb-style terrain |
+| `ChunkHexagonal` | Hex prism blocks | `UHexagonalBlock` | (none) | Honeycomb-style terrain |
 | `ChunkSmooth` | Smoothed / deformed surfaces | `USmoothBlock` | Polygon Density, Crumple, Soft Normals, Refine Passes | Organic / natural terrain, marching-cubes feel |
 
-All four chunk types share the plugin's common cache and memory system, so you can mix them across LODs (e.g., Smooth in the near layer, Cubic in the mid layer, Basic in the distance) and swap them at runtime by restarting the generator.
+All four chunk types share the plugin's common cache and memory system, so you can mix them across LODs (e.g., Smooth in the near layer, Cubic in the mid layer, Basic in the distance) and swap them at runtime by restarting the generator. Switching strategies never costs you blocks, materials, or terraforming history because every approach reads from the same underlying voxel data.
 
 ---
 

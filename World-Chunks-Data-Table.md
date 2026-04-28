@@ -161,7 +161,7 @@ If true, this layer's geometry participates in Lumen / Distance Fields. Disable 
 
 ## Transparency Support
 
-When active, transparent materials / material indices in this layer get extra polygons behind them so the rest of the surface doesn't show through. Requires entries in [Transparent Materials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-material-defs) on the WorldGenDef.
+Voxel rendering normally culls every face that sits behind another solid block. With Transparency Support active, the generator emits the extra polygons that would otherwise be hidden when a transparent material is present: the back side of the transparent block itself, and the faces of opaque neighbours that face into it. That way the view through glass, water, ice, or leaves shows the actual surrounding terrain instead of empty space. Requires the materials in question to be flagged transparent in [World Material Defs](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-material-defs) on the WorldGenDef.
 
 <img width="1500" height="800" alt="Transp" src="https://github.com/user-attachments/assets/a1df38ee-fc18-4b3b-869e-200762899ccc" />
 
@@ -190,7 +190,7 @@ blocks. Enables smooth color and texture transitions across block boundaries.
 
 Use only `WorldPosition` or `LocalPosition` nodes in the multi-material, texture coordinates won't work the usual way, as they carry packed block-index data instead.
 
-The multi-material itself is built by the [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) (Material Converter Window), which creates a master material wired to 256 slots via the **Chunk Material Blend** expression.
+The multi-material itself is built by the **Build Multi-Material** button in the [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window), which creates a master material wired to up to 256 slots via the **Chunk Material Blend** expression. See [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) for the underlying material expressions.
 
 It is important to note, that water needs to be configurated manually. Please view the fluid multi-material example.
 

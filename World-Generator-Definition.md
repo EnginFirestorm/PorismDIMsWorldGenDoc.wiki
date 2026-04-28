@@ -250,6 +250,8 @@ Controls the material's role during world fragmentation (the `CheckAndFragmentWo
 
 A list of mesh entries. Each entry defines a mesh that can be placed into blocks via [biome instructions](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#instructions) or [terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#mesh-data). Meshes are drawn as ISM (Instanced Static Mesh) for efficiency.
 
+A World Mesh entry covers both cosmetic uses (trees, grass, props) and structural ones (collidable building blocks, half-buried objects): the entry carries its own background material, takes part in fragmentation through its **Fragment Stability** setting, and uses a transform offset that can place the mesh centered on the block, raised above it, or sunk into the ground. For purely surface-bound decorations that should not have collision and do not need to persist in the cache, use [Deco Meshes](#deco-meshes-and-bindings) instead.
+
 ## Mesh Index / Mesh / Mesh Type
 
 - **Mesh Index** (field `MeshIndex`, sometimes shown as "Mesh Id" in older screenshots): Auto-assigned index used to reference this mesh in biomes / terraforming / templates.
@@ -388,7 +390,7 @@ Each group:
 - **BlendMode** (Opaque / Translucent / Masked / …).
 - **bTwoSided**: render both faces.
 - **ShadingModel** (DefaultLit / SingleLayerWater / Subsurface / …).
-- **Generated Multi Material**: the final master material asset. Populated by the Material Converter Window.
+- **Generated Multi Material**: the final master material asset. Populated by the *Build Multi-Material* button in the [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window).
 
 The [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools#material-converter-window) window is the recommended way to build these groups: it converts Material Instances into Material Functions, creates the master material, and wires everything to `ChunkMaterialBlend` automatically.
 

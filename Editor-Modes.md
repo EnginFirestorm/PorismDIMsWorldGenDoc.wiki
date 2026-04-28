@@ -117,7 +117,7 @@ The **wireframe visualization** draws a coloured outline around the affected vox
 
 # Template Tool (Modular)
 
-The Template Tool is for reusable, transform-aware chunks of world. Extract a region once into a structure template asset, then drop it back in anywhere (even in a different level), rotated or mirrored as needed.
+The Template Tool is for reusable, transform-aware structures from your world. Extract a region once into a structure template asset, then drop it back in anywhere (even in a different level), rotated or mirrored as needed. Templates are placed at block precision, not chunk-aligned, so the placement anchors on the exact block under your cursor.
 
 **Mode ID:** `EM_ChunkWorldTemplateModular`
 **Activation:** Mode selector → *Template Tool (Modular)*.

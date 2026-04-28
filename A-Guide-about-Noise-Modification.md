@@ -168,7 +168,7 @@ Even though Perlin, somewhat, isn't clearly visible. The others mostly are. The 
 
 Important to know is, that scaling can be considered somewhat switched. Making the factor bigger, will make the visualization of the Noise smaller. Following the same, with making the factor smaller, will increase the size of the visualization.
 
-With a now scaled Perlin, slight differences can be seen between Perlin and Simplex. Even though both share the same idea, Perlin looks more organic. While Simplex is much more efficient in regard to higher dimension usage. As downside, it's missing impurities. Simplex Noise often results in more regular, rounded patterns, almost like capsule-shaped gradients. Still, it's only a small price to pay for a more efficient usage. But for now we will further work with the Perlin and modify each of the axis.
+With a now scaled Perlin, slight differences can be seen between Perlin and Simplex. Even though both share the same idea, Perlin looks more organic. While Simplex is much more efficient in regard to higher dimension usage. As downside, it's missing impurities. Simplex Noise often results in more regular, rounded patterns, almost like capsule-shaped gradients. Still, it's a reasonable trade-off for the more efficient evaluation. But for now we will further work with the Perlin and modify each of the axis.
 
 <img width="220" height="200" alt="Screenshot_X10" src="https://github.com/user-attachments/assets/f499f0d7-a8d1-44aa-8013-2528d9366ca7" />
 <img width="220" height="200" alt="Screenshot_Y10" src="https://github.com/user-attachments/assets/1e8829c3-16cb-421c-9394-f68862d60879" />
