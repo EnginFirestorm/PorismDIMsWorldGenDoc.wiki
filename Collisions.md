@@ -16,6 +16,13 @@ On top of the per-LOD setting, every material can override the global collision 
 
 The override fields live on the World Material Defs entries; see [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-material-defs) for the full reference.
 
+## Tracing for specific materials
+A common pattern is wanting traces that only hit certain world materials. For example, a "block detection" trace that ignores everything except solid terrain, or a tool-specific trace that only registers on harvestable materials. The right way to set this up is with a Trace Channel.
+
+Create a new trace channel under Project Settings → Engine → Collision → Trace Channels with default response Ignore. Then create a collision profile that Blocks that trace channel, and assign that profile to the materials you want to be hittable via the per-material override described above. From Blueprint or C++, use LineTraceByChannel (or its sphere/box variants) with your new trace channel. Only materials carrying the blocking profile will return hits while everything else in the world is silently ignored.
+
+Object channels can look like a tempting alternative because the editor exposes them in the same Collision panel, but they behave differently. LineTraceForObjects filters hits by the component's ObjectType, not by the response table, so giving a material a profile that blocks a custom object channel will not make LineTraceForObjects find it unless the component's ObjectType is also changed, which the per-material override does not do. Stick with trace channels for trace-side filtering and you'll avoid the mismatch.
+
 ## Recommendations
 
 For most games, enable collision generation only on the two finest LOD layers: the one the player walks on and the next one out as a safety net. Distant LODs do not need collision and the bodies cost both memory and per-frame query time.
