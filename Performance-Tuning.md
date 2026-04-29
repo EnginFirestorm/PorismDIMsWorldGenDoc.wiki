@@ -275,14 +275,14 @@ Your challenge: prevent crashes from arena exhaustion, memory fragmentation, or 
 | **Max Pri Tasks** | ChunkWorldThreads | 2 | Workers handling primary (near-player) chunks. Increase for fast movement, decrease for weak CPU. |
 | **Max Sec Tasks** | ChunkWorldThreads | 2 | Workers handling background LODs. Increase for large worlds, can be 1 on mobile. |
 | **Max File Tasks** | ChunkWorldThreads | 8 | Workers pre-generating cache files ahead of the player. 0 to disable, 2–4 for active cache warming. |
-| **Max Chunks Per Step** | ChunkWorldPer | 500 | Max chunks enqueued per planning pass. Higher = more planning work per frame, faster queue growth. |
-| **Primary Range** | ChunkWorldThreads | 2.0 | Radius (in finest-LOD chunks) around walkers considered "primary". 3–4 for fast vehicles. |
+| **Max Chunks Per Step** | ChunkWorldPer | 500 | Max chunks enqueued per `CheckChunkPoses()` planning pass. Higher values improve CPU utilization in the planning pass but can briefly produce a "donut of terrain" where outer chunks load before inner ones during fast movement. Lower it to enforce stricter inside-out ordering at the cost of leaving CPU on the table. |
+| **Primary Range** | ChunkWorldThreads | 2.0 | Radius (in finest-LOD chunks) around walkers considered "primary". A value of 2.0 covers a 5x5x5 cube of chunks (counting the walker's own chunk); everything outside is secondary. 3 to 4 for fast vehicles or teleports, smaller on mobile. |
 | **Target Frame Time Min** | ChunkWorldPer | 0.01 | Lower FPS threshold (seconds). Below this, view range expands. Set to your target 100% FPS. |
 | **Target Frame Time Max** | ChunkWorldPer | 0.015 | Upper FPS threshold (seconds). Above this, view range shrinks. Keep ~1.5× Min to avoid oscillation. |
 | **Frame View Range Factor Min** | ChunkWorldPer | 0.25 | Minimum view-range multiplier. Won't collapse below this even under heavy load. |
 | **Frame View Range Factor Max** | ChunkWorldPer | 1.5 | Maximum view-range multiplier. Won't expand above this even at good FPS. |
 | **ViewRangeTaskBrake** | ChunkWorldPer | 200 | If pending tasks exceed this, don't expand view range even at good FPS. Prevents queue explosion. |
-| **Chunk Out Of Range** | ChunkWorldPer | 20 | Refresh cycles a chunk must stay out of range before unloading. Higher = longer unload delay, saves regeneration. |
+| **Chunk Out Of Range** | ChunkWorldPer | 20 | Refresh cycles a chunk must stay out of range before unloading. Effective unload delay is `ChunkOutOfRange * ChunkRefreshTime` (so 20 with a 0.25s refresh = 5 seconds in memory after the player leaves). Raising it smooths oscillation at chunk borders, lowering tightens memory at the cost of regeneration on re-entry. |
 | **Max Instances Per ISM** | ChunkWorldFeatures | 2048 | Max instances per InstancedStaticMeshComponent. Lower for detail-rich games (512–1024), higher for sparse worlds. |
 | **Max Deferred ISM Updates Per Frame** | WorldGenDef | 32 | Spread ISM Add/Remove work over multiple frames. Balance between responsiveness and spike prevention. |
 | **Max Deferred Chunk Destructions Per Frame** | WorldGenDef | 256 | Chunk teardown per frame. Lower = shorter spike, higher = faster cleanup. 64–256 is typical. |

@@ -6,11 +6,12 @@ The mechanism behind this is the [Chunk World Walker](https://github.com/EnginFi
 
 ## Registering walkers
 
-Three Blueprint-callable functions on the ChunkWorld actor manage the walker list:
+Four Blueprint-callable functions on the [ChunkWorld actor](World-Generator) manage the walker list:
 
 - **Add Chunk World Walker**: register a single walker. The next refresh cycle starts loading chunks around its reported position.
-- **Remove Chunk World Walker**: unregister it. Chunks that were only kept loaded for this walker begin unloading on the next cycle.
+- **Remove Chunk World Walker**: unregister a walker. Chunks that were only kept loaded for this walker begin unloading on the next cycle.
 - **Set Chunk World Walkers**: replace the entire list atomically. Useful when you switch between gameplay modes (singleplayer to multiplayer, replay mode to live) and need a clean swap without an intermediate empty state.
+- **Change Chunk Report Lock**: acquire (`true`) or release (`false`) a thread-safe lock over chunk reporting. Use it when you need a consistent snapshot across multiple queries, for example when reading chunk states to produce a minimap that must not tear.
 
 Walkers are objects, not actors specifically, so you can register player controllers, components, or any other UObject that implements the interface.
 
@@ -48,8 +49,8 @@ For the wider networking picture (replicated terraform events, shared world defi
 
 ## Where to go next
 
-- **Implement the interface**: [Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker) for the four functions you need to provide.
+- **Implement the interface**: [Chunk World Walker](Chunk-World-Walker) for the four functions you need to provide.
 - **Configure how far each LOD layer streams**: [LOD and View Range, Per-layer view range](LOD-and-View-Range#per-layer-view-range).
-- **Tune adaptive view range under load**: [Performance Tuning](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Performance-Tuning).
-- **The generator-side functions that own the walker list**: [World Generator, Walker Management](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#walker-management).
-- **Multiplayer setup**: [Networking and Multiplayer](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Networking-and-Multiplayer).
+- **Tune adaptive view range under load**: [Performance Tuning](Performance-Tuning).
+- **The actor that owns the walker registration functions**: [World Generator](World-Generator).
+- **Multiplayer setup**: [Networking and Multiplayer](Networking-and-Multiplayer).

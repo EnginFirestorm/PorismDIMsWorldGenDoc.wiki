@@ -53,6 +53,12 @@ Reference a template from a biome's configuration. During world generation, the 
 
 See [Biome Configurations, Templates](Biome-Configurations#templates-the-13th-stage) for the biome-side configuration and the per-biome overrides that let one template asset behave differently in different biomes.
 
+## Startup template (one-shot at world start)
+
+The [World Generator](World-Generator) actor exposes a **Startup Structure Template** property, a soft reference to a single template asset. If set, the template is placed at block-world position `(0, 0, 0)` the moment `StartGen()` finishes spinning up. This is the cleanest way to drop a player spawn pad, a tutorial house, or a starter structure without polling for the chunk at the origin to exist first.
+
+Because it is a soft reference, the asset is loaded only when the property is used, so you can reference heavy templates without paying the memory cost on cook. The Blueprint-callable function `ApplyStartupTemplateCentered` re-applies the template at any time (for example after a `DeleteSave`, or for a "reset the starter area" menu item).
+
 # Template entry properties
 
 Each template available to the world lives as an entry on the [Templates sub-category](WorldGen-Config-Window#the-nine-sub-categories) of the Resources section in the WorldGen Config Window. The entry's detail editor exposes the following fields.

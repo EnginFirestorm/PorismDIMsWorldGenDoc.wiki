@@ -28,7 +28,9 @@ Useful for understanding where the work units actually sit in space.
 
 ## Template debug
 
-**Show Debug Template Center Blocks** draws lines wherever a template was placed during generation, with a configurable lifetime so the lines stay around long enough to inspect them. Critical when you author template placement noise and need to confirm where the generator decided to spawn your templates.
+**Show Debug Template Center Blocks** draws lines wherever a template was placed during generation. Critical when you author template placement noise and need to confirm where the generator decided to spawn your templates before they actually finish spawning.
+
+**Debug Template Center Lifetime** (default 300 seconds) controls how long each line persists. Lower it if you are traversing the world quickly and do not want stale lines cluttering the view; raise it during static authoring work where you want the lines to stay visible while you inspect.
 
 ## Per-LOD Debug Material
 

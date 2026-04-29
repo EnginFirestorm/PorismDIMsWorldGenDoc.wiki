@@ -133,39 +133,20 @@ Because toggling it does not destroy any state, turning it back on resumes from 
 
 This is the property to flip if you want an empty sandbox. Existing chunks on disk are untouched either way; this flag only affects the "blank chunk" initialization path.
 
-## Show Debug Data
+## Debug visualisation toggles
 
-`ShowDebugData` (default **true**) shows the performance HUD overlay at the top of the viewport. It lists frame time, view range, pending tasks, memory stats, and chunk counts per LOD. Read [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats) for the full breakdown of what each number means.
+The actor exposes seven visualisation toggles under **Chunk World Features**. Each one paints a different aspect of the generator's state on top of the viewport. The detailed walk-through (with screenshots and use cases) lives on [Debug Tools](Debug-Tools).
 
-Leave this on during development; turn it off for shipping builds unless you are exposing a debug console to players.
+- **Show Debug Data** (default `true`): the on-screen HUD overlay (frame time, view range, pending tasks, memory, chunk counts per LOD). See [Debug Tools, On-screen HUD](Debug-Tools#on-screen-hud) and [Debug Stats](Debug-Stats) for the field-by-field breakdown.
+- **Debug Colors** (default `false`): replaces material rendering with solid per-LOD colours. See [Debug Tools, Debug colours](Debug-Tools#debug-colours).
+- **Show Debug Chunk Lines** (default `false`): wireframe outlines around chunk, batch, and cache-file boundaries. See [Debug Tools, Wireframe outlines](Debug-Tools#wireframe-outlines).
+- **Show Debug Chunk Collision** (default `false`): collision-shape overlay (green = box body, magenta = triangle mesh). See [Debug Tools, Collision overlay](Debug-Tools#collision-overlay).
+- **Show Debug Template Center Blocks** (default `false`): debug lines wherever a template was placed during generation. See [Debug Tools, Template debug](Debug-Tools#template-debug).
+- **Debug Template Center Lifetime** (default `300s`): how long each template debug line persists.
 
 ![Workload](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/806a57e6-0894-4122-8d9a-e08512376d21)
 
-## Debug Colors
-
-`DebugColors` (default **false**) replaces material rendering with solid per-LOD debug colors. Useful for visualizing which LOD each chunk is running at, catching LOD bleed-through, or debugging meshing artefacts without the distraction of textures.
-
-## Show Debug Chunk Lines
-
-`ShowDebugChunkLines` (default **false**) draws wireframe outlines around world structures. The color tells you what boundary you are looking at:
-
-- **Chunk outlines** use the LOD color, matching what `DebugColors` shows.
-- **Batch outlines** are cyan (groups of chunks scheduled together).
-- **File outlines** are yellow (cache/save file boundaries, important when you are tuning cache or investigating terraforming that crosses file edges).
-
 ![Debug2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/43bf8589-18e2-436f-af62-01b5b7767566)
-
-## Show Debug Chunk Collision
-
-`ShowDebugChunkCollision` (default **false**) overlays the generated collision geometry on top of the mesh. **Green** means a simple box body; **magenta** means a triangle-mesh body. If you see magenta where you expected green you are generating more expensive collision than necessary; if you see it missing entirely you have a collision gap.
-
-## Show Debug Template Center Blocks
-
-`ShowDebugTemplateCenterBlocks` (default **false**) draws debug lines where template noise layers hit, one line per placed template. Critical when you are authoring structure placement noise and need to see *where* the generator decided to spawn your templates before they actually finish spawning. See the noise modification guide for context on what produces these hits.
-
-## Debug Template Center Lifetime
-
-`DebugTemplateCenterLifetime` (default **300s**) is how long each debug line persists. Lower it if you are traversing the world quickly and do not want stale lines cluttering the view; raise it during static authoring work.
 
 ## Activate Chunk Update Events
 
@@ -187,152 +168,54 @@ Use this if you want to inject custom mesh instances into chunks at generation t
 
 # Chunk World Per (Performance)
 
-The performance category controls **dynamic view-range adaptation**. The generator measures frame time and adjusts how far it streams chunks to keep your FPS in a target band. These settings tune that feedback loop. Don't fight it, if you find yourself setting the factors to `1.0` / `1.0` to disable adaptation, you probably actually want to pin the view range in the [LOD layer stack](LOD-and-View-Range#per-layer-view-range) and reduce LOD count instead.
+The performance category controls **dynamic view-range adaptation**. The generator measures frame time and adjusts how far it streams chunks to keep your FPS in a target band. The properties below define the feedback loop. For the tuning recipes that go with them (which knob to touch on which symptom), see [Performance Tuning](Performance-Tuning#tuning-by-use-case).
 
-## Target Frame Time Min
-
-`TargetFrameTimeMin` (default **0.01s = 100 FPS**) is the lower threshold. When the smoothed frame time drops **below** this value, the generator concludes the GPU/CPU has headroom and increases the view range, up to `FrameViewRangeFactorMax`.
-
-## Target Frame Time Max
-
-`TargetFrameTimeMax` (default **0.015s ≈ 67 FPS**) is the upper threshold. When the smoothed frame time goes **above** this value, the generator concludes things are struggling and reduces the view range, down to `FrameViewRangeFactorMin`.
-
-A healthy rule of thumb is `Max ≈ 1.5 × Min`, which leaves a dead band in the middle where nothing changes. A dead band is what stops the range from oscillating chunk-by-chunk; too narrow and the view range flaps constantly, too wide and the player sees underused hardware.
-
-## Frame View Range Factor Min
-
-`FrameViewRangeFactorMin` (default **0.25**) is the floor multiplier on the configured view range. Even under very heavy load, the generator will not stream in less than 25% of your base view range, otherwise the world visibly collapses and the experience gets worse despite the FPS win. Raise this if you never want a visible distance reduction; lower it if you are willing to accept a tight view in return for smooth frames.
-
-## Frame View Range Factor Max
-
-`FrameViewRangeFactorMax` (default **1.5**) is the ceiling multiplier. On strong hardware, the generator can push view range to 150% of the configured value when frame budget is available. Raise this on PC-only titles targeting high-end GPUs; lower it (to 1.0) if you want a strict visual spec regardless of hardware.
-
-## View Range Task Brake
-
-`ViewRangeTaskBrake` (default **200**) is a guard rail on view-range expansion. If the pending task queue has more than this many open jobs, view range will **not** expand even if FPS is good. The logic: good FPS with a huge backlog is fake headroom, the generator simply hasn't finished catching up yet, and expanding now would push it further behind.
-
-Raise this if you have a very large thread count and your pipeline absorbs bursts easily. Lower it if you observe view range climbing faster than generation can keep up (chunks visibly missing at the frontier).
-
-## Chunk Out Of Range
-
-`ChunkOutOfRange` (default **20**) is the number of refresh cycles a chunk must be out of every walker's range before it gets unloaded. The effective unload delay is `ChunkOutOfRange × ChunkRefreshTime` (from `WorldGenDef`), so if `ChunkRefreshTime` is 0.25s, a chunk stays in memory for 5 seconds after the player leaves.
-
-Keep this a small multiplier. Raising it helps if the player oscillates across a boundary (e.g. shuffling at the edge of a chunk) and you want to avoid churn; lowering it tightens memory use at the cost of regenerating chunks on re-entry.
-
-## Max Chunks Per Step
-
-`MaxChunksPerStep` (default **500**) is the maximum number of chunks that can be planned in a single `CheckChunkPoses()` cycle. `CheckChunkPoses` is the loop that reads each walker's position and schedules the load/unload set.
-
-Higher values improve CPU utilization in the planning pass at the cost of a theoretical ordering problem: if the scheduler plans outer chunks before inner ones finish, a fast-moving player can momentarily see a donut of terrain. Lowering it enforces stricter inside-out ordering but leaves CPU on the table. For most cases the default is fine.
+- **Target Frame Time Min** (default `0.01s`, 100 FPS): lower frame-time threshold. Below this, view range expands toward `FrameViewRangeFactorMax`.
+- **Target Frame Time Max** (default `0.015s`, ~67 FPS): upper frame-time threshold. Above this, view range shrinks toward `FrameViewRangeFactorMin`. Keep `Max ~= 1.5 * Min` to give the controller a dead band so it does not oscillate.
+- **Frame View Range Factor Min** (default `0.25`): floor multiplier on the configured view range. Even under heavy load the generator will not stream less than this fraction of your base range.
+- **Frame View Range Factor Max** (default `1.5`): ceiling multiplier on the configured view range. On strong hardware the generator can push to this fraction.
+- **View Range Task Brake** (default `200`): if pending tasks exceed this number, view range does not expand even at good FPS. Prevents the queue from spiraling out of control.
+- **Chunk Out Of Range** (default `20`): refresh cycles a chunk must be out of every walker's range before it unloads. Higher values smooth oscillation at the cost of memory.
+- **Max Chunks Per Step** (default `500`): maximum chunks planned per `CheckChunkPoses()` cycle. Higher values improve planning throughput but can briefly produce out-of-order loading.
 
 ![CheckChunkPoses](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/de1d920f-95d8-4a0d-b7d1-46049222db53)
+
+For per-symptom tuning examples (fast movement, large worlds, weak hardware, detail-rich worlds, stability stress tests), see [Performance Tuning, Tuning by Use Case](Performance-Tuning#tuning-by-use-case).
 
 ---
 
 # Chunk World Threads
 
-This category controls how the generator partitions work across worker threads. There are three pools: **primary** (near walker), **secondary** (far), and **file** (cache warming). Getting these right is the single biggest knob for scaling to your hardware.
+The generator partitions work across three thread pools: **primary** (near walkers), **secondary** (far), and **file** (cache warming). Tuning these is the single biggest lever for scaling to hardware. Per-CPU recipes live on [Performance Tuning, Tuning by Use Case](Performance-Tuning#tuning-by-use-case).
 
-## Max Pri Tasks
-
-`MaxPriTasks` (default **2**) is the number of worker threads dedicated to **primary** generation, chunks within `PrimaryRange` of any walker. These are the chunks your player is about to see or walk into, so they get priority access to the CPU.
-
-On a 6-core CPU, 2–3 is a reasonable starting point. On a 16-core beast, 4–6. Don't oversubscribe; remember Unreal Engine itself has its task graph, audio, and render threads.
-
-## Max Sec Tasks
-
-`MaxSecTasks` (default **2**) is for **secondary** generation, chunks beyond `PrimaryRange`. These are the outer view frontier. They matter less for immediate playability but still need to keep up so the far view fills in.
-
-A common configuration is `MaxPriTasks == MaxSecTasks` on beefy hardware, or `MaxPriTasks > MaxSecTasks` on leaner hardware where you want to sacrifice far-terrain latency for near-terrain responsiveness.
-
-## Primary Range
-
-`PrimaryRange` (default **2.0**, in chunks) is the radius around each walker where chunks are considered "primary". A value of 2.0 means a 5×5×5 cube of chunks (counting the walker chunk) is primary; everything else is secondary.
-
-Enlarge this if your game has fast movement (vehicles, teleports) so a wider bubble stays hot. Shrink it on mobile to minimize the thread pressure.
-
-## Max File Tasks
-
-*(AChunkWorld only)*
-
-`MaxFileTasks` (default **8**) is the number of threads dedicated to **file pregeneration**: a.k.a. cache warming. These threads run ahead of the primary/secondary work and write chunk files to disk before the player arrives, so when the player actually gets there the data is a cheap disk read instead of a full regeneration.
-
-A higher number fills the cache faster, making first-time exploration smoother at the cost of I/O bandwidth. If the player revisits areas often, the default is plenty. If the player always explores new territory (an infinite exploration game), raise this.
+- **Max Pri Tasks** (default `2`): worker threads for primary generation (chunks within [Primary Range](#primary-range) of any walker). 2 to 3 on a 6-core CPU, 4 to 6 on a 16-core. Do not oversubscribe; UE itself has task-graph, audio, and render threads.
+- **Max Sec Tasks** (default `2`): worker threads for secondary generation (chunks beyond Primary Range). Equal to `MaxPriTasks` on beefy hardware; lower on leaner hardware to favour near-terrain responsiveness.
+- **Primary Range** (default `2.0`, in chunks): radius around each walker that counts as primary. `2.0` covers a 5x5x5 cube. Enlarge for fast movement, shrink on mobile.
+- **Max File Tasks** *(AChunkWorld only, default `8`)*: threads dedicated to **file pregeneration** (cache warming ahead of the player). Higher fills the cache faster at the cost of I/O bandwidth.
+- **Max File Seed Requests Per Call** (default `1`, min `1`): batch keys the file pipeline seeds per `SeedFileRequestsAtFrontier()` call. Leave at `1` unless you have profiled frontier-expansion stalls.
 
 ![Tasks](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/9b2b4e46-ace7-4c27-8bee-5144adc08d81)
-
-## Max File Seed Requests Per Call
-
-`MaxFileSeedRequestsPerCall` (default **1**, min **1**) is how many batch keys the pipeline seeds per call to `SeedFileRequestsAtFrontier()`. Each seed kicks off a chain of dependent tasks; seeding many at once builds a deeper pipeline quickly, but if you over-seed you starve the primary/secondary queues for the worker threads they need.
-
-Leave at `1` unless you have specifically profiled frontier-expansion stalls. On a very wide machine with a lot of file tasks free, 2–4 can help.
 
 ---
 
 # Chunk World Cache
 
-The cache category handles **disk persistence of generated data**. Unlike saves (which hold terraformed blocks), the cache holds the raw noise output. Cached chunks load from disk faster than they regenerate, so cache is pure speed-up, deleting it is always safe.
+The cache holds the **raw noise output** for every generated chunk. Unlike saves (which hold terraformed blocks), the cache is pure speed-up: deleting it is always safe, the generator just regenerates what it needs. The full conceptual model and the Save Repair workflow live on [Save and Cache System](Save-and-Cache-System).
 
 ![CacheUse](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/293e81c5-b44c-4e67-a22c-bb79cb539637)
 
-## Use Cache
+The properties on the actor:
 
-*(AChunkWorld only)*
-
-`UseCache` (default **true**) enables disk caching of generated chunks. When a chunk is requested and a valid cache file exists for the current seed, the generator reads the cache instead of running noise. This can cut re-entry CPU cost by an order of magnitude.
-
-The only reasons to turn this off are: (a) you are debugging the generation pipeline and want to be sure noise actually runs every time; (b) you are running on a platform with prohibitively slow or write-limited disk and the extra CPU is cheaper than the I/O. In all other cases, leave it on.
+- **Use Cache** *(AChunkWorld only, default `true`)*: enables disk caching. Reading a cached chunk skips noise evaluation, an order-of-magnitude speed-up on re-entry. Leave on except when debugging the generation pipeline. See [Use Cache](Save-and-Cache-System#use-cache).
+- **Max Cache Mem Use** *(AChunkWorld only, default `1024 MiB`)*: cap on cache data in RAM. LRU eviction kicks in past the cap. See [Max Cache Mem Use](Save-and-Cache-System#max-cache-mem-use).
+- **Cache Target** *(AChunkWorld only)*: folder path for cache files. Use a per-seed subfolder under `FPaths::ProjectSavedDir()`. See [Cache Target](Save-and-Cache-System#cache-target).
+- **Cache Arena Size** (default `128 MiB`): pool allocator arena for cache I/O buffers. See [Cache Arena Size](Save-and-Cache-System#cache-arena-size). *(In the Details Panel this lives under the `ChunkWorldMemory` category.)*
+- **Save Target** *(AChunkWorldBase and above)*: folder path for save files. Same path discipline as Cache Target, never nest one inside the other. See [Save Target](Save-and-Cache-System#save-target).
+- **Save Arena Size** (default `1 MiB`): pool allocator arena for in-memory save buffers. See [Save Arena Size](Save-and-Cache-System#save-arena-size). *(In the Details Panel this lives under `ChunkWorldMemory`.)*
+- **Custom Data Arena Size** (default `1 MiB`): arena for per-block custom integer data. Heavy compression keeps the default small; raise only on dense custom-data usage. See [Custom Data Arena Size](Save-and-Cache-System#custom-data-arena-size). *(Also under `ChunkWorldMemory` in the Details Panel.)*
+- **Auto Save** *(AChunkWorldBase and above, default `true`)*: flushes modified chunks to disk on a background cadence. Off means modified chunks stay in RAM until explicit save. See [Auto Save](Save-and-Cache-System#auto-save).
 
 ![Workload2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/07e3ed6e-c403-4645-9851-959511c5ecf2)
-
-## Max Cache Mem Use
-
-*(AChunkWorld only)*
-
-`MaxCacheMemUse` (default **1024 MiB**) caps how much cache data lives in RAM at any time. When the in-memory cache grows past this, the oldest unreferenced entries are evicted to disk (LRU eviction).
-
-The default works for most projects. If you have a memory-rich platform (32+ GB systems), raising this reduces disk reads on re-entry. On memory-starved targets, drop it, the trade is more frequent disk hits, but the cache still works.
-
-## Cache Target
-
-*(AChunkWorld only)*
-
-`CacheTarget` is the folder path where cache files live. Two important patterns:
-
-1. **Per-seed folders.** Make `CacheTarget` a subfolder named after the seed (e.g. `Saved/ChunkCache/Seed_123456/`). This ensures the cache always matches the world; delete a seed's folder and you wipe just that world's cache.
-2. **Platform-appropriate roots.** On shipping builds, put this under `FPaths::ProjectSavedDir()` or a per-user folder, not inside the cook where it would be read-only.
-
-If you leave `CacheTarget` empty, the generator uses its default location. You can always open that location via `OpenCacheFolder()` or clear it via `DeleteCache()`.
-
-## Cache Arena Size
-
-`CacheArenaSize` (default **128 MiB**) is the pool allocator arena for `DriveCache` and `MeshCache` buffers. Like `SaveArenaSize`, this is a performance knob, larger arenas mean fewer global allocations during bursty cache I/O.
-
-Raise this only if you see cache-related allocator pressure in profile traces. 128 MiB is plenty for the vast majority of projects.
-
-> *In the Details Panel this lives under the `ChunkWorldMemory` category, not `ChunkWorldCache`.*
-
-## Save Target
-
-*(AChunkWorldBase and above)*
-
-`SaveTarget` is the folder path for **save files**: the persistent record of every block the player has terraformed. Unlike cache, saves cannot be deleted without losing player-authored content.
-
-Treat this the same as `CacheTarget` for path discipline: under `FPaths::ProjectSavedDir()`, per-slot subfolders if your game has save slots, and *never* nested inside `CacheTarget` (because `DeleteCache()` would then nuke saves too).
-
-## Custom Data Arena Size
-
-`CustomDataArenaSize` (default **1 MiB**) is the arena for `CustomSave`: the per-block custom integer data you attach via `SetBlockCustomValueByBlockWorldPos`. Each block can have up to a handful of custom integer slots for things like block age, damage state, faction ownership.
-
-The arena is small by default because custom data is heavily compressed: blocks with default values do not consume any arena space. Raise this only if your game uses custom data densely (many non-default values across many blocks).
-
-> *In the Details Panel this also lives under `ChunkWorldMemory`.*
-
-## Auto Save
-
-`AutoSave` (default **true**) controls whether modified chunks are flushed to disk automatically. With it on, terraformed chunks go out on a background cadence so that memory can be reclaimed as chunks leave range.
-
-Turn this off only if you want to buffer all changes until the player explicitly saves (via `ManualSave()`). The catch: with `AutoSave = false`, modified chunks stay in RAM forever until you either save manually or unload the world, keep an eye on memory use.
 
 ![ManualSave](https://github.com/user-attachments/assets/991199ad-c510-4bb1-9a9e-ed2e727bf431)
 
@@ -340,7 +223,7 @@ Turn this off only if you want to buffer all changes until the player explicitly
 
 # Chunk World Debug
 
-This is the debug group in the editor's property panel, it reshuffles the visualization flags already listed under [Chunk World Features](#chunk-world-features) for convenience. There are no properties unique to this category; the fields `ShowDebugData`, `DebugColors`, `ShowDebugChunkLines`, `ShowDebugChunkCollision`, `ShowDebugTemplateCenterBlocks`, and `DebugTemplateCenterLifetime` all surface here as well.
+A convenience grouping in the editor's Details Panel that re-exposes the [debug visualisation toggles](#debug-visualisation-toggles) from Chunk World Features. There are no unique properties here, only the same six toggles surfaced for one-click access.
 
 ![Notes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/fe27e015-bc78-469a-ab1a-cc4e0c0d25ff)
 
@@ -390,25 +273,9 @@ Takes a layer index and returns the chunk data parameters for that layer (block 
 
 *(AChunkWorldShell and above)*
 
-A **walker** is any `UObject` implementing the `IChunkWorldWalker` interface, typically a player controller, a pawn, or an AI that should cause chunks to stream in around it. See [Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker) for interface requirements.
+Four functions manage the registered walker list: `AddChunkWorldWalker`, `RemoveChunkWorldWalker`, `SetChunkWorldWalkers`, and `ChangeChunkReportLock`. The conceptual model and the per-walker view-range scaling live on [Multi-Actor Streaming](Multi-Actor-Streaming#registering-walkers); the [Chunk World Walker](Chunk-World-Walker) interface lists what each walker has to implement.
 
-### AddChunkWorldWalker
-
-Adds a single walker to the list. After this call, the generator starts streaming chunks around the walker's reported position within its configured range.
-
-### RemoveChunkWorldWalker
-
-Removes a walker from the list. Streaming for the region around it pauses immediately; chunks that are out of range of any remaining walker begin unloading on the next refresh.
-
-### SetChunkWorldWalkers
-
-Replaces the entire walker list in one call. Atomic; useful when you need to hot-swap the walker set (e.g. switching between singleplayer and multiplayer modes).
-
-### ChangeChunkReportLock
-
-Acquires or releases a thread-safe lock over chunk reporting. Pass `true` to take the lock, `false` to release. Use this when you need a consistent snapshot across multiple queries, for example, when reading multiple chunk states to produce a minimap that must not tear.
-
-> *In the Details Panel this lives under the `ChunkWorldTeraform` category (it's grouped with terraforming operations in the source), even though conceptually it fits with walker management.*
+> *In the Details Panel `ChangeChunkReportLock` lives under the `ChunkWorldTeraform` category (grouped with terraforming operations in the source), even though conceptually it fits with walker management.*
 
 ## Coordinate Conversion
 
@@ -433,171 +300,66 @@ And for material/mesh indirection:
 
 The integer-vs-object split is important for save/cache efficiency: saves hold integers, which are small and stable across sessions; the actual asset references live in the `WorldGenDef`. See [Multi-Material, Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list) and [Instanced Static Mesh Support, Mesh entry properties](Instanced-Static-Mesh-Support#world-mesh-entry-properties) for how the index lists are built.
 
-## Terraforming, Reading Blocks
+## Terraforming Read and Write API
 
-All terraform operations go through the generator. The full conceptual model is in [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming); this section is the API reference.
+Every terraform operation goes through functions on this actor. The full conceptual model, the four resource types, the blocking / non-blocking trade-off, batch and async patterns, and the `FChunkWorldHit` struct are documented on [Terraforming](Terraforming). The functions themselves:
 
-### GetBlockValueByBlockWorldPos
+**Reading blocks** *(AChunkWorldBase and above)*:
+- `GetBlockValueByBlockWorldPos` and `GetBlockValueByBlockWorldPosLevel`: blocking single-block reads, optionally at a specific LOD.
+- `GetBlockValuesByBlockWorldPos`: blocking batch read.
+- `GetMeshDataByBlockWorldPos`: same set of variants for mesh data.
+- `ReportBlockCountsByChunkGridPos`, `ReportMeshCountsByChunkGridPos`: per-chunk summary maps `index -> count`.
+- `TryGetBlockValueByBlockWorldPos`: non-blocking read. Returns `DefaultMaterial` if the chunk lock is busy. *(In the Details Panel grouped under `ChunkWorldDebug` to discourage gameplay use.)*
 
-Reads a single block value at `blockWorldPos`. The `ERessourceType` enum selects what you are asking for: `MaterialIndex`, `MeshIndex`, `BiomeSwitchIndex`, or `CustomData`. For `CustomData`, `customDataIndex` selects which custom slot (0-based).
+**Writing blocks** *(AChunkWorldBase and above)*:
+- `SetBlockValueByBlockWorldPos`, `SetMeshDataByBlockWorldPos`: single writes. Pass `EmptyMaterial` (`0x000FFFFF`, not `-1`) to clear a block to air. `refreshChunks` (default `true`) controls immediate re-mesh.
+- `SetBlockValuesByBlockWorldPos`, `SetMeshDatasByBlockWorldPos`: synchronous batch variants. One mesh refresh per affected chunk.
+- `SetBlockValuesByBlockWorldPosAsync`, `SetMeshDatasByBlockWorldPosAsync`: fire-and-forget batch variants on a worker thread.
+- `SetBlockCustomValueByBlockWorldPos`: write a custom integer slot. Default values are auto-compressed; see [Custom Block Values](Custom-Block-Values).
 
-**Blocking call.** If the chunk is mid-generation or being edited, this waits. Safe for gameplay decisions that can afford a short stall; unsafe for every-frame HUD updates.
+**Hit conversion**:
+- `GetChunkWorldHitByHitResult`: converts an `FHitResult` into a populated `FChunkWorldHit`. Field reference on [Terraforming, FChunkWorldHit](Terraforming#chunk-world-hit). The `useLocation` flag is currently reserved; pass `false`.
 
-### GetBlockValueByBlockWorldPosLevel
+## Cache and Save Management
 
-Same as above but queries at a specific `detailLevel`. Occasionally useful if you want to read the aggregate (coarse LOD) value rather than the finest-resolution value.
+The Blueprint-callable file-management functions. Workflow examples, per-seed cache patterns, and save-slot recipes live on [Save and Cache System](Save-and-Cache-System#cache-and-save-management-from-blueprint).
 
-### GetBlockValuesByBlockWorldPos
-
-Batch version, takes an array of block positions and returns an array of values. Vastly more efficient than calling the single-block version in a loop because chunk locks are acquired once per unique chunk instead of once per block.
-
-### GetMeshDataByBlockWorldPos
-
-Reads the mesh data for a block (the transform and parameters of an instanced static mesh at that position). Same blocking/batch/level variants exist as for material reads.
-
-### ReportBlockCountsByChunkGridPos
-
-Takes a chunk grid position and returns a `TMap<int, int>` mapping `materialIndex → count`. Efficient way to summarize a chunk's contents for minimap, inventory accounting, or biome tagging.
-
-### ReportMeshCountsByChunkGridPos
-
-Same, but for meshes, `TMap<meshIndex, count>`.
-
-## Terraforming, Non-Blocking Reads
-
-### TryGetBlockValueByBlockWorldPos
-
-Uses `CCacheManager::TryRead` under the hood: reads the block if the chunk's read lock is free, otherwise returns the `DefaultMaterial` immediately. Never stalls.
-
-> *In the Details Panel and BP function palette this lives under the `ChunkWorldDebug` category (the source groups non-blocking reads with the debug API to discourage using them for gameplay).*
-
-**Use case:** HUD overlays, per-frame debug readouts, crosshair material labels. **Never** use this for gameplay-critical decisions, the `DefaultMaterial` fallback is a lie by contract, and your game logic will make the wrong call when two threads happen to clash.
-
-## Terraforming, Writing Blocks
-
-### SetBlockValueByBlockWorldPos
-
-Sets the material at `blockWorldPos` to `materialIndex`. To clear a block to air, pass `EmptyMaterial` (the integer constant `0x000FFFFF`, **not** `-1`). `refreshChunks` (default `true`) controls whether the affected chunk's mesh is re-generated immediately; set to `false` if you are about to write many blocks and want to batch the refresh.
-
-### SetMeshDataByBlockWorldPos
-
-Sets the mesh data at a block position. Same `refreshChunks` semantics.
-
-### SetBlockValuesByBlockWorldPos / SetMeshDatasByBlockWorldPos
-
-Synchronous batch variants. Pass parallel arrays of positions and values. Chunk refresh happens once per affected chunk after all writes, which makes this dramatically faster than a loop of single-block writes.
-
-### SetBlockValuesByBlockWorldPosAsync / SetMeshDatasByBlockWorldPosAsync
-
-Async batch variants, enqueue the writes on a worker thread and return immediately. Use these for large brushes (explosions, terraforming tools) where you do not need the write to be observable on the next line of Blueprint.
-
-### SetBlockCustomValueByBlockWorldPos
-
-*(AChunkWorldBase and above)*
-
-Sets a custom integer value at a block, for custom slot `index` (default 0). Custom data is intended for per-block gameplay state: damage, ownership, timers. **Default values are auto-compressed**: if you set a slot to its default value, it consumes no storage, which is why `CustomDataArenaSize` can be so small.
-
-### GetChunkWorldHitByHitResult
-
-Converts an `FHitResult` into an `FChunkWorldHit`: a struct with the block-world position, face, material/mesh references, and correctness flags (`ChunkWasReadyToUse`, `CheckSuccess`). See the full field list on the [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#chunk-world-hit) page.
-
-The `useLocation` flag is currently a reserved parameter, the implementation dispatches on the chunk's internal collision layout regardless of what you pass. Pass `false` for now.
-
-## Cache Management
-
-### DeleteCache
-
-*(AChunkWorld only)*
-
-Deletes every file inside the `CacheTarget` folder. Saves are untouched. The generator must be stopped before calling this, otherwise cache files may be in use. Useful for forcing full regeneration during debugging or after a noise modification that invalidates existing cache.
-
-### OpenCacheFolder
-
-*(AChunkWorld only)*
-
-Opens `CacheTarget` in the host OS's file browser. Editor convenience for manual inspection.
-
-### DeleteSave
-
-*(AChunkWorldBase)*
-
-Deletes every file inside `SaveTarget`. The in-memory RAM cache remains, so if the generator is currently running, terraformed changes still exist in memory and will be rewritten on next save. For a clean wipe, stop the generator first.
-
-### OpenSaveFolder
-
-Opens `SaveTarget` in the file browser.
-
-### ManualSave
-
-Forces an immediate flush of all modified chunks to disk. **Blocks the game thread** until the write completes, acceptable at the end of a scene, before a quit, or after large terraforming operations, but do not call this every frame.
-
-### DeleteFolder
-
-Static helper to delete an arbitrary folder path. Use this for custom save/slot management where you have folders not covered by `CacheTarget` / `SaveTarget`.
+- `DeleteCache` *(AChunkWorld only)*: erases every file in `CacheTarget`. Saves untouched. Stop the generator first.
+- `OpenCacheFolder` *(AChunkWorld only)*: opens `CacheTarget` in the OS file browser.
+- `DeleteSave` *(AChunkWorldBase)*: erases every file in `SaveTarget`. Stop the generator first for a clean wipe.
+- `OpenSaveFolder`: opens `SaveTarget` in the OS file browser.
+- `ManualSave`: blocks the game thread, flushes pending edits to disk. Use at scene boundaries, not every frame.
+- `DeleteFolder`: static helper for arbitrary folder paths outside `CacheTarget` and `SaveTarget`.
 
 ## Save Repair
 
-When you rename materials or meshes in the [Materials](Multi-Material-and-Seamless-Material-Blending#the-materials-list) or [Meshes](Instanced-Static-Mesh-Support#world-mesh-entry-properties) lists, existing saves reference the old integer indices. These functions detect and fix the mismatch without forcing a wipe.
+Save files store **integer indices** into the material, mesh, and biome lists. Renaming or reordering an asset in the [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list) or [Meshes list](Instanced-Static-Mesh-Support#world-mesh-entry-properties) breaks the linkage. These functions detect and repair the drift without forcing a wipe; the full workflow lives on [Save Repair after asset renames](Save-and-Cache-System#save-repair-after-asset-renames).
 
-### ReadSaveMaterialMapping
+- `ReadSaveMaterialMapping`: reads the mapping that was stored alongside the save.
+- `WriteSaveMaterialMapping`: writes the current `WorldGenDef`'s mapping to the save folder.
+- `ValidateSaveMapping`: compares stored mapping against the current `WorldGenDef`. Returns `true` on full match; otherwise fills a report describing what moved.
+- `RemapSaveIndices`: rewrites every save file in place using three old-to-new index maps. Stop the generator first.
 
-Reads the material / mesh / biome path list that was stored alongside the save. Returns `true` if the mapping file exists. Fills the output arrays with the asset paths as they were when the save was written.
+## Transfer and Fragmentation
 
-### WriteSaveMaterialMapping
-
-Writes the current `WorldGenDef`'s mapping to the save folder. Call this after the first save of a new world, it records what the indices mean, so you can later detect drift.
-
-### ValidateSaveMapping
-
-Compares the stored mapping against the current `WorldGenDef` and returns `true` if everything still lines up. On mismatch, returns `false` and fills a report describing what moved or is missing. Call this on world load and prompt the player (or automatically fix) if it fails.
-
-### RemapSaveIndices
-
-Takes three `TMap<int, int>` (material, mesh, biome) remapping old→new indices and rewrites every save file in place. The generator must be stopped first. Returns `true` on full success. This is the safe migration path after you've renamed assets in your `WorldGenDef`.
-
-## Transfer & Fragmentation
-
-### TransferToWorld
-
-Copies a region of this world into a `target` generator at `sourceOriginInTarget`. `rotationAxis` rotates the copied region in 90° steps (values `-3` to `+3`); `mirrorXYZ` mirrors along each axis independently. `refresh` controls whether the target's chunks re-mesh immediately.
-
-**Important constraint:** `AChunkWorld` (the class that does procedural generation) **blocks** this call on the target side. Transferring into a procedurally-generated world would leave a merge boundary that is impossible to reconcile. Use `AChunkWorldShell` as the target class when you need transfer, a Shell world has no procedural gen, so transfer is the only way to populate it and there is nothing to conflict with.
-
-### CheckAndFragmentWorld
-
-Starting at `blockPos`, flood-fills in the 6 cardinal directions and, if a disconnected piece is found (floating island), spawns it as a new actor of `targetClass`. `maxBlocks` is the fragment size cap; `maxNonStable` allows fragments to include up to this many blocks that are not fully stable before cutoff. `transferBiomes` and `transferCustom` control whether biome and custom data travel with the fragment.
-
-Returns `FFragmentationResult` describing what was moved. Because flood-fill only checks cardinal directions (not diagonals), touching-only-at-a-corner blocks are considered disconnected, which usually matches player intuition about "floating" pieces.
-
-### CleanupEmptyChunks
-
-Scans every chunk and removes any that contain only air. Returns the number of chunks removed. If the scan finds **zero** remaining chunks, the generator auto-stops and the actor destroys itself, useful for "end of level" logic where you want the world to vanish after the player removes all blocks.
+- `TransferToWorld`: copies a region of this world into a `target` generator at `sourceOriginInTarget`, with optional `rotationAxis` (90-degree steps, -3 to +3), `mirrorXYZ` per axis, and `refresh` for immediate re-mesh on the target. `AChunkWorld` blocks this on the target side because the merge boundary cannot be reconciled with procedural generation; use `AChunkWorldShell` as target when transfer is needed. Full conceptual model on [Terraforming](Terraforming).
+- `CheckAndFragmentWorld`: flood-fills from `blockPos` in the six cardinal directions, spawns disconnected pieces as new `targetClass` actors. The full Stable / Passive / Chain Same Type / Chain Any rules and the parameter reference live on [Fragmentation, How the check works](Fragmentation#how-the-check-works) and [Fragmentation, Calling it from Blueprint](Fragmentation#calling-it-from-blueprint).
+- `CleanupEmptyChunks`: scans every chunk and removes any that contain only air. Returns the number removed. If the scan finds zero remaining chunks, the generator auto-stops and the actor destroys itself, useful for "end of level" logic where the world should vanish after the player removes all blocks.
 
 ## Debug
 
-### GetDebugStats
-
-Fills an `FChunkWorldDebugStats` with the full, thread-safe snapshot of generator state: pending tasks, thread utilization, memory use, chunk counts per LOD, RT segment count, cache hit rates, and more. This is the structure to sample for custom dashboards and for writing debug UI. See [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats) for the field reference.
-
-### ReadDebugStats
-
-Legacy version that fills a set of separate arrays instead of one struct. Prefer `GetDebugStats` for new code; this exists for backward compatibility with pre-refactor Blueprint graphs.
+- `GetDebugStats`: fills an `FChunkWorldDebugStats` with the full thread-safe snapshot of generator state. The structure to sample for custom dashboards. Field reference on [Debug Stats](Debug-Stats).
+- `ReadDebugStats`: legacy version that fills a set of separate arrays instead of one struct. Prefer `GetDebugStats` for new code; kept for backward compatibility with pre-refactor Blueprint graphs.
 
 ## Networking
 
 *(AChunkWorldBase and above)*
 
-### BindNewClientGenerator
-
-Called on the server when a new `APlayerController` joins. Returns an `AChunkWorldNetManager*` that brokers chunk data between this ChunkWorld and the client. The client then replicates streaming and terraforming through this manager.
-
-You do not call this directly from gameplay code, it is invoked from your game mode or player-join handler when you want the client to join this particular world. For multi-world servers (e.g. an overworld and a dungeon generator), you pick which ChunkWorld to bind the client to.
+- `BindNewClientGenerator`: called on the server when a new `APlayerController` joins. Returns an `AChunkWorldNetManager*` that brokers chunk data between this ChunkWorld and the client. Full handshake flow on [Networking and Multiplayer](Networking-and-Multiplayer).
 
 ## Template
 
-### ApplyStartupTemplateCentered
-
-Applies `StartupStructureTemplate` at block-world position `(0, 0, 0)`. Returns `true` on success. Useful for re-applying the starter structure after a `DeleteSave()`, or for games where the player can choose to "reset the starter area" from a menu.
+- `ApplyStartupTemplateCentered`: applies `StartupStructureTemplate` at block-world position `(0, 0, 0)`. Returns `true` on success. Useful for re-applying the starter structure after a `DeleteSave()`, or for "reset the starter area" menu items. The property and workflow are documented on [Structure Templates, Startup template](Structure-Templates#startup-template-one-shot-at-world-start).
 
 ---
 

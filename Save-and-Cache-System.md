@@ -49,6 +49,12 @@ If you leave Cache Target empty, the generator uses its default location.
 
 The pool-allocator arena that backs cache I/O buffers. Default **128 MiB**. Larger arenas mean fewer global allocations during bursty cache I/O. Most projects never need to touch this.
 
+> *In the Details Panel this lives under the **Chunk World Memory** category, alongside Save Arena Size and Custom Data Arena Size.*
+
+### Save Arena Size
+
+The pool-allocator arena that backs the in-memory save buffers (the structures that hold pending save data before it is written to disk). Default **1 MiB**. Pool allocators are faster than ad-hoc allocations for the bursty allocation patterns of save I/O. Raise it if you terraform huge volumes in a single frame and see save-related stalls or allocator failures, the default is enough for typical per-block edits.
+
 ### Chunk Cache File Size
 
 The grid size of each on-disk cache file, in chunks per axis. Default **8**, minimum 4, maximum 64. A 3D generator stores `FileSize^3` chunks per file (so the default 8 = 512 chunks per file); 2D generators store `FileSize^2`. The file pre-generation pipeline batches `FileSize / 2` chunks per axis at a time.
@@ -85,15 +91,24 @@ Raise this only if your game uses custom data densely.
 
 ---
 
-# Saving from Blueprint
+# Cache and save management from Blueprint
 
-A handful of Blueprint-callable functions cover the common save operations:
+A handful of Blueprint-callable functions on the [World Generator](World-Generator) actor cover the common cache and save operations.
 
-- **`Manual Save`**: Flush all pending edits to disk immediately. Use this at game checkpoints, on player-triggered save, or before unloading a world.
-- **`Delete Save`**: Erase all save files. Player edits are lost. The generator must be stopped before calling this.
+## Cache management
+
+- **`Delete Cache`**: Deletes every file inside the Cache Target folder. Saves are untouched. The generator must be stopped before calling this, otherwise cache files may be in use. Useful for forcing full regeneration during debugging or after a noise modification that invalidates existing cache.
+- **`Open Cache Folder`**: Opens the Cache Target in the host OS's file browser. Editor convenience for manual inspection.
+
+## Save management
+
+- **`Manual Save`**: Flush all pending edits to disk immediately. **Blocks the game thread** until the write completes, acceptable at the end of a scene, before a quit, or after large terraforming operations, but do not call this every frame.
+- **`Delete Save`**: Erase all save files. Player edits are lost. The in-memory RAM cache remains, so if the generator is currently running, terraformed changes still exist in memory and will be rewritten on next save. For a clean wipe, stop the generator first.
+- **`Open Save Folder`**: Opens the Save Target in the file browser.
 - **`Discover Saved Chunks`**: Scan the Save Target folder and queue every saved chunk for loading. Useful at game start when the player is reentering a world they previously saved.
+- **`Delete Folder`**: Static helper to delete an arbitrary folder path. Use this for custom save/slot management where you have folders not covered by Cache Target or Save Target.
 
-For multiplayer, the server is authoritative for saves. Clients receive their authority's view through the [Networking](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Networking-and-Multiplayer) layer, not from their own local saves.
+For multiplayer, the server is authoritative for saves. Clients receive their authority's view through the [Networking](Networking-and-Multiplayer) layer, not from their own local saves.
 
 ---
 
