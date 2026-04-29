@@ -19,12 +19,6 @@ Go to `Window → Porism Tools → WorldGen Configuration` in the main editor me
 ## Double-Click a WorldGenDef Blueprint
 Double-clicking a WorldGenDef Blueprint in the Content Browser intercepts the standard Blueprint editor and opens the Config Window already targeted at that class. This is the fastest route once your WorldGenDef exists.
 
-## Dockable Tab
-The window is registered as a NomadTab named `WorldGenConfigWindow`. That means it can be docked into your editor layout, floated, or pulled out into its own OS window like any other editor tab.
-
-## Programmatic
-From C++ you can call `SWorldGenConfigWindow::OpenWindow()` or `SWorldGenConfigWindow::OpenWindowWithClass()` to open the window (optionally pre-bound to a specific class). This is useful for editor tooling or custom menu extensions.
-
 # Overall Layout
 
 The window is a three-column splitter with a toolbar on top. Column widths are saved between sessions, so once you tune the layout it stays tuned.
@@ -46,10 +40,10 @@ Writes all pending edits back to the selected WorldGenDef. The Save step perform
 1. **Compiles the WorldGenDef Blueprint** so the class default object (CDO) changes are actually serialized.
 2. **Creates BlockTools Blueprints** if the chunk type is still pointing at a native C++ class. A new Blueprint subclass is authored next to your WorldGenDef so your in-editor tweaks are preserved across engine versions and restarts.
 3. **Auto-samples thumbnails** to populate each material's *Simplified Color* whenever it is still at its default gray, no more hand-picking colors for low-LOD rendering.
-4. **Syncs working-copy DataTables** back to their source assets (see [DataTable Workflow](#datatable-workflow)).
+4. **Syncs working-copy DataTables** back to their source assets
 5. **Toast notification**: a 3-second banner confirms success (green) or reports failure (red).
 
-The Save button is disabled until a WorldGenDef is loaded. Because every Save runs all five steps, it is cheap to save frequently, the window does not do anything destructive silently.
+The Save button is disabled until a WorldGenDef is loaded.
 
 # Left Panel: Navigation Tree
 
@@ -65,6 +59,7 @@ The tree structure exists to prevent you from getting lost; each root narrows th
 # The Four Root Sections
 
 ## 1. World Section
+<img width="1505" height="909" alt="WorldGenDefWorld" src="https://github.com/user-attachments/assets/214f371d-e401-4b81-8365-4cac3cfa143d" />
 
 Selecting **World** in the tree shows all `UWorldGenDef` root properties in the middle panel, grouped logically:
 
@@ -86,14 +81,32 @@ The right panel in the World section is usually empty, or displays the details o
 Expand the **Resources** root in the tree to reveal nine sub-categories. Each one manages a single array on the WorldGenDef.
 
 1. **Materials**: `WorldMaterialDefs`.
+<img width="1505" height="909" alt="WorldGenDeMaterial" src="https://github.com/user-attachments/assets/20931a88-3039-4bc0-b8f4-4269fbd13d16" />
+
 2. **Multi-Material Groups**: groups of up to 256 materials each, with a *Build Multi-Material* button to generate the master material for the group.
+<img width="1505" height="909" alt="WorldGenDefMulti" src="https://github.com/user-attachments/assets/d26bed33-3bb1-4d33-b6f4-1874fb51f57d" />
+
 3. **Meshes**: `WorldMeshes`.
+<img width="1505" height="909" alt="WorldGenDefMesh" src="https://github.com/user-attachments/assets/0f08cca5-a585-40da-9004-9a18c12c75a2" />
+
 4. **Material Selectors**: weighted-random material picks; their indices start at the `RandomMaterial` constant.
+<img width="1505" height="909" alt="WorldGenDefMaterialSection" src="https://github.com/user-attachments/assets/e7cd52f0-480b-47a4-b10d-e2d45f1b0318" />
+
 5. **Mesh Selectors**: weighted-random mesh picks.
+<img width="1505" height="909" alt="WorldGenDefMeshSection" src="https://github.com/user-attachments/assets/280f7aeb-a12e-4aea-8b83-b9231e86260e" />
+
 6. **Templates**: the World Templates list, where each entry references a structure template asset and its placement settings.
+<img width="1505" height="909" alt="WorldGenDefTemplates" src="https://github.com/user-attachments/assets/73ba1a20-0aea-4f6b-8cbd-f47a2fa708c3" />
+
 7. **Template Selectors**.
+<img width="1505" height="909" alt="WorldGenDefTemplateSection" src="https://github.com/user-attachments/assets/c75c0b33-8bc7-4f0e-aa87-fc71206db1ed" />
+
 8. **Deco Meshes**: `WorldDecoMeshes`, lightweight decorations placed on surfaces.
+<img width="1505" height="909" alt="WorldGenDefDecoMesh" src="https://github.com/user-attachments/assets/481a3b85-8fae-41fe-a832-3aa826084fb9" />
+
 9. **Deco Bindings**: mesh-to-surface associations driving deco placement.
+<img width="1505" height="909" alt="WorldGenDefDecoBinding" src="https://github.com/user-attachments/assets/3850cce4-d141-423e-ba62-aa33b0341113" />
+
 
 ### Middle and right panels
 
@@ -111,6 +124,7 @@ The **right panel** opens a detail editor for the currently selected entry. Fiel
 - **Clone**. Duplicate any entry in one click. Handy for making a "dirt variant" of an existing material without starting from scratch.
 
 ## 3. Biomes Section
+<img width="1505" height="1098" alt="WorldGenDefBiome" src="https://github.com/user-attachments/assets/5bfa49d9-a59d-4413-bc79-ec260305d776" />
 
 Selecting **Biomes** in the tree shows the **Biomes Overview** in the middle panel.
 
@@ -192,6 +206,7 @@ When a template is selected in stage 12, the right panel shows:
 Because templates are cross-chunk, editing them in the Config Window keeps you aware of the per-biome context: the overrides sit next to the transform and noise so you never lose track of which biome you are tweaking.
 
 ## 4. LOD Section
+<img width="1505" height="1098" alt="WorldGenDefLod" src="https://github.com/user-attachments/assets/9eb81d9e-d759-4369-96c2-9b415a9299c0" />
 
 Selecting **LOD** in the tree shows the LOD layer list in the middle panel. Each layer represents one step in the LOD stack, from the close-range high-detail chunks the player stands on to the far-range coarse chunks that fill the horizon.
 
