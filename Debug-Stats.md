@@ -14,7 +14,7 @@ The rest of this page covers both the HUD counters (what you read from the text 
 
 ## ChunkTasksOpen
 
-The number of chunks currently queued for generation or mesh rebuild. In the HUD this is shown as a single aggregated counter; in the Blueprint struct it is a per-LOD-layer array, which gives you per-layer insight from Blueprint. Should stay well below 100 in normal play. Consistently over 100 means the generator is falling behind, typically because the player is moving too fast for the current view range / thread count.
+The number of chunks currently queued for generation or mesh rebuild. In the HUD this is shown as a single aggregated counter, in the Blueprint struct it is a per-LOD-layer array, which gives you per-layer insight from Blueprint. Should stay well below 100 in normal play. Consistently over 100 means the generator is falling behind, typically because the player is moving too fast for the current view range / thread count.
 
 ## Threads
 

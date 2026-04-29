@@ -4,7 +4,7 @@ Custom Block Values are small integer slots that you can attach to individual bl
 
 ## What They Are
 
-Each block can hold a small array of integer values (up to as many slots as you define). These aren't mesh colors or physics properties; they're purely data: hit points, damage state, faction ownership, age counters, or any gameplay integer you need to track per block. The system is designed to be memory-efficient and persist seamlessly with your save data.
+Each block can hold a small array of integer values (up to as many slots as you define). These aren't mesh colors or physics properties, they're purely data: hit points, damage state, faction ownership, age counters, or any gameplay integer you need to track per block. The system is designed to be memory-efficient and persist seamlessly with your save data.
 
 ## Common Use Cases
 
@@ -42,7 +42,7 @@ Set one value on one block. Slot index defaults to 0.
 ```
 SetBlockCustomValuesByBlockWorldPos(TArray<FIntVector> arrBlockWorldPos, TArray<int> arrCustomNumberData, int customNumberIndex)
 ```
-Set one value across multiple blocks. Arrays must be parallel; execution blocks the calling thread until all writes commit.
+Set one value across multiple blocks. Arrays must be parallel, execution blocks the calling thread until all writes commit.
 
 ### Batch Asynchronous (Fire-and-Forget)
 ```

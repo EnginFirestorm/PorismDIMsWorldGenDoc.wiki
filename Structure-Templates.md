@@ -92,7 +92,7 @@ These rules cover the common cases: a stone wall placed by a template removes a 
 
 ## Anchor Offset
 
-Block coordinates relative to the template bounds, controlling the placement anchor. Default is the template's center; offset to put the anchor at a corner, on the foundation, or wherever fits the template's intended use. The anchor decides which block under the cursor (or under the procedural spawn point) becomes the reference for placement.
+Block coordinates relative to the template bounds, controlling the placement anchor. Default is the template's center, offset to put the anchor at a corner, on the foundation, or wherever fits the template's intended use. The anchor decides which block under the cursor (or under the procedural spawn point) becomes the reference for placement.
 
 ## Random Rotation and Mirror
 
@@ -100,7 +100,7 @@ Block coordinates relative to the template bounds, controlling the placement anc
 - **Max Rotation Steps X / Y / Z**: caps the number of steps the random rotation can take. With Step 90 and Max Steps 2, the rotation can be 0 or 90 degrees only, never 180 or 270.
 - **Random Mirror X / Y / Z**: per-axis random mirroring. Helps create visual variety with the same template (left-handed vs. right-handed variant).
 
-> Templates use a per-axis stepping mode here, which is different from the per-step granularity used on [individual mesh entries](Instanced-Static-Mesh-Support#random-rotation-step-size-and-random-max-rotation-steps). Templates rotate the whole assembly in coarse increments to keep the structure readable; meshes can rotate freely in fine increments because they are individual props.
+> Templates use a per-axis stepping mode here, which is different from the per-step granularity used on [individual mesh entries](Instanced-Static-Mesh-Support#random-rotation-step-size-and-random-max-rotation-steps). Templates rotate the whole assembly in coarse increments to keep the structure readable, meshes can rotate freely in fine increments because they are individual props.
 
 These transformations preserve block-level alignment of the original template.
 
@@ -110,7 +110,7 @@ Before placing a template procedurally, the generator validates ground condition
 
 | Mode | Behavior |
 |------|----------|
-| **None** | No ground check; placement always attempts. Skip validation entirely. |
+| **None** | No ground check, placement always attempts. Skip validation entirely. |
 | **Center** | Checks only the template's anchor point. Ideal for trees and overlapping structures that do not need a foundation. |
 | **Corners** | Checks the four bounding-box corners. Good for small rectangular buildings. |
 | **Grid** | Samples a grid of test points across the footprint with configurable [Grid Spacing](#grid-spacing). Use for large structures where you want to fail placement if any part is mid-air. |
@@ -131,7 +131,7 @@ Maximum depth in blocks the system is willing to fill with foundation material t
 
 ## Default Foundation Material Index
 
-The material the system places as foundation when ground gaps need filling. Picked through the [Asset Index Widget](WorldGen-Config-Window#asset-index-widget) and references the [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list). Per-biome overrides on the [biome template entry](Biome-Configurations#template-detail-editor-the-right-panel) let the same template use different foundation materials in different biomes (a tree on grass uses soil; the same tree in a snow biome uses packed snow).
+The material the system places as foundation when ground gaps need filling. Picked through the [Asset Index Widget](WorldGen-Config-Window#asset-index-widget) and references the [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list). Per-biome overrides on the [biome template entry](Biome-Configurations#template-detail-editor-the-right-panel) let the same template use different foundation materials in different biomes (a tree on grass uses soil, the same tree in a snow biome uses packed snow).
 
 ## Default Ground Filter Indices and Invert Default Ground Filter
 
@@ -140,11 +140,11 @@ Which materials count as valid ground:
 - **Default Ground Filter Indices** (`TArray<int32>`): the whitelist of accepted materials.
 - **Invert Default Ground Filter** (bool): flips the whitelist into a blacklist (placement allowed everywhere **except** these materials).
 
-A tree might whitelist grass and soil; a stone shrine might blacklist sand. Per-biome overrides on the [biome template entry](Biome-Configurations#template-detail-editor-the-right-panel) replace these per biome.
+A tree might whitelist grass and soil, a stone shrine might blacklist sand. Per-biome overrides on the [biome template entry](Biome-Configurations#template-detail-editor-the-right-panel) replace these per biome.
 
 ## Default Surface Indicator Material Index
 
-The material the template uses as a visible surface marker during placement validation. Default `-1`, which means "air". Rare in use; most projects can leave it alone.
+The material the template uses as a visible surface marker during placement validation. Default `-1`, which means "air". Rare in use, most projects can leave it alone.
 
 ## Default Use 2D Surface Noise
 

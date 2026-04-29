@@ -205,7 +205,7 @@ Every template extracted by the Template Tool becomes a regular asset in your Co
 
 - **Share templates across projects.** Asset references inside templates are soft, so you can save a folder of templates alongside shared assets and reuse them in any world that has those assets.
 - **Cross-world placement.** If world B's material table has the needed materials but in a different order, the template auto-remaps the indices for you. If assets are outright missing, the placement report tells you which ones.
-- **Version control friendly.** A template is a single asset file; you can branch, diff, and review them like any other asset.
+- **Version control friendly.** A template is a single asset file, you can branch, diff, and review them like any other asset.
 
 ---
 

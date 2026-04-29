@@ -47,7 +47,7 @@ Don't subtract too aggressively. View range maps to a volume: a 50 % range reduc
 
 ## Get Tracing Vector
 
-The walker's view direction in world space. Chunks in the direction the walker is looking get priority, they'll be generated first and rebuilt more aggressively. In first-person games, use the camera's forward vector; in third-person, use the player's look-at; for AI, use the character's movement direction.
+The walker's view direction in world space. Chunks in the direction the walker is looking get priority, they'll be generated first and rebuilt more aggressively. In first-person games, use the camera's forward vector, in third-person, use the player's look-at, for AI, use the character's movement direction.
 
 ![GetTracingVector](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/5548b48e-30a6-451b-b504-e13982865e9f)
 

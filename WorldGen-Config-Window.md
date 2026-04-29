@@ -14,7 +14,7 @@ At a high level, the window is built around four ideas:
 There are several ways to open the Config Window. They all end up at the same place.
 
 ## Menu Entry
-Go to `Window → Porism Tools → WorldGen Configuration` in the main editor menu. This opens an empty window; pick a WorldGenDef class from the toolbar dropdown to start editing.
+Go to `Window → Porism Tools → WorldGen Configuration` in the main editor menu. This opens an empty window, pick a WorldGenDef class from the toolbar dropdown to start editing.
 
 ## Double-Click a WorldGenDef Blueprint
 Double-clicking a WorldGenDef Blueprint in the Content Browser intercepts the standard Blueprint editor and opens the Config Window already targeted at that class. This is the fastest route once your WorldGenDef exists.
@@ -55,7 +55,7 @@ The left column is a small, always-expanded tree with four root nodes. Selecting
 3. **Biomes**: Biome list plus the 13-stage detail editor.
 4. **LOD**: LOD layer list.
 
-The tree structure exists to prevent you from getting lost; each root narrows the focus so the rest of the window is only ever showing one conceptual area at a time. Clicking a root node resets the middle and right panels to that area's "overview" view.
+The tree structure exists to prevent you from getting lost, each root narrows the focus so the rest of the window is only ever showing one conceptual area at a time. Clicking a root node resets the middle and right panels to that area's "overview" view.
 
 # The Four Root Sections
 
@@ -73,9 +73,9 @@ The skeleton of the world: how chunks are sized, how the world extends per axis,
 - **Base Block Size**: the size of one block in Unreal units (centimetres). Sets the visual scale of the world.
 - **Axis Behavior** (X, Y, Z): an enum per axis controlling world extent. *Infinity* lets the world stretch as far as the integer and file-system limits allow, *SingleChunk* renders only one chunk on that axis (useful for thin 2.5D worlds), other entries cover the values in between.
 - **Cache File Size**: chunks per axis per on-disk cache file. Even values, minimum 4, maximum 64. Changing this invalidates existing cache and save data, so set it once at the start of a project.
-- **Custom Feature Defaults**: a dynamic integer array. Each entry is the default value for one custom block property slot (HP, ownership, faction, age, anything you write per block at runtime). The array length defines how many custom slots each block carries; changing it after the fact invalidates custom save data. See [Custom Block Values](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Custom-Block-Values) for the runtime side.
-- **Chunks DataTable** (asset picker): an external DataTable defining the LOD layers. Optional; if empty, layers come from the WorldGenDef's internal *World Chunks* array.
-- **Biomes DataTable** (asset picker): an external DataTable listing biomes. Optional; if empty, biomes come from the WorldGenDef's internal *World Biomes* array. Setting one here loads the rows into the window's working copy and clears the current biome selection.
+- **Custom Feature Defaults**: a dynamic integer array. Each entry is the default value for one custom block property slot (HP, ownership, faction, age, anything you write per block at runtime). The array length defines how many custom slots each block carries, changing it after the fact invalidates custom save data. See [Custom Block Values](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Custom-Block-Values) for the runtime side.
+- **Chunks DataTable** (asset picker): an external DataTable defining the LOD layers. Optional, if empty, layers come from the WorldGenDef's internal *World Chunks* array.
+- **Biomes DataTable** (asset picker): an external DataTable listing biomes. Optional, if empty, biomes come from the WorldGenDef's internal *World Biomes* array. Setting one here loads the rows into the window's working copy and clears the current biome selection.
 
 Both DataTable pickers go through the [DataTable Workflow](#datatable-workflow) described further down.
 
@@ -124,7 +124,7 @@ A single toggle that flips the generator's notion of "up" from world Z to a radi
 
 ## 2. Resources Section
 
-Expand the **Resources** root in the tree to reveal nine sub-categories. Each one manages a single array on the WorldGenDef. Selecting a category shows the entry list in the middle panel; selecting an entry within that list opens the detail editor in the right panel.
+Expand the **Resources** root in the tree to reveal nine sub-categories. Each one manages a single array on the WorldGenDef. Selecting a category shows the entry list in the middle panel, selecting an entry within that list opens the detail editor in the right panel.
 
 ### How resource lists behave
 
@@ -143,7 +143,7 @@ Expand the **Resources** root in the tree to reveal nine sub-categories. Each on
 2. **Multi-Material Groups**
 <img width="1505" height="909" alt="WorldGenDefMulti" src="https://github.com/user-attachments/assets/d26bed33-3bb1-4d33-b6f4-1874fb51f57d" />
 
-   Each group holds up to 256 material slots and produces one master material on demand. Group 0 owns material indices 0 to 255, Group 1 owns 256 to 511, and so on. The list display shows `[<index>] <name> (<blend mode>, <active count>/256)` so you can see the group's blend mode and how many slots are filled at a glance. Adding a new group automatically pads the *Materials* array to `groups * 256` so the slots are addressable; entries are added to the *Materials* list as you populate the group. A **Build Multi-Material** button on each group's header runs the master-material generation pipeline that wires the slots through the [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) expression nodes.
+   Each group holds up to 256 material slots and produces one master material on demand. Group 0 owns material indices 0 to 255, Group 1 owns 256 to 511, and so on. The list display shows `[<index>] <name> (<blend mode>, <active count>/256)` so you can see the group's blend mode and how many slots are filled at a glance. Adding a new group automatically pads the *Materials* array to `groups * 256` so the slots are addressable, entries are added to the *Materials* list as you populate the group. A **Build Multi-Material** button on each group's header runs the master-material generation pipeline that wires the slots through the [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) expression nodes.
 
 3. **Meshes**
 <img width="1505" height="909" alt="WorldGenDefMesh" src="https://github.com/user-attachments/assets/0f08cca5-a585-40da-9004-9a18c12c75a2" />
@@ -153,7 +153,7 @@ Expand the **Resources** root in the tree to reveal nine sub-categories. Each on
 4. **Material Selectors**
 <img width="1505" height="909" alt="WorldGenDefMaterialSection" src="https://github.com/user-attachments/assets/e7cd52f0-480b-47a4-b10d-e2d45f1b0318" />
 
-   Weighted-random material picks. Each selector holds a list of material entries with weights; the runtime picks one based on the weights. Selectors sit at indices that start at the *RandomMaterial* constant offset (0x00100000), so biome instructions can reference either a concrete material or a selector with the same field. The Asset Index Widget excludes the selector itself from its own dropdown to prevent self-reference loops.
+   Weighted-random material picks. Each selector holds a list of material entries with weights, the runtime picks one based on the weights. Selectors sit at indices that start at the *RandomMaterial* constant offset (0x00100000), so biome instructions can reference either a concrete material or a selector with the same field. The Asset Index Widget excludes the selector itself from its own dropdown to prevent self-reference loops.
 
 5. **Mesh Selectors**
 <img width="1505" height="909" alt="WorldGenDefMeshSection" src="https://github.com/user-attachments/assets/280f7aeb-a12e-4aea-8b83-b9231e86260e" />
@@ -178,7 +178,7 @@ Expand the **Resources** root in the tree to reveal nine sub-categories. Each on
 9. **Deco Bindings**
 <img width="1505" height="909" alt="WorldGenDefDecoBinding" src="https://github.com/user-attachments/assets/3850cce4-d141-423e-ba62-aa33b0341113" />
 
-   Bindings between materials and the deco meshes that should appear on them. Each binding lists material indices and a weighted list of deco mesh entries; for example, "on every grass material, place 70% grass blades, 25% flowers, 5% mushrooms".
+   Bindings between materials and the deco meshes that should appear on them. Each binding lists material indices and a weighted list of deco mesh entries, for example, "on every grass material, place 70% grass blades, 25% flowers, 5% mushrooms".
 
 ### Middle and right panels
 
@@ -307,13 +307,13 @@ Selecting a layer opens its property editor in the right panel. The editor group
 - **Collision** (bool): the master switch. When off, no collision is generated for this layer. When on, the rest of the collision fields appear.
 - **Collision Profile**: the Unreal collision profile name applied to chunks at this layer.
 - **Collision Enabled**: standard *No Collision* / *Query Only* / *Physics Only* / *Query And Physics* enum.
-- **Collision Type**: the geometry algorithm. *Box* (greedy box merge) is fastest and ideal for cubic chunks; *Convex* covers beveled and crumpled chunks; *HexBox* and *HexBox5* are specific to hexagonal geometry, *HexBox* is the cheaper variant but needs near-equilateral hexagons, *HexBox5* works on any aspect ratio at higher body count.
+- **Collision Type**: the geometry algorithm. *Box* (greedy box merge) is fastest and ideal for cubic chunks, *Convex* covers beveled and crumpled chunks, *HexBox* and *HexBox5* are specific to hexagonal geometry, *HexBox* is the cheaper variant but needs near-equilateral hexagons, *HexBox5* works on any aspect ratio at higher body count.
 - **Collision Size Offset** (float, -10 to +10, scaled by block factor): grows or shrinks every collision body by this amount. Positive values extend hitboxes outward, negative values shrink them.
 
 ### Shadows
 
 - **Shadows** (bool): chunk meshes at this layer cast shadows when on.
-- **Affect Lumen** (bool): chunk meshes contribute to Lumen GI and Distance Field Lighting. Disable on far-LOD layers to reduce update cost; the toggle takes effect at the next world restart because chunks have to be reassigned to the right component pool.
+- **Affect Lumen** (bool): chunk meshes contribute to Lumen GI and Distance Field Lighting. Disable on far-LOD layers to reduce update cost, the toggle takes effect at the next world restart because chunks have to be reassigned to the right component pool.
 
 ### Features
 
@@ -341,7 +341,7 @@ When *Use Multi Material* is off, the panel exposes:
 - **IM Collision Profile** (FName): collision profile for the instances.
 - **IM Collision Enabled** (enum): collision-enabled mode for the instances.
 - **Instanced Mesh Shadows** (bool): instanced meshes cast shadows.
-- **Instanced Mesh Affect Lumen** (bool): instances contribute to Lumen. Same trade-off as the chunk-mesh equivalent above; takes effect at the next ISM rebuild.
+- **Instanced Mesh Affect Lumen** (bool): instances contribute to Lumen. Same trade-off as the chunk-mesh equivalent above, takes effect at the next ISM rebuild.
 - **Enable Deco Meshes** (bool): decoration meshes (grass, surface clutter) render on this layer. Typically only on the finest layer.
 
 The right panel is scrollable, so the property list expands cleanly even on shorter monitors.
@@ -356,7 +356,7 @@ Used everywhere you pick a material, mesh, template, or deco mesh by index.
 
 - 64x64 live thumbnail of the currently selected asset.
 - Dropdown list with 24x24 previews for each option so you can scan visually.
-- Drag and drop from the Content Browser: if the asset is not yet in the list, it is added automatically and then selected; if it already exists, the widget snaps to that index.
+- Drag and drop from the Content Browser: if the asset is not yet in the list, it is added automatically and then selected, if it already exists, the widget snaps to that index.
 - Browse to Asset (sync the Content Browser) and Open in editor buttons.
 - When used inside a selector, the widget excludes the selector itself from the dropdown, preventing infinite recursion.
 
@@ -453,7 +453,7 @@ From here you can iterate, swap resources, tweak filters, reorder instructions, 
 
 The window covers the overwhelming majority of configuration cases, but a few tasks still live elsewhere:
 
-- **Authoring the assets themselves**: materials, static meshes, template Blueprints, Blueprint Noise Editor classes. The window references these; it does not create them.
+- **Authoring the assets themselves**: materials, static meshes, template Blueprints, Blueprint Noise Editor classes. The window references these, it does not create them.
 - **Version-controlling the WorldGenDef Blueprint**: handled as a normal asset in source control.
 - **Runtime behaviour** not backed by the WorldGenDef data (player controllers, save/load plumbing, UI).
 

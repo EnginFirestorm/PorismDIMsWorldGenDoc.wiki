@@ -34,7 +34,7 @@ The master switch. Default **on**. With it off, every chunk is regenerated on de
 
 ### Max Cache Mem Use
 
-How much cache data is allowed to live in RAM at any time, in MiB. Default **1024**. When the in-memory cache grows past this, the oldest unreferenced entries are evicted to disk. Raise this on memory-rich platforms; lower it on memory-starved targets.
+How much cache data is allowed to live in RAM at any time, in MiB. Default **1024**. When the in-memory cache grows past this, the oldest unreferenced entries are evicted to disk. Raise this on memory-rich platforms, lower it on memory-starved targets.
 
 ### Cache Target
 
@@ -59,7 +59,7 @@ The pool-allocator arena that backs the in-memory save buffers (the structures t
 
 The grid size of each on-disk cache file, in chunks per axis. Default **8**, minimum 4, maximum 64. A 3D generator stores `FileSize^3` chunks per file (so the default 8 = 512 chunks per file); 2D generators store `FileSize^2`. The file pre-generation pipeline batches `FileSize / 2` chunks per axis at a time.
 
-Set this through the [World Section, General group](WorldGen-Config-Window#general) of the WorldGen Config Window. Leaving it at the default is nearly always correct. Raise it only if you have unusually small chunks and too many disk files; lower it if you have unusually large chunks and file I/O latency matters.
+Set this through the [World Section, General group](WorldGen-Config-Window#general) of the WorldGen Config Window. Leaving it at the default is nearly always correct. Raise it only if you have unusually small chunks and too many disk files, lower it if you have unusually large chunks and file I/O latency matters.
 
 > **Changing this invalidates existing cache and save data.** Set it once at the start of the project and leave it alone afterwards.
 

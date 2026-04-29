@@ -10,7 +10,7 @@ Two settings on the [World Section](WorldGen-Config-Window#1-world-section) defi
 
 ## Base Block Size
 
-The size of one block at LOD 0 (the finest layer), measured in Unreal units. Sets the visual scale of the world: a noise value of 20,000 stays 20,000 world units whether your base block is 10, 25, 50, or 100. The default is 100, which is comfortable for character-scale gameplay; smaller values produce denser, more detailed terrain at higher generation cost.
+The size of one block at LOD 0 (the finest layer), measured in Unreal units. Sets the visual scale of the world: a noise value of 20,000 stays 20,000 world units whether your base block is 10, 25, 50, or 100. The default is 100, which is comfortable for character-scale gameplay, smaller values produce denser, more detailed terrain at higher generation cost.
 
 ![WorldGeneratorDefinition2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/c1dd3b19-57b3-4d57-86ae-c9a9ad6320a6)
 ![WorldGeneratorDefinitionBaseBlockSize](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/96b5a3f8-8d44-452b-9eda-06f0721add69)
@@ -116,7 +116,7 @@ Setting Sector Count per axis lets you build 2.5D platformers with a shallow Z r
 The Block Shape group's other sizing fields scale the layer's footprint without changing the LOD stack:
 
 - **Block Size Multi** (double, minimum 0.01): per-LOD multiplier on the [Base Block Size](#base-block-size). A larger value expands the chunk's spatial reach without increasing polygon count, but at the cost of collision accuracy. Every fourth block becomes invisible at finer resolution if you jump by 4x between LODs.
-- **Chunk Size Multi** (X, Y, Z): per-axis multiplier on the [Chunk Block Size](#chunk-block-size). Default 1 (use the global size). Factor 1.5 produces 48 blocks per chunk on the affected axis; 2.0 produces 64.
+- **Chunk Size Multi** (X, Y, Z): per-axis multiplier on the [Chunk Block Size](#chunk-block-size). Default 1 (use the global size). Factor 1.5 produces 48 blocks per chunk on the affected axis, 2.0 produces 64.
 - **Gen Template Detail Level** (int, -1 disables): when set, the layer's surface noise is evaluated as if it were running at the given coarser LOD index. Useful when you want the look of a lower LOD without also changing the block size.
 
 For a coherent LOD chain, the Block Size Multi values should nest cleanly in a ratio sequence. Child-to-parent ratios of 2x or 4x work best. Common patterns with [Base Block Size](#base-block-size) of 100 in a four-layer setup:
@@ -201,7 +201,7 @@ A mirror of the per-chunk Collision and Shadow toggles, but for ISM instances sp
 
 # Adaptive view range
 
-On top of the configured per-layer ranges, the generator adapts the actual streamed range based on frame time. Two threshold settings (*Target Frame Time Min* and *Max*) say what frame budget you are aiming for, and two factor settings (*Frame View Range Factor Min* and *Max*) clamp how far the adaptation can shrink or grow the range. When the frame time is below the target, the range expands toward the max factor; when it goes above, the range shrinks toward the min factor. The result is a generator that automatically keeps the view as wide as the hardware can handle without you tweaking numbers.
+On top of the configured per-layer ranges, the generator adapts the actual streamed range based on frame time. Two threshold settings (*Target Frame Time Min* and *Max*) say what frame budget you are aiming for, and two factor settings (*Frame View Range Factor Min* and *Max*) clamp how far the adaptation can shrink or grow the range. When the frame time is below the target, the range expands toward the max factor, when it goes above, the range shrinks toward the min factor. The result is a generator that automatically keeps the view as wide as the hardware can handle without you tweaking numbers.
 
 For tuning these knobs and the related thread-pool sizes, see [Performance Tuning, Adaptive view-range tuning](Performance-Tuning#large-worlds--high-view-range).
 
@@ -214,7 +214,7 @@ In addition to the per-layer settings, each registered [walker](Chunk-World-Walk
 Polygon and memory counts multiply fast across layers. A few rules of thumb:
 
 - **Collisions and shadows only on the finest two layers.** Everything else is visual.
-- **Multi-material and deco meshes only on the finest layer or two.** Their cost is per chunk; spreading them across the stack rarely pays off visually.
+- **Multi-material and deco meshes only on the finest layer or two.** Their cost is per chunk, spreading them across the stack rarely pays off visually.
 - **Raise Chunk Size Multi on coarser layers** (for example, 2.0, 3.0) to have fewer chunks for a given range. Trades per-chunk work for fewer chunks. Often a big win.
 - **Watch for cache staleness.** Changing [Chunk Block Size](#chunk-block-size), [Block Size Multi](#sizing), or [Chunk Size Multi](#sizing) invalidates the on-disk cache, the generator detects this via a checksum.
 - **Monitor with [Debug Stats](Debug-Stats).** `MeshPoints` and `PolyCount` per layer are the fastest tells for where memory or GPU time is going.

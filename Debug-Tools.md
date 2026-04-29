@@ -24,13 +24,13 @@ Useful for understanding where the work units actually sit in space.
 
 ## Collision overlay
 
-**Show Debug Chunk Collision** renders the generated collision shapes on top of the visible mesh. Green is a simple box body (cheap), magenta is a triangle-mesh body (expensive). If you see magenta where you expected green, you are generating heavier collision than necessary; if you see nothing, you have a collision gap.
+**Show Debug Chunk Collision** renders the generated collision shapes on top of the visible mesh. Green is a simple box body (cheap), magenta is a triangle-mesh body (expensive). If you see magenta where you expected green, you are generating heavier collision than necessary, if you see nothing, you have a collision gap.
 
 ## Template debug
 
 **Show Debug Template Center Blocks** draws lines wherever a template was placed during generation. Critical when you author template placement noise and need to confirm where the generator decided to spawn your templates before they actually finish spawning.
 
-**Debug Template Center Lifetime** (default 300 seconds) controls how long each line persists. Lower it if you are traversing the world quickly and do not want stale lines cluttering the view; raise it during static authoring work where you want the lines to stay visible while you inspect.
+**Debug Template Center Lifetime** (default 300 seconds) controls how long each line persists. Lower it if you are traversing the world quickly and do not want stale lines cluttering the view, raise it during static authoring work where you want the lines to stay visible while you inspect.
 
 ## Per-LOD Debug Material
 

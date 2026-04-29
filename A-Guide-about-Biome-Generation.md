@@ -11,7 +11,7 @@ If a Image can not be read. Please open it in another Tab. The most images were 
 ## Difference between Biome and Domain in the Noise System
 A Biome represents the visible parts of the generated world, such as cliffs, mountains, or deserts.
 
-A Domain, on the other hand, defines the area where the map is allowed to generate. Think of it like a boundary; it prevents biome generation beyond its range.
+A Domain, on the other hand, defines the area where the map is allowed to generate. Think of it like a boundary, it prevents biome generation beyond its range.
 
 The key difference between Biome and Domain lies in their output behavior. As described in the “[Max & Min](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification#max--min)” section:
 

@@ -21,7 +21,7 @@ Three options, in order of convenience:
 2. **[WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window)** noise pickers, a lot of fields in biome editing accept either a Blueprint Noise Editor reference or a raw FastNoise2 Base64 string.
 3. **The [FastNoise2 NoiseTool](https://github.com/Auburn/FastNoise2/releases)**: the external authoring tool from the FastNoise2 project. Export a Base64 string and paste it into a noise field.
 
-The [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification) page walks through common noise building blocks; [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation) covers how to combine them into full biomes.
+The [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification) page walks through common noise building blocks, [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation) covers how to combine them into full biomes.
 
 ### The generator is stuttering, where do I start?
 

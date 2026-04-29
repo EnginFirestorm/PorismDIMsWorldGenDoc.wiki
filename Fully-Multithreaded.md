@@ -10,7 +10,7 @@ The workers are split into three pools, each with its own size:
 - **Secondary pool**: handles chunks beyond the primary zone. The outer view frontier. These matter less for immediate playability but still need to keep up so the far view fills in.
 - **File pre-generation pool**: cache warming. These threads run ahead of the player and pre-write chunk files to disk so subsequent visits load from disk instead of from noise.
 
-Each pool's size is independent. On strong hardware you can grow all three; on tighter targets you can shrink the secondary and file pools first while keeping primary responsive.
+Each pool's size is independent. On strong hardware you can grow all three, on tighter targets you can shrink the secondary and file pools first while keeping primary responsive.
 
 ## Realistic limits
 

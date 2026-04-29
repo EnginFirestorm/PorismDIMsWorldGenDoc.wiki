@@ -18,7 +18,7 @@ The [LOD detail editor](WorldGen-Config-Window#4-lod-section) groups the per-lay
 - **Collision Profile**: the Unreal collision profile name (for example `BlockAll`, `NoCollision`, or any custom profile from your project's `Project Settings -> Engine -> Collision`). Lets you choose per-layer what responds to what.
 - **Collision Enabled**: the standard *No Collision* / *Query Only* / *Physics Only* / *Query And Physics* enum. Most voxel games want *Query And Physics* on the active gameplay layer.
 - **Collision Type**: one of the [algorithms](#algorithms) listed above. Defaults sensibly per [Chunk Type](Shape-Generation), but you can override.
-- **Collision Size Offset** (float, -10 to +10, scaled by block factor): grows or shrinks every collision body by this amount. Positive values extend hitboxes outward, negative values shrink them. Rarely needed; a small negative value can shrink bodies slightly to avoid surface penetration issues.
+- **Collision Size Offset** (float, -10 to +10, scaled by block factor): grows or shrinks every collision body by this amount. Positive values extend hitboxes outward, negative values shrink them. Rarely needed, a small negative value can shrink bodies slightly to avoid surface penetration issues.
 
 For most games, enable collision generation only on the two finest LOD layers: the one the player walks on and the next one out as a safety net so actors do not fall through during LOD transitions. See [LOD and View Range, Collision](LOD-and-View-Range#collision) for the per-layer recommendation in context.
 
@@ -31,7 +31,7 @@ Each material in the [Materials list](WorldGen-Config-Window#the-nine-sub-catego
 - **Collision Profile Name** (default `BlockAll`): the Unreal profile to use for blocks of this material, overriding the [per-LOD Collision Profile](#per-lod-collision-settings).
 - **Collision Enabled** (default `Query And Physics`): the same enum as the per-LOD setting, but applied per material.
 
-Both fields are exposed by the [Materials detail editor](WorldGen-Config-Window#the-nine-sub-categories) in the right panel of the Resources section. Adding a fresh material entry initializes them to the defaults shown above; from then on, the per-material setting wins over the per-LOD setting wherever the two are different.
+Both fields are exposed by the [Materials detail editor](WorldGen-Config-Window#the-nine-sub-categories) in the right panel of the Resources section. Adding a fresh material entry initializes them to the defaults shown above, from then on, the per-material setting wins over the per-LOD setting wherever the two are different.
 
 ## Tracing for specific materials
 A common pattern is wanting traces that only hit certain world materials. For example, a "block detection" trace that ignores everything except solid terrain, or a tool-specific trace that only registers on harvestable materials. The right way to set this up is with a Trace Channel.

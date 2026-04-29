@@ -93,7 +93,7 @@ The list lives on the [Deco Meshes sub-category](WorldGen-Config-Window#the-nine
   - `X Plus` / `X Zero` / `X Minus`: same split along the X axis.
   - `Y Plus` / `Y Zero` / `Y Minus`: same split along the Y axis.
 
-  `Zero` variants target near-vertical surfaces on that axis; `Plus` and `Minus` variants target faces actually pointing along the axis.
+  `Zero` variants target near-vertical surfaces on that axis, `Plus` and `Minus` variants target faces actually pointing along the axis.
 - **Normal Tolerance** (0 to 1): the allowed deviation from the preferred Normal Mode. `0` means exact match only, `1` means accept any angle.
 - **Align to Polygon Normal**: when on, the decoration is tilted to match the surface normal (grass that follows slopes). When off, the decoration stays upright regardless of surface tilt (flowers that always point up).
 
@@ -113,7 +113,7 @@ Mesh-instance rendering is gated per LOD layer. The [LOD detail editor](WorldGen
 
 - **Render Instanced Meshes**: master switch. When off, no [World Mesh instances](#world-mesh-entry-properties) render on this layer at all. Useful when a distant layer should look like a clean silhouette without per-mesh detail.
 - **Enable Deco Meshes**: same idea for [decoration meshes](#deco-meshes-decoration-bound-to-surfaces). Typically only on the finest layer, decoration on distant layers is too small to read.
-- **Instanced Mesh Collision** (with conditional **IM Collision Profile** and **IM Collision Enabled**): mirrors the per-chunk Collision settings, but for ISM instances. When on, the next two fields appear and you can pick the profile and the enabled mode for the instances. Recommended only on the finest layer; smaller meshes can otherwise get expensive fast.
+- **Instanced Mesh Collision** (with conditional **IM Collision Profile** and **IM Collision Enabled**): mirrors the per-chunk Collision settings, but for ISM instances. When on, the next two fields appear and you can pick the profile and the enabled mode for the instances. Recommended only on the finest layer, smaller meshes can otherwise get expensive fast.
 - **Instanced Mesh Shadows**: ISM instances cast shadows on this layer. Recommended on the two finest layers only, ISM shadows on coarser layers cost more than they contribute visually.
 - **Instanced Mesh Affect Lumen**: ISM instances participate in Lumen GI and Distance Field Lighting. Same trade-off as the chunk-mesh equivalent on [Shadows](LOD-and-View-Range#shadows). Takes effect at the next ISM rebuild.
 

@@ -35,7 +35,7 @@ Your challenge: chunks must pop in instantly because the player covers vast dist
 2. **Warm the cache early.** File-task threads can pre-generate tiles ahead of the player.
    - Set **Max File Tasks** to 2–4. Each worker pre-generates batches (cache files) before the player arrives.
    - Only works if **Use Cache** is enabled and you have a persistent **Cache Target** folder.
-   - Test once: the first run will cache-miss and be slow; subsequent runs use cached tiles and are fast.
+   - Test once: the first run will cache-miss and be slow, subsequent runs use cached tiles and are fast.
 
 3. **Tighten the primary zone.** Chunks within **Primary Range** (chunks of the finest LOD around the player) get top priority.
    - Default is 2.0, reasonable for walking speed.
@@ -140,7 +140,7 @@ Your challenge: minimize CPU and memory footprint, trade polish for responsivene
    - Lower values = less per-frame spike, but longer warm-up times.
 
 5. **Disable features you don't need.**
-   - **Max Ray Tracing Segments:** 0 (or very low). RT is expensive on mobile; skip it.
+   - **Max Ray Tracing Segments:** 0 (or very low). RT is expensive on mobile, skip it.
    - **Use Cache:** false on very constrained devices (saves cache I/O overhead, but trades disk speed for regen CPU).
    - **Activate Chunk Update Events:** false if you don't use them. Saves a small per-chunk dispatch cost.
 
@@ -188,7 +188,7 @@ Your challenge: manage ISM component and collision explosion without frame-time 
 
 3. **Budget collision setup carefully.**
    - **Max Deferred Collision Setups Per Frame:** 16–32. Spread Chaos body creation over many frames.
-   - **ISM Pool Growth Per Miss:** 1 (conservative). Grow collision pools gradually; don't overshoot.
+   - **ISM Pool Growth Per Miss:** 1 (conservative). Grow collision pools gradually, don't overshoot.
 
 4. **Merge render proxies for parent chunks.**
    - **Max Merged Proxy GPU Inits Per Frame:** 8–16. Parent chunks can merge their children's geometry into one big proxy to reduce draw calls.

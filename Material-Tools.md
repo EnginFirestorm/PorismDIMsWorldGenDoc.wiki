@@ -1,6 +1,6 @@
 # Material Tools
 
-A voxel world looks blocky out of the box, with hard seams wherever two materials meet. The plugin replaces that with a multi-material system that smoothly blends materials across the corners of each triangle, so grass fades into dirt, stone gives way to sand, and snow stipples onto rock without any visible boundary. The blending happens per pixel and reads packed per-vertex data the generator writes for free; you never touch the vertex data yourself.
+A voxel world looks blocky out of the box, with hard seams wherever two materials meet. The plugin replaces that with a multi-material system that smoothly blends materials across the corners of each triangle, so grass fades into dirt, stone gives way to sand, and snow stipples onto rock without any visible boundary. The blending happens per pixel and reads packed per-vertex data the generator writes for free, you never touch the vertex data yourself.
 
 Setting all of that up by hand would mean wiring slot blends, vertex factory data, and per-axis projections through dozens of material nodes. The Material Tools described on this page take care of two parts of that job:
 
@@ -166,7 +166,7 @@ None.
 | `World` | Polygon normal in world space. Use for world-space triplanar mapping. |
 | `Local` | Polygon normal in object / local space. Useful for rotated or scaled meshes and physics-aligned texturing. |
 
-Both are computed from the same `ddx` / `ddy` derivatives; pick whichever pin matches the space your downstream nodes expect.
+Both are computed from the same `ddx` / `ddy` derivatives, pick whichever pin matches the space your downstream nodes expect.
 
 ### Properties
 

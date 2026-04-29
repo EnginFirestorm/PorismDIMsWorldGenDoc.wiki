@@ -35,7 +35,7 @@ Index into the [Meshes list](Instanced-Static-Mesh-Support#world-mesh-entry-prop
 
 ## Chunk
 
-A wrapper around the internal chunk object. Most users only need the position fields below; the chunk reference itself is mainly internal.
+A wrapper around the internal chunk object. Most users only need the position fields below, the chunk reference itself is mainly internal.
 
 ## Detail Level
 
@@ -75,7 +75,7 @@ Voxel worlds have four coordinate systems that matter: UE world position (Unreal
 
 Converts a standard Unreal hit result into a [Chunk World Hit](#chunk-world-hit). Only works on hits from `Line Trace` / `Sweep` operations, standard collision hits don't carry all the face / UV info needed to identify the exact block. If `CheckSuccess` comes back false, the hit wasn't against ChunkWorld geometry (or the generator was unavailable).
 
-`Use Location` is currently **a reserved parameter**: the signature takes it, but the implementation in `ChunkWorldTera.cpp` does not branch on its value (it dispatches purely on the chunk's internal collision layout). Pass `false` for now; once the flag is wired up, this page will document its effect. The function has historically been accurate for both beveled/crumpled geometry and optimized index buffers, so for most users this is a non-issue today.
+`Use Location` is currently **a reserved parameter**: the signature takes it, but the implementation in `ChunkWorldTera.cpp` does not branch on its value (it dispatches purely on the chunk's internal collision layout). Pass `false` for now, once the flag is wired up, this page will document its effect. The function has historically been accurate for both beveled/crumpled geometry and optimized index buffers, so for most users this is a non-issue today.
 
 ![GetChunkWorldHit](https://github.com/user-attachments/assets/2eabde6d-a3cb-4169-b3e0-5ca45718a9fe)
 
@@ -136,12 +136,12 @@ A **non-blocking** variant of Get Block Value. If the cache is busy (e.g., an LR
 
 ## Set Block Value / Values
 
-`SetBlockValueByBlockWorldPos(pos, materialIndex, refreshChunks=true)` overwrites a block. Pass `EmptyMaterial` (the integer constant `0x000FFFFF`: **not** `-1`) to clear a block to air. Raw negative values are not interpreted as air; they store as-is.
+`SetBlockValueByBlockWorldPos(pos, materialIndex, refreshChunks=true)` overwrites a block. Pass `EmptyMaterial` (the integer constant `0x000FFFFF`: **not** `-1`) to clear a block to air. Raw negative values are not interpreted as air, they store as-is.
 
 For batches:
 
 - `SetBlockValuesByBlockWorldPos(posArr, matArr, refresh)`: synchronous. Blocks the calling thread until done.
-- `SetBlockValuesByBlockWorldPosAsync(posArr, matArr, refresh)`: asynchronous. Returns immediately; the work is picked up by a worker thread.
+- `SetBlockValuesByBlockWorldPosAsync(posArr, matArr, refresh)`: asynchronous. Returns immediately, the work is picked up by a worker thread.
 
 **`refreshChunks`** controls whether affected chunks re-mesh immediately. When you're about to do many edits in a row, pass `false` for all but the last call to avoid redundant rebuilds. Chunk rebuilds happen off the game thread and typically finish within a few milliseconds each, but the game-thread dispatch cost is real.
 
@@ -273,7 +273,7 @@ When you rename or reorder materials / meshes / biomes between sessions, the ind
 
 - **`ReadSaveMaterialMapping(out materialPaths, out meshPaths, out biomeNames)`**: reads the mapping file stored alongside the save. Returns false for legacy saves without mapping.
 - **`WriteSaveMaterialMapping()`**: writes the current WorldGenDef mapping to the save directory. Do this after a major reorganization so the next session has a reference.
-- **`ValidateSaveMapping(out report)`**: compares stored mapping to current WorldGenDef. Returns false on mismatch; `report` lists the differences.
+- **`ValidateSaveMapping(out report)`**: compares stored mapping to current WorldGenDef. Returns false on mismatch, `report` lists the differences.
 - **`RemapSaveIndices(MaterialRemap, MeshRemap, BiomeRemap)`**: applies a remap table (old index → new index) to existing save data. **Stop the generator first.**
 
 Typical workflow: rename assets → call `ValidateSaveMapping` → build a remap map from the report → call `RemapSaveIndices` → `WriteSaveMaterialMapping` → start generator.
@@ -309,14 +309,14 @@ The function returns a fragmentation result with the success flag, failure reaso
 
 **`AChunkWorld` blocks TransferToWorld** to avoid conflicts with its generation pipeline. Use `AChunkWorldShell` (or base) as the source when you need transfer.
 
-Before invoking transfer, call **`UWorldGenDef::IsCompatibleForTransfer(otherDef, outReport)`** on the source's `WorldGenDef` against the target's. It returns `true` when material, mesh, biome, and template index layouts match between the two definitions; otherwise it fills `outReport` with the first blocking mismatch. Running transfer against an incompatible definition will place blocks at mismatched indices, so this check is a good safety gate in release builds.
+Before invoking transfer, call **`UWorldGenDef::IsCompatibleForTransfer(otherDef, outReport)`** on the source's `WorldGenDef` against the target's. It returns `true` when material, mesh, biome, and template index layouts match between the two definitions, otherwise it fills `outReport` with the first blocking mismatch. Running transfer against an incompatible definition will place blocks at mismatched indices, so this check is a good safety gate in release builds.
 
 ---
 
 # Performance notes
 
 - Every `Set...` call without `refreshChunks = false` can trigger a chunk rebuild. Bundle edits: pass `false` for all but the last, or use the batch variants.
-- `Async` batch variants hand off to a worker thread immediately; game-thread cost is minimal. Use them whenever the result doesn't need to be visible in the next frame.
+- `Async` batch variants hand off to a worker thread immediately, game-thread cost is minimal. Use them whenever the result doesn't need to be visible in the next frame.
 - `TryGetBlockValueByBlockWorldPos` is the only read function safe to call every frame from HUD / input handling. The blocking variants can stall for tens of milliseconds during cache LRU cleanup.
 - Custom values don't trigger rebuilds. Splitting visible state (material) and hidden state (custom) between the two write paths can save a lot of redundant work.
 

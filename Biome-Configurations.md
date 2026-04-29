@@ -8,7 +8,7 @@ This page covers every field you can set on a biome, every option in the right-h
 
 The recommended way to author biomes is the **Biome Combined Panel** in the [WorldGen Config Window](WorldGen-Config-Window#3-biomes-section). Pick a biome row in the Biomes Overview, and the middle panel turns into a header editor on top with a 13-stage tree below. Selecting a stage entry opens its **Instruction Detail Editor** in the right panel. Selecting a template entry opens the **Template Detail Editor** in the same place.
 
-The same biomes can also live in an external DataTable. The Config Window lets you swap between an internal array on the [WorldGenDef](WorldGen-Config-Window#1-world-section) and a linked DataTable with a single click; both modes use the same fields and the same editors. See [DataTable Workflow](WorldGen-Config-Window#datatable-workflow) for the migration buttons.
+The same biomes can also live in an external DataTable. The Config Window lets you swap between an internal array on the [WorldGenDef](WorldGen-Config-Window#1-world-section) and a linked DataTable with a single click, both modes use the same fields and the same editors. See [DataTable Workflow](WorldGen-Config-Window#datatable-workflow) for the migration buttons.
 
 ![Biome](https://github.com/user-attachments/assets/9e84ce7e-d86d-4232-b6d6-c0aade57b3ea)
 
@@ -32,7 +32,7 @@ Hidden biomes still occupy their row position. Their index is preserved, so togg
 
 # Where the biome lives: Domain noise
 
-The Domain noise answers the fundamental question "does this biome exist at this point in the world?". Positive output means the biome is present; the magnitude represents its **strength**, which is used to resolve overlap between neighbouring biomes.
+The Domain noise answers the fundamental question "does this biome exist at this point in the world?". Positive output means the biome is present, the magnitude represents its **strength**, which is used to resolve overlap between neighbouring biomes.
 
 If multiple biomes have positive domain output at the same position, the one with the highest strength wins the surface. This is the rule of the road, everything else about overlap is just controlled shaping around that rule.
 
@@ -362,7 +362,7 @@ Surface-only biomes must appear at the **end** of the biome list. If they are or
 A few rules of thumb that pay off in nearly every project:
 
 - **Fewer biomes beat more biomes.** Each biome's domain runs per candidate block. A 10-biome world is roughly half as expensive at the biome stage as a 20-biome world, even if the second 10 biomes are simple.
-- **Express variants through Dual Switch, not new biomes.** Two grass-and-mud sub-zones inside one biome share the domain noise; two separate biomes each run their own.
+- **Express variants through Dual Switch, not new biomes.** Two grass-and-mud sub-zones inside one biome share the domain noise, two separate biomes each run their own.
 - **Keep overlap zones small.** [Domain Over](#domain-over) is convenient for soft transitions, but inside an overlap zone every overlapping biome's domain runs. Aim for thin overlap on the boundaries, not generous overlap throughout.
 - **Filter early.** [Block Filter](#block-filter-current-block) on a current-block material is cheap and prevents the more expensive scan from running. If your grass instruction only ever fires on soil, list soil in the filter.
 - **Pass 2 only when you must.** Cross-chunk scans have neighbour-dependency costs. Move the work into Pass 1 if you can.

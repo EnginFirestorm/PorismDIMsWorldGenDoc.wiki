@@ -12,7 +12,7 @@ A single triangle can use up to 12 different material slots (3 vertices times 4 
 
 The list of materials the world can use lives on the [Materials sub-category](WorldGen-Config-Window#the-nine-sub-categories) of the Resources section in the WorldGen Config Window. Every entry in the list represents one material slot the generator knows about. Biome instructions, terraforming calls, ocean configuration, and template foundations all reference materials by **index** into this list.
 
-> **Index 0 is reserved.** The internal `WorldGridMaterial` lives there; the user-visible material list starts at index 1. The Config Window enforces this automatically when you drag a new material in.
+> **Index 0 is reserved.** The internal `WorldGridMaterial` lives there, the user-visible material list starts at index 1. The Config Window enforces this automatically when you drag a new material in.
 
 Each entry holds the following fields, all of which the [Materials detail editor](WorldGen-Config-Window#the-nine-sub-categories) exposes in the right-hand panel:
 

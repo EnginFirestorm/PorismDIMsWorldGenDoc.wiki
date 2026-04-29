@@ -48,7 +48,7 @@ The associated [Block Tools](LOD-and-View-Range#block-tools) class is **Cubic Bl
 
 ## Crumple
 
-When enabled, applies random per-vertex offsets to block corners, making the surface appear imperfect and irregular. Purely visual and collision; does not modify saved data, so it can be toggled without breaking saves.
+When enabled, applies random per-vertex offsets to block corners, making the surface appear imperfect and irregular. Purely visual and collision, does not modify saved data, so it can be toggled without breaking saves.
 
 ![CubicChunkCrumple](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/ee27adf7-305c-4a56-a82c-b89802a4930d)
 
@@ -84,7 +84,7 @@ Note: the vertex-buffer optimizer (on the LOD) subtly changes the visible effect
 
 ### Re Normal Limit
 
-Blend factor between the old and the corrected normals. Default `0.5`. `1` is fully corrected; `0` is the original normals; intermediate values mix.
+Blend factor between the old and the corrected normals. Default `0.5`. `1` is fully corrected, `0` is the original normals, intermediate values mix.
 
 ## Use Soft Normals
 
@@ -120,7 +120,7 @@ The associated [Block Tools](LOD-and-View-Range#block-tools) class is **Hexagona
 
 Two specialized [collision algorithms](Collisions#algorithms) exist for hex chunks:
 
-- **HexBox**: 3 rotated box primitives per hex column. Fastest; requires a roughly equilateral shape (about 10% X/Y scale ratio tolerance).
+- **HexBox**: 3 rotated box primitives per hex column. Fastest, requires a roughly equilateral shape (about 10% X/Y scale ratio tolerance).
 - **HexBox5**: 5 box primitives per hex column. Works with non-equilateral hex geometry at the cost of more collision bodies per chunk.
 
 **Convex** also works as a fallback but is more expensive.

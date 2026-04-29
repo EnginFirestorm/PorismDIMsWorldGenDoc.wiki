@@ -22,7 +22,7 @@ Whether you're a beginner or an advanced C++ developer, it doesn't matter much. 
 
 ## Any Considerations?
 
-The plugin prioritizes performance and multi-threaded throughput. While that's great for players, it might occasionally surprise developers, because not every Unreal feature behaves identically on a chunked voxel mesh. If you hit one of those surprises, ask on Discord; we usually have either a workaround or an upcoming fix.
+The plugin prioritizes performance and multi-threaded throughput. While that's great for players, it might occasionally surprise developers, because not every Unreal feature behaves identically on a chunked voxel mesh. If you hit one of those surprises, ask on Discord, we usually have either a workaround or an upcoming fix.
 
 The plugin is under active development, so things will keep growing and shifting between versions. We try to keep the wiki honest about what exists today, and we recommend backing up your project and saves before upgrading the plugin. After updates, deleting your `Binaries`, `Build`, and `Intermediate` folders before reopening the project avoids a class of issues. See [Known bugs and solutions](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Known-bug-and-solutions) for the recurring ones.
 
@@ -42,7 +42,7 @@ Offers the possibility to prepare FastNoise scripts directly in Unreal. Around 4
 
 ### [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window)
 
-A dedicated Slate editor window (Window → Porism Tools → WorldGen Configuration) that brings every part of a world configuration into one place. Instead of digging through hundreds of nested properties on a Blueprint asset, you get a tree view that walks you through biomes, materials, meshes, templates, and LOD layers. Every asset slot shows a thumbnail, drag-and-drop swaps things in seconds, and removing an entry remaps every reference that pointed at it so your biomes do not silently break. We recommend it as the default way to author a world; the underlying assets stay editable in their normal Blueprint or DataTable form for anything advanced.
+A dedicated Slate editor window (Window → Porism Tools → WorldGen Configuration) that brings every part of a world configuration into one place. Instead of digging through hundreds of nested properties on a Blueprint asset, you get a tree view that walks you through biomes, materials, meshes, templates, and LOD layers. Every asset slot shows a thumbnail, drag-and-drop swaps things in seconds, and removing an entry remaps every reference that pointed at it so your biomes do not silently break. We recommend it as the default way to author a world, the underlying assets stay editable in their normal Blueprint or DataTable form for anything advanced.
 
 ### [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes)
 
@@ -50,7 +50,7 @@ Three editor modes ship with the plugin, each one taking over the viewport so yo
 
 ### [Generator Variants](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Generator-Variants)
 
-The ChunkWorld actor exists in four levels of capability, so you can pick the smallest one that covers what your game actually needs and skip the runtime cost of the rest. The lightest variant is enough for small fixed-size worlds that fully load on demand. Adding save/load, custom per-block data, and chunk-lifecycle events comes with the next level. Above that you get streaming and walker-based view-range management for large worlds, and the full variant on top brings the procedural generation pipeline, file caching, and startup templates. When you place an actor or pick a parent class for your own subclass, you choose how much machinery to bring along; properties documented across the wiki are tagged with the level they belong to so you always know which variant exposes them.
+The ChunkWorld actor exists in four levels of capability, so you can pick the smallest one that covers what your game actually needs and skip the runtime cost of the rest. The lightest variant is enough for small fixed-size worlds that fully load on demand. Adding save/load, custom per-block data, and chunk-lifecycle events comes with the next level. Above that you get streaming and walker-based view-range management for large worlds, and the full variant on top brings the procedural generation pipeline, file caching, and startup templates. When you place an actor or pick a parent class for your own subclass, you choose how much machinery to bring along, properties documented across the wiki are tagged with the level they belong to so you always know which variant exposes them.
 
 ### [Shape Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Shape-Generation)
 
@@ -114,7 +114,7 @@ Self-explanatory, there's really nothing more to add. Per-LOD collision generati
 
 ### [Cache and Save System](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Save-and-Cache-System)
 
-Stores generated chunks in memory and on disk for faster retrieval, significantly improving performance. Storage space is not an issue due to a fast compression function. Save functions are similar to caching, but specific to terraforming data: these are stored separately, so a save folder is portable between computers without taking the cache along. If you rename or reorder asset references in your world definition after a save was already written, the plugin ships Blueprint-callable repair helpers (validate, read, remap, write the asset mapping) that you wire into your own save-load flow to translate old indices to new ones; the plugin does not auto-repair silently because a generic policy would risk picking the wrong replacement, so the call is yours to make per project.
+Stores generated chunks in memory and on disk for faster retrieval, significantly improving performance. Storage space is not an issue due to a fast compression function. Save functions are similar to caching, but specific to terraforming data: these are stored separately, so a save folder is portable between computers without taking the cache along. If you rename or reorder asset references in your world definition after a save was already written, the plugin ships Blueprint-callable repair helpers (validate, read, remap, write the asset mapping) that you wire into your own save-load flow to translate old indices to new ones, the plugin does not auto-repair silently because a generic policy would risk picking the wrong replacement, so the call is yours to make per project.
 
 ### [Replication](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Networking-and-Multiplayer)
 
@@ -134,7 +134,7 @@ Register any number of actors with the generator via the Chunk World Walker inte
 
 ### [Debug Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Tools)
 
-The generator carries a set of debug visualizations you toggle on the actor: a live performance HUD that prints frame time, pending tasks, memory, and per-LOD chunk counts; per-LOD debug colors that replace materials with solid colors so you can see at a glance which layer a piece of terrain belongs to; wireframe outlines for chunk, batch, and cache-file boundaries; collision-shape overlays that distinguish box and trimesh bodies; and template-spawn markers that draw a line where each placed template anchored. They are all switches you flip on the actor when you need them, so they cost nothing in shipping builds.
+The generator carries a set of debug visualizations you toggle on the actor: a live performance HUD that prints frame time, pending tasks, memory, and per-LOD chunk counts, per-LOD debug colors that replace materials with solid colors so you can see at a glance which layer a piece of terrain belongs to, wireframe outlines for chunk, batch, and cache-file boundaries, collision-shape overlays that distinguish box and trimesh bodies, and template-spawn markers that draw a line where each placed template anchored. They are all switches you flip on the actor when you need them, so they cost nothing in shipping builds.
 
 ---
 

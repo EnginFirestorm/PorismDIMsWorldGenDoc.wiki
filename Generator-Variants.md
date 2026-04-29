@@ -50,7 +50,7 @@ For most games, this is the variant you actually place in the level.
 
 Properties documented across the wiki are tagged with the level they belong to. A property tagged *(Shell and above)* is available on Shell and on the full ChunkWorld variant, but not on Core or Base. The tags exist so you can read the wiki front to back and immediately see whether a knob is reachable on the variant you picked.
 
-If you build your own subclass, pick the parent class that already includes everything you need. Going one level higher than necessary is fine, you just carry features you do not use; going one level lower means you have to add the missing systems yourself.
+If you build your own subclass, pick the parent class that already includes everything you need. Going one level higher than necessary is fine, you just carry features you do not use, going one level lower means you have to add the missing systems yourself.
 
 ## Where to go next
 

@@ -177,7 +177,7 @@ Do not blanket-cache everything, caching cheap sub-graphs costs more than it sav
 
 ## Common pitfalls
 
-And now to some minor inconveniences, which one may encounter right now. The first two are historical warnings preserved from earlier releases; the rest are general pitfalls of building noise graphs.
+And now to some minor inconveniences, which one may encounter right now. The first two are historical warnings preserved from earlier releases, the rest are general pitfalls of building noise graphs.
 
 - **Empty graph.** Starting the generator without giving an input in the noise-editor of a used biome will result in a crash. Make sure everything is tidied up and connected as it should be, **especially the return node**. If you need a safe placeholder, return `Constant(0)` rather than leaving `GetNoiseRef` empty.
 
