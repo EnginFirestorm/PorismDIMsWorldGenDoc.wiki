@@ -1,12 +1,12 @@
-The **WorldGen Config Window** is a custom Slate editor window that gives you a single, guided UI for configuring a [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) Blueprint. Instead of navigating thousands of nested properties in the standard Details Panel, or hand-editing DataTables row by row, you get a three-column layout with tree navigation, thumbnail-driven asset pickers, drag-and-drop support and a visual biome editor.
+The **WorldGen Config Window** is a custom editor window that gives you a single, guided UI for configuring a [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) Blueprint. Instead of navigating thousands of nested properties in the standard Details Panel, or hand-editing DataTables row by row, you get a three-column layout with tree navigation, thumbnail-driven asset pickers, drag-and-drop support and a visual biome editor.
 
-For most users, and especially for anyone new to the plugin, this window is the **recommended way** to set up a world generator. Advanced users retain full access to the underlying structs and DataTables; the Config Window is an addition, not a replacement.
+For most users, and especially for anyone new to the plugin, this window is the **recommended way** to set up a world generator.
 
 At a high level, the window is built around four ideas:
 
 1. **One class at a time.** You pick a WorldGenDef from the toolbar, and everything in the window targets that class until you pick another.
-2. **Tree-driven navigation.** A left-hand tree splits the configuration into four clearly-scoped areas (World, Resources, Biomes, LOD), so you are never scrolling through an enormous flat property sheet.
-3. **Visual resource picking.** Every asset index is surfaced as a thumbnail, in the list, in the dropdowns, and in the detail editors, so you never have to memorize which number is which material.
+2. **Tree-driven navigation.** A left-hand tree splits the configuration into four clearly-scoped areas (World, Resources, Biomes, LOD)
+3. **Visual resource picking.** Every asset index is surfaced as a thumbnail, in the list, in the dropdowns, and in the detail editors, so you never have to memorize which number or name an entry has.
 4. **Transactional Save.** Edits stay in a working copy until you press Save, which runs a short housekeeping pipeline (Blueprint compile, BlockTools authoring, SimplifiedColor sampling, DataTable sync) in one atomic step.
 
 # Opening the Window
