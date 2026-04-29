@@ -1,4 +1,4 @@
-The **WorldGen Config Window** is a custom editor window that gives you a single, guided UI for configuring a [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) Blueprint. Instead of navigating thousands of nested properties in the standard Details Panel, or hand-editing DataTables row by row, you get a three-column layout with tree navigation, thumbnail-driven asset pickers, drag-and-drop support and a visual biome editor.
+The **WorldGen Config Window** is a custom editor window that gives you a single, guided UI for configuring a WorldGenDef Blueprint. Instead of navigating thousands of nested properties in the standard Details Panel, or hand-editing DataTables row by row, you get a three-column layout with tree navigation, thumbnail-driven asset pickers, drag-and-drop support and a visual biome editor.
 
 For most users, and especially for anyone new to the plugin, this window is the **recommended way** to set up a world generator.
 
@@ -211,7 +211,7 @@ Selecting **Biomes** in the tree shows the **Biomes Overview** in the middle pan
   - `Disconnect DataTable`: stop using the external DataTable without copying rows into the internal list. Useful when you want to switch tables without merging.
   - `+ Add Biome`: append a new empty biome entry to whichever source is currently active.
 
-See [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table) for the underlying row structure.
+See [Biome Configurations](Biome-Configurations) for every per-biome field and the 12-stage instruction system in detail.
 
 ### Biome Combined Panel
 
@@ -438,13 +438,13 @@ Advanced users still have full access to the underlying structs via the standard
 
 A reasonable starting flow for a brand-new setup:
 
-1. Create a WorldGenDef Blueprint (see [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)).
+1. Create a WorldGenDef Blueprint (Content Browser: Right-click, Blueprint Class, pick the `UWorldGenDef` parent class).
 2. Open the Config Window (menu or double-click).
 3. Populate the Resources section with at least a few materials and meshes, drag them in from the Content Browser.
 4. Add biomes in the Biomes Overview.
 5. Select a biome, expand the stages, and add instructions where needed.
 6. For each instruction, configure the material or mesh index, any filters, and a noise source.
-7. Add LOD layers as needed (see [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table)).
+7. Add LOD layers as needed (see [LOD and View Range](LOD-and-View-Range) for the per-layer fields and the stack pattern).
 8. Save.
 
 From here you can iterate, swap resources, tweak filters, reorder instructions, add templates, all without ever leaving the window.
@@ -461,9 +461,9 @@ For those, fall back to the standard editors as usual. The Config Window's Save 
 
 # Where to go next
 
-- **The underlying class**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition), property-by-property reference for the WorldGenDef itself.
-- **Biome row structure**: [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table).
-- **LOD layer row structure**: [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) and [Chunk Type and Block Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools) for the per-LOD geometry options.
+- **Per-biome field reference, the 12-stage instruction system, and templates**: [Biome Configurations](Biome-Configurations).
+- **Per-LOD field reference, sizing, feature switches**: [LOD and View Range](LOD-and-View-Range).
+- **Per-template options for the four chunk types** (Bevels, Crumple, Soft Normals, Poly Density, Refine Passes): [Shape Generation](Shape-Generation).
 - **Authoring noise visually**: [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor), the alternative to FastNoise2 Base64 strings used by the dual noise picker.
 - **Multi-material setup**: [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) for the underlying expression nodes, plus the *Build Multi-Material* button on each Multi-Material group within this window.
 - **Biome pipeline concepts**: [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation), primer on the 13-stage pipeline.

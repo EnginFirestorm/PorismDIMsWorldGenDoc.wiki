@@ -69,7 +69,7 @@ Your challenge: you need to stream many chunks across a huge visible distance wi
 **Tuning strategy:**
 
 1. **Reduce detail on distant LODs.** Each LOD should generate at coarser resolution as distance increases.
-   - In your [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table), adjust **Sector Count** downward for outer layers. Fewer chunks = fewer visibility tests.
+   - In your [LOD layer stack](LOD-and-View-Range#per-layer-view-range), adjust **Sector Count** downward for outer layers. Fewer chunks = fewer visibility tests.
    - Increase **Block Size** for distant LODs (e.g., 1 block = 4× the size) to keep polygon budgets in check.
 
 2. **Increase chunk size on the primary layer.**
@@ -303,9 +303,11 @@ Your challenge: prevent crashes from arena exhaustion, memory fragmentation, or 
 
 ## Where to go next
 
-- **[Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats)**: Deep dive into every counter and what it means for your tuning.
-- **[World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator)**: Full reference for all ChunkWorld properties.
-- **[World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table)**: Per-LOD configuration (sector count, render range, block size).
-- **[Chunk-World-Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker)**: How to register movement sources that drive streaming.
-- **[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)**: Biomes, meshes, collisions, noise settings.
-- **[Frequently Asked Questions](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Frequently-Asked-Questions)**: Common performance problems and quick fixes.
+- **[Debug Stats](Debug-Stats)**: Deep dive into every counter and what it means for your tuning.
+- **[World Generator](World-Generator)**: Full reference for all ChunkWorld properties.
+- **[LOD and View Range](LOD-and-View-Range)**: Per-LOD configuration (sector count, render range, block size, feature switches).
+- **[Chunk World Walker](Chunk-World-Walker)**: How to register movement sources that drive streaming.
+- **[Biome Configurations](Biome-Configurations#performance-recommendations)**: Biome-side performance pitfalls (overlap zones, instruction count, noise complexity).
+- **[Multi-Material and Seamless Material Blending](Multi-Material-and-Seamless-Material-Blending#performance-considerations)**: Per-pixel shader cost of multi-material rendering.
+- **[Save and Cache System](Save-and-Cache-System)**: Cache file size and on-disk arena tuning.
+- **[Frequently Asked Questions](Frequently-Asked-Questions)**: Common performance problems and quick fixes.

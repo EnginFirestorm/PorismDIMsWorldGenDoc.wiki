@@ -40,7 +40,7 @@ These counters appear only in the text overlay. They are aggregated, pre-formatt
 
 ## ChunksLoaded
 
-Total loaded chunks across all LOD layers. As a rule of thumb, above ~10 000 the visibility test starts to dominate the game thread. If the stats line starts to flicker, you're past the sweet spot, raise the [block count per chunk](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#chunk-block-size) or reduce [Sector Count](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#sector-count) on the coarser layers.
+Total loaded chunks across all LOD layers. As a rule of thumb, above ~10 000 the visibility test starts to dominate the game thread. If the stats line starts to flicker, you're past the sweet spot, raise the [Chunk Block Size](LOD-and-View-Range#chunk-block-size) or reduce [Sector Count](LOD-and-View-Range#per-layer-view-range) on the coarser layers.
 
 ## MeshPoints
 
@@ -56,7 +56,7 @@ Polygon count as generated, before any optimization.
 
 ### optimized
 
-Polygon count after the vertex/index buffer optimization passes. Not every [Chunk Type](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools) supports full optimization (bevels, for instance, prevent it). Also note that optimizing too aggressively makes terraforming imprecise because some polygons get removed.
+Polygon count after the vertex/index buffer optimization passes. Not every [Chunk Type](Shape-Generation) supports full optimization (bevels, for instance, prevent it). Also note that optimizing too aggressively makes terraforming imprecise because some polygons get removed.
 
 ### collision
 
@@ -72,7 +72,7 @@ Current position of the **editor camera** (or the first registered walker if the
 
 ## Blocks/s
 
-Current speed of the editor camera / first walker, measured in [Base Block Size](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#base-block-size) units per second. Example: if you travel 100 blocks/s with a base block size of 100 units, you move 10 000 Unreal units per second. High numbers indicate the generator is being asked to stream fast, a common cause of other stats running hot.
+Current speed of the editor camera / first walker, measured in [Base Block Size](LOD-and-View-Range#base-block-size) units per second. Example: if you travel 100 blocks/s with a base block size of 100 units, you move 10 000 Unreal units per second. High numbers indicate the generator is being asked to stream fast, a common cause of other stats running hot.
 
 ---
 
@@ -148,5 +148,5 @@ For deeper analysis, open **Unreal Insights** and filter for plugin threads, the
 ## Where to go next
 
 - **The actor and its debug toggles**: [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator), owns the debug flags and returns the stats struct.
-- **Per-LOD settings behind the layer breakdown**: [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table).
+- **Per-LOD settings behind the layer breakdown**: [LOD and View Range](LOD-and-View-Range).
 - **The viewport hover mode**: [Editor Modes, ChunkWorld Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes#chunkworld-debug-stats).

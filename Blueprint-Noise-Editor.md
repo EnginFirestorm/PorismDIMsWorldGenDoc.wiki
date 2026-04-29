@@ -27,7 +27,7 @@ Disregarding this rule (connecting a non-noise value into an Int64 input) would 
 
 ![Error](https://github.com/user-attachments/assets/59a03589-18d6-4d68-8990-0099dda0f306)
 
-To go into testing, this can be easily done with the help of [Gen Only Test](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#gen-only-test).
+To go into testing, this can be easily done with the help of [Gen Only Test](Debug-Tools#gen-only-test).
 
 ![Inputs](https://github.com/user-attachments/assets/89c177ef-c809-406f-8028-6a1ae377b272)
 
@@ -138,11 +138,11 @@ Every place in the plugin that accepts a noise field exposes a **`*BP` property*
 
 The integration points:
 
-- **[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) fields:**
-  - *World Biome Offset X/Y/Z BP*, per-axis biome offset fields for warping biome boundaries.
-  - *World Gen BP*, the global cross-biome shaping noise (used alongside *World Gen*).
-  - *Gen Only Test BP*, the debug field that replaces all noise with this single graph for testing (paired with *Gen Only Test*).
-- **Biome rows** in the [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table):
+- **Global fields on the [World Section](WorldGen-Config-Window#1-world-section):**
+  - *World Biome Offset X/Y/Z BP*, per-axis biome offset fields for warping biome boundaries (see [Cross-biome smoothing](Biome-Configurations#cross-biome-smoothing-world-biome-offset)).
+  - *World Gen BP*, the global cross-biome shaping noise on the [Shaping group](WorldGen-Config-Window#shaping).
+  - *Gen Only Test BP*, the debug field that replaces all noise with this single graph for testing, see [Debug Tools, Gen Only Test](Debug-Tools#gen-only-test).
+- **Per-biome fields** in the [Biome Combined Panel](Biome-Configurations#authoring-biomes):
   - *Domain BP*, biome-domain noise (the inward-facing "where does this biome live" field).
   - *Dual Switch BP*, secondary generator switch noise.
   - *Gen A BP*, *Gen B BP*, the two primary terrain-generation noises per biome.
@@ -201,7 +201,7 @@ A further, hands-on walk-through of shaping graphs for specific terrain effects 
 
 ## Where to go next
 
-- **Hands-on noise authoring**: [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification), concrete recipes for terrain effects.
-- **Building biomes with these noises**: [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation).
-- **Where the noises plug in**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition), global noise fields like *World Gen* and *Gen Only Test*.
-- **Per-biome noise fields**: [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table), domain, dual switch, gen A / B, instruction noise.
+- **Hands-on noise authoring**: [A Guide about Noise Modification](A-Guide-about-Noise-Modification), concrete recipes for terrain effects.
+- **Building biomes with these noises**: [A Guide about Biome Generation](A-Guide-about-Biome-Generation).
+- **Where the noises plug in globally**: [WorldGen Config Window, Shaping group](WorldGen-Config-Window#shaping), with cross-biome World Gen and the Gen Only Test debug field.
+- **Per-biome noise fields**: [Biome Configurations](Biome-Configurations), domain, dual switch, gen A and B, instruction noise (Bubble Gen), spawn noise.

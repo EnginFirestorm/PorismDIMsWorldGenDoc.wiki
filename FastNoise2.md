@@ -15,4 +15,4 @@ Most slots that accept noise in the plugin (biome domain, biome generators, worl
 - **Hands-on noise authoring inside Unreal**: [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor).
 - **Concrete noise recipes for terrain**: [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification).
 - **Building biomes on top of noise**: [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation).
-- **Where noise plugs into the generator**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition).
+- **Where noise plugs into the generator**: [Biome Configurations, Domain noise](Biome-Configurations#where-the-biome-lives-domain-noise) and [WorldGen Config Window, Shaping group](WorldGen-Config-Window#shaping) for global noise.

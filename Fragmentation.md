@@ -60,8 +60,9 @@ The result tells you whether the check succeeded, how many fragments came out, a
 
 ## Where to go next
 
-- **Trigger the check from your terraform code**: [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming) for the Blueprint function and the rest of the runtime modification API.
-- **Configure stability per material**: [World Generator Definition, World Material Defs](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-material-defs).
-- **Configure stability per mesh**: [World Generator Definition, World Meshes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-meshes).
-- **Carry gameplay state with fragments**: [Custom Block Values](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Custom-Block-Values).
-- **The actor that owns this function**: [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator).
+- **Trigger the check from your terraform code**: [Terraforming](Terraforming) for the Blueprint function and the rest of the runtime modification API.
+- **Configure stability per material**: [Multi-Material, Fragment Stability and Prefer Fragment](Multi-Material-and-Seamless-Material-Blending#fragment-stability-and-prefer-fragment).
+- **Configure stability per mesh**: [Instanced Static Mesh Support, Fragment Stability and Prefer Fragment](Instanced-Static-Mesh-Support#fragment-stability-and-prefer-fragment).
+- **Carry gameplay state with fragments**: [Custom Block Values](Custom-Block-Values).
+- **The actor that owns this function**: [World Generator](World-Generator).
+- **Smooth-terrain caveat for connectivity scans**: [Shape Generation, Fragment stability note](Shape-Generation#fragment-stability-note).

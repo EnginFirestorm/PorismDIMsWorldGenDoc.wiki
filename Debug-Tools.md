@@ -30,6 +30,16 @@ Useful for understanding where the work units actually sit in space.
 
 **Show Debug Template Center Blocks** draws lines wherever a template was placed during generation, with a configurable lifetime so the lines stay around long enough to inspect them. Critical when you author template placement noise and need to confirm where the generator decided to spawn your templates.
 
+## Per-LOD Debug Material
+
+Each LOD layer has a [Debug Material](LOD-and-View-Range#debug-material) field that overrides every block material on that layer when debug rendering is active. Useful for visualising which layer a piece of terrain is coming from during development: pick a bright magenta on the near layer, lime green on the mid layer, blue on the distant one, and the silhouette of where each LOD lives jumps out at a glance. Toggle the layer field off to return to normal materials.
+
+## Gen Only Test
+
+A debug field on the [World Section, Shaping group](WorldGen-Config-Window#shaping) that replaces all biome noise with a single noise graph. When set, the generator produces only that pattern, ignoring every biome's domain and instructions, useful for dialling in one piece of noise before wiring it into a biome. Pair it with the [Blueprint Noise Editor](Blueprint-Noise-Editor) to iterate on a graph quickly: edit the graph, regenerate, see the result without the biome system in the way.
+
+Clear the field once the noise looks right and the regular biome pipeline runs again.
+
 ## The Debug Stats editor mode
 
 For deeper analysis, the **ChunkWorld Debug Stats** editor mode (selected from Unreal's Mode dropdown) auto-targets whichever ChunkWorld your cursor hovers over and shows the full stats struct in a dedicated panel: per-LOD chunk and polygon counts, per-cache memory footprints, thread-pool fill levels, the live adaptive view-range factor. Sweeping the mouse between two ChunkWorlds in the same scene lets you compare them side by side without selecting either.
@@ -42,7 +52,9 @@ The same stats that drive the HUD and the editor mode are reachable from Bluepri
 
 ## Where to go next
 
-- **Field-by-field stats reference**: [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats).
-- **The toggles on the actor that turn each visualisation on**: [World Generator, Chunk World Features](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-features).
-- **Use stats to drive performance tuning**: [Performance Tuning](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Performance-Tuning).
-- **The editor mode itself**: [Editor Modes, ChunkWorld Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes#chunkworld-debug-stats).
+- **Field-by-field stats reference**: [Debug Stats](Debug-Stats).
+- **The toggles on the actor that turn each visualisation on**: [World Generator, Chunk World Features](World-Generator#chunk-world-features).
+- **Use stats to drive performance tuning**: [Performance Tuning](Performance-Tuning).
+- **The editor mode itself**: [Editor Modes, ChunkWorld Debug Stats](Editor-Modes#chunkworld-debug-stats).
+- **Per-LOD Debug Material in context**: [LOD and View Range, Debug Material](LOD-and-View-Range#debug-material).
+- **Gen Only Test as a noise authoring aid**: [WorldGen Config Window, Shaping group](WorldGen-Config-Window#shaping) and [Blueprint Noise Editor](Blueprint-Noise-Editor).

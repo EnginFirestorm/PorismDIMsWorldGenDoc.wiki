@@ -1,6 +1,6 @@
 ### What is a "Detail Level"?
 
-A Detail Level is one row of the [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table), one LOD layer of the generator. The table lists them coarsest-first: row 0 is the lowest-detail layer (farthest from the player), the last row is the highest-detail layer (the one you play on).
+A Detail Level is one row of the [LOD stack](LOD-and-View-Range#the-lod-stack), one LOD layer of the generator. The stack lists them coarsest-first: row 0 is the lowest-detail layer (farthest from the player), the last row is the highest-detail layer (the one you play on).
 
 Detail Level 0 has a special status. It's the structural base for many generator operations: a child chunk can't be shown until its coarser parent in the previous layer has been fully loaded and hidden. The gameplay surface happens at the last level, design your game so actors never leave that level.
 
@@ -8,8 +8,8 @@ Detail Level 0 has a special status. It's the structural base for many generator
 
 It depends on the look you're going for:
 
-- **Realistic / smooth transitions.** Use a [Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#busemultimaterial) on the finest LODs with a [Material Index](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table) per block. One master material blends up to 256 slots smoothly across block boundaries. The [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools#material-converter-window) window builds this setup for you.
-- **Classic / planar look.** Use separate [World Materials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-material-defs) per block type, no multi-material. Faster on the GPU, but hard edges between adjacent materials.
+- **Realistic / smooth transitions.** Use [Multi Material](Multi-Material-and-Seamless-Material-Blending#per-lod-activation) on the finest LODs with a Material Index per block. One master material blends up to 256 slots smoothly across block boundaries. The [Build Multi-Material](Material-Tools#part-1-build-multi-material) button builds this setup for you.
+- **Classic / planar look.** Use separate [World Materials](Multi-Material-and-Seamless-Material-Blending#the-materials-list) per block type, no multi-material. Faster on the GPU, but hard edges between adjacent materials.
 
 A constraint with multi-materials: use `WorldPosition` or `LocalPosition` nodes for textures, not `TexCoord`. The texture coordinates are packed with per-block data and won't give you what you expect. Same rule applies to custom material expressions in the [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) suite, they're designed around WorldPosition/LocalPosition.
 
@@ -36,8 +36,8 @@ Tuning guide:
 
 - Enable [UseCache](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-cache) with a sensible [MaxCacheMemUse](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-cache). Huge difference on re-entry.
 - Raise [File Range](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-threads) so the file-pregen pipeline has room to warm the cache ahead of the player.
-- Lower [Sector Count](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#sector-count) on distant LODs if visual range is overly generous for the platform.
-- Reduce the number of overlapping biomes, see the "less is more" note on [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table).
+- Lower [Sector Count](LOD-and-View-Range#per-layer-view-range) on distant LODs if visual range is overly generous for the platform.
+- Reduce the number of overlapping biomes, see the "less is more" note on [Biome Configurations, Performance recommendations](Biome-Configurations#performance-recommendations).
 
 ### How do I add a playable character that the generator tracks?
 
@@ -47,7 +47,7 @@ Any actor can drive chunk streaming by implementing the [Chunk World Walker](htt
 
 Not automatically. Material / mesh / biome **indices** are what get written to save files, so renaming or reordering asset references can desync the save. The generator provides utilities for this: `ReadSaveMaterialMapping`, `ValidateSaveMapping`, `RemapSaveIndices`, `WriteSaveMaterialMapping`: see the [Save Repair](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#save-repair-and-migration) section on the Terraforming page.
 
-Prevention is simpler: if you uncheck [Only Transparent Usage](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#only-transparent-usage), every material has to be explicitly listed in [World Material Defs](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-material-defs), which pins the indices.
+Prevention is simpler: if you uncheck [Only Transparent Usage](Multi-Material-and-Seamless-Material-Blending#only-transparent-usage-mode), every material has to be explicitly listed in the [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list), which pins the indices.
 
 ### Can I have multiple generators in the same level?
 

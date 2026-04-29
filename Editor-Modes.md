@@ -70,7 +70,7 @@ Erasing is achieved by applying an *empty* (air) material and/or no mesh, the op
 A standard Unreal asset-picker for the material you are currently painting. Two useful shortcuts:
 
 - **Eyedropper via `Ctrl + RMB`**: point at an existing block and right-click to copy its material into the slot. This is the fastest way to match what is already in the world.
-- The picker filters to materials that the target ChunkWorld already knows about (see [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table)). Materials outside the set will not be selectable.
+- The picker filters to materials that the target ChunkWorld already knows about (see [Multi-Material, Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list)). Materials outside the set will not be selectable.
 
 ## Mesh Selection
 
@@ -211,10 +211,10 @@ Every template extracted by the Template Tool becomes a regular asset in your Co
 
 ## Where to go next
 
-- **Configuring chunk shapes and materials**: [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table), the source the brush picker filters against.
-- **Runtime equivalents**: [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming), the same edits but from Blueprint at runtime.
-- **Performance monitoring**: [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats), what the Debug Stats mode displays, in detail.
-- **Custom shaders for voxels**: [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools), the material expressions that make the painted materials look right.
-- **The world generator itself**: [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator), the actor the editor modes operate on.
+- **Configuring chunk shapes and materials**: [LOD and View Range](LOD-and-View-Range) for the per-layer geometry, [Multi-Material, Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list) for the brush palette source.
+- **Runtime equivalents**: [Terraforming](Terraforming), the same edits but from Blueprint at runtime.
+- **Performance monitoring**: [Debug Stats](Debug-Stats), what the Debug Stats mode displays, in detail.
+- **Custom shaders for voxels**: [Material Tools](Material-Tools), the material expressions that make the painted materials look right.
+- **The world generator itself**: [World Generator](World-Generator), the actor the editor modes operate on.
 
 If you only use the tools as shipped, ignore the internals and have fun sculpting.

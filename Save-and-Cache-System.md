@@ -6,7 +6,7 @@ This page explains the difference, walks through the settings, and shows the wor
 
 ## Why two systems?
 
-The cache holds **noise output**: terrain, biomes, materials, meshes, everything the generator computes from the seed and the [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition). It is **deterministic**: with the same seed and the same definition, the cache contents could always be regenerated. The cache is therefore a pure speed-up, and **deleting it is always safe**: the generator will just rebuild what it needs the next time the player walks past.
+The cache holds **noise output**: terrain, biomes, materials, meshes, everything the generator computes from the seed and the [WorldGenDef configuration](WorldGen-Config-Window). It is **deterministic**: with the same seed and the same definition, the cache contents could always be regenerated. The cache is therefore a pure speed-up, and **deleting it is always safe**: the generator will just rebuild what it needs the next time the player walks past.
 
 The save holds **player edits**: every block you terraformed, every mesh you placed, every custom value you set on a block. None of that can be regenerated, because it's not in the definition, it's in the player's history. Deleting a save means losing player work.
 
@@ -22,11 +22,11 @@ The cache stores chunk data the generator has already computed, indexed by the s
 
 Cache data lives in two places: an in-memory layer for hot chunks, and an on-disk layer for everything else. When a chunk leaves the in-memory layer (because the LRU evicted it under memory pressure), it gets written to disk. When the chunk is needed again, the generator reads from disk and brings it back into memory. The two layers share the same on-disk format, so warming the cache once and replaying many sessions over it is the typical pattern.
 
-A separate **file pre-generation** pipeline runs ahead of the player on its own thread pool, writing chunk files to disk before the player arrives. See **Max File Tasks** in [Performance Tuning](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Performance-Tuning) for the related thread settings.
+A separate **file pre-generation** pipeline runs ahead of the player on its own thread pool, writing chunk files to disk before the player arrives. See **Max File Tasks** in [Performance Tuning](Performance-Tuning) for the related thread settings.
 
 ## Cache settings
 
-These all live on the [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator) actor.
+These all live on the [World Generator](World-Generator) actor.
 
 ### Use Cache
 
@@ -48,6 +48,14 @@ If you leave Cache Target empty, the generator uses its default location.
 ### Cache Arena Size
 
 The pool-allocator arena that backs cache I/O buffers. Default **128 MiB**. Larger arenas mean fewer global allocations during bursty cache I/O. Most projects never need to touch this.
+
+### Chunk Cache File Size
+
+The grid size of each on-disk cache file, in chunks per axis. Default **8**, minimum 4, maximum 64. A 3D generator stores `FileSize^3` chunks per file (so the default 8 = 512 chunks per file); 2D generators store `FileSize^2`. The file pre-generation pipeline batches `FileSize / 2` chunks per axis at a time.
+
+Set this through the [World Section, General group](WorldGen-Config-Window#general) of the WorldGen Config Window. Leaving it at the default is nearly always correct. Raise it only if you have unusually small chunks and too many disk files; lower it if you have unusually large chunks and file I/O latency matters.
+
+> **Changing this invalidates existing cache and save data.** Set it once at the start of the project and leave it alone afterwards.
 
 ---
 
@@ -99,7 +107,7 @@ Three Blueprint-callable setters cover the common patterns:
 - **`Set Block Custom Values By Block World Pos`**: set the whole array on one block.
 - **`Set Block Custom Values By Block World Pos Async`**: same, but fire-and-forget.
 
-Custom values are saved with the rest of the block data, but with a twist: blocks that still hold the **default value** (configured in [Custom Feature Default Data](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#custom-feature-default-data) on the World Generator Definition) are compressed out of the save entirely. Choose sensible defaults, for example, `100` for "block HP", and your save files stay small until the player actually starts modifying.
+Custom values are saved with the rest of the block data, but with a twist: blocks that still hold the **default value** (configured in the [Custom Feature Defaults array](Custom-Block-Values#configuration) on the [World Section, General group](WorldGen-Config-Window#general)) are compressed out of the save entirely. Choose sensible defaults, for example, `100` for "block HP", and your save files stay small until the player actually starts modifying.
 
 Custom values survive LOD swaps and persist across sessions exactly like terraformed blocks.
 
@@ -109,7 +117,7 @@ Custom values survive LOD swaps and persist across sessions exactly like terrafo
 
 # Save Repair after asset renames
 
-This is the part where save files can go wrong. Saves don't store asset paths, they store **indices** into the material list, mesh list, and biome list. So if you rename a material asset, or reorder the [World Material Defs](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-material-defs) list, the indices in your save files no longer point at the right things.
+This is the part where save files can go wrong. Saves don't store asset paths, they store **indices** into the material list, mesh list, and biome list. So if you rename a material asset, or reorder the [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list), the indices in your save files no longer point at the right things.
 
 The mapping file (a JSON next to the save data) is what makes recovery possible. It records the asset paths that each index pointed at when the save was written. If you change the project's asset layout afterward, the plugin gives you Blueprint-callable repair functions to validate and remap the indices, but it does not auto-repair. The choice of how to translate old indices to new ones is project-specific (replacing a material with a different one, merging two materials into one, dropping orphans), so you wire the repair into your own save-load flow and decide the policy yourself.
 
@@ -127,9 +135,9 @@ The two helper functions **`Read Save Material Mapping`** and **`Write Save Mate
 
 ## Prevention
 
-The cleanest way to avoid repair work is to **pin the asset list early**. On the World Generator Definition, uncheck *Only Transparent Usage* and add every material you plan to use to **World Material Defs**. Then every material has a stable index from the start, and renames don't shift the layout.
+The cleanest way to avoid repair work is to **pin the asset list early**. Uncheck [Only Transparent Usage](Multi-Material-and-Seamless-Material-Blending#only-transparent-usage-mode) and add every material you plan to use to the [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list) before you start saving. Then every material has a stable index from the start, and renames do not shift the layout.
 
-For meshes, the equivalent is the [World Meshes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-meshes) list, same idea, same protection.
+For meshes, the equivalent is the [Meshes list](Instanced-Static-Mesh-Support#world-mesh-entry-properties) on the Resources section, same idea, same protection.
 
 ---
 
@@ -155,9 +163,11 @@ Ship a pre-warmed cache folder with your build. On first startup, the player has
 
 ## Where to go next
 
-- **The actor that owns these settings**: [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator), every cache and save property lives here.
-- **The asset list these saves depend on**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition), particularly *Only Transparent Usage* and the material defs.
-- **Block edits that the save records**: [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming), the read/write API.
-- **Multiplayer save authority**: [Networking and Multiplayer](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Networking-and-Multiplayer), server-side saves, client-side replication.
-- **Cache memory and thread tuning**: [Performance Tuning](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Performance-Tuning).
-- **Common save-related questions**: [Frequently Asked Questions](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Frequently-Asked-Questions).
+- **The actor that owns these settings**: [World Generator](World-Generator), every cache and save property lives here.
+- **The asset list these saves depend on**: [Multi-Material, Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list) and [Multi-Material, Only Transparent Usage mode](Multi-Material-and-Seamless-Material-Blending#only-transparent-usage-mode).
+- **Block edits that the save records**: [Terraforming](Terraforming), the read/write API.
+- **Custom per-block integer data and its compression**: [Custom Block Values](Custom-Block-Values).
+- **Multiplayer save authority**: [Networking and Multiplayer](Networking-and-Multiplayer), server-side saves, client-side replication.
+- **Cache memory and thread tuning**: [Performance Tuning](Performance-Tuning).
+- **Cache file size in the visual editor**: [WorldGen Config Window, World Section General group](WorldGen-Config-Window#general).
+- **Common save-related questions**: [Frequently Asked Questions](Frequently-Asked-Questions).

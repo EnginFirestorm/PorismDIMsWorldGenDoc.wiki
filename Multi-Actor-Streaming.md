@@ -49,7 +49,7 @@ For the wider networking picture (replicated terraform events, shared world defi
 ## Where to go next
 
 - **Implement the interface**: [Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker) for the four functions you need to provide.
-- **Configure how far each LOD layer streams**: [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table).
+- **Configure how far each LOD layer streams**: [LOD and View Range, Per-layer view range](LOD-and-View-Range#per-layer-view-range).
 - **Tune adaptive view range under load**: [Performance Tuning](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Performance-Tuning).
 - **The generator-side functions that own the walker list**: [World Generator, Walker Management](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#walker-management).
 - **Multiplayer setup**: [Networking and Multiplayer](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Networking-and-Multiplayer).

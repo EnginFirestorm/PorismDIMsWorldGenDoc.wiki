@@ -1,5 +1,5 @@
 # Important to Know!
-The Noise System can be overwhelming at first. To simplify your workflow, it's recommended to use the "[Gen Only Test](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#gen-only-test)" feature in the "[World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)". This setting allows you to display only the specific Noise being worked on, which is especially useful when testing or debugging.
+The Noise System can be overwhelming at first. To simplify your workflow, it's recommended to use the "[Gen Only Test](Debug-Tools#gen-only-test)" feature on the [World Section, Shaping group](WorldGen-Config-Window#shaping) of the WorldGen Config Window. This setting allows you to display only the specific Noise being worked on, which is especially useful when testing or debugging.
 
 Most of the examples provided later will focus on specific steps taken to reach an output. If you're looking for a deeper understanding of Noise Modifications, refer to “[A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification)”.
 
@@ -25,7 +25,7 @@ To determine whether you're inside or outside a Noise, inspect one of its walls.
 
 One-sided material (if not changed otherwise), The wall, is invisible from the inside because the material is only applied to one face.
 
-Chunk fragments, These are floating pieces of material that may appear between chunks. Those are normally created by the “[Render Chunk Border](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#render-chunk-border)” feature to ensure a connection between different LOD. They are visible from the inside, but not from the outside.
+Chunk fragments, These are floating pieces of material that may appear between chunks. Those are normally created by the “[Render Chunk Border](LOD-and-View-Range#render-chunk-border)” feature to ensure a connection between different LOD. They are visible from the inside, but not from the outside.
 
 ![HowToKnowIfInside](https://github.com/user-attachments/assets/e369a0ea-cb0a-4552-9812-58584fdfe332)
 
@@ -126,7 +126,7 @@ And with that, we now too have completed the mountain Biome.
 ### Finalizing the Biome
 Now that the Biome's structure is complete, we move on to materials and mesh. First we will apply the main material across the entire Biome. Afterward  the volcano will be split into two sections. Gray for the mountain body and Black for the top.
 
-Additional materials and mesh are later applied using the `TopLayer` [ScanType](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table#scan-type) (for layering, formerly called "CheckTopLayer Z-P" in the pre-12-array system) and White Noise (for a scattered/sprinkled effect)
+Additional materials and mesh are later applied using the `TopLayer` [Scan Type](Biome-Configurations#scan-type) (for layering, formerly called "CheckTopLayer Z-P" in the pre-12-array system) and White Noise (for a scattered/sprinkled effect)
 
 <img width="800" height="450" alt="Screenshot_IslandPyView1" src="https://github.com/user-attachments/assets/7f6b87ab-f614-4eb2-a773-ebbd8469a090" />
 <img width="800" height="450" alt="Screenshot_IslandPyView2" src="https://github.com/user-attachments/assets/a0476a42-086c-4873-88b1-b2ef0d9414db" />
@@ -202,6 +202,6 @@ With the geometry finished, the desert arena is brought to life with materials a
 ## Where to go next
 
 - **The noise building blocks behind these biomes**: [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification).
-- **The data structure that holds biomes**: [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table).
+- **The full biome reference, every field, every flag**: [Biome Configurations](Biome-Configurations).
 - **Authoring the noise visually in Blueprint**: [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor).
 - **Editing biomes through the visual UI**: [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window), the recommended way to assemble biome instructions and templates.

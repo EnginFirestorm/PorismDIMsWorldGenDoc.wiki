@@ -27,7 +27,7 @@ The seed drives every deterministic noise lookup in the world. Two generators wi
 
 ## World Gen Def Type
 
-This points at the World Gen Def class that defines noise layers, biomes, materials, meshes, and rendering behaviour. The generator instantiates the class into the runtime World Gen Def instance during `StartGen()`. See [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) for what goes inside.
+This points at the World Gen Def class that defines noise layers, biomes, materials, meshes, and rendering behaviour. The generator instantiates the class into the runtime World Gen Def instance during `StartGen()`. See [WorldGen Config Window](WorldGen-Config-Window) for the visual editor that authors what goes inside.
 
 The indirection between **type** (a class) and **instance** (an object) exists so you can swap in a completely different set of world rules by assigning a new class here, e.g. an overworld definition vs. a cave-system definition, without touching the actor itself. Swapping the type after a save has been written can corrupt block indices, because material and mesh indices are baked into save files. Always stop the generator before changing this, and consider calling `ValidateSaveMapping()` / `RemapSaveIndices()` if the new definition reuses an old save folder.
 
@@ -129,7 +129,7 @@ Because toggling it does not destroy any state, turning it back on resumes from 
 
 ## Use Chunk Noise Generator
 
-`UseChunkNoiseGenerator` (default **true**) controls whether new chunks run through the noise pipeline. With it on, new chunks get terrain, biomes, and structures as defined in your [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition). With it off, new chunks are initialized to pure air, useful if you are filling the world entirely by terraforming, transferring from another world, or applying templates.
+`UseChunkNoiseGenerator` (default **true**) controls whether new chunks run through the noise pipeline. With it on, new chunks get terrain, biomes, and structures as defined in your [WorldGenDef configuration](WorldGen-Config-Window). With it off, new chunks are initialized to pure air, useful if you are filling the world entirely by terraforming, transferring from another world, or applying templates.
 
 This is the property to flip if you want an empty sandbox. Existing chunks on disk are untouched either way; this flag only affects the "blank chunk" initialization path.
 
@@ -187,7 +187,7 @@ Use this if you want to inject custom mesh instances into chunks at generation t
 
 # Chunk World Per (Performance)
 
-The performance category controls **dynamic view-range adaptation**. The generator measures frame time and adjusts how far it streams chunks to keep your FPS in a target band. These settings tune that feedback loop. Don't fight it, if you find yourself setting the factors to `1.0` / `1.0` to disable adaptation, you probably actually want to pin the view range in the [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) and reduce LOD count instead.
+The performance category controls **dynamic view-range adaptation**. The generator measures frame time and adjusts how far it streams chunks to keep your FPS in a target band. These settings tune that feedback loop. Don't fight it, if you find yourself setting the factors to `1.0` / `1.0` to disable adaptation, you probably actually want to pin the view range in the [LOD layer stack](LOD-and-View-Range#per-layer-view-range) and reduce LOD count instead.
 
 ## Target Frame Time Min
 
@@ -431,7 +431,7 @@ And for material/mesh indirection:
 - `MaterialToMaterialIndex` / `MaterialIndexToMaterial`: `UMaterialInterface*` ↔ stored integer index.
 - `MeshToMeshIndex` / `MeshIndexToMesh`: `UStaticMesh*` ↔ stored integer index.
 
-The integer-vs-object split is important for save/cache efficiency: saves hold integers, which are small and stable across sessions; the actual asset references live in the `WorldGenDef`. See [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) for how the index lists are built.
+The integer-vs-object split is important for save/cache efficiency: saves hold integers, which are small and stable across sessions; the actual asset references live in the `WorldGenDef`. See [Multi-Material, Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list) and [Instanced Static Mesh Support, Mesh entry properties](Instanced-Static-Mesh-Support#world-mesh-entry-properties) for how the index lists are built.
 
 ## Terraforming, Reading Blocks
 
@@ -537,7 +537,7 @@ Static helper to delete an arbitrary folder path. Use this for custom save/slot 
 
 ## Save Repair
 
-When you rename materials or meshes in your [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition), existing saves reference the old integer indices. These functions detect and fix the mismatch without forcing a wipe.
+When you rename materials or meshes in the [Materials](Multi-Material-and-Seamless-Material-Blending#the-materials-list) or [Meshes](Instanced-Static-Mesh-Support#world-mesh-entry-properties) lists, existing saves reference the old integer indices. These functions detect and fix the mismatch without forcing a wipe.
 
 ### ReadSaveMaterialMapping
 
@@ -647,12 +647,13 @@ After this event returns, `StartGen()` proceeds and the world comes online. Subs
 
 # Where to go next
 
-- **The class that defines what gets generated**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition), terrain, biomes, materials, meshes, LOD, and template rules.
-- **Chunk and block configuration**: [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table), the data table format for chunk type and block definitions.
-- **Streaming around an actor**: [Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker), the interface any actor implements to drive chunk streaming around its position.
-- **Reading and writing blocks at runtime**: [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming), conceptual model and common recipes.
-- **Performance monitoring**: [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats), field-by-field breakdown of the on-screen HUD.
-- **The visual editor for everything above**: [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window).
+- **The visual editor for the WorldGenDef**: [WorldGen Config Window](WorldGen-Config-Window), terrain, biomes, materials, meshes, LOD, and template rules in one place.
+- **Per-LOD configuration**: [LOD and View Range](LOD-and-View-Range), per-layer geometry, sizing, and feature switches.
+- **Per-template options**: [Shape Generation](Shape-Generation), Bevels, Crumple, Smooth, Hex.
+- **Streaming around an actor**: [Chunk World Walker](Chunk-World-Walker), the interface any actor implements to drive chunk streaming around its position.
+- **Reading and writing blocks at runtime**: [Terraforming](Terraforming), conceptual model and common recipes.
+- **Performance monitoring**: [Debug Stats](Debug-Stats), field-by-field breakdown of the on-screen HUD.
+- **Biome configuration**: [Biome Configurations](Biome-Configurations), every biome field, the 12-stage instruction system, templates.
 
 ---
 

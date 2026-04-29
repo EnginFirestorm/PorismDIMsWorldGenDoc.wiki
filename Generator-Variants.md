@@ -58,4 +58,4 @@ If you build your own subclass, pick the parent class that already includes ever
 - **Streaming and walkers (Shell and above)**: [Multi-Actor Streaming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Multi-Actor-Streaming).
 - **Save and cache (Base and above)**: [Save and Cache System](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Save-and-Cache-System).
 - **Networking (Base and above)**: [Networking and Multiplayer](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Networking-and-Multiplayer).
-- **Procedural pipeline (full ChunkWorld only)**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition).
+- **Procedural pipeline (full ChunkWorld only)**: [WorldGen Config Window](WorldGen-Config-Window) for the visual editor and [Biome Configurations](Biome-Configurations) for biome authoring.

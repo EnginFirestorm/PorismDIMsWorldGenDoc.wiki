@@ -14,6 +14,6 @@ If you suspect the cap is being hit, the segment count shows up in the on-screen
 
 ## Where to go next
 
-- **The cap setting and other ray-tracing tuning knobs**: [Performance Tuning](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Performance-Tuning).
-- **Live segment count display**: [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats).
-- **Per-LOD shadow and Lumen toggles**: [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table).
+- **The cap setting and other ray-tracing tuning knobs**: [Performance Tuning](Performance-Tuning).
+- **Live segment count display**: [Debug Stats](Debug-Stats).
+- **Per-LOD shadow and Lumen toggles**: [LOD and View Range, Shadows](LOD-and-View-Range#shadows).

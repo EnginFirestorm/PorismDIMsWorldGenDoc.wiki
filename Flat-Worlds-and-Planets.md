@@ -30,6 +30,9 @@ For round worlds, Planet Mode plus the around-center ocean mode covers the most 
 
 ## Where to go next
 
-- **The Planet Mode toggle and per-axis controls**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition).
-- **Author noise graphs for planet shapes**: [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification) and [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation).
-- **Edit the world definition visually**: [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window).
+- **The Planet Mode toggle in the visual editor**: [WorldGen Config Window, Planet Mode group](WorldGen-Config-Window#planet-mode).
+- **The per-axis Axis Behavior controls**: [WorldGen Config Window, World Section General group](WorldGen-Config-Window#general) and [LOD and View Range, Axis Behavior](LOD-and-View-Range#axis-behavior).
+- **Around-center ocean mode**: [WorldGen Config Window, Ocean group](WorldGen-Config-Window#ocean) and [Biome Configurations, Per-biome ocean override](Biome-Configurations#per-biome-ocean-override).
+- **TopLayerAround and BottomLayerAround scan modes** that use the radial up direction: [Biome Configurations, Scan Type](Biome-Configurations#scan-type).
+- **Rotate To Point on mesh instances** for planet-perpendicular trees and props: [Instanced Static Mesh Support, Rotate to Point](Instanced-Static-Mesh-Support#rotate-to-point).
+- **Author noise graphs for planet shapes**: [A Guide about Noise Modification](A-Guide-about-Noise-Modification) and [A Guide about Biome Generation](A-Guide-about-Biome-Generation).

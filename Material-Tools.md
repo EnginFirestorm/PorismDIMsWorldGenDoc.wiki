@@ -27,7 +27,7 @@ Pressing **Build Multi-Material** walks through the group and produces three kin
 2. A **master material** with one Material Function slot per group entry (up to the group's 256-slot limit), with the **Chunk Material Blend** expression already wired into the slots.
 3. The newly-created Material Function Instances are bound back into the master's slots, so the master is ready to render the moment it is generated.
 
-The master material is then assigned automatically to the *Generated Multi Material* field on the [Multi-Material Groups](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#multi-material-groups) entry, and you point a LOD layer at it via [Use Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table) on the [World Chunks Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table).
+The master material is then assigned automatically to the *Generated Multi Material* field on the [Multi-Material Group](Multi-Material-and-Seamless-Material-Blending#material-groups) entry, and you point a LOD layer at it via [Use Multi Material](LOD-and-View-Range#use-multi-material) on the [LOD detail editor](WorldGen-Config-Window#4-lod-section).
 
 When the button asks for an output folder it is asking where the generated assets should land in the Content Browser. After that, the build is one click away from a usable master material.
 
@@ -317,7 +317,7 @@ And finally, the practical takeaway: **all of this machinery is auto-generated f
 
 ## Where to go next
 
-- **Hooking the master material into your world**: [World Generator Definition, Multi-Material Groups](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#multi-material-groups), where the generated master material gets registered.
-- **Per-LOD multi-material setup**: [World Chunks Data Table, multi-material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table), turning multi-material on per LOD layer.
+- **Hooking the master material into your world**: [Multi-Material, Material Groups](Multi-Material-and-Seamless-Material-Blending#material-groups), where the generated master material gets registered.
+- **Per-LOD multi-material setup**: [LOD and View Range, Use Multi Material](LOD-and-View-Range#use-multi-material), turning multi-material on per LOD layer.
 - **The visual editor that hosts the Build Multi-Material button**: [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window).
 - **Editor sculpting and material picking**: [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes), the brush mode reads from the same material list.

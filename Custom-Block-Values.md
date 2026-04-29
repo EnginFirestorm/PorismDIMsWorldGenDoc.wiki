@@ -16,16 +16,17 @@ Each block can hold a small array of integer values (up to as many slots as you 
 
 ## Configuration
 
-Define how many custom value slots each block has on your World Generator Definition asset:
+Custom Block Values are configured through the **Custom Feature Defaults** array on the [World Section, General group](WorldGen-Config-Window#general) of the WorldGen Config Window.
 
-1. Open your World Generator Definition
-2. In the "Cache Layout" category, find `CustomFeatureDefaultData`
-3. Set the array size to match your needs (e.g., 3 slots per block)
-4. Fill each slot with its default value (the value a fresh block starts with)
+1. Open the [WorldGen Config Window](WorldGen-Config-Window) and select your WorldGenDef.
+2. Pick **World** in the left tree, scroll to **General**.
+3. Find **Custom Feature Defaults**, an integer array.
+4. Set the array length to the number of custom slots you need (for example, 3 slots per block).
+5. Fill each slot with its default value (the value a fresh block starts with).
 
-When a block holds its default value, it's omitted from the save file: compression keeps saves lean. Explicitly write a default back to clear a slot.
+The array length defines how many custom slots each block carries. When a block holds the default value for a slot, it is compressed out of the save file: a sensible default (for example, 100 for "HP") keeps save files small until the player actually modifies that slot. Explicitly writing the default back to a block clears the slot again.
 
-For full details on the World Generator Definition, see [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition).
+> **Changing the array length invalidates existing custom save data.** Set the slot count once at the start of the project and leave it alone. Adding or removing slots later forces a full re-save of every block in the world.
 
 ## API
 
@@ -67,7 +68,8 @@ Custom Block Values are available on `AChunkWorldBase` and all classes derived f
 
 ## Where to go next
 
-- **The compression and save-side details**: [Save and Cache System](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Save-and-Cache-System).
-- **The default values that drive the compression**: [World Generator Definition, Custom Feature Default Data](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#custom-feature-default-data).
-- **Read and write blocks alongside their custom values**: [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming).
-- **The actor that hosts the API**: [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator).
+- **The compression and save-side details**: [Save and Cache System](Save-and-Cache-System).
+- **The defaults that drive compression, edited visually**: [WorldGen Config Window, World Section General group](WorldGen-Config-Window#general).
+- **Read and write blocks alongside their custom values**: [Terraforming](Terraforming).
+- **The actor that hosts the API**: [World Generator](World-Generator).
+- **Carry custom values through fragmentation**: [Fragmentation, Transfer Custom Values](Fragmentation#calling-it-from-blueprint).

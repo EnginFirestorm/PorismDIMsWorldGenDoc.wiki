@@ -19,7 +19,7 @@ A struct returned from [Get Chunk World Hit By Hit Result](#get-chunk-world-hit-
 
 ## Material
 
-The actual `UMaterialInterface` hit. When the chunk uses a [Multi Material](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table#busemultimaterial), this is the master multi-material asset (not the per-slot material).
+The actual `UMaterialInterface` hit. When the chunk uses a [Multi Material](Multi-Material-and-Seamless-Material-Blending#per-lod-activation), this is the master multi-material asset (not the per-slot material).
 
 ## Mesh
 
@@ -27,11 +27,11 @@ If the hit was on an Instanced-Static-Mesh block rather than a voxel face, `Mesh
 
 ## MaterialIndex
 
-Index into the [World Material Defs](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-material-defs) for the block you hit. This is the number you write to save data with [Set Block Value](#set-block-value-values). For multi-material chunks it represents the block's slot inside the multi-material (0–255).
+Index into the [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list) for the block you hit. This is the number you write to save data with [Set Block Value](#set-block-value-values). For multi-material chunks it represents the block's slot inside the multi-material (0 to 255).
 
 ## MeshIndex
 
-Index into [World Meshes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-meshes) for the hit mesh. `EmptyMesh` (0x000FFFFF) when no mesh is involved.
+Index into the [Meshes list](Instanced-Static-Mesh-Support#world-mesh-entry-properties) for the hit mesh. `EmptyMesh` (0x000FFFFF) when no mesh is involved.
 
 ## Chunk
 
@@ -107,7 +107,7 @@ Converts a standard Unreal hit result into a [Chunk World Hit](#chunk-world-hit)
 
 `MaterialToMaterialIndex` / `MaterialIndexToMaterial`, `MeshToMeshIndex` / `MeshIndexToMesh`. Convert between asset references and the integer indices that terraforming and save files work with.
 
-**Reminder:** For this to work reliably, the material or mesh must be registered in [World Material Defs](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-material-defs) / [World Meshes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-meshes). Materials referenced only from biomes may get different indices between sessions. Uncheck [Only Transparent Usage](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#only-transparent-usage) to force all materials to have stable indices.
+**Reminder:** For this to work reliably, the material or mesh must be registered in the [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list) or the [Meshes list](Instanced-Static-Mesh-Support#world-mesh-entry-properties). Materials referenced only from biomes may get different indices between sessions. Uncheck [Only Transparent Usage](Multi-Material-and-Seamless-Material-Blending#only-transparent-usage-mode) to force all materials to have stable indices.
 
 ![MaterialMeshConvert](https://github.com/user-attachments/assets/0d367296-3e6c-4a0b-951c-3e400d09dc87)
 
@@ -153,7 +153,7 @@ For batches:
 
 The **Mesh Data** struct describes a mesh instance placed at a block. Fields:
 
-- **MeshId**: index into [World Meshes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-meshes). `EmptyMesh` (the integer constant `0x000FFFFF`, not `-1`) means no mesh.
+- **MeshId**: index into the [Meshes list](Instanced-Static-Mesh-Support#world-mesh-entry-properties). `EmptyMesh` (the integer constant `0x000FFFFF`, not `-1`) means no mesh.
 - **OffPos / OffRot / OffScale**: 16-bit packed offsets from the block center.
 - **Flag**: reserved integer for your own use.
 
@@ -293,7 +293,7 @@ Parameters:
 - **bTransferCustomValues**: whether to carry over per-block custom integer data. Defaults to `true` on the Core overload but **`false`** on the `AChunkWorld` overload, the one field whose default actually differs.
 - **MaxNonStableBlocks**: threshold for non-stable blocks to be dragged along. Same asymmetry as `MaxBlocksPerFragment`: Core `128`, `AChunkWorld` `100`.
 
-Connectivity only uses the 6 cardinal directions, diagonals don't count as connected. Material-level `FragmentStability` on [World Material Defs](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-material-defs) (Stable / Passive / ChainSameType / ChainAny) controls how each material behaves in the connectivity analysis.
+Connectivity only uses the 6 cardinal directions, diagonals don't count as connected. Material-level [Fragment Stability](Multi-Material-and-Seamless-Material-Blending#fragment-stability-and-prefer-fragment) (Stable / Passive / ChainSameType / ChainAny) controls how each material behaves in the connectivity analysis.
 
 The function returns a fragmentation result with the success flag, failure reason, fragment count, and the spawned fragment actors.
 
@@ -326,5 +326,6 @@ Before invoking transfer, call **`UWorldGenDef::IsCompatibleForTransfer(otherDef
 
 - **The actor that owns all these functions**: [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator).
 - **Streaming actors with similar position info**: [Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker), interface for actors whose position drives chunk streaming.
-- **Material, mesh, and biome indices used here**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition).
+- **Materials and meshes referenced by these indices**: [Multi-Material, Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list) and [Instanced Static Mesh Support](Instanced-Static-Mesh-Support).
+- **Biome configuration that drives initial generation**: [Biome Configurations](Biome-Configurations).
 - **In-editor sculpting (non-runtime)**: [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes), Brush and Template tools.

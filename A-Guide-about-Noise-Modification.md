@@ -479,5 +479,5 @@ Plus, for more information about FastNoise2, feel free to visit the official [Fa
 
 - **Build biomes from these noise patterns**: [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation).
 - **Author noise visually inside Unreal**: [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor).
-- **Where the noise plugs into the generator**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) and [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table).
+- **Where the noise plugs into the generator**: [WorldGen Config Window, Shaping group](WorldGen-Config-Window#shaping) for global fields and [Biome Configurations](Biome-Configurations) for the per-biome fields.
 - **Plugin's FastNoise2 integration overview**: [FastNoise2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/FastNoise2).
