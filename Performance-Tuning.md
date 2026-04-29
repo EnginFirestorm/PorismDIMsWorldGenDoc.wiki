@@ -301,7 +301,7 @@ Your challenge: prevent crashes from arena exhaustion, memory fragmentation, or 
 
 ---
 
-## Where to Go Next
+## Where to go next
 
 - **[Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats)**: Deep dive into every counter and what it means for your tuning.
 - **[World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator)**: Full reference for all ChunkWorld properties.

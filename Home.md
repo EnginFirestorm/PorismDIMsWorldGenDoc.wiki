@@ -2,6 +2,8 @@
 
 This documentation aims to familiarize you with the functions and features of this World Generator, providing you with a better understanding of the product and enabling you to create wonderful worlds on your own in the future.
 
+> The wiki is currently being aligned with the upcoming release, which is not publicly available yet. Some pages may already describe features and behaviour from that version. If something does not match the build you have installed, please ask us on Discord.
+
 ![mix](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/69f88336-1ef8-49f2-ad6f-3f67ec7058e4)
 
 ## First of all
@@ -30,7 +32,7 @@ The plugin is under active development, so things will keep growing and shifting
 
 To avoid delving too deep, here are some brief descriptions:
 
-### [FastNoise2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification)
+### [FastNoise2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/FastNoise2)
 
 One of the fastest noise frameworks developed for CPUs, benefiting from the SIMD commands available on CPUs. It offers excellent performance. Feel free to check out the repository and give it a star: [FastNoise2 GitHub](https://github.com/Auburn/FastNoise2), [our modified fork](https://github.com/EnginFirestorm/FastNoise2).
 
@@ -44,25 +46,21 @@ A dedicated Slate editor window (Window → Porism Tools → WorldGen Configurat
 
 ### [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes)
 
-Three editor modes ship with the plugin, each one taking over the viewport so you can interact with a ChunkWorld directly:
+Three editor modes ship with the plugin, each one taking over the viewport so you can interact with a ChunkWorld directly. They cover sculpting voxels and meshes with a configurable brush, extracting reusable regions into [Structure Templates](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Structure-Templates) and placing them back with rotation and mirror transforms, and a live performance monitor that auto-targets whichever ChunkWorld you hover over.
 
-- **ChunkWorld Brush**: paint blocks and meshes into the world with configurable shapes (sphere, cube, cylinder, cone, octahedron), continuous painting, and a live preview that shows exactly what the next click will produce.
-- **Template Tool**: pick a region with two clicks, extract it into a reusable template asset, and place copies back anywhere with rotation and mirror transforms.
-- **ChunkWorld Debug Stats**: hover over any ChunkWorld in the viewport and the toolkit shows live cache, threading, and per-LOD numbers without you having to click. Sweeping between two generators makes A/B comparisons trivial.
-
-### Generator Variants
+### [Generator Variants](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Generator-Variants)
 
 The ChunkWorld actor exists in four levels of capability, so you can pick the smallest one that covers what your game actually needs and skip the runtime cost of the rest. The lightest variant is enough for small fixed-size worlds that fully load on demand. Adding save/load, custom per-block data, and chunk-lifecycle events comes with the next level. Above that you get streaming and walker-based view-range management for large worlds, and the full variant on top brings the procedural generation pipeline, file caching, and startup templates. When you place an actor or pick a parent class for your own subclass, you choose how much machinery to bring along; properties documented across the wiki are tagged with the level they belong to so you always know which variant exposes them.
 
-### [Shape Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools)
+### [Shape Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Shape-Generation)
 
 The generator offers a selection of multiple mesh concepts and customization options: plain cubes for max performance, cubes with optional bevels and soft normals, honeycomb prisms, and smoothed marching-cubes-style organic terrain. Build the look your game needs.
 
-### [Multiple Shape Calculation Approaches](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-Type-and-Block-Tools)
+### [Multiple Shape Calculation Approaches](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Multiple-Shape-Calculation-Approaches)
 
 The generator supports swapping rendering strategies, all sharing the cache and save system. You can change chunk types per LOD layer, or swap the whole approach by restarting the generator. Because every approach reads from the same underlying voxel data, switching strategies never costs you blocks, materials, or terraforming history.
 
-### [Instanced Static Mesh Support](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition#world-meshes)
+### [Instanced Static Mesh Support](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Instanced-Static-Mesh-Support)
 
 Meshes placed on blocks are rendered via Instanced Static Mesh for scalable performance, with per-instance rotation, scale, and position randomization. They cover everything from decoration (trees, grass, props) to building blocks with their own collision profile, and a per-instance offset lets them sit centered, raised, or half-buried in the ground.
 
@@ -70,31 +68,31 @@ Meshes placed on blocks are rendered via Instanced Static Mesh for scalable perf
 
 The world is editable at runtime. Set or clear blocks at any position, place and remove meshes, write custom per-block values for gameplay state, and read back everything the same way. Single-block calls and batch variants both exist, so you can swing a pickaxe one block at a time or drop an explosion that touches a few thousand blocks in one frame, and there is a non-blocking read variant for HUDs that returns immediately instead of waiting on disk I/O. All edits respect the cache and save system, so changes survive a session and replicate cleanly across machines.
 
-### [Fragmentation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming)
+### [Fragmentation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Fragmentation)
 
 When a terraform edit disconnects a piece of the world (mining out the ground under a rock, cutting a bridge), the plugin can detect the disconnected sub-structure and spawn it as its own ChunkWorld actor. You decide which materials count as load-bearing, which ride along, and how small a fragment has to be to split off. Floating islands, falling rocks, and breakable structures all use this.
 
-### [Structure Templates](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes#templates-as-assets)
+### [Structure Templates](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Structure-Templates)
 
 Extract any region of your world as a reusable template asset, then place copies back anywhere with rotation and mirror transforms. Templates are placed at block precision (not chunk precision), so a small house drops onto the exact block you point at. They are shareable across projects, version-control friendly (a single asset file), and survive cross-world placement when the target world has the matching materials.
 
-### [Custom Block Values](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Save-and-Cache-System#custom-block-values)
+### [Custom Block Values](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Custom-Block-Values)
 
 Each block can carry a small array of custom integer values for gameplay state: HP, ownership, faction, age, damage. They live alongside the block in the save, but compress out completely when they sit at their default value, so the save file stays small until the player actually starts changing things.
 
-### [Biome Configurations](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table)
+### [Biome Configurations](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Biome-Configurations)
 
 You can configure the generator to define various biomes based on noise settings. The recommended way to author biomes is the **Biome Combined Panel** in the [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window): a guided editor that exposes a biome's *Domain* (where the biome lives in the world), an optional *Dual Switch* for picking between two interior variations, the *GenA* and *GenB* generator branches, per-biome ocean overrides, and a 13-stage tree of material, mesh, and template instructions. The same data can also be edited as a DataTable directly, but the panel makes the relationships between stages and instructions much easier to see. The result is randomized mixing or deliberate placement, your choice.
 
-### [LOD and View Range Configuration](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table)
+### [LOD and View Range Configuration](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/LOD-and-View-Range)
 
 You have complete control over the appearance and features of chunks. You can define their shape, supported features, and rendering methods. A dynamic LOD concept allows you to use extended viewing distances without significantly affecting gameplay performance. Automatic view-range adaptation based on frame time, clamped to configured min/max.
 
-### [Flat Worlds and Planets](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition)
+### [Flat Worlds and Planets](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Flat-Worlds-and-Planets)
 
 By default, the world generator treats +Z as up and lays terrain out on a flat axis grid. **Planet Mode** on the World Generator Definition switches "up" to a radial direction from the world origin, which unlocks the around-center ocean mode and aligns decoration meshes to the surface normal of the planetoid rather than to world Z. The terrain shape itself still comes from your noise graphs: building a sphere is up to you, Planet Mode just lets the related systems behave consistently with a radial concept of up. The per-axis behaviour controls (each X, Y, Z axis can be set to follow the player infinitely, anchor at zero, or render only a single chunk thick) cover the more common flat and 2.5D layouts.
 
-### Multi-Material and Seamless Material Blending
+### [Multi-Material and Seamless Material Blending](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Multi-Material-and-Seamless-Material-Blending)
 
 A voxel world looks blocky out of the box, with hard seams wherever two materials meet. The plugin replaces that with a multi-material system that smoothly blends materials across the corners of each triangle, so grass fades into dirt, stone gives way to sand, and snow stipples onto rock without any visible boundary. The blending happens per pixel and reads packed per-vertex data the generator writes for free, so you get the smooth look without authoring custom blend logic. Materials are organized into groups of up to 256 slots, each backed by its own master material, and a world can use several groups in parallel when it needs a wider palette.
 
@@ -102,15 +100,15 @@ A voxel world looks blocky out of the box, with hard seams wherever two material
 
 Setting the multi-material system up by hand would mean wiring slot blends, vertex factory data, and per-axis projections through dozens of material nodes. A **Build Multi-Material** button in the [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window) does the whole assembly for you: pick a Multi-Material group, press the button, and the plugin generates the master material with all slots wired up, ready to drop on the ChunkWorld. The plugin also ships custom material expression nodes (triplanar mapping, polygon normal, mesh-relative position, chunk material blend, chunk blend alphas) so you can hand-author your own master material when you need control beyond what the automated build produces.
 
-### [Transparence Polygons](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table)
+### [Transparence Polygons](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Transparence-Polygons)
 
 Voxel rendering normally hides every face that sits behind another solid block. That is fine for opaque blocks, but for glass, water, ice, or leaves you actually want to see through to the blocks behind. With transparency support enabled, the generator emits the extra polygons that would normally be culled (the back side of the transparent block itself, and the faces of opaque neighbours that face into it), so the view through the transparent material is rendered correctly instead of showing void. The setting is per-LOD, so you can keep the effect on the close layers where the player notices it and disable it on distant LODs to save vertices.
 
-### [Raytracing](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Performance-Tuning)
+### [Raytracing](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Raytracing)
 
 Raytracing is supported and integrates with the chunk geometry without extra work. A ray-tracing segment budget prevents Shader Binding Table overflows on large worlds, so you can keep the world view-range wide without watching the SBT cap.
 
-### [Collisions](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Chunks-Data-Table)
+### [Collisions](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Collisions)
 
 Self-explanatory, there's really nothing more to add. Per-LOD collision generation with multiple algorithms (greedy box merge, convex, hex-specific). On top of that, every material can override the global collision profile and enabled-mode, so you can keep water non-colliding, give toxic sludge a custom profile, or attach unique behaviour to a specific block. We recommend enabling collision generation only on the two finest LODs.
 
@@ -126,15 +124,15 @@ As usual, it's a very individual topic, but all the necessary functions for comm
 
 The generator exposes a sizeable set of tuning knobs (thread counts per pool, frame-time targets for view-range adaptation, deferred-work budgets per frame, cache memory ceilings, ISM pool growth) so you can adapt it to anything from a vehicle racing game with kilometres of streaming to a mobile build that needs to be stingy with everything. The dedicated tuning page walks through the common scenarios and explains which numbers to read in the debug stats before turning a knob.
 
-### [Fully Multithreaded](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Performance-Tuning)
+### [Fully Multithreaded](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Fully-Multithreaded)
 
 Supports up to 20 threads for improved performance, with most tasks handled in separate thread pools (primary, secondary, file pre-generation) to minimize impact on gameplay. There is no hard limit on the number of threads, but it's not necessarily efficient for a single generator instance to manage more.
 
-### [Multi-Actor Streaming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker)
+### [Multi-Actor Streaming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Multi-Actor-Streaming)
 
 Register any number of actors with the generator via the Chunk World Walker interface. Players, vehicles, bosses, cameras, each drives chunk streaming around itself. Per-walker view-range multipliers let you wire up setting sliders or adaptive quality.
 
-### [Debug Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats)
+### [Debug Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Tools)
 
 The generator carries a set of debug visualizations you toggle on the actor: a live performance HUD that prints frame time, pending tasks, memory, and per-LOD chunk counts; per-LOD debug colors that replace materials with solid colors so you can see at a glance which layer a piece of terrain belongs to; wireframe outlines for chunk, batch, and cache-file boundaries; collision-shape overlays that distinguish box and trimesh bodies; and template-spawn markers that draw a line where each placed template anchored. They are all switches you flip on the actor when you need them, so they cost nothing in shipping builds.
 

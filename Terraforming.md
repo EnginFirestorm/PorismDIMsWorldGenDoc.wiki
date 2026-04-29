@@ -1,4 +1,4 @@
-Terraforming, runtime modification of the generated world, is a first-class feature of the plugin. Every function discussed here is a method on the [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator) actor (mostly on `AChunkWorldBase` and above), exposed to Blueprint.
+Terraforming is the runtime modification of the generated world: setting and clearing blocks, placing and removing meshes, reading back what is there, and a handful of larger operations like fragmentation and world transfer. Every function discussed here is a method on the [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator) actor (mostly on `AChunkWorldBase` and above), exposed to Blueprint.
 
 A typical use case: mining resources.
 

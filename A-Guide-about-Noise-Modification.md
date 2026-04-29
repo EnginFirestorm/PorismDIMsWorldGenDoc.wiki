@@ -474,3 +474,10 @@ And Smoothness 0 and 2
 This roughly concludes this overall guide. Since going into more detail about many of the functions and modifications took more space than approximated, further examples will be showcased in their own Tab for an easier separation and usage.
 
 Plus, for more information about FastNoise2, feel free to visit the official [FastNoise2 Git](https://github.com/Auburn/FastNoise2) or even sponsoring it. It has been a huge help in creating this plugin.
+
+## Where to go next
+
+- **Build biomes from these noise patterns**: [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation).
+- **Author noise visually inside Unreal**: [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor).
+- **Where the noise plugs into the generator**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition) and [World Biomes Data Table](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Biomes-Data-Table).
+- **Plugin's FastNoise2 integration overview**: [FastNoise2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/FastNoise2).

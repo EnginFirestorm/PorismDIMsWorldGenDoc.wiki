@@ -191,14 +191,14 @@ Message types:
 
 Each world uses its assigned **world net ID** as the multiplexer.
 
-## Where to Go Next
+## Where to go next
 
-- **World Generator Basics:** Configure biomes, materials, and procedural generation.
-- **Chunk World Walker:** Stream chunks dynamically around players.
-- **How to Use (Getting Started):** Full multiplayer level setup walkthrough.
-- **Terraforming & Block Edits:** Apply real-time mutations and sync to clients.
-- **Debugging:** Enable verbose logs in ChunkWorldNetManager.
-- **Performance Tuning:** Pack terraform calls to reduce RPC overhead.
+- **First-time multiplayer setup**: [How to Use](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/How-to-Use) for the standard player and walker registration on both server and client.
+- **Stream chunks around walkers in multiplayer**: [Multi-Actor Streaming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Multi-Actor-Streaming) and [Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker).
+- **Apply terraform edits and replicate them**: [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming).
+- **Configure biomes, materials, and procedural generation**: [World Generator Definition](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator-Definition).
+- **Tune RPC overhead and packet packing**: [Performance Tuning](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Performance-Tuning).
+- **The actor that owns the network manager binding**: [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator).
 
 ---
 
