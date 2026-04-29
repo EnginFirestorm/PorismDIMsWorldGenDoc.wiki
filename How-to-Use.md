@@ -1,6 +1,6 @@
 # Quick start
 
-The plugin ships with a demo map and a pre-configured `ChunkWorld` actor. The fastest way to try the plugin is to open that map, or drag the actor into a map of your own.
+The plugin ships demo maps with pre-configured `ChunkWorld` actors. The fastest way to try the plugin is to open a map, or drag the actor into a map of your own.
 
 ![PluginLocation](https://github.com/user-attachments/assets/7259a625-da5e-44bf-9668-cd6c040e0920)
 
@@ -16,7 +16,7 @@ The actor runs in the editor as well as at runtime, no Play-in-Editor required f
 
 # Starting the generator in a game
 
-The demo character starts the generator on Begin Play via a simple Blueprint call, `Start Gen` on the `ChunkWorld` actor reference. The example adds a multiplayer-aware guard so the server tells connected clients when the generator is up:
+The actor starts its self on Begin Play via a simple Blueprint call, `Start Gen`. The example adds a multiplayer-aware guard so the server tells connected clients when the generator is up:
 
 ![GenInGameStart](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/ec5d447b-e79f-4447-bd11-1370f4042543)
 
