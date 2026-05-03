@@ -10,7 +10,7 @@ The recommended way to author biomes is the **Biome Combined Panel** in the [Wor
 
 The same biomes can also live in an external DataTable. The Config Window lets you swap between an internal array on the [WorldGenDef](WorldGen-Config-Window#1-world-section) and a linked DataTable with a single click, both modes use the same fields and the same editors. See [DataTable Workflow](WorldGen-Config-Window#datatable-workflow) for the migration buttons.
 
-![Biome](https://github.com/user-attachments/assets/9e84ce7e-d86d-4232-b6d6-c0aade57b3ea)
+<img width="1500" height="1000" alt="GitBiomePic" src="https://github.com/user-attachments/assets/b89fad4b-cec6-4f8a-8760-ba4ce1e80f7b" />
 
 > The cardinal rule for biomes: **less is more**. Every extra biome and every extra instruction has to be evaluated for each candidate block, so performance scales with both the number of biomes and the complexity inside each one. When planning a new biome, ask: can I merge instructions? Do these domains really need to overlap? Is this really a new biome, or just a variant I can express through [Dual Switch](#dual-switch) inside an existing one?
 
@@ -188,11 +188,10 @@ The 12 stages come from crossing three axes:
 - **Universal** runs for every block inside the biome, regardless of which side of the [Dual Switch](#dual-switch) it sits on. This is the right home for foundational materials: stone, the base dirt color, the deep-rock layer.
 - **Branch A** and **Branch B** only run on their respective side of the Dual Switch. This is where you put the stuff that should differ between the two sub-variants of the biome: marsh grass vs. meadow grass, sand vs. scree, and so on.
 
+
 This split means you do not have to duplicate base materials across A and B. Put them in Universal and only specialize where it matters.
 
-![UMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/134731934/cfd056d1-4bf1-4397-82c0-01d7d1ce7ad7)
-
-![ABMaterials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/134731934/b1e245f2-59a9-4dd7-9787-88e0ba1bfabf)
+<img width="1278" height="978" alt="AandB" src="https://github.com/user-attachments/assets/3fffdf0d-02ae-493c-b413-3cccb79f6962" />
 
 ## Pass 1 vs. Pass 2
 
