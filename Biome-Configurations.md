@@ -10,7 +10,7 @@ The recommended way to author biomes is the **Biome Combined Panel** in the [Wor
 
 The same biomes can also live in an external DataTable. The Config Window lets you swap between an internal array on the [WorldGenDef](WorldGen-Config-Window#1-world-section) and a linked DataTable with a single click, both modes use the same fields and the same editors. See [DataTable Workflow](WorldGen-Config-Window#datatable-workflow) for the migration buttons.
 
-<img width="1500" height="1000" alt="GitBiomePic" src="https://github.com/user-attachments/assets/b89fad4b-cec6-4f8a-8760-ba4ce1e80f7b" />
+![GitBiomePic](https://github.com/user-attachments/assets/b89fad4b-cec6-4f8a-8760-ba4ce1e80f7b)
 
 > The cardinal rule for biomes: **less is more**. Every extra biome and every extra instruction has to be evaluated for each candidate block, so performance scales with both the number of biomes and the complexity inside each one. When planning a new biome, ask: can I merge instructions? Do these domains really need to overlap? Is this really a new biome, or just a variant I can express through [Dual Switch](#dual-switch) inside an existing one?
 
