@@ -50,7 +50,7 @@ The result tells you whether the check succeeded, how many fragments came out, a
 - Convert the largest fragment into a savable independent world.
 - Trigger sound or particle effects per fragment.
 
-![TODO: Before / after screenshot of a pillar being mined out at the base, the upper part spawning as a separate ChunkWorld and tipping over.]()
+![FragmentsOnTheGround](https://github.com/user-attachments/assets/5111e4e4-bc4b-426f-8879-fc816039fc39)
 
 ## Notes and gotchas
 
