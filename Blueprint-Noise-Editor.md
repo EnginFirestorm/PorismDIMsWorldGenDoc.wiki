@@ -29,7 +29,7 @@ Disregarding this rule (connecting a non-noise value into an Int64 input) would 
 
 To go into testing, this can be easily done with the help of [Gen Only Test](Debug-Tools#gen-only-test).
 
-![Inputs](https://github.com/user-attachments/assets/89c177ef-c809-406f-8028-6a1ae377b272)
+<img width="1000" height="700" alt="GenOnlyTest" src="https://github.com/user-attachments/assets/6516b164-b312-4176-80d3-1bc58499af83" />
 
 Here's an important note: All specified float numbers typically refer to 10,000 Unreal units, which equates to 100 blocks under normal circumstances, as long as you don't intentionally distort the scaling.
 For example, here we have a Domain Noise with a radius of 3,000 blocks and the center point at X -2100, Y 2100, Z 0 below.
@@ -40,7 +40,7 @@ As for the difference between Domain and other Noise. As it can be seen in the e
 
 Further examples for the editor can be found here.
 
-![Beispiele](https://github.com/user-attachments/assets/95488619-bf57-4861-a301-ce621283c01d)
+<img width="1000" height="150" alt="FurtherExamples" src="https://github.com/user-attachments/assets/52a2d975-d7f3-45fc-9956-89d2b6b93b43" />
 
 ---
 
