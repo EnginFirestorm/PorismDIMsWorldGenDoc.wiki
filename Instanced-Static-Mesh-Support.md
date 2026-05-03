@@ -12,8 +12,6 @@ The same entries are also useful as structural blocks. A mesh carries its own ba
 
 Meshes are not limited to sitting on top of a block. The transform [Offset](#offset) on each entry can place the mesh centered, raised above the surface, or sunk halfway into the ground for half-buried rubble, partially-revealed treasures, or props that should look embedded in their surroundings. Combined with the random position offset, you can scatter meshes at varying depths without authoring per-instance variants.
 
-![TODO: A side-by-side example showing a half-buried structural mesh (a partially exposed treasure chest) and a decorative mesh (a tuft of grass).]()
-
 # World Mesh entry properties
 
 Each entry in the [Meshes list](WorldGen-Config-Window#the-nine-sub-categories) on the Resources section of the WorldGen Config Window covers one mesh that the generator can place on a block. The detail editor in the right-hand panel exposes the following fields.
