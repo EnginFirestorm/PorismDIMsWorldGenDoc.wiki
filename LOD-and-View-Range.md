@@ -50,20 +50,20 @@ A typical four-layer stack might look like Smooth chunks on the near layer, Cubi
 
 ## Example layouts
 
-For fast-paced gameplay (airplanes, spaceships), wide view range matters more than per-block quality and the high-detail layer can be thin:
+For fast-paced performant gameplay:
 
-![Far3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/134731934/f3a44123-c6bb-420d-96de-ebf973e023de)
-![Far3DChunkView](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/858a3d18-3798-4032-af13-2131567ea474)
+![PerformantLOD](https://github.com/user-attachments/assets/7489d176-c05a-477f-b773-f5d6a8fd3f84)
+![PerformantLODConfig](https://github.com/user-attachments/assets/8250e8b8-9e0c-424d-8b27-1b8097637897)
 
-For slower-paced gameplay (walking, off-road), you can afford more detailed layers at the cost of memory:
+For slower-paced far distance gameplay:
 
-![Rich3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/134731934/2589b2f7-ab47-44a8-9005-9678f61704db)
-![Rich3DChunkView](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/58b08121-20a8-4ae1-ba1c-36a31d8e7d32)
+![FarLOD](https://github.com/user-attachments/assets/277c040b-84dc-4bc2-b817-72ec13227362)
+![FarLODConfig](https://github.com/user-attachments/assets/892db21b-9b3d-47cf-bdbc-cb27bff39cb8)
 
-A minimal two-layer setup sacrifices long-range view but keeps a wide high-detail area for collisions and shadows:
+And something more condensed, with more Detail at shorter distance:
 
-![Simple3DChunkDef](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/134731934/04c995e3-fa0f-4043-a1d4-3b5b6bb9eab5)
-![Simple3DChunkView](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/3cbf6290-5a14-49aa-a143-a178a029705e)
+![DetailLOD](https://github.com/user-attachments/assets/cb24c627-488d-4a5f-8e46-b0281c86bd0f)
+![DetailLODConfig](https://github.com/user-attachments/assets/1c72f53e-c177-4bcb-99c3-5a12ea8ddee3)
 
 Layers near the middle of the list (typically 1 to 4) only display distant structures. They never get [collisions](Collisions#per-lod-collision-settings) or shadows in a typical setup. Only the last one or two layers need them.
 
