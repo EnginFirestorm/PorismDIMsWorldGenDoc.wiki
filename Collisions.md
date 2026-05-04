@@ -11,6 +11,8 @@ The generator builds collision geometry per LOD layer alongside the rendered mes
 
 The choice is made per LOD layer, so you can have a different algorithm on the playing surface than on the distant layers. The full set of fields and their picker is in the [Collision group](#per-lod-collision-settings) below.
 
+![ConvexCollision](https://github.com/user-attachments/assets/86febfd4-637d-45a2-a6e2-af255c8af866)
+
 ## Per-LOD collision settings
 
 The [LOD detail editor](WorldGen-Config-Window#4-lod-section) groups the per-layer collision properties under a master Collision toggle. When the master is off, the rest of the fields stay hidden and no collision is generated for the layer. When it is on, the editor reveals:
