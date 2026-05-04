@@ -45,8 +45,6 @@ The recommended pattern is to register the player's pawn on both server and clie
 
 For the wider networking picture (replicated terraform events, shared world definition, custom transports), see [Networking and Multiplayer](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Networking-and-Multiplayer).
 
-![TODO: Diagram showing two walkers (player and vehicle) with overlapping streaming circles, the union forming the loaded chunk set.]()
-
 ## Where to go next
 
 - **Implement the interface**: [Chunk World Walker](Chunk-World-Walker) for the four functions you need to provide.
