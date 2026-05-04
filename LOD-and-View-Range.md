@@ -48,6 +48,8 @@ Always keep at least two layers. With only one layer, shadows and collisions bec
 
 A typical four-layer stack might look like Smooth chunks on the near layer, Cubic chunks one step out, Basic chunks for the middle layer, and Basic again with bigger blocks at the horizon. Each layer has its own block size, chunk size, geometry template, view-range distance, and feature flags, and you mix them however you need.
 
+![LODColor](https://github.com/user-attachments/assets/2e2f0c68-7087-4bf0-99e8-171b8315067e)
+
 ## Example layouts
 
 For fast-paced performant gameplay:
