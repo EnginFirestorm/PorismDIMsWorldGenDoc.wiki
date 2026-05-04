@@ -26,7 +26,8 @@ Combining these axis behaviours covers the common flat and 2.5D layouts: a side-
 
 For round worlds, Planet Mode plus the around-center ocean mode covers the most common planetoid setup once your noise graphs produce the planet shape.
 
-![TODO: Side-by-side screenshot of a flat world (default) and a planetoid world (Planet Mode on, around-center ocean) for visual contrast.]()
+![SigmondViewRange](https://github.com/user-attachments/assets/49c07f45-1291-4fd2-9035-42bda73fcd59)
+![SmallPlanet](https://github.com/user-attachments/assets/bf7a8079-c154-4c54-90d9-c8357066a7df)
 
 ## Where to go next
 
