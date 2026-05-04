@@ -23,7 +23,7 @@ The Brush mode is the primary sculpting tool. It turns the viewport into a direc
 
 When the mode is active, the left panel shows a toolkit with four stacked regions:
 
-<img width="1500" height="600" alt="Brush" src="https://github.com/user-attachments/assets/2682dfcb-60a4-4ed8-a13b-c60441279953" />
+<img width="1500" alt="Brush" src="https://github.com/user-attachments/assets/2682dfcb-60a4-4ed8-a13b-c60441279953" />
 
 Each settings section is collapsible, collapse the ones you are not currently touching to keep the panel compact.
 
@@ -124,7 +124,7 @@ The Template Tool is for reusable, transform-aware structures from your world. E
 
 ## Toolkit layout
 
-<img width="1500" height="600" alt="Template" src="https://github.com/user-attachments/assets/a43a292e-e28e-459e-b0c9-fd15e04cdaa1" />
+<img width="1500" alt="Template" src="https://github.com/user-attachments/assets/a43a292e-e28e-459e-b0c9-fd15e04cdaa1" />
 
 ## Keyboard and mouse bindings
 

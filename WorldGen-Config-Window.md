@@ -23,7 +23,7 @@ Double-clicking a WorldGenDef Blueprint in the Content Browser intercepts the st
 
 The window is a three-column splitter with a toolbar on top. Column widths are saved between sessions, so once you tune the layout it stays tuned.
 
-<img width="1500" height="600" alt="WorldDefConfig" src="https://github.com/user-attachments/assets/50aa8fb3-e510-452e-85d2-f49a401fb77a" />
+<img width="1500" alt="WorldDefConfig" src="https://github.com/user-attachments/assets/50aa8fb3-e510-452e-85d2-f49a401fb77a" />
 
 You can drag the splitters to resize each column to your liking.
 
@@ -61,7 +61,7 @@ The tree structure exists to prevent you from getting lost, each root narrows th
 
 ## 1. World Section
 
-<img width="1505" height="909" alt="WorldGenDefWorld" src="https://github.com/user-attachments/assets/214f371d-e401-4b81-8365-4cac3cfa143d" />
+<img width="1505" alt="WorldGenDefWorld" src="https://github.com/user-attachments/assets/214f371d-e401-4b81-8365-4cac3cfa143d" />
 
 Selecting **World** in the tree shows every global WorldGenDef property in the middle panel, grouped under bold section headers. The right panel stays empty here unless a sub-property has its own detail editor.
 
@@ -136,47 +136,47 @@ Expand the **Resources** root in the tree to reveal nine sub-categories. Each on
 ### The nine sub-categories
 
 1. **Materials**
-<img width="1505" height="909" alt="WorldGenDeMaterial" src="https://github.com/user-attachments/assets/20931a88-3039-4bc0-b8f4-4269fbd13d16" />
+<img width="1505" alt="WorldGenDeMaterial" src="https://github.com/user-attachments/assets/20931a88-3039-4bc0-b8f4-4269fbd13d16" />
 
    The list of materials the world can use. Each entry references a Material Interface, a *Material Index*, a *Support Transparency* flag, a *Collision Profile Name* (default *BlockAll*), and a *Collision Enabled* mode (default *Query And Physics*), plus the *Simplified Color* for low-LOD rendering and the *Fragment Stability* knobs. Adding a fresh entry creates a default *BlockAll* / *Query And Physics* material with no asset assigned. The detail editor on the right exposes every property of the selected entry.
 
 2. **Multi-Material Groups**
-<img width="1505" height="909" alt="WorldGenDefMulti" src="https://github.com/user-attachments/assets/d26bed33-3bb1-4d33-b6f4-1874fb51f57d" />
+<img width="1505" alt="WorldGenDefMulti" src="https://github.com/user-attachments/assets/d26bed33-3bb1-4d33-b6f4-1874fb51f57d" />
 
    Each group holds up to 256 material slots and produces one master material on demand. Group 0 owns material indices 0 to 255, Group 1 owns 256 to 511, and so on. The list display shows `[<index>] <name> (<blend mode>, <active count>/256)` so you can see the group's blend mode and how many slots are filled at a glance. Adding a new group automatically pads the *Materials* array to `groups * 256` so the slots are addressable, entries are added to the *Materials* list as you populate the group. A **Build Multi-Material** button on each group's header runs the master-material generation pipeline that wires the slots through the [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) expression nodes.
 
 3. **Meshes**
-<img width="1505" height="909" alt="WorldGenDefMesh" src="https://github.com/user-attachments/assets/0f08cca5-a585-40da-9004-9a18c12c75a2" />
+<img width="1505" alt="WorldGenDefMesh" src="https://github.com/user-attachments/assets/0f08cca5-a585-40da-9004-9a18c12c75a2" />
 
    The list of mesh entries. Each entry covers one mesh that the generator can place on a block, with its own background material, transform offset, randomization knobs, *Use Direct Instancing* flag, and *Fragment Stability* settings. See [Instanced Static Mesh Support](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Instanced-Static-Mesh-Support) for what these entries cover.
 
 4. **Material Selectors**
-<img width="1505" height="909" alt="WorldGenDefMaterialSection" src="https://github.com/user-attachments/assets/e7cd52f0-480b-47a4-b10d-e2d45f1b0318" />
+<img width="1505" alt="WorldGenDefMaterialSection" src="https://github.com/user-attachments/assets/e7cd52f0-480b-47a4-b10d-e2d45f1b0318" />
 
    Weighted-random material picks. Each selector holds a list of material entries with weights, the runtime picks one based on the weights. Selectors sit at indices that start at the *RandomMaterial* constant offset (0x00100000), so biome instructions can reference either a concrete material or a selector with the same field. The Asset Index Widget excludes the selector itself from its own dropdown to prevent self-reference loops.
 
 5. **Mesh Selectors**
-<img width="1505" height="909" alt="WorldGenDefMeshSection" src="https://github.com/user-attachments/assets/280f7aeb-a12e-4aea-8b83-b9231e86260e" />
+<img width="1505" alt="WorldGenDefMeshSection" src="https://github.com/user-attachments/assets/280f7aeb-a12e-4aea-8b83-b9231e86260e" />
 
    Same idea as Material Selectors, for meshes. Useful when a biome should drop one of several decorative meshes per spawn point.
 
 6. **Templates**
-<img width="1505" height="909" alt="WorldGenDefTemplates" src="https://github.com/user-attachments/assets/73ba1a20-0aea-4f6b-8cbd-f47a2fa708c3" />
+<img width="1505" alt="WorldGenDefTemplates" src="https://github.com/user-attachments/assets/73ba1a20-0aea-4f6b-8cbd-f47a2fa708c3" />
 
    The World Templates list. Each entry references a [Structure Template](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Structure-Templates) asset plus its placement settings (anchor offset, ground check mode, grid spacing, foundation depth, random rotation steps, mirror axes, and so on). Biomes reference templates by their entry's *Template Id* string.
 
 7. **Template Selectors**
-<img width="1505" height="909" alt="WorldGenDefTemplateSection" src="https://github.com/user-attachments/assets/c75c0b33-8bc7-4f0e-aa87-fc71206db1ed" />
+<img width="1505" alt="WorldGenDefTemplateSection" src="https://github.com/user-attachments/assets/c75c0b33-8bc7-4f0e-aa87-fc71206db1ed" />
 
    Weighted-random picks across the *Templates* list. Used by biomes when one of several structural variants should spawn.
 
 8. **Deco Meshes**
-<img width="1505" height="909" alt="WorldGenDefDecoMesh" src="https://github.com/user-attachments/assets/481a3b85-8fae-41fe-a832-3aa826084fb9" />
+<img width="1505" alt="WorldGenDefDecoMesh" src="https://github.com/user-attachments/assets/481a3b85-8fae-41fe-a832-3aa826084fb9" />
 
    Lightweight decoration meshes (grass, flowers, pebbles) placed directly on polygon surfaces. Each entry holds a Static Mesh, a transform, randomization knobs, and a *Normal Mode* with tolerance that filters which surface orientations the decoration is allowed to land on. Deco meshes have no collision and are not stored in the cache, they regenerate on every chunk refresh.
 
 9. **Deco Bindings**
-<img width="1505" height="909" alt="WorldGenDefDecoBinding" src="https://github.com/user-attachments/assets/3850cce4-d141-423e-ba62-aa33b0341113" />
+<img width="1505" alt="WorldGenDefDecoBinding" src="https://github.com/user-attachments/assets/3850cce4-d141-423e-ba62-aa33b0341113" />
 
    Bindings between materials and the deco meshes that should appear on them. Each binding lists material indices and a weighted list of deco mesh entries, for example, "on every grass material, place 70% grass blades, 25% flowers, 5% mushrooms".
 
@@ -197,7 +197,7 @@ The **right panel** opens a detail editor for the currently selected entry. Fiel
 
 ## 3. Biomes Section
 
-<img width="1505" height="1098" alt="WorldGenDefBiome" src="https://github.com/user-attachments/assets/5bfa49d9-a59d-4413-bc79-ec260305d776" />
+<img width="1505" alt="WorldGenDefBiome" src="https://github.com/user-attachments/assets/5bfa49d9-a59d-4413-bc79-ec260305d776" />
 
 Selecting **Biomes** in the tree shows the **Biomes Overview** in the middle panel.
 
@@ -278,7 +278,7 @@ Because templates are cross-chunk, editing them in the Config Window keeps you a
 
 ## 4. LOD Section
 
-<img width="1505" height="1098" alt="WorldGenDefLod" src="https://github.com/user-attachments/assets/9eb81d9e-d759-4369-96c2-9b415a9299c0" />
+<img width="1505" alt="WorldGenDefLod" src="https://github.com/user-attachments/assets/9eb81d9e-d759-4369-96c2-9b415a9299c0" />
 
 Selecting **LOD** in the tree shows the LOD layer list in the middle panel. Each layer represents one step in the LOD stack, from the close-range high-detail chunks the player stands on to the far-range coarse chunks that fill the horizon.
 
@@ -300,7 +300,7 @@ Selecting a layer opens its property editor in the right panel. The editor group
 - **Sector Count** (X, Y, Z): the chunk-streaming radius for this LOD layer, in chunks per axis. Multiplied by the layer's block and chunk multipliers, this becomes the layer's view distance in world units.
 - **Block Size Multi** (double, minimum 0.01): per-LOD multiplier on the base block size. Higher values produce coarser, larger blocks.
 - **Chunk Size Multi** (X, Y, Z): per-axis multiplier on the chunk's block-count.
-- **Gen Template Detail Level** (int, -1 disables): when set, the layer's surface noise is evaluated as if it were running at the given coarser LOD index. Useful when you want the look of a lower LOD without also changing the block size.
+- **Noise Sample Detail Level** (int, -1 disables): when set, the layer's surface noise is evaluated as if it were running at the given coarser LOD index. Useful when you want the look of a lower LOD without also changing the block size.
 
 ### Collision
 

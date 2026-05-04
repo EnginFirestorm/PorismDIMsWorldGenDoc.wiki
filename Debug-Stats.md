@@ -4,7 +4,7 @@ Debug data is available in three places, each with a slightly different set of f
 2. **Debug Stats editor mode**: selected from the Mode dropdown in the top-left of the viewport (see [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes)). Displays the full debug stats struct in a dedicated panel and auto-switches target when you hover over different ChunkWorld actors.
 3. **Blueprint API**: `GetDebugStats` returns the structured data (per-layer stats array, per-cache stats array, thread counts, view-range factor). A legacy `ReadDebugStats` call returns the same data but as separate output arrays.
 
-<img width="1179" height="740" alt="Debug" src="https://github.com/user-attachments/assets/170b54c5-162d-4981-9973-4b437ef03bde" />
+<img width="1179" alt="Debug" src="https://github.com/user-attachments/assets/170b54c5-162d-4981-9973-4b437ef03bde" />
 
 The rest of this page covers both the HUD counters (what you read from the text overlay) and the struct fields (what Blueprint code receives). Many concepts map 1:1 between the two, but a few exist only in one or the other.
 

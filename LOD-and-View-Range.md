@@ -117,7 +117,7 @@ The Block Shape group's other sizing fields scale the layer's footprint without 
 
 - **Block Size Multi** (double, minimum 0.01): per-LOD multiplier on the [Base Block Size](#base-block-size). A larger value expands the chunk's spatial reach without increasing polygon count, but at the cost of collision accuracy. Every fourth block becomes invisible at finer resolution if you jump by 4x between LODs.
 - **Chunk Size Multi** (X, Y, Z): per-axis multiplier on the [Chunk Block Size](#chunk-block-size). Default 1 (use the global size). Factor 1.5 produces 48 blocks per chunk on the affected axis, 2.0 produces 64.
-- **Gen Template Detail Level** (int, -1 disables): when set, the layer's surface noise is evaluated as if it were running at the given coarser LOD index. Useful when you want the look of a lower LOD without also changing the block size.
+- **Noise Sample Detail Level** (int, -1 disables): when set, the layer's surface noise is evaluated as if it were running at the given coarser LOD index. Useful when you want the look of a lower LOD without also changing the block size.
 
 For a coherent LOD chain, the Block Size Multi values should nest cleanly in a ratio sequence. Child-to-parent ratios of 2x or 4x work best. Common patterns with [Base Block Size](#base-block-size) of 100 in a four-layer setup:
 
@@ -134,7 +134,7 @@ A few rules for Chunk Size Multi:
 - A child chunk should never be larger than its parent.
 - Uneven ratios (24x24x256) can improve grass/surface generation performance, but uniform sizes have the lowest memory footprint during the noise evaluation step.
 
-The Gen Template Detail Level effect:
+The Noise Sample Detail Level effect:
 
 ![DetailLevel-1](https://github.com/user-attachments/assets/c0cebb4a-bf71-4602-87eb-7b272cb4d013)
 

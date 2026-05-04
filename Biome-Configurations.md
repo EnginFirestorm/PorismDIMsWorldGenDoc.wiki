@@ -191,7 +191,7 @@ The 12 stages come from crossing three axes:
 
 This split means you do not have to duplicate base materials across A and B. Put them in Universal and only specialize where it matters.
 
-<img width="1278" height="978" alt="AandB" src="https://github.com/user-attachments/assets/3fffdf0d-02ae-493c-b413-3cccb79f6962" />
+<img width="1278" alt="AandB" src="https://github.com/user-attachments/assets/3fffdf0d-02ae-493c-b413-3cccb79f6962" />
 
 ## Pass 1 vs. Pass 2
 
