@@ -199,9 +199,3 @@ Each world uses its assigned **world net ID** as the multiplexer.
 - **Configure biomes, materials, and procedural generation**: [WorldGen Config Window](WorldGen-Config-Window) and [Biome Configurations](Biome-Configurations).
 - **Tune RPC overhead and packet packing**: [Performance Tuning](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Performance-Tuning).
 - **The actor that owns the network manager binding**: [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator).
-
----
-
-![TODO: Server-client TCP flow diagram with BindNewClientGenerator → InitTcpConnection → WorldGenDef → StartSignal]()
-
-![TODO: Client state machine: connects → TCP handshake → WorldGenDef deserialization → OnClientReceiveWorldGenDef → StartGen]()
