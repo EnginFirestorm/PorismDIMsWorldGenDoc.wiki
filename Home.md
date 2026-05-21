@@ -2,8 +2,6 @@
 
 This documentation aims to familiarize you with the functions and features of this World Generator, providing you with a better understanding of the product and enabling you to create wonderful worlds on your own in the future.
 
-> The wiki is currently being aligned with the upcoming release, which is not publicly available yet. Some pages may already describe features and behaviour from that version. If something does not match the build you have installed, please ask us on Discord.
-
 ![mix](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/69f88336-1ef8-49f2-ad6f-3f67ec7058e4)
 
 ## First of all

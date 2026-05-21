@@ -1,5 +1,3 @@
-> _Wiki being aligned with the upcoming release. Some pages may describe a build that is not publicly available yet. [Ask on Discord](https://discord.gg/GfNJUjvGM9) if something does not match your version._
-
 ## Getting Started
 
 - [Home](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Home)
