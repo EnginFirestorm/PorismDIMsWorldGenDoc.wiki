@@ -28,10 +28,10 @@ Reducing the percentage will ease the calculation burden at the cost of sharp or
 
 As an Example:
 100%
-![SigmondFull](https://github.com/user-attachments/assets/7df76854-a296-4041-af57-ffff49b819a6)
+![SigmondFull](https://github.com/user-attachments/assets/cad0495a-1af3-4480-9e87-d8848d54bad9)
 
 12.5%
-![SigmondEigth](https://github.com/user-attachments/assets/cad0495a-1af3-4480-9e87-d8848d54bad9)
+![SigmondEight](https://github.com/user-attachments/assets/7df76854-a296-4041-af57-ffff49b819a6)
 
 A few angles to weigh:
 
