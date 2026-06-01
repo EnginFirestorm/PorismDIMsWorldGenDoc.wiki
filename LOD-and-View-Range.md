@@ -21,6 +21,18 @@ The size of one block at LOD 0 (the finest layer), measured in Unreal units. Set
 
 How many blocks fit into a single chunk on each axis. Default 32 along each axis (a 32x32x32 chunk). Bigger chunks use more memory per chunk but result in fewer chunks overall, so fewer draw calls and fewer streaming decisions. Smaller chunks are cheaper to rebuild when a single block changes (terraforming), so they help on the gameplay layer where edits happen most often.
 
+## Shape Upscale Mode
+
+How exactly the noise calculation will work. 100% equals the full noise calculation for each block, while 12.5% equals every eight blocks.
+Reducing the percentage will ease the calculation burden at the cost of sharp or detailed noise.
+
+As an Example:
+100%
+![SigmondFull](https://github.com/user-attachments/assets/7df76854-a296-4041-af57-ffff49b819a6)
+
+12.5%
+![SigmondEigth](https://github.com/user-attachments/assets/cad0495a-1af3-4480-9e87-d8848d54bad9)
+
 A few angles to weigh:
 
 - **CPU stack**: generation uses thread-local buffers proportional to chunk size. A jump from 32x32x32 to 64x64x64 increases per-thread memory roughly 6 to 7 times because the neighbour overhang is not linear. Too small a stack triggers a stack overflow, see [Virtual Thread Stack](Performance-Tuning#stability--stack-overflow--memory-leaks) for the relevant knob.
