@@ -23,7 +23,7 @@ How many blocks fit into a single chunk on each axis. Default 32 along each axis
 
 ## Shape Upscale Mode
 
-How exactly the noise calculation will work. 100% equals the full noise calculation for each block, while 12.5% equals every eight blocks.
+How "exact" the noise calculation will work. 100% equals the full noise calculation for each block, while 12.5% equals every eight blocks.
 Reducing the percentage will ease the calculation burden at the cost of sharp or detailed noise.
 
 As an Example:
