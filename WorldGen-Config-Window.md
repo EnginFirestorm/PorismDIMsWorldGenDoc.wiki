@@ -1,3 +1,5 @@
+# WorldGen Config Window
+
 The **WorldGen Config Window** is a custom editor window that gives you a single, guided UI for configuring a WorldGenDef Blueprint. Instead of navigating thousands of nested properties in the standard Details Panel, or hand-editing DataTables row by row, you get a three-column layout with tree navigation, thumbnail-driven asset pickers, drag-and-drop support and a visual biome editor.
 
 For most users, and especially for anyone new to the plugin, this window is the **recommended way** to set up a world generator.
@@ -41,7 +43,7 @@ Writes all pending edits back to the selected WorldGenDef. Save is a multi-step 
 2. **Creates BlockTools Blueprints** for any LOD layer that still points its *Block Tools* at a native C++ class. The new Blueprint subclass is named `BP_<NativeClassName>_LOD_<LayerIndex>` and lives in the same package folder as the WorldGenDef. From then on, in-editor tweaks to that layer's block parameters are stored in a real Blueprint asset and survive engine upgrades.
 3. **Syncs working-copy DataTables** back to their source assets when biomes or chunk layers come from external DataTables (see [DataTable Workflow](#datatable-workflow)).
 4. **Marks every touched package dirty** (the WorldGenDef, the Biomes DataTable, the Chunks DataTable, and any auto-created BlockTools Blueprint packages) and saves them to disk in one go.
-5. **Compiles all relevant Blueprints** after the save. Compiling after the save means the saved CDO values get serialised back into the Blueprint's defaults, which is what makes them survive a CDO regeneration on editor restart.
+5. **Compiles all relevant Blueprints** after the save. Compiling after the save means the saved CDO values get serialized back into the Blueprint's defaults, which is what makes them survive a CDO regeneration on editor restart.
 6. **Toast notification**: a 3-second banner confirms success (green) or reports failure (red).
 
 The Save button is disabled until a WorldGenDef is loaded.
@@ -70,7 +72,7 @@ Selecting **World** in the tree shows every global WorldGenDef property in the m
 The skeleton of the world: how chunks are sized, how the world extends per axis, how the cache is laid out, and which DataTables (if any) feed the biome and LOD lists.
 
 - **Chunk Block Size** (X, Y, Z): how many blocks fit into a single chunk on each axis. Bigger chunks use more memory per chunk but result in fewer chunks overall, so fewer draw calls and fewer streaming decisions.
-- **Base Block Size**: the size of one block in Unreal units (centimetres). Sets the visual scale of the world.
+- **Base Block Size**: the size of one block in Unreal units (centimeters). Sets the visual scale of the world.
 - **Axis Behavior** (X, Y, Z): an enum per axis controlling world extent. *Infinity* lets the world stretch as far as the integer and file-system limits allow, *SingleChunk* renders only one chunk on that axis (useful for thin 2.5D worlds), other entries cover the values in between.
 - **Cache File Size**: chunks per axis per on-disk cache file. Even values, minimum 4, maximum 64. Changing this invalidates existing cache and save data, so set it once at the start of a project.
 - **Custom Feature Defaults**: a dynamic integer array. Each entry is the default value for one custom block property slot (HP, ownership, faction, age, anything you write per block at runtime). The array length defines how many custom slots each block carries, changing it after the fact invalidates custom save data. See [Custom Block Values](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Custom-Block-Values) for the runtime side.
@@ -86,7 +88,7 @@ The terrain-shaping noise that runs across every biome before per-biome generati
 - **World Gen** (noise picker): the main noise that shapes the global terrain. Either a FastNoise2 Base64 string or a [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor) class. Defines the overall landscape on top of which biomes paint their materials and meshes.
 - **Noise Scale** (X, Y, Z): per-axis multiplier on the noise input coordinates. Smaller values stretch features out and create larger landscapes, larger values pack features tighter.
 - **Noise Coordinate Offset** (X, Y, Z, in blocks): a global offset added to every noise lookup. Shifts the entire generation result without affecting cache keys or chunk positions, which makes it useful for aligning a pre-authored noise graph to a specific in-world origin or for nudge-experiments without re-authoring the noise.
-- **Gen Only Test** (noise picker): a debug field. When set, the generator replaces all biome noise with this single graph and produces only that pattern. Useful for dialling in one piece of noise before wiring it into a biome.
+- **Gen Only Test** (noise picker): a debug field. When set, the generator replaces all biome noise with this single graph and produces only that pattern. Useful for dialing in one piece of noise before wiring it into a biome.
 
 ### Ocean
 
@@ -120,7 +122,7 @@ A single toggle that flips the generator's notion of "up" from world Z to a radi
 
 ### Performance
 
-- **Simplified Base Material** (asset picker): the master material used for simplified LOD rendering on layers with *Use Simple Material* enabled. The material must expose a Vector parameter named *BaseColor*; the generator drives that parameter from each material's *Simplified Color* per block. When a material is picked here, a 128x128 thumbnail preview appears below the field so you can see what you have selected.
+- **Simplified Base Material** (asset picker): the master material used for simplified LOD rendering on layers with *Use Simple Material* enabled. The material must expose a Vector parameter named *BaseColor*. The generator drives that parameter from each material's *Simplified Color* per block. When a material is picked here, a 128x128 thumbnail preview appears below the field so you can see what you have selected.
 
 ## 2. Resources Section
 
@@ -128,9 +130,9 @@ Expand the **Resources** root in the tree to reveal nine sub-categories. Each on
 
 ### How resource lists behave
 
-- **Display name format** in the list shows the index, the asset's name, and category-specific extras. Materials with multiple Multi-Material groups defined display as `[G<group>:<localIndex>] <name>`; otherwise as `[<index>] <name>`.
+- **Display name format** in the list shows the index, the asset's name, and category-specific extras. Materials with multiple Multi-Material groups defined display as `[G<group>:<localIndex>] <name>`, otherwise as `[<index>] <name>`.
 - **Drag from the Content Browser onto the list** adds a new entry (or updates an existing entry if you drop on top of one). The window resolves the asset type and creates a sensible default entry around it.
-- **Index 0 is reserved for materials**. The internal *WorldGridMaterial* uses index 0; the user-visible material list starts at index 1.
+- **Index 0 is reserved for materials**. The internal *WorldGridMaterial* uses index 0. The user-visible material list starts at index 1.
 - **Reference remapping** runs automatically when you remove or move an entry. Every biome instruction, selector, template, and deco binding that referenced the old index is rewritten so nothing silently breaks.
 
 ### The nine sub-categories
@@ -218,9 +220,9 @@ See [Biome Configurations](Biome-Configurations) for every per-biome field and t
 Selecting a specific biome row (e.g. `Biome 0`) switches the middle panel to the **Biome Combined Panel**. The top of the panel is a header editor with the biome's global settings:
 
 - **Biome Name**: editable text. Used as the biome's identifying label and (when exporting) as the DataTable row name.
-- **Domain** (noise picker): the noise field that decides where the biome lives in the world. The recommendation is to make domains larger than the largest chunk so neighbouring chunks always agree on which biome a block belongs to.
+- **Domain** (noise picker): the noise field that decides where the biome lives in the world. The recommendation is to make domains larger than the largest chunk so neighboring chunks always agree on which biome a block belongs to.
 - **Shaping**:
-  - *Overlap* slider: how much of the biome's domain bleeds into neighbouring biomes' domains, used for blending.
+  - *Overlap* slider: how much of the biome's domain bleeds into neighboring biomes' domains, used for blending.
   - *Dual Switch* (noise picker): a secondary noise that decides between *Branch A* and *Branch B* of the biome. The two branches share the same domain but produce different surface results, so a single biome entry covers two visually-distinct sub-variants.
   - *Overwrite World Ocean* checkbox: when on, this biome ignores the global ocean and exposes per-biome ocean fields (height, material, around-center toggle) so coastal or volcanic biomes can have their own water rules.
 - **Deco Binding filter**: a *Blacklist*/*Whitelist* toggle plus a list of binding indices. Lets a biome opt in or out of specific deco bindings without changing the global binding list.
@@ -261,7 +263,7 @@ The right panel shows these fields for any selected instruction:
 - **Name**: optional label, useful for keeping long stages readable.
 - **Block / Mesh index**: the target asset, picked through an [Asset Index Widget](#asset-index-widget) with thumbnail and drag-and-drop.
 - **Block Material Filter**: a list of material indices plus an *Invert* flag. The instruction only fires on blocks whose material matches (or, when inverted, fails to match) the listed indices.
-- **Scan Material Filter**: same pattern, but evaluated on neighbouring blocks during cross-chunk passes.
+- **Scan Material Filter**: same pattern, but evaluated on neighboring blocks during cross-chunk passes.
 - **Block Mesh Filter** and **Scan Mesh Filter**: mesh equivalents.
 - **Noise** (noise picker): the FastNoise2 string or Blueprint Noise Editor class that decides where the instruction fires inside the biome.
 
@@ -317,17 +319,17 @@ Selecting a layer opens its property editor in the right panel. The editor group
 
 ### Features
 
-- **Transparency Support** (bool): generate the extra polygons for [Transparence Polygons](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Transparence-Polygons) on this layer.
+- **Transparency Support** (bool): generate the extra polygons for [Transparency Polygons](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Transparency-Polygons) on this layer.
 - **Render Chunk Border** (bool): debug aid that draws chunk edges so you can see boundaries while authoring.
 - **Render Instanced Meshes** (bool): toggle whether World Mesh instances render at this layer at all. Off on a layer means no trees, props, or structural meshes show up there.
 - **Use Multi Material** (bool): switches the layer to multi-material rendering through the master material defined by the matching Multi-Material group.
-- **Debug Material** (asset picker): a single material that overrides everything on the layer when debug rendering is active. Useful for visualising which layer a piece of terrain belongs to.
+- **Debug Material** (asset picker): a single material that overrides everything on the layer when debug rendering is active. Useful for visualizing which layer a piece of terrain belongs to.
 
 ### Simple Material (mutually exclusive with Multi-Material)
 
 When *Use Multi Material* is off, the panel exposes:
 
-- **Use Simple Material** (bool): replaces complex materials with flat-colour approximations driven by the *Simplified Color* on each material entry. Used together with the *Simplified Base Material* set in the World section. Mutually exclusive with multi-material rendering.
+- **Use Simple Material** (bool): replaces complex materials with flat-color approximations driven by the *Simplified Color* on each material entry. Used together with the *Simplified Base Material* set in the World section. Mutually exclusive with multi-material rendering.
 
 ### Direction Culling
 
@@ -367,7 +369,7 @@ The widget's job is to turn "integer index into an array I can't see" into a vis
 Used for every noise field in the window, biome Domain, Dual Switch, instruction noise, Spawn Noise, biome offsets, and so on. See [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification) for the underlying noise concepts.
 
 - Two side-by-side inputs: a Base64 noise string (legacy FastNoise2) and a [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor) class picker. Both fields are visible at all times.
-- The unused field is greyed out with a tooltip explaining that you have to clear the active one first to switch over.
+- The unused field is grayed out with a tooltip explaining that you have to clear the active one first to switch over.
 - Browse to BP and Open BP in editor buttons next to the class picker.
 - The string field supports normal copy/paste, so transplanting a noise between fields is a select-and-paste operation.
 
@@ -455,7 +457,7 @@ The window covers the overwhelming majority of configuration cases, but a few ta
 
 - **Authoring the assets themselves**: materials, static meshes, template Blueprints, Blueprint Noise Editor classes. The window references these, it does not create them.
 - **Version-controlling the WorldGenDef Blueprint**: handled as a normal asset in source control.
-- **Runtime behaviour** not backed by the WorldGenDef data (player controllers, save/load plumbing, UI).
+- **Runtime behavior** not backed by the WorldGenDef data (player controllers, save/load plumbing, UI).
 
 For those, fall back to the standard editors as usual. The Config Window's Save step cooperates with them: any change you make to the underlying structs from elsewhere is visible the next time you open the window.
 

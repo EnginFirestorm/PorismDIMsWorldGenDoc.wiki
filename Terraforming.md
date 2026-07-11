@@ -5,7 +5,7 @@ A typical use case: mining resources.
 1. Do a `Line Trace` from the camera / weapon each frame while the player holds the mine button.
 2. On a hit against the ChunkWorld, convert the hit to a [Chunk World Hit](#chunk-world-hit) via [Get Chunk World Hit By Hit Result](#get-chunk-world-hit-by-hit-result).
 3. Inspect [Material](#material) and [Block World Pos](#block-world-pos) on the hit.
-4. Once the mine timer expires, call [Set Block Value By Block World Pos](#set-block-value-by-block-world-pos) to replace the block with air and spawn drops.
+4. Once the mine timer expires, call [Set Block Value By Block World Pos](#set-block-value--values) to replace the block with air and spawn drops.
 
 The rest of this page is a reference for the underlying data structures and functions.
 
@@ -27,7 +27,7 @@ If the hit was on an Instanced-Static-Mesh block rather than a voxel face, `Mesh
 
 ## MaterialIndex
 
-Index into the [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list) for the block you hit. This is the number you write to save data with [Set Block Value](#set-block-value-values). For multi-material chunks it represents the block's slot inside the multi-material (0 to 255).
+Index into the [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list) for the block you hit. This is the number you write to save data with [Set Block Value](#set-block-value--values). For multi-material chunks it represents the block's slot inside the multi-material (0 to 255).
 
 ## MeshIndex
 
@@ -39,15 +39,15 @@ A wrapper around the internal chunk object. Most users only need the position fi
 
 ## Detail Level
 
-The LOD level of the hit chunk (0 = coarsest, higher = finer). Useful to detect whether the player is touching the active gameplay layer or an LOD layer around it.
+The detail level of the hit chunk (0 = coarsest, higher = finer). Useful to detect whether the player is touching the active gameplay layer or an LOD layer around it.
 
 ## Block Chunk Index
 
-Flat index of the hit block inside the chunk's block array. Convert to a 3D position with [Block Chunk Index To Block Chunk Pos](#block-chunk-pos-to-block-chunk-index).
+Flat index of the hit block inside the chunk's block array. Convert to a 3D position with [Block Chunk Pos ↔ Block Chunk Index](#block-chunk-pos--block-chunk-index).
 
 ## Block Chunk Pos
 
-3D position of the hit block inside its chunk (e.g., 0–31 per axis for a 32³ chunk).
+3D position of the hit block inside its chunk (e.g., 0-31 per axis for a 32³ chunk).
 
 ## Chunk Grid Pos
 
@@ -55,11 +55,11 @@ Grid position of the chunk within the cache and save system. Key you need for ch
 
 ## Block World Pos
 
-**The most important field for terraforming.** 3D position in world-block coordinates. This is what you pass to [Set Block Value By Block World Pos](#set-block-value-by-block-world-pos) and friends.
+**The most important field for terraforming.** 3D position in world-block coordinates. This is what you pass to [Set Block Value By Block World Pos](#set-block-value--values) and friends.
 
 ## Chunk Was Ready To Use
 
-False if the chunk was mid-edit or mid-rebuild when the hit landed. When false, the collision geometry may be stale relative to save data, the chunk might be showing an old mesh while newer edits are being applied. Plan for a 3–20 ms delay (solo play) before retrying if you need a guaranteed-consistent result.
+False if the chunk was mid-edit or mid-rebuild when the hit landed. When false, the collision geometry may be stale relative to save data, the chunk might be showing an old mesh while newer edits are being applied. Plan for a 3-20 ms delay (solo play) before retrying if you need a guaranteed-consistent result.
 
 ## Check Success
 
@@ -231,7 +231,7 @@ Four helper functions generate arrays of positions in common shapes. Useful for 
 
 ## Cylinder
 
-`GenerateBlockWorldPosArrCylinder(center, radius, height)`: all positions inside a cylinder centred on `center`, extending `±height/2` along Z.
+`GenerateBlockWorldPosArrCylinder(center, radius, height)`: all positions inside a cylinder centered on `center`, extending `±height/2` along Z.
 
 ## Cone
 

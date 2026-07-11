@@ -59,8 +59,8 @@ Clients apply these changes frame-by-frame without re-requesting chunk data, kee
 
 When the server calls `BindNewClientGenerator`, the client receives two RPCs in sequence:
 
-1. **Bind Client To World** – Tells the client which ChunkWorld actor to register and its assigned network ID. (The world must already exist on the client via replication.)
-2. **Init TCP Connection** – Provides the server's TCP listen address and an auth token, then the client connects.
+1. **Bind Client To World**: tells the client which ChunkWorld actor to register and its assigned network ID. (The world must already exist on the client via replication.)
+2. **Init TCP Connection**: provides the server's TCP listen address and an auth token, then the client connects.
 
 If the world actor hasn't replicated yet when **Bind Client To World** arrives, it will fail silently (logged in the editor). **Delay your binding until the world actor is ready**: use `IsActorReady()` or bind the Blueprint callback to the world actor's replication event.
 

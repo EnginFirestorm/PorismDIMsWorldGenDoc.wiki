@@ -37,7 +37,7 @@ Each refresh cycle, the generator asks every registered walker for three things:
 
 The generator also sends position information back to the walker through *Walker Position Info*. The walker receives a struct describing the chunk it currently sits in (chunk grid position, detail level, block index inside the chunk). Caching that lets you check "did I just cross into a new chunk?" or "is this walker on a fully loaded layer right now?" without doing the math yourself.
 
-## Multiplayer behaviour
+## Multiplayer behavior
 
 In multiplayer, server-side walkers are authoritative for save and cache decisions: a chunk that was loaded around an AI boss on the server gets persisted normally even if no human player has visited it. Client-side walkers (the player's own pawn on each client) only adjust the local streaming window for that client, they do not affect what gets saved on the server.
 

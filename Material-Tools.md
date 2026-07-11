@@ -1,6 +1,6 @@
 # Material Tools
 
-A voxel world looks blocky out of the box, with hard seams wherever two materials meet. The plugin replaces that with a multi-material system that smoothly blends materials across the corners of each triangle, so grass fades into dirt, stone gives way to sand, and snow stipples onto rock without any visible boundary. The blending happens per pixel and reads packed per-vertex data the generator writes for free, you never touch the vertex data yourself.
+A voxel world looks blocky out of the box, with hard seams wherever two materials meet. The plugin replaces that with a multi-material system that smoothly blends materials across the corners of each triangle, so grass fades into dirt, stone gives way to sand, and snow stipples onto rock without any visible boundary. The blending happens per pixel and reads packed per-vertex data the generator already writes during meshing, you never touch the vertex data yourself.
 
 Setting all of that up by hand would mean wiring slot blends, vertex factory data, and per-axis projections through dozens of material nodes. The Material Tools described on this page take care of two parts of that job:
 
@@ -82,7 +82,7 @@ Multi-material voxel terrain where each triangle can pull from up to 12 corner p
 
 ### Performance note
 
-ALL connected material functions are evaluated for EVERY pixel, this is standard shader-compiler behaviour, not a bug of the node. What matters for frame time is the **total unique-texture count and ALU cost** of the connected functions, not the slot count per se.
+ALL connected material functions are evaluated for EVERY pixel, this is standard shader-compiler behavior, not a bug of the node. What matters for frame time is the **total unique-texture count and ALU cost** of the connected functions, not the slot count per se.
 
 - Cheap slots (shared atlas textures, simple UV math) scale fine to 256 slots.
 - Expensive slots (per-slot procedural noise, bespoke HLSL) can hit shader-compile timeouts or tank frame times long before 256.
@@ -114,7 +114,7 @@ Plus the three barycentric values passed through for use downstream.
 
 ### When to use
 
-Feeding **Chunk Material Blend** output into a standard cascading `Lerp` chain. The alphas are pre-normalised so your lerp chain does not need divisions.
+Feeding **Chunk Material Blend** output into a standard cascading `Lerp` chain. The alphas are pre-normalized so your lerp chain does not need divisions.
 
 ### Pattern
 
@@ -146,7 +146,7 @@ None.
 
 ### When to use
 
-- Normalising UVs to a 0, 1 range relative to the mesh's own size (useful for tri-planar and world-aligned patterns that should stay consistent regardless of mesh scale).
+- Normalizing UVs to a 0, 1 range relative to the mesh's own size (useful for tri-planar and world-aligned patterns that should stay consistent regardless of mesh scale).
 - Object-size-adaptive procedurals, a small rock and a huge boulder can share the same shader and still look correct if you divide by `BoundsSize`.
 
 ---
@@ -173,12 +173,12 @@ Both are computed from the same `ddx` / `ddy` derivatives, pick whichever pin ma
 | Property | Effect |
 |----------|--------|
 | `Camera Facing` | Flips the normal to always point toward the camera. Useful for double-sided geometry where you want the lit side facing out. |
-| `High Precision` | Reserved property. It currently only annotates the node caption with `[HQ]`; the shader compile path still uses the default derivative form. Treat this as a no-op until the high-precision branch ships. |
+| `High Precision` | Reserved property. It currently only annotates the node caption with `[HQ]`, the shader compile path still uses the default derivative form. Treat this as a no-op until the high-precision branch ships. |
 
 ### When to use
 
 - **Triplanar mapping**: feed this into any of the **Triplanar Mapping** nodes below.
-- **Flat-shaded / faceted looks**: bypass per-vertex normal smoothing for a stylised voxel look.
+- **Flat-shaded / faceted looks**: bypass per-vertex normal smoothing for a stylized voxel look.
 - **Cube-face axis detection**: combine with a `dot` against world axes to pick which face of a cube you are on and branch material logic accordingly.
 
 ---
@@ -193,7 +193,7 @@ The standard high-quality triplanar setup: three axis UVs plus smoothly-interpol
 |-------|-----------|---------|
 | `Normal` | yes | Surface normal, typically from `PolygonNormalWS`. |
 | `WorldPosition` | yes | World-space position, typically the built-in `AbsoluteWorldPosition`. |
-| `Sharpness` | no (default 1.0) | Exponent applied to the absolute normal before normalisation. |
+| `Sharpness` | no (default 1.0) | Exponent applied to the absolute normal before normalization. |
 
 ### Outputs
 
@@ -202,7 +202,7 @@ The standard high-quality triplanar setup: three axis UVs plus smoothly-interpol
 | `UV_X` | YZ UV (used when the X axis dominates). |
 | `UV_Y` | XZ UV (used when the Y axis dominates). |
 | `UV_Z` | XY UV (used when the Z axis dominates). |
-| `Weights` | RGB weights, sum normalised to 1. |
+| `Weights` | RGB weights, sum normalized to 1. |
 
 ### Blend math
 
@@ -240,7 +240,7 @@ A single UV for the dominant axis only.
 ### When to use
 
 - A clean faceted look where you **want** hard seams between adjacent faces.
-- Performance-critical voxel rendering where you cannot afford three texture samples.
+- Performance-critical voxel rendering where you don't have room for three texture samples.
 
 ---
 
@@ -264,8 +264,8 @@ A hybrid between the two: you get per-axis UVs **and** per-axis weights, but the
 
 ### When to use
 
-- Custom blending logic on top of raw triplanar data, for example, smoothstep the binary weights yourself, or feed each axis through its own colour grading before selecting.
-- Per-axis effects such as grass on top, dirt on sides, rock on the bottom: sample three different textures with `UV_X/Y/Z`, colour-grade each, then combine with any logic you like using the binary weights as a selector or as the input to a custom smoothing function.
+- Custom blending logic on top of raw triplanar data, for example, smoothstep the binary weights yourself, or feed each axis through its own color grading before selecting.
+- Per-axis effects such as grass on top, dirt on sides, rock on the bottom: sample three different textures with `UV_X/Y/Z`, color-grade each, then combine with any logic you like using the binary weights as a selector or as the input to a custom smoothing function.
 
 ---
 
@@ -311,7 +311,7 @@ PolygonNormalWS  +  AbsoluteWorldPosition
       Blended albedo / roughness / normal
 ```
 
-And finally, the practical takeaway: **all of this machinery is auto-generated for you by the Build Multi-Material button** described in Part 1. You rarely build the master material from scratch: you fill the group, press the button, and drop the result onto the ChunkWorld. Building a master by hand is only needed when you want customisations the automated build does not produce (for example, a non-standard blend section or extra post-blend effects).
+And finally, the practical takeaway: **all of this machinery is auto-generated for you by the Build Multi-Material button** described in Part 1. You rarely build the master material from scratch: you fill the group, press the button, and drop the result onto the ChunkWorld. Building a master by hand is only needed when you want customizations the automated build does not produce (for example, a non-standard blend section or extra post-blend effects).
 
 ---
 

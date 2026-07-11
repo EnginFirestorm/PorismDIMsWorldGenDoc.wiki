@@ -1,6 +1,6 @@
 # Shape Generation
 
-The generator does not lock you into one block shape. You pick from four geometry templates depending on the look your game needs, and you can mix them across LOD layers so a stylised near-view sits comfortably alongside a cheaper distant view. The four templates share the cache and save system, so the choice of shape does not affect persistence: switching strategies never costs you blocks, materials, or terraforming history.
+The generator does not lock you into one block shape. You pick from four geometry templates depending on the look your game needs, and you can mix them across LOD layers so a stylized near-view sits comfortably alongside a cheaper distant view. The four templates share the cache and save system, so the choice of shape does not affect persistence: you never lose blocks, materials, or terraforming history when switching strategies.
 
 Each template comes with its own optional features, its own recommended [collision algorithm](Collisions#algorithms), and its own [Block Tools](LOD-and-View-Range#block-tools) class that holds the per-layer feature toggles. This page lists every option on every template, plus the practical notes for picking the right one.
 
@@ -13,7 +13,7 @@ Each template comes with its own optional features, its own recommended [collisi
 | **ChunkHexagonal** | Hex prism blocks | Hexagonal Block | (none) | Honeycomb-style terrain |
 | **ChunkSmooth** | Smoothed and deformed surfaces | Smooth Block | Poly Density, Crumple, Soft Normals, Refine Passes | Organic and natural terrain |
 
-All four chunk types share the plugin's common cache and memory system, so you can mix them across LODs (for example, Smooth in the near layer, Cubic in the mid layer, Basic in the distance) and swap them at runtime by restarting the generator. Switching strategies never costs you blocks, materials, or terraforming history because every approach reads from the same underlying voxel data.
+All four chunk types share the plugin's common cache and memory system, so you can mix them across LODs (for example, Smooth in the near layer, Cubic in the mid layer, Basic in the distance) and swap them at runtime by restarting the generator. You never lose blocks, materials, or terraforming history when switching strategies, because every approach reads from the same underlying voxel data.
 
 ![TODO: Side-by-side comparison of the four chunk types showing the same terrain rendered with each template.]()
 

@@ -26,7 +26,7 @@ Auto-assigned (typically the row index, plus the [Multi-Material Group offset](#
 
 ## Support Transparency
 
-When on, neighbouring faces are still drawn behind this block. The setting only matters when [Transparency Support](Transparence-Polygons#per-lod-activation) is also enabled on the LOD layer. See [Transparence Polygons](Transparence-Polygons#configuration) for the full setup.
+When on, neighboring faces are still drawn behind this block. The setting only matters when [Transparency Support](Transparency-Polygons#per-lod-activation) is also enabled on the LOD layer. See [Transparency Polygons](Transparency-Polygons#configuration) for the full setup.
 
 ## Simplified Color
 
@@ -36,7 +36,7 @@ The actual material used for simplified rendering is a separate field on the [Wo
 
 ## Collision Profile Name and Collision Enabled
 
-Per-material collision overrides on top of the [per-LOD collision settings](Collisions#per-lod-collision-settings). Default `BlockAll` and `Query And Physics`. Useful for water (no collision), toxic sludge (custom profile), or any block-type-specific behaviour. The material-level setting wins over the LOD-level setting when both are present. See [Collisions, Per-material overrides](Collisions#per-material-overrides) for the full reference.
+Per-material collision overrides on top of the [per-LOD collision settings](Collisions#per-lod-collision-settings). Default `BlockAll` and `Query And Physics`. Useful for water (no collision), toxic sludge (custom profile), or any block-type-specific behavior. The material-level setting wins over the LOD-level setting when both are present. See [Collisions, Per-material overrides](Collisions#per-material-overrides) for the full reference.
 
 ## Empty / Transparent Lock Axis X / Y / Z
 
@@ -44,7 +44,7 @@ Fine-grained controls for [ChunkSmooth](Shape-Generation#chunksmooth) chunks. Lo
 
 ## Fragment Stability and Prefer Fragment
 
-Controls the material's role during world fragmentation. The four stability classes (Stable, Passive, Chain Same Type, Chain Any) decide whether the material is load-bearing, drags along with neighbours, or chains across same-type or any-type neighbours. **Prefer Fragment** is the tie-breaker when a passive block touches both a stable anchor and a fragment. See [Fragmentation, How the check works](Fragmentation#how-the-check-works) for the full behaviour.
+Controls the material's role during world fragmentation. The four stability classes (Stable, Passive, Chain Same Type, Chain Any) decide whether the material is load-bearing, drags along with neighbors, or chains across same-type or any-type neighbors. **Prefer Fragment** is the tie-breaker when a passive block touches both a stable anchor and a fragment. See [Fragmentation, How the check works](Fragmentation#how-the-check-works) for the full behavior.
 
 # Material groups
 
@@ -84,7 +84,7 @@ Multi-Material is a per-LOD switch. Each LOD layer has a [Use Multi Material](LO
 
 # Mesh-side material defs
 
-A separate material list lives next to the main one, **World Mesh Material Defs**, used by mesh entries that have [Use Direct Instancing](Instanced-Static-Mesh-Support#use-direct-instancing) enabled and want per-material collision behaviour on the mesh instance. Fields are the same as the main [Materials list](#the-materials-list). Leave it empty if you are not using direct instancing with custom mesh-material collision profiles.
+A separate material list lives next to the main one, **World Mesh Material Defs**, used by mesh entries that have [Use Direct Instancing](Instanced-Static-Mesh-Support#use-direct-instancing) enabled and want per-material collision behavior on the mesh instance. Fields are the same as the main [Materials list](#the-materials-list). Leave it empty if you are not using direct instancing with custom mesh-material collision profiles.
 
 # Only Transparent Usage mode
 
@@ -113,7 +113,7 @@ A few legacy arrays still exist on the WorldGenDef for backwards compatibility, 
 - `TransparentMaterials`
 - `TransparentMaterialIndexs`
 
-Their behaviour has been folded into the [Materials list](#the-materials-list) plus the per-material [Support Transparency](#support-transparency) flag. Only matters when migrating very old assets.
+Their behavior has been folded into the [Materials list](#the-materials-list) plus the per-material [Support Transparency](#support-transparency) flag. Only matters when migrating very old assets.
 
 # Where to go next
 
@@ -121,7 +121,7 @@ Their behaviour has been folded into the [Materials list](#the-materials-list) p
 - **Enable Use Multi Material per LOD**: [LOD and View Range](LOD-and-View-Range#use-multi-material).
 - **The Build Multi-Material button and the visual editor that hosts it**: [WorldGen Config Window](WorldGen-Config-Window#the-nine-sub-categories).
 - **The expression nodes that make blending possible**: [Material Tools](Material-Tools).
-- **Transparent material setup that pairs with this**: [Transparence Polygons](Transparence-Polygons).
+- **Transparent material setup that pairs with this**: [Transparency Polygons](Transparency-Polygons).
 - **Per-material collision overrides**: [Collisions, Per-material overrides](Collisions#per-material-overrides).
 - **Per-material role during world fragmentation**: [Fragmentation, How the check works](Fragmentation#how-the-check-works).
 - **Measure and tune the blending cost**: [Performance Tuning](Performance-Tuning) and [Debug Stats](Debug-Stats).

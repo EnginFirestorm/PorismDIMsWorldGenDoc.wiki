@@ -142,7 +142,7 @@ The foundation begins with a prism-shaped Domain, which makes it possible to adj
 
 <img width="800" alt="Screenshot_DesertArenaSurfaceOnlyEggland" src="https://github.com/user-attachments/assets/3585043d-7f6c-4ebc-be92-c9daea7312b9" />
 
-A Domain Warp is then applied to the terrain, producing flowing, flower petal–shaped waves that spread across the entire arena.
+A Domain Warp is then applied to the terrain, producing flowing, flower petal-shaped waves that spread across the entire arena.
 
 <img width="800" alt="Screenshot_DesertArenaSurfaceOnlyFlowerPetal" src="https://github.com/user-attachments/assets/a5bc2860-89e7-4080-8bbe-aea54b584edd" />
 

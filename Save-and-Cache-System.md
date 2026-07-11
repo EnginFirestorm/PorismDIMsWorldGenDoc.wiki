@@ -24,6 +24,8 @@ Cache data lives in two places: an in-memory layer for hot chunks, and an on-dis
 
 A separate **file pre-generation** pipeline runs ahead of the player on its own thread pool, writing chunk files to disk before the player arrives. See **Max File Tasks** in [Performance Tuning](Performance-Tuning) for the related thread settings.
 
+The pipeline prioritizes what the player is about to need: when a chunk becomes visible with content, its finer-detail child batches jump the queue ahead of the generic frontier expansion, so templates and details are ready before those chunks have to render. [Max File Seed Requests Per Call](World-Generator#chunk-world-threads) caps how many of these proactive requests run at once, and `0` turns proactive pregeneration off entirely.
+
 ## Cache settings
 
 These all live on the [World Generator](World-Generator) actor.
@@ -57,7 +59,7 @@ The pool-allocator arena that backs the in-memory save buffers (the structures t
 
 ### Chunk Cache File Size
 
-The grid size of each on-disk cache file, in chunks per axis. Default **8**, minimum 4, maximum 64. A 3D generator stores `FileSize^3` chunks per file (so the default 8 = 512 chunks per file); 2D generators store `FileSize^2`. The file pre-generation pipeline batches `FileSize / 2` chunks per axis at a time.
+The grid size of each on-disk cache file, in chunks per axis. Default **8**, minimum 4, maximum 64. A 3D generator stores `FileSize^3` chunks per file (so the default 8 = 512 chunks per file). 2D generators store `FileSize^2`. The file pre-generation pipeline batches `FileSize / 2` chunks per axis at a time.
 
 Set this through the [World Section, General group](WorldGen-Config-Window#general) of the WorldGen Config Window. Leaving it at the default is nearly always correct. Raise it only if you have unusually small chunks and too many disk files, lower it if you have unusually large chunks and file I/O latency matters.
 
@@ -67,7 +69,7 @@ Set this through the [World Section, General group](WorldGen-Config-Window#gener
 
 # Save System
 
-The save stores player edits, every block you terraformed, every mesh you placed, every custom value attached to a block. Saves are persistent across sessions and portable between machines: copy the save folder to another computer and the same world reappears (provided the same plugin version and World Generator Definition are in use).
+The save stores player edits, every block you terraformed, every mesh you placed, every custom value attached to a block. Saves are persistent across sessions and portable between machines: copy the save folder to another computer and the same world reappears (provided the same plugin version and WorldGenDef are in use).
 
 Behind the scenes, saves use the same disk format as the cache, but they live in a separate folder, and they are never automatically evicted. They also carry an extra file, the asset mapping, that records which material indices and mesh indices map to which assets. The mapping is what lets the save survive when you rename or reorder assets in the project.
 
@@ -88,6 +90,16 @@ Turn it off only if you want to buffer all changes until the player explicitly s
 Default **1 MiB**. The arena for the per-block custom integer data you attach via the terraforming API (block age, damage state, faction ownership, that kind of thing). The default is small because custom data is heavily compressed: blocks at their default value consume no arena space at all.
 
 Raise this only if your game uses custom data densely.
+
+---
+
+# Poly Cache
+
+Generating a chunk has two expensive halves: evaluating the noise (which the [cache](#cache-system) skips on revisits) and turning the block data into polygons. The Poly Cache covers the second half. It memoizes each chunk's finished polygon output (terrain mesh sections, collision data, and the deterministic mesh-instance transforms) alongside the save data, so revisiting a chunk skips the polygon rebuild entirely and the chunk goes straight from disk to screen.
+
+The **Poly Cache Enabled** toggle on the [World Generator](World-Generator#chunk-world-cache) actor is on by default. The trade is a few KB per chunk of extra disk and RAM in exchange for a major CPU reduction whenever the player revisits terrain. You can toggle it at runtime, when off, the generator simply recomputes polygons on every visit and neither reads nor writes the stored data.
+
+Why is there no cleanup button for it? The stored polygons invalidate themselves automatically whenever they could no longer match the world: when the world configuration changes, and when the chunk or one of its 27 neighbors is edited. You never have to clear it by hand.
 
 ---
 
@@ -141,7 +153,7 @@ The mapping file (a JSON next to the save data) is what makes recovery possible.
 A typical repair after, say, renaming a material:
 
 1. Stop the generator. Save repair cannot run while the generator is active.
-2. Call **`Validate Save Mapping`**. This compares the mapping file against the current World Generator Definition. The result tells you which indices are still valid, which are stale, and which assets are missing.
+2. Call **`Validate Save Mapping`**. This compares the mapping file against the current WorldGenDef. The result tells you which indices are still valid, which are stale, and which assets are missing.
 3. If everything still resolves: call **`Write Save Mapping`** to update the mapping file with the current asset layout, and you're done.
 4. If indices need to move (you reordered the material list, for example): call **`Remap Save Indices`**: this rewrites every block's index in the save files according to the new layout.
 5. If assets are outright missing: the validation report tells you which ones. Either restore the assets, or accept that those blocks will be set to a placeholder material on next load.

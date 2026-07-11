@@ -16,7 +16,7 @@ The actor runs in the editor as well as at runtime, no Play-in-Editor required f
 
 # Starting the generator in a game
 
-The actor starts its self on Begin Play via a simple Blueprint call, `Start Gen`. The example adds a multiplayer-aware guard so the server tells connected clients when the generator is up:
+The actor starts itself on Begin Play via a simple Blueprint call, `Start Gen`. The example adds a multiplayer-aware guard so the server tells connected clients when the generator is up:
 
 ![GenInGameStart](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/ec5d447b-e79f-4447-bd11-1370f4042543)
 
@@ -30,7 +30,7 @@ Things get a little more interesting with the Player Actor, which has two tasks 
 
 He has to register with the world generator as a [Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker). This is necessary so that the generator knows the playing field must be simulated around this Actor.
 
-If we now also have a multiplayer session, the next step is to register the player controller. This tells the WorldGenerator on the server side that it must synchronize the client, so that changes to the interface and other commands are forwarded directly to the owner of the player controller.
+If we now also have a multiplayer session, the next step is to register the player controller. This tells the world generator on the server side that it must synchronize the client, so that changes to the interface and other commands are forwarded directly to the owner of the player controller.
 
 ![PlayerBeginnPlay](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/17db8d55-856b-4129-be8b-b3c45d2e1362)
 

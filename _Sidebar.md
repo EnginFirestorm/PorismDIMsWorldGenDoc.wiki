@@ -37,7 +37,7 @@
 ## Materials and Rendering
 
 - [Multi-Material and Seamless Material Blending](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Multi-Material-and-Seamless-Material-Blending)
-- [Transparence Polygons](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Transparence-Polygons)
+- [Transparency Polygons](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Transparency-Polygons)
 - [Raytracing](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Raytracing)
 - [Collisions](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Collisions)
 

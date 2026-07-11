@@ -1,4 +1,6 @@
-The **ChunkWorld** is the actor you drop into your level to bring the voxel world to life. It is the central hub of the plugin: it owns the worker threads, schedules generation tasks, talks to the disk cache, dispatches terraform edits, and tells the renderer where chunks belong in world space. Because it is an ordinary actor, you can spawn several instances side by side, different seeds, different World Generator Definitions, different scales, and they operate independently.
+# World Generator
+
+The **ChunkWorld** is the actor you drop into your level to bring the voxel world to life. It is the central hub of the plugin: it owns the worker threads, schedules generation tasks, talks to the disk cache, dispatches terraform edits, and tells the renderer where chunks belong in world space. Because it is an ordinary actor, you can spawn several instances side by side, different seeds, different WorldGenDefs, different scales, and they operate independently.
 
 The actor you place is always **ChunkWorld**, but under the hood there is a four-level inheritance chain. Every level adds a feature set on top of the previous one. Knowing which level a property belongs to helps you understand when it applies, and which level to pick as a parent class when you extend the world generator with your own Blueprint or C++ subclass:
 
@@ -27,7 +29,7 @@ The seed drives every deterministic noise lookup in the world. Two generators wi
 
 ## World Gen Def Type
 
-This points at the World Gen Def class that defines noise layers, biomes, materials, meshes, and rendering behaviour. The generator instantiates the class into the runtime World Gen Def instance during `StartGen()`. See [WorldGen Config Window](WorldGen-Config-Window) for the visual editor that authors what goes inside.
+This points at the WorldGenDef class that defines noise layers, biomes, materials, meshes, and rendering behavior. The generator instantiates the class into the runtime WorldGenDef instance during `StartGen()`. See [WorldGen Config Window](WorldGen-Config-Window) for the visual editor that authors what goes inside.
 
 The indirection between **type** (a class) and **instance** (an object) exists so you can swap in a completely different set of world rules by assigning a new class here, e.g. an overworld definition vs. a cave-system definition, without touching the actor itself. Swapping the type after a save has been written can corrupt block indices, because material and mesh indices are baked into save files. Always stop the generator before changing this, and consider calling `ValidateSaveMapping()` / `RemapSaveIndices()` if the new definition reuses an old save folder.
 
@@ -45,7 +47,7 @@ If you need to patch values at runtime (for example, overriding a texture list f
 
 Defines how many chunk component instances the generator allocates up front. Each component can render one chunk at a time, and they are recycled as the view window moves. **Component Count** has a minimum of **2** for a reason: one component is usually locked by the render thread while another is being prepared, so going below two causes stalls.
 
-Increasing this value adds parallelism in the rendering pipeline, a component is idle while another uploads vertex data, but costs memory per component. For large worlds with high LOD counts, 4–8 is a reasonable range. For a tiny test scene, the default of 2 is fine. If you see chunks visibly "popping" in late, try bumping this up before touching thread counts.
+Increasing this value adds parallelism in the rendering pipeline, a component is idle while another uploads vertex data, but costs memory per component. For large worlds with high LOD counts, 4-8 is a reasonable range. For a tiny test scene, the default of 2 is fine. If you see chunks visibly "popping" in late, try bumping this up before touching thread counts.
 
 ## Root Mesh Component
 
@@ -55,7 +57,7 @@ A plain Static Mesh Component used as the actor's root. Chunk components sync th
 
 A soft reference to a structure template asset. If set, the template is placed at block-world position `(0, 0, 0)` the moment `StartGen()` finishes spinning up. This is the cleanest way to drop a player spawn pad, a tutorial house, or a starter structure without having to poll for the chunk at the origin to exist first.
 
-Because it is a soft reference, the asset is loaded only when the property is used, so you can reference heavy templates without paying the memory cost on cook. If you need to apply the template manually (e.g. after clearing a save), call `ApplyStartupTemplateCentered()`.
+Because it is a soft reference, the asset is loaded only when the property is used, so you can reference heavy templates without the memory cost on cook. If you need to apply the template manually (e.g. after clearing a save), call `ApplyStartupTemplateCentered()`.
 
 > *In the Details Panel this lives under the **Chunk World Template** category, not World Gen Def.*
 
@@ -63,7 +65,7 @@ Because it is a soft reference, the asset is loaded only when the property is us
 
 **Max Deferred ISM Updates Per Frame** (default **4**) caps how many Instanced Static Mesh rebuilds can run in a single frame for non-LastLayer LODs. The LastLayer (highest detail) is always processed immediately, this budget applies only to the lower-detail LODs where popping is acceptable.
 
-Tune this down (1–2) if you see frame spikes when the view crosses LOD boundaries. Tune it up (8+) on strong desktop hardware to resolve LOD changes faster at the cost of occasional hitches. Setting this to `0` disables the budget entirely and processes every queued ISM update per frame, fine for editor but almost never what you want at runtime.
+Tune this down (1-2) if you see frame spikes when the view crosses LOD boundaries. Tune it up (8+) on strong desktop hardware to resolve LOD changes faster at the cost of occasional hitches. Setting this to `0` disables the budget entirely and processes every queued ISM update per frame, fine for editor but almost never what you want at runtime.
 
 ## Max Deferred Chunk Destructions Per Frame
 
@@ -133,12 +135,12 @@ Because toggling it does not destroy any state, turning it back on resumes from 
 
 This is the property to flip if you want an empty sandbox. Existing chunks on disk are untouched either way, this flag only affects the "blank chunk" initialization path.
 
-## Debug visualisation toggles
+## Debug visualization toggles
 
-The actor exposes seven visualisation toggles under **Chunk World Features**. Each one paints a different aspect of the generator's state on top of the viewport. The detailed walk-through (with screenshots and use cases) lives on [Debug Tools](Debug-Tools).
+The actor exposes seven visualization toggles under **Chunk World Features**. Each one paints a different aspect of the generator's state on top of the viewport. The detailed walk-through (with screenshots and use cases) lives on [Debug Tools](Debug-Tools).
 
 - **Show Debug Data** (default `true`): the on-screen HUD overlay (frame time, view range, pending tasks, memory, chunk counts per LOD). See [Debug Tools, On-screen HUD](Debug-Tools#on-screen-hud) and [Debug Stats](Debug-Stats) for the field-by-field breakdown.
-- **Debug Colors** (default `false`): replaces material rendering with solid per-LOD colours. See [Debug Tools, Debug colours](Debug-Tools#debug-colours).
+- **Debug Colors** (default `false`): replaces material rendering with solid per-LOD colors. See [Debug Tools, Debug colors](Debug-Tools#debug-colors).
 - **Show Debug Chunk Lines** (default `false`): wireframe outlines around chunk, batch, and cache-file boundaries. See [Debug Tools, Wireframe outlines](Debug-Tools#wireframe-outlines).
 - **Show Debug Chunk Collision** (default `false`): collision-shape overlay (green = box body, magenta = triangle mesh). See [Debug Tools, Collision overlay](Debug-Tools#collision-overlay).
 - **Show Debug Template Center Blocks** (default `false`): debug lines wherever a template was placed during generation. See [Debug Tools, Template debug](Debug-Tools#template-debug).
@@ -188,11 +190,11 @@ For per-symptom tuning examples (fast movement, large worlds, weak hardware, det
 
 The generator partitions work across three thread pools: **primary** (near walkers), **secondary** (far), and **file** (cache warming). Tuning these is the single biggest lever for scaling to hardware. Per-CPU recipes live on [Performance Tuning, Tuning by Use Case](Performance-Tuning#tuning-by-use-case).
 
-- **Max Pri Tasks** (default `2`): worker threads for primary generation (chunks within [Primary Range](#primary-range) of any walker). 2 to 3 on a 6-core CPU, 4 to 6 on a 16-core. Do not oversubscribe, UE itself has task-graph, audio, and render threads.
-- **Max Sec Tasks** (default `2`): worker threads for secondary generation (chunks beyond Primary Range). Equal to `MaxPriTasks` on beefy hardware, lower on leaner hardware to favour near-terrain responsiveness.
+- **Max Pri Tasks** (default `2`): worker threads for primary generation (chunks within **Primary Range** of any walker, defined below). 2 to 3 on a 6-core CPU, 4 to 6 on a 16-core. Do not oversubscribe, UE itself has task-graph, audio, and render threads.
+- **Max Sec Tasks** (default `2`): worker threads for secondary generation (chunks beyond Primary Range). Equal to `MaxPriTasks` on beefy hardware, lower on leaner hardware to favor near-terrain responsiveness.
 - **Primary Range** (default `2.0`, in chunks): radius around each walker that counts as primary. `2.0` covers a 5x5x5 cube. Enlarge for fast movement, shrink on mobile.
 - **Max File Tasks** *(AChunkWorld only, default `8`)*: threads dedicated to **file pregeneration** (cache warming ahead of the player). Higher fills the cache faster at the cost of I/O bandwidth.
-- **Max File Seed Requests Per Call** (default `1`, min `1`): batch keys the file pipeline seeds per `SeedFileRequestsAtFrontier()` call. Leave at `1` unless you have profiled frontier-expansion stalls.
+- **Max File Seed Requests Per Call** (default `1`, min `0`): batch keys the file pipeline seeds per `SeedFileRequestsAtFrontier()` call, and at the same time the cap on concurrent [visibility-driven pregeneration](Save-and-Cache-System#cache-system) slots. `0` disables all proactive pregeneration, the file pipeline then only reacts to direct chunk-task demands (useful for measurement and debugging). Leave at `1` unless you have profiled frontier-expansion stalls.
 
 ![Tasks](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/9b2b4e46-ace7-4c27-8bee-5144adc08d81)
 
@@ -207,6 +209,7 @@ The cache holds the **raw noise output** for every generated chunk. Unlike saves
 The properties on the actor:
 
 - **Use Cache** *(AChunkWorld only, default `true`)*: enables disk caching. Reading a cached chunk skips noise evaluation, an order-of-magnitude speed-up on re-entry. Leave on except when debugging the generation pipeline. See [Use Cache](Save-and-Cache-System#use-cache).
+- **Poly Cache Enabled** (default `true`): memoizes each chunk's finished polygon output (terrain mesh, collision data, mesh-instance transforms), so revisiting a chunk skips the polygon rebuild entirely. A few KB per chunk of disk and RAM in exchange for a major CPU reduction on revisits. Safe to toggle at runtime. See [Poly Cache](Save-and-Cache-System#poly-cache). *(In the Details Panel this lives under `ChunkWorldMemory`.)*
 - **Max Cache Mem Use** *(AChunkWorld only, default `1024 MiB`)*: cap on cache data in RAM. LRU eviction kicks in past the cap. See [Max Cache Mem Use](Save-and-Cache-System#max-cache-mem-use).
 - **Cache Target** *(AChunkWorld only)*: folder path for cache files. Use a per-seed subfolder under `FPaths::ProjectSavedDir()`. See [Cache Target](Save-and-Cache-System#cache-target).
 - **Cache Arena Size** (default `128 MiB`): pool allocator arena for cache I/O buffers. See [Cache Arena Size](Save-and-Cache-System#cache-arena-size). *(In the Details Panel this lives under the `ChunkWorldMemory` category.)*
@@ -223,7 +226,7 @@ The properties on the actor:
 
 # Chunk World Debug
 
-A convenience grouping in the editor's Details Panel that re-exposes the [debug visualisation toggles](#debug-visualisation-toggles) from Chunk World Features. There are no unique properties here, only the same six toggles surfaced for one-click access.
+A convenience grouping in the editor's Details Panel that re-exposes the [debug visualization toggles](#debug-visualization-toggles) from Chunk World Features. There are no unique properties here, only the same six toggles surfaced for one-click access.
 
 ![Notes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/fe27e015-bc78-469a-ab1a-cc4e0c0d25ff)
 
@@ -261,7 +264,7 @@ Returns the number of pending generation tasks. Watch this to know whether the g
 
 ### GetChunkLayerCount
 
-Returns the LOD count, the number of detail layers the world is configured for. Each layer is a coarser representation of the terrain, used progressively as distance increases. Layer 0 is `LastLayer` (full detail); the last index is the coarsest.
+Returns the LOD count, the number of detail layers the world is configured for. Each layer is a coarser representation of the terrain, used progressively as distance increases. Layer 0 is the coarsest. The last index is `LastLayer`, the full-detail gameplay layer.
 
 ![GetChunkLayerCount](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/2abb7e13-aa97-4536-8429-5260b279d701)
 
@@ -273,7 +276,7 @@ Takes a layer index and returns the chunk data parameters for that layer (block 
 
 *(AChunkWorldShell and above)*
 
-Four functions manage the registered walker list: `AddChunkWorldWalker`, `RemoveChunkWorldWalker`, `SetChunkWorldWalkers`, and `ChangeChunkReportLock`. The conceptual model and the per-walker view-range scaling live on [Multi-Actor Streaming](Multi-Actor-Streaming#registering-walkers); the [Chunk World Walker](Chunk-World-Walker) interface lists what each walker has to implement.
+Four functions manage the registered walker list: `AddChunkWorldWalker`, `RemoveChunkWorldWalker`, `SetChunkWorldWalkers`, and `ChangeChunkReportLock`. The conceptual model and the per-walker view-range scaling live on [Multi-Actor Streaming](Multi-Actor-Streaming#registering-walkers). The [Chunk World Walker](Chunk-World-Walker) interface lists what each walker has to implement.
 
 > *In the Details Panel `ChangeChunkReportLock` lives under the `ChunkWorldTeraform` category (grouped with terraforming operations in the source), even though conceptually it fits with walker management.*
 
@@ -281,7 +284,7 @@ Four functions manage the registered walker list: `AddChunkWorldWalker`, `Remove
 
 Voxel worlds have four coordinate spaces and you will convert between them constantly. Here is the quick map:
 
-- **UE World Pos**: Unreal's standard world-space position, in centimetres.
+- **UE World Pos**: Unreal's standard world-space position, in centimeters.
 - **Block World Pos**: a block index per axis in the world's block grid.
 - **Block Chunk Pos**: a block index inside its containing chunk (0..chunkSize-1).
 - **Chunk Grid Pos**: an index per axis at chunk granularity.
@@ -387,7 +390,7 @@ Fire on **worker threads**, not the game thread. Arguments include the chunk pos
 
 **You cannot spawn actors or touch physics here.** Use the events to compute state (decide what loot to spawn, flag a chunk as "known"), then marshal back to the game thread. The idiomatic Blueprint pattern is a `Delay(0.0)` node right after the event entry, it moves execution onto the game thread at the next tick.
 
-`OnChunkCreate` fires the first time a chunk has data, `OnChunkUpdate` fires when an existing chunk's data changes (e.g. after terraforming or after a neighbor re-meshes); `OnChunkDelete` fires when a chunk is released (moved out of range or unloaded).
+`OnChunkCreate` fires the first time a chunk has data, `OnChunkUpdate` fires when an existing chunk's data changes (e.g. after terraforming or after a neighbor re-meshes). `OnChunkDelete` fires when a chunk is released (moved out of range or unloaded).
 
 ## OnChunkCreateEdit / OnChunkUpdateEdit
 
@@ -407,18 +410,6 @@ After this event returns, `StartGen()` proceeds and the world comes online. Subs
 
 ---
 
-# Where to go next
-
-- **The visual editor for the WorldGenDef**: [WorldGen Config Window](WorldGen-Config-Window), terrain, biomes, materials, meshes, LOD, and template rules in one place.
-- **Per-LOD configuration**: [LOD and View Range](LOD-and-View-Range), per-layer geometry, sizing, and feature switches.
-- **Per-template options**: [Shape Generation](Shape-Generation), Bevels, Crumple, Smooth, Hex.
-- **Streaming around an actor**: [Chunk World Walker](Chunk-World-Walker), the interface any actor implements to drive chunk streaming around its position.
-- **Reading and writing blocks at runtime**: [Terraforming](Terraforming), conceptual model and common recipes.
-- **Performance monitoring**: [Debug Stats](Debug-Stats), field-by-field breakdown of the on-screen HUD.
-- **Biome configuration**: [Biome Configurations](Biome-Configurations), every biome field, the 12-stage instruction system, templates.
-
----
-
 # Operational Notes
 
 A few hard-won pieces of wisdom for anyone doing anything beyond the basics:
@@ -430,3 +421,15 @@ A few hard-won pieces of wisdom for anyone doing anything beyond the basics:
 - **`ViewRangeTaskBrake` prevents runaway expansion.** If you see view range climbing but chunks missing, either lower the brake threshold (be pickier about what "good FPS" means) or increase your thread count so the pipeline actually keeps up.
 - **Fastest re-entry to a previously-visited area:** enable `UseCache` and set `CacheTarget` to a per-seed folder. The second trip through an area will be disk-bound, not CPU-bound.
 - **Watch `MaxRayTracingSegments`** in [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats) if you ship with ray tracing on. Hitting the limit does not degrade gracefully, it crashes.
+
+---
+
+# Where to go next
+
+- **The visual editor for the WorldGenDef**: [WorldGen Config Window](WorldGen-Config-Window), terrain, biomes, materials, meshes, LOD, and template rules in one place.
+- **Per-LOD configuration**: [LOD and View Range](LOD-and-View-Range), per-layer geometry, sizing, and feature switches.
+- **Per-template options**: [Shape Generation](Shape-Generation), Bevels, Crumple, Smooth, Hex.
+- **Streaming around an actor**: [Chunk World Walker](Chunk-World-Walker), the interface any actor implements to drive chunk streaming around its position.
+- **Reading and writing blocks at runtime**: [Terraforming](Terraforming), conceptual model and common recipes.
+- **Performance monitoring**: [Debug Stats](Debug-Stats), field-by-field breakdown of the on-screen HUD.
+- **Biome configuration**: [Biome Configurations](Biome-Configurations), every biome field, the 12-stage instruction system, templates.

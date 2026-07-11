@@ -6,7 +6,7 @@ With this, you can easily change the noise parameters and then start the generat
 
 ![Noise](https://github.com/user-attachments/assets/96065f3c-c005-44be-aeaa-becefd128e68)
 
-Under the hood, the editor is implemented as a Blueprint-scriptable class, `UFastNoiseEditor`, that wraps [FastNoise2](https://github.com/Auburn/FastNoise2/wiki). You subclass it in a Blueprint and override the `GetNoiseRef` event to return the final noise graph you want to use. The nodes available inside that Blueprint are Blueprint-Pure functions that mirror the FastNoise2 node palette, plus a handful of extras. Their behaviour is identical to the FastNoise2 originals, if you already know that editor, there is nothing new to learn about what the nodes *do*.
+Under the hood, the editor is implemented as a Blueprint-scriptable class, `UFastNoiseEditor`, that wraps [FastNoise2](https://github.com/Auburn/FastNoise2/wiki). You subclass it in a Blueprint and override the `GetNoiseRef` event to return the final noise graph you want to use. The nodes available inside that Blueprint are Blueprint-Pure functions that mirror the FastNoise2 node palette, plus a handful of extras. Their behavior is identical to the FastNoise2 originals, if you already know that editor, there is nothing new to learn about what the nodes *do*.
 
 ![Nodes](https://github.com/user-attachments/assets/8862d46a-f645-47d8-aaf5-01f7c9964c1c)
 
@@ -46,11 +46,11 @@ Further examples for the editor can be found here.
 
 ## The node palette
 
-There are **49 Blueprint-Pure functions** exposed by `UFastNoiseEditor`, grouped into six categories below. Every one returns an `FNodeLink`; the inputs are a mix of `FNodeLink` (for chaining noise), `float` / `FVector` (for numeric parameters), and a few enums.
+There are **49 Blueprint-Pure functions** exposed by `UFastNoiseEditor`, grouped into six categories below. Every one returns an `FNodeLink`. The inputs are a mix of `FNodeLink` (for chaining noise), `float` / `FVector` (for numeric parameters), and a few enums.
 
 ### Basic generators (6)
 
-Entry-point nodes that do not take any noise input, they synthesise a field from coordinates alone. Use one of these at the start of every graph.
+Entry-point nodes that do not take any noise input, they synthesize a field from coordinates alone. Use one of these at the start of every graph.
 
 - **Checkerboard**: alternating 0/1 pattern, size controllable. Handy for debugging axis alignment.
 - **Constant**: a fixed value. Useful as a placeholder while you wire things up and as a safe fallback return.
@@ -86,7 +86,7 @@ The classic named noise functions. All are smooth, gradient-friendly, and tileab
 - **Simplex**: classic Simplex noise.
 - **Value**: value (interpolated lattice) noise. Cheaper, slightly blockier look.
 - **CellularDistance**: Voronoi distance-to-cell field.
-- **CellularLookup**: returns the value of another noise sampled at the Voronoi cell centre.
+- **CellularLookup**: returns the value of another noise sampled at the Voronoi cell center.
 - **CellularValue**: per-cell constant value.
 
 ### Domain warping (1)
@@ -110,11 +110,11 @@ Transforms that operate on a noise node. Chain several modifiers together to res
 - **DomainOffset**: offset the sample coordinate.
 - **DomainRotate**: rotate the sample coordinate.
 - **DomainScale**: uniform scale of the sample coordinate.
-- **GeneratorCache**: memoise a sub-graph so multiple downstream consumers do not each re-evaluate it. See [Caching with GeneratorCache](#caching-with-generatorcache) below.
+- **GeneratorCache**: memoize a sub-graph so multiple downstream consumers do not each re-evaluate it. See [Caching with Generator Cache](#caching-with-generator-cache) below.
 - **Remap**: map a value range `[fromMin, fromMax]` to `[toMin, toMax]`.
 - **RemoveDimension**: collapse a 3D graph down to 2D.
 - **SeedOffset**: shift the seed used by the sub-graph (quick way to get uncorrelated variations of the same setup).
-- **Terrace**: quantise to discrete steps with controllable smoothness. Great for stepped terrain and plateaus.
+- **Terrace**: quantize to discrete steps with controllable smoothness. Great for stepped terrain and plateaus.
 
 ---
 
@@ -166,12 +166,12 @@ Because everything is a Blueprint class, these graphs are **live at runtime in p
 
 If the same sub-graph is referenced by multiple downstream consumers, FastNoise2 will normally evaluate it once per consumer per sample. For expensive sub-graphs (fractals stacked on top of cellular noise, heavy domain warps, and so on) this can be a significant performance hit.
 
-Wrap the shared output in a `GeneratorCache()` node and FastNoise2 will memoise the evaluation: one computation, shared across every reader. Good candidates:
+Wrap the shared output in a `GeneratorCache()` node and FastNoise2 will memoize the evaluation: one computation, shared across every reader. Good candidates:
 
 - A "base terrain height" field that is sampled by both the density function and several biome checks.
 - An expensive Voronoi lookup that feeds both the material selector and the spawn field.
 
-Do not blanket-cache everything, caching cheap sub-graphs costs more than it saves.
+Do not blanket-cache everything, caching cheap sub-graphs adds more overhead than it removes.
 
 ---
 
@@ -191,7 +191,7 @@ And now to some minor inconveniences, which one may encounter right now. The fir
 
 - **Excessive graph complexity.** A graph with thousands of layered nodes evaluated per voxel can produce severe stalls, because every voxel re-walks the graph. Profile with [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats) and cache hot sub-graphs with `GeneratorCache()` before expanding further.
 
-- **Float precision at large coordinates.** At very large world offsets (beyond roughly 10,000 Unreal units in one axis) single-precision floats start dropping resolution and noise patterns can visibly degrade. Normalise upstream with `DomainScale()` so the graph effectively samples in the `[-1000, 1000]` range regardless of where in the world you are.
+- **Float precision at large coordinates.** At very large world offsets (beyond roughly 10,000 Unreal units in one axis) single-precision floats start dropping resolution and noise patterns can visibly degrade. Normalize upstream with `DomainScale()` so the graph effectively samples in the `[-1000, 1000]` range regardless of where in the world you are.
 
 - **Null inputs to blend ops.** `Add`, `Multiply`, and the other blend nodes do not validate their inputs at Blueprint compile time, wiring a null `FNodeLink` into one will crash during evaluation. Always chain blend ops from an actual generator node.
 

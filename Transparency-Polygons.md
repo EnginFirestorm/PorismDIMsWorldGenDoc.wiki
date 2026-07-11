@@ -1,11 +1,11 @@
-# Transparence Polygons
+# Transparency Polygons
 
 Voxel rendering normally hides every face that sits behind another solid block. That is fine for opaque blocks: the renderer does not waste polygons on geometry the player cannot see. For glass, water, ice, leaves, or any other transparent material it falls apart, because you actually want to see through to the blocks behind, and the hidden faces are exactly the ones that should still render.
 
-Transparence Polygons is the per-LOD switch that fixes this. With it active, the generator emits the extra polygons that would normally be culled when a transparent material is present:
+Transparency Polygons is the per-LOD switch that fixes this. With it active, the generator emits the extra polygons that would normally be culled when a transparent material is present:
 
 - The back side of the transparent block itself, so light passing through hits a real surface instead of a missing face.
-- The faces of opaque neighbours that point into the transparent block, so the view through the glass shows the actual surrounding terrain instead of empty space.
+- The faces of opaque neighbors that point into the transparent block, so the view through the glass shows the actual surrounding terrain instead of empty space.
 
 The result is that a window of glass blocks shows the room beyond, a body of water shows the rock floor underneath, and a leaf canopy shows the branches inside.
 
@@ -13,7 +13,7 @@ The result is that a window of glass blocks shows the room beyond, a body of wat
 
 Two pieces are needed for transparency to work:
 
-1. The materials that should behave as transparent get the **Support Transparency** flag in the [Materials list](Multi-Material-and-Seamless-Material-Blending#support-transparency) of the WorldGen Config Window. Turn it on for materials whose neighbours should still render their facing polygons.
+1. The materials that should behave as transparent get the **Support Transparency** flag in the [Materials list](Multi-Material-and-Seamless-Material-Blending#support-transparency) of the WorldGen Config Window. Turn it on for materials whose neighbors should still render their facing polygons.
 2. The LOD layers that should generate the extra polygons have **Transparency Support** turned on in the [LOD detail editor](LOD-and-View-Range#transparency-support).
 
 Both pieces are needed: without the material flag the generator does not know what to treat as transparent, and without the per-LOD switch the layer culls the extra polygons normally.

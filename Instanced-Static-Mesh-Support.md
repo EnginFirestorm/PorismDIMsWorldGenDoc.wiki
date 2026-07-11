@@ -36,7 +36,7 @@ Maximum random plus or minus offset in block units. Breaks up grid patterns for 
 
 ## Random Rotation Step Size and Random Max Rotation Steps
 
-`Random Rotation Step Size` is the granularity of the rotation: `90` rotates by one of {0, 90, 180, 270}; `1` allows any integer degree up to 360.
+`Random Rotation Step Size` is the granularity of the rotation: `90` rotates by one of {0, 90, 180, 270}. `1` allows any integer degree up to 360.
 
 `Random Max Rotation Steps` caps the range. If Step Size is 5 and Max Steps is 10, final rotation is in [-50, 50] degrees. Use 0 for no cap (full rotation).
 
@@ -48,14 +48,14 @@ Maximum scale increase, in percent. `50` means instances can be up to 50% larger
 
 ## Rotate to Point
 
-When on, instances rotate to face the given world-space `Point`. Useful for planet surfaces (trees that stand perpendicular to the ground). The behaviour pairs with [Planet Mode](Flat-Worlds-and-Planets#what-planet-mode-actually-does) and the [around-variant scan modes](Biome-Configurations#scan-type) in biome instructions.
+When on, instances rotate to face the given world-space `Point`. Useful for planet surfaces (trees that stand perpendicular to the ground). The behavior pairs with [Planet Mode](Flat-Worlds-and-Planets#what-planet-mode-actually-does) and the [around-variant scan modes](Biome-Configurations#scan-type) in biome instructions.
 
 ![Normal](https://github.com/user-attachments/assets/6c4dc064-eaf6-46b2-943c-b52789884dc8)
 ![Rotation](https://github.com/user-attachments/assets/8d47c27c-53c7-4e44-8e6c-570e8cf10393)
 
 ## Material and Material Index
 
-The background material used for the block that contains this mesh. So terraforming a mesh block still has a reasonable fallback material underneath. The Material Index references the standard [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list); you can use a [Random Material Selector](Biome-Configurations#resource-selectors) for stochastic backgrounds.
+The background material used for the block that contains this mesh. So terraforming a mesh block still has a reasonable fallback material underneath. The Material Index references the standard [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list). You can use a [Random Material Selector](Biome-Configurations#resource-selectors) for stochastic backgrounds.
 
 ## Use Direct Instancing
 

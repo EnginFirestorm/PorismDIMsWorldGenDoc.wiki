@@ -63,8 +63,8 @@ Here the 4 different values with Euclidean Distance:
 <img width="150" alt="value3" src="https://github.com/user-attachments/assets/f7d3e495-810b-459b-8491-cbe87617f338" />
 <img width="150" alt="value4" src="https://github.com/user-attachments/assets/7cd03bfe-7057-4dd4-8d3d-aad826c7459a" />
 
-# CamCube (May Change over time)
-This example was specifically made to show and analyze different changes.
+# CamCube
+This example was specifically made to show and analyze different changes. The example itself may change over time.
 The corresponding map has 8 different positioned cameras, four each for Surface and Fully generated pictures.
 
 <img width="1000" alt="CamCubeCams" src="https://github.com/user-attachments/assets/4e6d3887-5440-4b7f-bd6f-71fd4f11fe22" />
@@ -74,7 +74,7 @@ The widget has two different buttons. A “Make Pictures” button and a “Rege
 
 <img width="1000" alt="CamCubeWidget" src="https://github.com/user-attachments/assets/3700dfad-5eaf-4ebb-a535-13269765a538" />
 
-For the following guide, pictures from the “CamCube” example will used quite often. Furthermore, I will separate the guide in 4 Sections. Basic Generators, Simple Modification and Advanced Modification as for Examples will be descirbed in more detail in a nother Tab. This guide will use the current Blueprint System. To access it, just copy or create a Biome Blueprint and click on the regarding function.
+For the following guide, pictures from the “CamCube” example will be used quite often. Furthermore, I will separate the guide in 4 Sections. Basic Generators, Simple Modification and Advanced Modification as for Examples will be described in more detail in another Tab. This guide will use the current Blueprint System. To access it, just copy or create a Biome Blueprint and click on the regarding function.
 
 # Basic Generators
 Before starting, let's take a quick look at some Basic Generators from FastNoise2.
@@ -323,7 +323,7 @@ Octaves: The number of noise layers applied. More octaves result in more detail,
 
 Lacunarity: Controls how much the frequency increases with each octave. A lacunarity of 2 doubles the frequency with each layer.
 
-Any additional parameters specific to a certain fractal type will be explained in their respective sections. Furthermore, said fractals will be showcased with a Perlin input and a later added Positon Output (0,0,1). If not said otherwise, the default parameters will be:
+Any additional parameters specific to a certain fractal type will be explained in their respective sections. Furthermore, said fractals will be showcased with a Perlin input and a later added Position Output (0,0,1). If not said otherwise, the default parameters will be:
 
 Gain: 0.75
 

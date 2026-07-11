@@ -2,7 +2,7 @@
 
 The generator stacks the world in multiple LOD layers: the layer the player walks on is the finest, with full detail and all the features (collision, shadows, mesh instances, multi-material). The layers above it get progressively coarser, smaller polygon budgets, fewer features, but a wider footprint, so they fill the horizon without dragging frame time down. You set how many layers exist, what each layer renders, and how far each one streams.
 
-This page covers everything that defines a layer: the global voxel geometry on which all layers sit, the per-layer block shape and view range, the LOD stack pattern, and the per-layer feature switches. Rendering features that have their own home pages, [collisions](Collisions#per-lod-collision-settings), [multi-material rendering](Multi-Material-and-Seamless-Material-Blending#per-lod-activation), [transparency](Transparence-Polygons#per-lod-activation), [instanced meshes](Instanced-Static-Mesh-Support), and [performance trade-offs](Performance-Tuning#tuning-by-use-case), get a short anchor here and a deep link to their dedicated page.
+This page covers everything that defines a layer: the global voxel geometry on which all layers sit, the per-layer block shape and view range, the LOD stack pattern, and the per-layer feature switches. Rendering features that have their own home pages, [collisions](Collisions#per-lod-collision-settings), [multi-material rendering](Multi-Material-and-Seamless-Material-Blending#per-lod-activation), [transparency](Transparency-Polygons#per-lod-activation), [instanced meshes](Instanced-Static-Mesh-Support), and [performance trade-offs](Performance-Tuning#tuning-by-use-case), get a short anchor here and a deep link to their dedicated page.
 
 # The voxel foundation: global block size and world extent
 
@@ -26,6 +26,15 @@ How many blocks fit into a single chunk on each axis. Default 32 along each axis
 How "exact" the noise calculation will work. 100% equals the full noise calculation for each block, while 12.5% equals every eight blocks.
 Reducing the percentage will ease the calculation burden at the cost of sharp or detailed noise.
 
+Four modes are available per layer:
+
+- **Off (100%, full density)**: every block is sampled from noise. The original dense path.
+- **Half (50%)**: samples full pillars along Z on half of the XY grid and fills the rest by a neighbor vote. Higher quality than Quarter (no aliasing along Z) at roughly twice its sampling cost.
+- **Quarter (25%)**: samples two diagonal corners per 2x2x2 block cube and votes the remaining 75%. The default.
+- **Eighth (12.5%)**: samples one corner per 2x2x2 block cube and votes the rest. The lowest sampling cost, and the most visible smoothing.
+
+The upscale modes need an even block count of at least 2 on every non-flat axis, keep that in mind when picking unusual [Chunk Block Size](#chunk-block-size) values.
+
 As an Example:
 100%
 ![SigmondFull](https://github.com/user-attachments/assets/cad0495a-1af3-4480-9e87-d8848d54bad9)
@@ -35,7 +44,7 @@ As an Example:
 
 A few angles to weigh:
 
-- **CPU stack**: generation uses thread-local buffers proportional to chunk size. A jump from 32x32x32 to 64x64x64 increases per-thread memory roughly 6 to 7 times because the neighbour overhang is not linear. Too small a stack triggers a stack overflow, see [Virtual Thread Stack](Performance-Tuning#stability--stack-overflow--memory-leaks) for the relevant knob.
+- **CPU stack**: generation uses thread-local buffers proportional to chunk size. A jump from 32x32x32 to 64x64x64 increases per-thread memory roughly 6 to 7 times because the neighbor overhang is not linear. Too small a stack triggers a stack overflow, see [Virtual Thread Stack](Performance-Tuning#stability--stack-overflow--memory-leaks) for the relevant knob.
 - **Block overhead**: every chunk actually processes `ChunkBlockSize + 2` blocks per axis, the extra blocks compute the borders correctly without cross-chunk fetches during mesh building. Smaller chunks therefore do **more** wasted work per block. 16x16x16 chunks have roughly twice the overhead ratio of 32x32x32.
 - **Visibility checks**: small chunks mean more chunks overall, which means more per-frame visibility and streaming checks. With wide [view ranges](#per-layer-view-range) and many biomes this adds up quickly.
 - **Terraforming**: smaller chunks are cheaper to rebuild when a block changes, because the mesh update is local. This argues for **smaller** chunks on the finest (gameplay) LOD, 24x24x24 or 16x16x16, and larger chunks on distant LODs.
@@ -50,13 +59,13 @@ Per-axis controls for how chunks are loaded. Each of X, Y, Z gets one of three v
 - **Zero Orientation**: the axis is anchored at origin and does not follow the player. Useful for planar worlds, ring worlds, or fixed-height games. Going too far on this axis hits a visible edge.
 - **Single Chunk**: only one chunk of the coarsest LOD is rendered on this axis. Useful for 2.5D scenes with a shallow depth.
 
-Combining these covers the common flat and 2.5D layouts. See [Flat Worlds and Planets](Flat-Worlds-and-Planets#per-axis-behaviour) for worked examples (side-scroller on Z, top-down on X, normal flat world all on Infinity).
+Combining these covers the common flat and 2.5D layouts. See [Flat Worlds and Planets](Flat-Worlds-and-Planets#per-axis-behavior) for worked examples (side-scroller on Z, top-down on X, normal flat world all on Infinity).
 
 # The LOD stack
 
 You define the stack as a list of layers in the [LOD section](WorldGen-Config-Window#4-lod-section) of the WorldGen Config Window (or as an external DataTable, the Config Window can swap between the two with a single click, see [DataTable Workflow](WorldGen-Config-Window#datatable-workflow)). The order matters: the first row is the coarsest layer (farthest from the player), the last row is the finest (the gameplay surface). Layers in between act as intermediate detail, similar to a mip chain.
 
-Always keep at least two layers. With only one layer, shadows and collisions become tricky to manage, and once a block's rendered pixel size is smaller than the block itself, precise calculations stop paying off.
+Always keep at least two layers. With only one layer, shadows and collisions become tricky to manage, and once a block's rendered pixel size is smaller than the block itself, precise calculations stop making a visible difference.
 
 A typical four-layer stack might look like Smooth chunks on the near layer, Cubic chunks one step out, Basic chunks for the middle layer, and Basic again with bigger blocks at the horizon. Each layer has its own block size, chunk size, geometry template, view-range distance, and feature flags, and you mix them however you need.
 
@@ -171,7 +180,7 @@ For tuning shadows and Lumen across the LOD stack, see [Performance Tuning](Perf
 
 ## Transparency Support
 
-Generates the extra polygons for [Transparence Polygons](Transparence-Polygons) on this layer. With it on, the back side of transparent blocks and the inward-facing sides of opaque neighbours get emitted, so a window of glass blocks shows the room beyond instead of empty space. Off on distant layers saves geometry where it does not visually matter. Pairs with the per-material [Support Transparency](Multi-Material-and-Seamless-Material-Blending#support-transparency) flag, both pieces are needed for transparency to work.
+Generates the extra polygons for [Transparency Polygons](Transparency-Polygons) on this layer. With it on, the back side of transparent blocks and the inward-facing sides of opaque neighbors get emitted, so a window of glass blocks shows the room beyond instead of empty space. Off on distant layers saves geometry where it does not visually matter. Pairs with the per-material [Support Transparency](Multi-Material-and-Seamless-Material-Blending#support-transparency) flag, both pieces are needed for transparency to work.
 
 ## Render Chunk Border
 
@@ -189,7 +198,7 @@ Renders [decoration meshes](Instanced-Static-Mesh-Support#deco-meshes-decoration
 
 ## Use Multi Material
 
-Switches the layer to multi-material rendering through the master material on the matching [Multi-Material Group](Multi-Material-and-Seamless-Material-Blending#material-groups). One material per chunk, with extra UV channels carrying packed neighbour-block info. Smooth color and texture transitions across block boundaries are the headline feature. The full setup, including the [Build Multi-Material](Material-Tools#part-1-build-multi-material) button that authors the master material for you, lives on [Multi-Material and Seamless Material Blending](Multi-Material-and-Seamless-Material-Blending).
+Switches the layer to multi-material rendering through the master material on the matching [Multi-Material Group](Multi-Material-and-Seamless-Material-Blending#material-groups). One material per chunk, with extra UV channels carrying packed neighbor-block info. Smooth color and texture transitions across block boundaries are the headline feature. The full setup, including the [Build Multi-Material](Material-Tools#part-1-build-multi-material) button that authors the master material for you, lives on [Multi-Material and Seamless Material Blending](Multi-Material-and-Seamless-Material-Blending).
 
 ## Use Simple Material
 
@@ -211,7 +220,7 @@ A single material that overrides everything on the layer when debug rendering is
 
 ## Instanced Mesh Collision and Shadows
 
-A mirror of the per-chunk Collision and Shadow toggles, but for ISM instances spawned on this layer. Recommended only on the finest layer, instance shadows on coarser layers cost more than they contribute visually. The fields and behaviour are documented on [Instanced Static Mesh Support, Per-LOD activation](Instanced-Static-Mesh-Support).
+A mirror of the per-chunk Collision and Shadow toggles, but for ISM instances spawned on this layer. Recommended only on the finest layer, instance shadows on coarser layers cost more than they contribute visually. The fields and behavior are documented on [Instanced Static Mesh Support, Per-LOD activation](Instanced-Static-Mesh-Support).
 
 # Adaptive view range
 
@@ -239,7 +248,7 @@ Polygon and memory counts multiply fast across layers. A few rules of thumb:
 - **Per-template options (Bevels, Crumple, Smooth, Hex)**: [Shape Generation](Shape-Generation).
 - **Mixing templates across LODs**: [Multiple Shape Calculation Approaches](Multiple-Shape-Calculation-Approaches).
 - **Multi-material rendering on the close layers**: [Multi-Material and Seamless Material Blending](Multi-Material-and-Seamless-Material-Blending).
-- **Transparent materials and the per-LOD switch**: [Transparence Polygons](Transparence-Polygons).
+- **Transparent materials and the per-LOD switch**: [Transparency Polygons](Transparency-Polygons).
 - **Per-LOD collision algorithms and per-material overrides**: [Collisions](Collisions).
 - **Mesh instances per LOD**: [Instanced Static Mesh Support](Instanced-Static-Mesh-Support).
 - **Adaptive view-range tuning, thread counts, ISM limits**: [Performance Tuning](Performance-Tuning).

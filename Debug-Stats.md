@@ -1,3 +1,5 @@
+# Debug Stats
+
 Debug data is available in three places, each with a slightly different set of fields:
 
 1. **Text overlay**: rendered on top of the viewport when *Show Debug Data* is enabled (see [World Generator Features](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-features)). Shows a handful of the most important aggregated, formatted counters (Mesh Points, Poly Count, Pos In Blocks, Blocks/s, ray-tracing segments, etc.). These are display-only strings.
@@ -22,7 +24,7 @@ Three numbers side by side: `PrimaryActive / SecondaryActive / FileActive`.
 
 ### First number (Primary tasks)
 
-Workers dedicated to the primary zone, chunks within [Primary Range](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-threads) of any walker. **Target**: 0–1 in normal play. A value equal to [Max Pri Tasks](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-threads) means your view range / movement combo is maxing out the high-priority pool. A well-warmed [cache](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-cache) dramatically reduces this.
+Workers dedicated to the primary zone, chunks within [Primary Range](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-threads) of any walker. **Target**: 0-1 in normal play. A value equal to [Max Pri Tasks](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-threads) means your view range / movement combo is maxing out the high-priority pool. A well-warmed [cache](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-cache) dramatically reduces this.
 
 ### Second number (Secondary tasks)
 
@@ -82,17 +84,17 @@ The plugin ships multiple cache managers: **DriveCache**, **MeshCache**, **Drive
 
 ## ActiveCache
 
-Read vs. write counters for the memory-resident portion of caches. In normal gameplay, reads should outnumber writes, that means the player is revisiting areas and the cache is paying off. If writes dominate, you might be generating new tiles too fast or the [Max Cache Mem Use](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-cache) is too low and the LRU is evicting useful data prematurely.
+Read vs. write counters for the memory-resident portion of caches. In normal gameplay, reads should outnumber writes, that means the player is revisiting areas and the cache is doing its job. If writes dominate, you might be generating new tiles too fast or the [Max Cache Mem Use](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-cache) is too low and the LRU is evicting useful data prematurely.
 
 ## MemoryCacheSize
 
-Displayed as `A+B MiB`: e.g., `256+16 MiB`. `A` is the primary cache data (generated chunks ready to become mesh); `B` is preparatory data for more complex cross-chunk operations (grass exposure tests, multi-chunk template validation, etc.).
+Displayed as `A+B MiB`: e.g., `256+16 MiB`. `A` is the primary cache data (generated chunks ready to become mesh). `B` is preparatory data for more complex cross-chunk operations (grass exposure tests, multi-chunk template validation, etc.).
 
 Low `B` is a good sign. Large `B` suggests the generator is doing speculative work far ahead of the player, usually because [File Range](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator) is too small (generator can't look far enough ahead to start early) or because the player is moving too fast.
 
 ## MemorySaveSize
 
-Memory used for terraformed / user-modified data. Grows with active terraforming. Shrinks on [ManualSave](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#cache-management) / auto-save (the data moves to disk).
+Memory used for terraformed / user-modified data. Grows with active terraforming. Shrinks on [ManualSave](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#cache-and-save-management) / auto-save (the data moves to disk).
 
 ---
 
@@ -127,7 +129,7 @@ The MiB values in the text overlay are these same numbers divided by 1048576 for
 The remaining fields on the debug stats struct sit at the top level rather than nested inside a layer or cache entry:
 
 - **Thread Counts**: three integers in order: `[Pri, Sec, File]`. Same numbers as the `Threads` triplet in the HUD but delivered as an array for Blueprint code.
-- **View Range Factor**: the dynamic view-range multiplier currently in effect. Driven automatically by the *Target Frame Time* / *Frame View Range Factor* settings on the [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-per) actor. In steady play with no frame-budget issues it sits near 1.0. Persistent values below 1.0 mean the adaptation is shrinking the view range to hit the target frame rate, consider increasing thread counts, lowering LOD sector counts, or improving your cache hit rate.
+- **View Range Factor**: the dynamic view-range multiplier currently in effect. Driven automatically by the *Target Frame Time* / *Frame View Range Factor* settings on the [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-per-performance) actor. In steady play with no frame-budget issues it sits near 1.0. Persistent values below 1.0 mean the adaptation is shrinking the view range to hit the target frame rate, consider increasing thread counts, lowering LOD sector counts, or improving your cache hit rate.
 
 ---
 

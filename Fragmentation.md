@@ -20,9 +20,9 @@ You skip it when the edit is purely cosmetic (painting a wall, swapping a single
 The check starts at a target block position and runs a flood fill outward, walking only the six cardinal directions (no diagonals count as connected). Material-level *Fragment Stability* and the analogous setting on mesh entries decide which blocks count as load-bearing and which ride along:
 
 - **Stable**: structural backbone. A disconnected stable group becomes its own fragment.
-- **Passive**: not load-bearing on its own. Sticks to neighbouring stable content but does not anchor anything.
-- **Chain Same Type**: like Passive, but also chains across same-material neighbours, so a long ribbon of one material moves as one piece.
-- **Chain Any**: like Passive, but chains across any non-stable neighbour.
+- **Passive**: not load-bearing on its own. Sticks to neighboring stable content but does not anchor anything.
+- **Chain Same Type**: like Passive, but also chains across same-material neighbors, so a long ribbon of one material moves as one piece.
+- **Chain Any**: like Passive, but chains across any non-stable neighbor.
 
 A *Prefer Fragment* tie-breaker on each material decides what to do when a passive block touches both a stable anchor and a fragment.
 
@@ -32,8 +32,8 @@ The check returns a result that lists every fragment it spawned, and the spawned
 
 The Blueprint function is `Check And Fragment World` on the ChunkWorld actor. Its main parameters:
 
-- **Target Block Pos**: the position around which to run the check. Usually the centre of the edit you just made.
-- **Target World Class**: the actor class used when the system spawns fragments. Pick a Blueprint subclass of the Core variant if your fragments need custom behaviour (own physics, own destruction logic).
+- **Target Block Pos**: the position around which to run the check. Usually the center of the edit you just made.
+- **Target World Class**: the actor class used when the system spawns fragments. Pick a Blueprint subclass of the Core variant if your fragments need custom behavior (own physics, own destruction logic).
 - **Max Blocks Per Fragment**: fragments larger than this stay attached to the source. Useful so a slightly damaged structure does not split off its entire wall as a single huge fragment.
 - **Transfer Biomes And Switches**: when on, fragments carry their biome tags into the spawned actor. Leave on for terrain pieces, off if your fragments are meant to be neutral.
 - **Transfer Custom Values**: same idea for [Custom Block Values](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Custom-Block-Values). On if HP, ownership, or similar should travel with the fragment.

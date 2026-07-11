@@ -26,7 +26,7 @@ For most games, enable collision generation only on the two finest LOD layers: t
 
 ## Per-material overrides
 
-On top of the per-LOD setting, every material can override the global collision profile and the collision-enabled mode. That lets you keep specific blocks from colliding (water that the player can swim through), give certain materials a custom profile (toxic sludge that triggers damage volumes), or attach unique behaviour to a single block type. The material-level settings win over the LOD-level settings when both are present.
+On top of the per-LOD setting, every material can override the global collision profile and the collision-enabled mode. That lets you keep specific blocks from colliding (water that the player can swim through), give certain materials a custom profile (toxic sludge that triggers damage volumes), or attach unique behavior to a single block type. The material-level settings win over the LOD-level settings when both are present.
 
 Each material in the [Materials list](WorldGen-Config-Window#the-nine-sub-categories) of the WorldGen Config Window has two override fields:
 

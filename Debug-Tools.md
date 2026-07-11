@@ -1,6 +1,6 @@
 # Debug Tools
 
-The generator carries a set of debug visualisations and live-stat readouts you toggle on the actor when you need them. They are switches, so they cost nothing in shipping builds, and they cover both quick "is the generator working?" checks and deeper "where is the time going?" tuning sessions.
+The generator carries a set of debug visualizations and live-stat readouts you toggle on the actor when you need them. They are switches, so they add zero overhead in shipping builds, and they cover both quick "is the generator working?" checks and deeper "where is the time going?" tuning sessions.
 
 ## On-screen HUD
 
@@ -8,15 +8,15 @@ Turn on **Show Debug Data** on the ChunkWorld actor and the generator draws a co
 
 The full per-field breakdown of what every number on the HUD means lives on [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats).
 
-## Debug colours
+## Debug colors
 
-**Debug Colors** replaces normal material rendering with a solid colour per LOD. Useful for visualising which LOD each chunk currently runs at, catching LOD bleed-through, or debugging meshing artefacts without the distraction of textures. Toggle it back off and the world renders normally again.
+**Debug Colors** replaces normal material rendering with a solid color per LOD. Useful for visualizing which LOD each chunk currently runs at, catching LOD bleed-through, or debugging meshing artifacts without the distraction of textures. Toggle it back off and the world renders normally again.
 
 ## Wireframe outlines
 
-**Show Debug Chunk Lines** draws coloured outlines around chunk-related boundaries. Each colour means a different boundary type:
+**Show Debug Chunk Lines** draws colored outlines around chunk-related boundaries. Each color means a different boundary type:
 
-- The chunk outline uses the LOD colour, matching what Debug Colors shows, so you can correlate visualisations.
+- The chunk outline uses the LOD color, matching what Debug Colors shows, so you can correlate visualizations.
 - Batch outlines are cyan: groups of chunks scheduled together by the planner.
 - File outlines are yellow: the cache and save file boundaries, important when you tune cache sizes or investigate terraforming that crosses file edges.
 
@@ -34,11 +34,11 @@ Useful for understanding where the work units actually sit in space.
 
 ## Per-LOD Debug Material
 
-Each LOD layer has a [Debug Material](LOD-and-View-Range#debug-material) field that overrides every block material on that layer when debug rendering is active. Useful for visualising which layer a piece of terrain is coming from during development: pick a bright magenta on the near layer, lime green on the mid layer, blue on the distant one, and the silhouette of where each LOD lives jumps out at a glance. Toggle the layer field off to return to normal materials.
+Each LOD layer has a [Debug Material](LOD-and-View-Range#debug-material) field that overrides every block material on that layer when debug rendering is active. Useful for visualizing which layer a piece of terrain is coming from during development: pick a bright magenta on the near layer, lime green on the mid layer, blue on the distant one, and the silhouette of where each LOD lives jumps out at a glance. Toggle the layer field off to return to normal materials.
 
 ## Gen Only Test
 
-A debug field on the [World Section, Shaping group](WorldGen-Config-Window#shaping) that replaces all biome noise with a single noise graph. When set, the generator produces only that pattern, ignoring every biome's domain and instructions, useful for dialling in one piece of noise before wiring it into a biome. Pair it with the [Blueprint Noise Editor](Blueprint-Noise-Editor) to iterate on a graph quickly: edit the graph, regenerate, see the result without the biome system in the way.
+A debug field on the [World Section, Shaping group](WorldGen-Config-Window#shaping) that replaces all biome noise with a single noise graph. When set, the generator produces only that pattern, ignoring every biome's domain and instructions, useful for dialing in one piece of noise before wiring it into a biome. Pair it with the [Blueprint Noise Editor](Blueprint-Noise-Editor) to iterate on a graph quickly: edit the graph, regenerate, see the result without the biome system in the way.
 
 Clear the field once the noise looks right and the regular biome pipeline runs again.
 
@@ -55,7 +55,7 @@ The same stats that drive the HUD and the editor mode are reachable from Bluepri
 ## Where to go next
 
 - **Field-by-field stats reference**: [Debug Stats](Debug-Stats).
-- **The toggles on the actor that turn each visualisation on**: [World Generator, Chunk World Features](World-Generator#chunk-world-features).
+- **The toggles on the actor that turn each visualization on**: [World Generator, Chunk World Features](World-Generator#chunk-world-features).
 - **Use stats to drive performance tuning**: [Performance Tuning](Performance-Tuning).
 - **The editor mode itself**: [Editor Modes, ChunkWorld Debug Stats](Editor-Modes#chunkworld-debug-stats).
 - **Per-LOD Debug Material in context**: [LOD and View Range, Debug Material](LOD-and-View-Range#debug-material).

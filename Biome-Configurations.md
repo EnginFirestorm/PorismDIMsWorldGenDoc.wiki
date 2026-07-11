@@ -32,7 +32,7 @@ Hidden biomes still occupy their row position. Their index is preserved, so togg
 
 # Where the biome lives: Domain noise
 
-The Domain noise answers the fundamental question "does this biome exist at this point in the world?". Positive output means the biome is present, the magnitude represents its **strength**, which is used to resolve overlap between neighbouring biomes.
+The Domain noise answers the fundamental question "does this biome exist at this point in the world?". Positive output means the biome is present, the magnitude represents its **strength**, which is used to resolve overlap between neighboring biomes.
 
 If multiple biomes have positive domain output at the same position, the one with the highest strength wins the surface. This is the rule of the road, everything else about overlap is just controlled shaping around that rule.
 
@@ -40,7 +40,7 @@ If multiple biomes have positive domain output at the same position, the one wit
 
 The **Domain** is a [noise picker](WorldGen-Config-Window#noise-picker-dual-mode), so you can author it either as a FastNoise2 Base64 string or as a [Blueprint Noise Editor](Blueprint-Noise-Editor) class. Both paths describe a 3D (or, effectively, 2D if Z is unused) region in world space. The Config Window stores both fields side by side and only one is active at a time, see [Noise Picker](WorldGen-Config-Window#noise-picker-dual-mode) for how the picker behaves.
 
-The domain must be **larger than the largest chunk**. Otherwise you will get flickering edges where chunks straddle the biome boundary, because neighbouring chunks evaluate the noise at slightly different positions and disagree on which biome a block belongs to. Single-digit numbers in FastNoise2's coordinate preview typically represent around 10,000 Unreal units, which is roughly 100 blocks at the default voxel size. Plan the inside of your domain to be wider than your target biome size, plus a buffer for [Domain Over](#domain-over) on each edge.
+The domain must be **larger than the largest chunk**. Otherwise you will get flickering edges where chunks straddle the biome boundary, because neighboring chunks evaluate the noise at slightly different positions and disagree on which biome a block belongs to. Single-digit numbers in FastNoise2's coordinate preview typically represent around 10,000 Unreal units, which is roughly 100 blocks at the default voxel size. Plan the inside of your domain to be wider than your target biome size, plus a buffer for [Domain Over](#domain-over) on each edge.
 
 ![DomainNoise](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/334edbe3-bde4-4044-bf76-2140bbe19226)
 
@@ -234,7 +234,7 @@ Scans let an instruction "look around" before applying. The classic use case is 
 These two fields appear side by side once you pick any Scan Type other than Normal. They control how far the scan walks and how much of the result confirms a match.
 
 - **Thickness** (left field): the maximum number of blocks the scan walks in the search direction before it gives up. Larger values let the scan reach further from the current block, which lets the instruction paint blocks deeper below the surface. Set this to roughly the depth of the layer you want to paint. For a "grass on the top three blocks of soil" rule, Thickness around 2 is typical.
-- **Range** (right field): once the scan finds a first match, this is how many consecutive scanned blocks must all match the [Scan Filter](#scan-filter-scanned-blocks) for the result to count. Default behaviour ("any single match counts") is `0` or `1`. Raise it to reject thin false positives, for example a stray air block inside otherwise-solid rock.
+- **Range** (right field): once the scan finds a first match, this is how many consecutive scanned blocks must all match the [Scan Filter](#scan-filter-scanned-blocks) for the result to count. Default behavior ("any single match counts") is `0` or `1`. Raise it to reject thin false positives, for example a stray air block inside otherwise-solid rock.
 
 Both fields share an integer range from 0 to 256.
 
@@ -261,7 +261,7 @@ The *Invert* checkbox flips the list from a whitelist into a blacklist. "Apply o
 
 ## Scan Filter (scanned blocks)
 
-The Scan Filter restricts which neighbour blocks the scan considers. A scanned block counts toward [Range](#thickness-and-range) only if it passes these filters.
+The Scan Filter restricts which neighbor blocks the scan considers. A scanned block counts toward [Range](#thickness-and-range) only if it passes these filters.
 
 - **Neighbor Scan Materials**: whitelist (or blacklist, with *Invert*) of materials the scan accepts. For a grass topcoat you typically want "air" here, so the scan only counts blocks that are actually empty, not other soil blocks.
 - **Neighbor Scan Meshes**: shown in mesh stages only. Same pattern, for mesh entries encountered during the scan.
@@ -341,7 +341,7 @@ A biome with **no material output at all** (every one of the 12 instruction stag
 
 This mode is useful for features that should **add** to existing terrain, cliffs, overhangs, odd-shaped protrusions, rare decorative flourishes, without replacing the base terrain underneath.
 
-The behaviour is:
+The behavior is:
 
 - Only **additions** to the surface are made. Existing blocks are not replaced.
 - The Domain noise output is reinterpreted: positive values mean more **air dominance** (carving into the surface), zero means "do nothing here".
@@ -358,13 +358,13 @@ Surface-only biomes must appear at the **end** of the biome list. If they are or
 
 # Performance recommendations
 
-A few rules of thumb that pay off in nearly every project:
+A few rules of thumb that hold up in nearly every project:
 
 - **Fewer biomes beat more biomes.** Each biome's domain runs per candidate block. A 10-biome world is roughly half as expensive at the biome stage as a 20-biome world, even if the second 10 biomes are simple.
 - **Express variants through Dual Switch, not new biomes.** Two grass-and-mud sub-zones inside one biome share the domain noise, two separate biomes each run their own.
 - **Keep overlap zones small.** [Domain Over](#domain-over) is convenient for soft transitions, but inside an overlap zone every overlapping biome's domain runs. Aim for thin overlap on the boundaries, not generous overlap throughout.
 - **Filter early.** [Block Filter](#block-filter-current-block) on a current-block material is cheap and prevents the more expensive scan from running. If your grass instruction only ever fires on soil, list soil in the filter.
-- **Pass 2 only when you must.** Cross-chunk scans have neighbour-dependency costs. Move the work into Pass 1 if you can.
+- **Pass 2 only when you must.** Cross-chunk scans have neighbor-dependency costs. Move the work into Pass 1 if you can.
 - **Long noise strings are expensive.** A complex FastNoise2 graph runs once per evaluation, and the [Domain](#domain-noise-field) and [Bubble Gen](#noise-filter-bubble-gen) noises run a lot. If profiling points at biome cost, the longest noise strings are the first place to look. The [Blueprint Noise Editor](Blueprint-Noise-Editor) is easier to inspect than a Base64 string.
 
 For broader performance work, see [Performance Tuning](Performance-Tuning) and the [Debug Stats](Debug-Stats) page for the live counters that tell you where time is going.
