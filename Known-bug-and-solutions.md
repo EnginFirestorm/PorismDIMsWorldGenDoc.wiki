@@ -1,3 +1,192 @@
+# Plugin fails to load right after installing from Fab
+
+A fresh install through Fab or the Epic Games Launcher can miss two files that the plugin needs at startup. On launch you will see one of these:
+
+- **Missing FastNoise.dll**: "Plugin 'PorismDIMsWorldGenerator' failed to load ... Missing import: FastNoise.dll". The plugin ships `FastNoise.dll` inside its `Source` folder, but the Launcher does not always place a copy next to the plugin binaries where the editor looks for it.
+- **Missing shader folder**: "Assertion failed: bDirectoryExists ... /PorismDIMsWorldGenerator/Shaders". The editor looks for the plugin's shaders under `<Engine>\Plugins\PorismDIMsWorldGenerator\Shaders`, and on some installs that folder is never created.
+
+Both come from the packaging step, not from your project, so nothing you built is broken. You only need to put the two files where the editor expects them. Pick either the automatic repair script or the manual procedure below, whichever you prefer. Both only copy files that already came with the plugin, nothing is downloaded or removed.
+
+## Automatic repair
+
+Save the script below as `Repair-PorismDIMsWorldGenPlugin.ps1`, then right-click it and choose **Run with PowerShell**. It finds every Unreal Engine on your machine, repairs every installed copy of the plugin, and skips anything that is already fine. If you see access-denied messages, run it again from an elevated (Administrator) PowerShell.
+
+```powershell
+# Repair-PorismDIMsWorldGenPlugin.ps1
+#
+# Fixes the two known startup issues of PorismDIMsWorldGenerator 1.0.3
+# when installed from Fab / the Epic Launcher:
+#
+#   1) "Plugin failed to load ... Missing import: FastNoise.dll"
+#      -> copies FastNoise.dll from the plugin's Source\ThirdParty folder
+#         next to the plugin binaries (Binaries\Win64).
+#
+#   2) "Assertion failed: bDirectoryExists ... /PorismDIMsWorldGenerator/Shaders"
+#      -> the plugin looks for its shaders under
+#         <Engine>\Plugins\PorismDIMsWorldGenerator\Shaders; this script
+#         creates that folder and copies the shipped Shaders folder there.
+#
+# The script finds every installed Unreal Engine on this machine and repairs
+# every installed copy of the plugin automatically. It only copies files that
+# already came with the plugin - nothing is downloaded or removed.
+#
+# HOW TO RUN:
+#   Right-click the file -> "Run with PowerShell", or from a terminal:
+#     powershell -ExecutionPolicy Bypass -File .\Repair-PorismDIMsWorldGenPlugin.ps1
+#
+#   If you see "access denied" errors, run it again from an elevated
+#   (Administrator) PowerShell.
+
+$ErrorActionPreference = 'Stop'
+$script:Failures = 0
+
+function Write-Step([string]$Tag, [string]$Message) {
+    $color = 'Gray'
+    if ($Tag -eq 'OK')    { $color = 'Green' }
+    if ($Tag -eq 'FIXED') { $color = 'Green' }
+    if ($Tag -eq 'SKIP')  { $color = 'DarkGray' }
+    if ($Tag -eq 'ERROR') { $color = 'Red'; $script:Failures++ }
+    Write-Host ("  [{0}] {1}" -f $Tag, $Message) -ForegroundColor $color
+}
+
+# --- Discover engine installations ------------------------------------------
+
+function Get-EngineRoots {
+    $roots = New-Object System.Collections.Generic.List[string]
+
+    # Primary source: the Epic Launcher's own installation list.
+    $dat = Join-Path $env:ProgramData 'Epic\UnrealEngineLauncher\LauncherInstalled.dat'
+    if (Test-Path $dat) {
+        try {
+            $json = Get-Content $dat -Raw | ConvertFrom-Json
+            foreach ($i in $json.InstallationList) {
+                if ($i.InstallLocation -and (Test-Path (Join-Path $i.InstallLocation 'Engine\Plugins'))) {
+                    $roots.Add([string]$i.InstallLocation)
+                }
+            }
+        } catch { }
+    }
+
+    # Fallback / additional: UE_* folders at drive roots and in Program Files.
+    foreach ($d in (Get-PSDrive -PSProvider FileSystem)) {
+        foreach ($pat in @((Join-Path $d.Root 'UE_*'), (Join-Path $d.Root 'Program Files\Epic Games\UE_*'))) {
+            try {
+                foreach ($dir in (Get-Item $pat -ErrorAction SilentlyContinue)) {
+                    if (Test-Path (Join-Path $dir.FullName 'Engine\Plugins')) { $roots.Add($dir.FullName) }
+                }
+            } catch { }
+        }
+    }
+
+    $roots | ForEach-Object { $_.TrimEnd('\') } | Sort-Object -Unique
+}
+
+# --- Locate installed copies of the plugin ----------------------------------
+
+$installs = @()
+$engineRoots = @(Get-EngineRoots)
+foreach ($er in $engineRoots) {
+    $marketplace = Join-Path $er 'Engine\Plugins\Marketplace'
+    if (-not (Test-Path $marketplace)) { continue }
+    foreach ($dir in (Get-ChildItem $marketplace -Directory -ErrorAction SilentlyContinue)) {
+        if (Test-Path (Join-Path $dir.FullName 'PorismDIMsWorldGenerator.uplugin')) {
+            $installs += [pscustomobject]@{ EngineRoot = $er; PluginDir = $dir.FullName }
+        }
+    }
+}
+
+Write-Host ""
+Write-Host ("Engines found : {0}" -f $engineRoots.Count)
+Write-Host ("Plugin copies : {0}" -f $installs.Count)
+
+if ($installs.Count -eq 0) {
+    Write-Host ""
+    Write-Host "No installed copy of PorismDIMsWorldGenerator was found under any" -ForegroundColor Yellow
+    Write-Host "<Engine>\Engine\Plugins\Marketplace folder. Nothing to repair." -ForegroundColor Yellow
+    exit 1
+}
+
+# --- Repair each installation ------------------------------------------------
+
+foreach ($p in $installs) {
+    Write-Host ""
+    Write-Host ("Plugin: {0}" -f $p.PluginDir) -ForegroundColor Cyan
+
+    # -- Fix 1: FastNoise.dll next to the plugin binaries ---------------------
+    $dllSource = Join-Path $p.PluginDir 'Source\ThirdParty\FastNoise2\libs\Windows-x86-64\FastNoise.dll'
+    $binDir    = Join-Path $p.PluginDir 'Binaries\Win64'
+    $dllTarget = Join-Path $binDir 'FastNoise.dll'
+
+    if (Test-Path $dllTarget) {
+        Write-Step 'OK' 'FastNoise.dll already present in Binaries\Win64'
+    } elseif (-not (Test-Path $dllSource)) {
+        Write-Step 'ERROR' "FastNoise.dll not found in the plugin package ($dllSource). Please re-install the plugin via the Epic Launcher, then run this script again."
+    } else {
+        try {
+            if (-not (Test-Path $binDir)) { New-Item -ItemType Directory -Force $binDir | Out-Null }
+            Copy-Item $dllSource $dllTarget -Force
+            Write-Step 'FIXED' 'FastNoise.dll copied to Binaries\Win64'
+        } catch {
+            Write-Step 'ERROR' ("Could not copy FastNoise.dll: {0} (try running as Administrator)" -f $_.Exception.Message)
+        }
+    }
+
+    # -- Fix 2: Shaders folder at <Engine>\Plugins\PorismDIMsWorldGenerator ---
+    $shaderSource = Join-Path $p.PluginDir 'Shaders'
+    if (-not (Test-Path $shaderSource)) {
+        Write-Step 'SKIP' 'Plugin version has no Shaders folder - shader fix not needed'
+    } else {
+        $plainDir  = Join-Path $p.EngineRoot 'Engine\Plugins\PorismDIMsWorldGenerator'
+        $marker    = Join-Path $plainDir 'Shaders\Private\ChunkVertexFactory.ush'
+
+        if (Test-Path (Join-Path $plainDir 'PorismDIMsWorldGenerator.uplugin')) {
+            # A real plugin already lives at the plain path - do not touch it.
+            Write-Step 'SKIP' 'A full plugin copy already exists at <Engine>\Plugins\PorismDIMsWorldGenerator'
+        } elseif (Test-Path $marker) {
+            Write-Step 'OK' 'Shader folder already in place'
+        } else {
+            try {
+                if (-not (Test-Path $plainDir)) { New-Item -ItemType Directory -Force $plainDir | Out-Null }
+                $shaderTarget = Join-Path $plainDir 'Shaders'
+                if (Test-Path $shaderTarget) { Remove-Item $shaderTarget -Recurse -Force }
+                Copy-Item $shaderSource $shaderTarget -Recurse -Force
+                Write-Step 'FIXED' ("Shaders copied to {0}" -f $shaderTarget)
+            } catch {
+                Write-Step 'ERROR' ("Could not copy Shaders: {0} (try running as Administrator)" -f $_.Exception.Message)
+            }
+        }
+    }
+}
+
+# --- Summary ------------------------------------------------------------------
+
+Write-Host ""
+if ($script:Failures -eq 0) {
+    Write-Host "Done. Start your project again - the plugin should now load normally." -ForegroundColor Green
+    Write-Host "Note: if the Epic Launcher re-installs or updates the plugin, simply run this script once more."
+} else {
+    Write-Host ("Done with {0} error(s) - see the [ERROR] lines above." -f $script:Failures) -ForegroundColor Red
+    Write-Host "Most copy errors are fixed by running this script from an elevated (Administrator) PowerShell."
+    exit 1
+}
+```
+
+If the Launcher re-installs or updates the plugin later, just run the script once more.
+
+## Manual repair
+
+If you would rather do it by hand, both fixes are short copy operations.
+
+**Find the plugin folder.** Open your engine install folder (in the Launcher: Unreal Engine, Library, the small arrow next to **Launch**, then the install location, for example `C:\Program Files\Epic Games\UE_5.7`). Go to `Engine\Plugins\Marketplace\` and open the folder whose name starts with `PorismDI...` (for example `PorismDId6b286f9c46fV4`, the exact name differs per machine and version). That folder holds `PorismDIMsWorldGenerator.uplugin` and is the plugin folder used in both steps below.
+
+**Fix the missing FastNoise.dll.** Copy `Source\ThirdParty\FastNoise2\libs\Windows-x86-64\FastNoise.dll` from the plugin folder into the plugin folder's `Binaries\Win64\` (the folder that already contains `UnrealEditor-PorismDIMsWorldGenerator.dll`).
+
+**Fix the shader lookup.** Inside your engine folder, create a new folder `Engine\Plugins\PorismDIMsWorldGenerator`, then copy the whole `Shaders` folder from the plugin folder into it. The result should look like `Engine\Plugins\PorismDIMsWorldGenerator\Shaders\Private\ChunkVertexFactory.ush`.
+
+Start your project again and the plugin loads normally. If Windows refuses to copy into the engine folder, confirm the administrator prompt, or copy through an elevated Explorer or PowerShell. If the Launcher re-installs or updates the plugin later, repeat these two steps.
+
+---
+
 # Stability during save operations
 
 Unreal may occasionally crash while saving a level or project that contains a running generator. The root cause is that Unreal pauses and serializes the actor while the generator's worker threads are still active, which those threads don't tolerate.
