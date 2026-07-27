@@ -87,8 +87,8 @@ The terrain-shaping noise that runs across every biome before per-biome generati
 
 - **World Gen** (noise picker): the main noise that shapes the global terrain. Either a FastNoise2 Base64 string or a [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor) class. Defines the overall landscape on top of which biomes paint their materials and meshes.
 - **Noise Scale** (X, Y, Z): per-axis multiplier on the noise input coordinates. Smaller values stretch features out and create larger landscapes, larger values pack features tighter.
-- **Noise Coordinate Offset** (X, Y, Z, in blocks): a global offset added to every noise lookup. Shifts the entire generation result without affecting cache keys or chunk positions, which makes it useful for aligning a pre-authored noise graph to a specific in-world origin or for nudge-experiments without re-authoring the noise.
-- **Gen Only Test** (noise picker): a debug field. When set, the generator replaces all biome noise with this single graph and produces only that pattern. Useful for dialing in one piece of noise before wiring it into a biome.
+- **Noise Coordinate Offset** (X, Y, Z, in Unreal units): a global offset added to every noise lookup. Shifts the entire generation result without affecting cache keys or chunk positions, which makes it useful for aligning a pre-authored noise graph to a specific in-world origin or for nudge-experiments without re-authoring the noise. The value is in world units and gets converted to blocks internally, so with the default Base Block Size of 100 an entry of `(0, 0, 100)` moves the pattern up by one block, and anything smaller than one block size rounds away to no shift at all.
+- **Gen Only Test** (noise picker): a debug field. When set, the generator replaces all biome noise with this single graph and produces only that pattern. Useful for dialing in one piece of noise before wiring it into a biome. Note that it bypasses the *World Gen* pass above as well, so the preview shows the graph on its own and not what the same graph will produce once it sits inside a biome.
 
 ### Ocean
 

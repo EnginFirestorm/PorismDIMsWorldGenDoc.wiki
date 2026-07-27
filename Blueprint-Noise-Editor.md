@@ -54,8 +54,8 @@ Entry-point nodes that do not take any noise input, they synthesize a field from
 
 - **Checkerboard**: alternating 0/1 pattern, size controllable. Handy for debugging axis alignment.
 - **Constant**: a fixed value. Useful as a placeholder while you wire things up and as a safe fallback return.
-- **DistanceToPoint**: distance from the sampled position to a world-space anchor. Builds spheres, islands, falloffs.
-- **PositionOutput**: outputs the raw coordinate along a chosen axis. Great for height-based thresholding.
+- **DistanceToPoint**: distance from the sampled position to a world-space anchor. Builds spheres, islands, falloffs. On the Euclidean function the anchor position itself currently produces a solid block column, see [Known bugs and solutions](Known-bug-and-solutions#solid-block-column-at-a-distance-to-point-anchor).
+- **PositionOutput**: outputs the raw coordinate along a chosen axis. Great for height-based thresholding. The offset is applied before the multiplier, so an offset on an axis whose multiplier is 0 has no effect, see [Position Output](A-Guide-about-Noise-Modification#position-output).
 - **SineWave**: periodic wave along an axis.
 - **White**: pure white noise.
 

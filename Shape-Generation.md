@@ -148,7 +148,11 @@ Increase this on the finest LOD where quality matters, decrease on distant LODs.
 
 ## Refine Passes
 
-Number of vertex-grid refinement passes, 1 to 16 (default `4`). More passes produce smoother surfaces at the cost of more generation time. Each pass adjusts vertex positions based on neighboring material boundaries to soften the transitions.
+Number of vertex-grid refinement passes, 1 to 16 (default `4`). More passes produce smoother surfaces at the cost of more generation time. Each pass adjusts vertex positions based on neighboring material boundaries to soften the transitions, and each pass reaches roughly one block further into the neighboring chunks, which is what makes a high count both smoother and more expensive.
+
+That reach is also where the upper limit comes from. Every non-flat axis of the layer needs `BlockCount >= RefinePasses + 4`, so the usable maximum is `min(BlockCount) - 4`. It is the *smallest* axis that decides, which matters if you shrink one axis for a slab-shaped layer. With the default 32 blocks per axis the rule allows 28 and the property ceiling of 16 binds first, but a layer at 16 blocks per axis caps out at 12 passes. Going over the limit is refused at generator start with a message naming the layer and the axis.
+
+Odd and even counts do different things, and that is deliberate. Odd passes pull the grid corners toward the surface, even passes pull the face centers after them. An odd count therefore ends on a corner pass and leaves the face centers standing slightly proud, which gives a more faceted, crystalline surface. An even count ends on a face pass and gives you the rounder one. Both are useful looks, so pick the parity that matches the style you want rather than treating odd values as a mistake.
 
 ## Crumple
 
@@ -165,6 +169,18 @@ Deterministic seed. Default `1.0`.
 ## Use Soft Normals
 
 Same concept as on [ChunkCubic](#use-soft-normals). Produces rounded lighting across faces, with a memory saving from fewer duplicated vertices. Default `false`.
+
+## Steps on shallow slopes
+
+On very gentle grades the terrain can climb in visible steps instead of a clean ramp. Two different things cause that and they have different answers, so it is worth checking which one you are looking at.
+
+**Steps that are consistently two blocks high** come from [Shape Upscale Mode](LOD-and-View-Range#shape-upscale-mode). The upscale modes sample the noise on a sub-lattice with a stride of two and fill the gaps by voting, which is exactly what makes them cheap, and the trade-off you accept for that speed is a shape quantized to two-block increments on the voted axes. Set the mode to **Off** on that layer when you want single-block precision and can spend the extra sampling time.
+
+**Steps that are one block high** are what [Refine Passes](#refine-passes) is there for. Each pass pulls the surface vertices toward their neighbors and reaches about one block further out than the one before, so with enough passes the relaxation spans a whole plateau and the steps flatten into a proper ramp. Sizing it is straightforward: at a 3 degree grade with 1 metre blocks the surface climbs one block roughly every 19 metres, and a count in the low teens covers that comfortably. If you are already at the ceiling, it follows the smallest axis of `BlockCount`, so a larger chunk on that axis buys you more passes.
+
+Smaller blocks are the other option, and the one to pick when you want finer detail in the terrain itself rather than a smoother surface over the detail you already have. It multiplies chunk count, cache size and generation time, so try the passes first.
+
+Either way the smoothing happens in the mesh stage, so Refine Passes is where you tune this rather than in the noise graph.
 
 ## Fragment stability note
 

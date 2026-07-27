@@ -116,6 +116,8 @@ Using those functions, we can create specific shapes, like a sphere, cube or oth
 
 Below are visual examples using thresholds: 0.69 (radius 2), 0.7 (radius 3), 0.71 (radius 4), and 2 (radius ~133). Always test thresholds per distance function, as results may vary.
 
+> **Known issue with Euclidean.** At the exact anchor point the Euclidean function returns an invalid value, which the generator then reads as solid. The result is a single block column of solid material running through your world at that position, usually hidden inside the terrain. It only affects Euclidean, the other distance functions are fine. Until this is fixed, either use **Euclidean Squared**, which needs no square root and gives you a falloff curve that is often the nicer one anyway, or move the anchor a fraction off the sampling grid, for example a point of (0.0004, 0, 0) instead of the origin. See [Known bugs and solutions](Known-bug-and-solutions) for the full write-up.
+
 <img width="130" alt="0,69Constant" src="https://github.com/user-attachments/assets/9f34827c-eea2-4741-b77f-c003e9b4a06d" />
 <img width="150" alt="0,7Constant" src="https://github.com/user-attachments/assets/1330f1ad-d393-4b2b-aad0-89c279ecde2b" />
 <img width="150" alt="0,71Constant" src="https://github.com/user-attachments/assets/cb8c0bba-1b02-4254-bdcd-26ce9591ce1e" />
@@ -123,6 +125,8 @@ Below are visual examples using thresholds: 0.69 (radius 2), 0.7 (radius 3), 0.7
 
 ## Position Output
 Likely the most used in this guide because of its infinite output. We can use it to generate plane like structures, ideal for all kind of landscapes and such. To generate such, we just need to limit the regarding axis. For example, setting z to 1, will limit height and create a plane at height 0 stretching to negative infinity. Setting it to -1 will mirror it. This too can be moved via the offset.
+
+One detail about that offset is worth knowing, because it catches most people out. It is added to the coordinate *before* the multiplier is applied, not after. Written out, each axis contributes `(position + offset) * multiplier` and the axes are then summed into a single value. Two things follow from that order. The zero point of an axis sits at minus its offset no matter which multiplier you give it, and an offset on an axis whose multiplier is 0 does nothing at all. That second one is easy to trip over with the (0,0,1) plane we use most of the time, where any X or Y offset you type in is silently discarded.
 
 <img width="330" alt="Screenshot_PositionX10" src="https://github.com/user-attachments/assets/a76da9e3-cb85-4685-8ee7-e0a95ba1962a" />
 <img width="330" alt="Screenshot_PositionX-10" src="https://github.com/user-attachments/assets/c79ffe3d-b7ea-4f90-b8af-164bcf7706b3" />
@@ -135,6 +139,8 @@ Likely the most used in this guide because of its infinite output. We can use it
 
 Interesting too is, that with a combination of multiple axis, the output can be rotated. And only then, while rotating it, the absolute multiplier of every axis becomes important. Even though we wrote 1 into each axis, we could too have written 100 without changing the output.
 
+That last sentence needs a footnote, because it only holds while the Position Output is the whole graph. Terrain is decided by the sign of the summed value, and scaling everything by a positive number cannot flip a sign, so the plane really does stay where it was. The moment you add something to it, a fractal or a falloff or anything else, the sum keeps the actual values and the multiplier stops being a scale. From then on it is the weight of that axis against the rest of the graph. Raise it and the other terms flatten out against the plane, lower it and they take over. So if you ever change a multiplier on a finished graph and the whole world moves or disappears, this is why, and no amount of offset will bring it back, because the offset only shifts the plane while the multiplier decides how far everything else is allowed to pull away from it.
+
 Now, while changing multiple axis, it determines the strength of an axis. Following four Screenshots resembling (1,1,0);(1,1,1);(2,1,0);(4,2,1)
 
 <img width="165" alt="Screenshot_PositionX1Y10" src="https://github.com/user-attachments/assets/7ba64a68-fe01-4692-9e8a-55998bfbc68b" />
@@ -143,6 +149,20 @@ Now, while changing multiple axis, it determines the strength of an axis. Follow
 <img width="165" alt="Screenshot_PositionX4Y2Z10" src="https://github.com/user-attachments/assets/2946b29a-8438-4658-8730-51181885da61" />
 
 Later on we will mostly use a Position Output of (0,0,1) for generation on a plane.
+
+## From noise value to blocks
+
+Two numbers are worth having in your head before you start tuning a graph against real terrain, because neither of them is visible in the node editor.
+
+The first is the direction. Whatever your graph produces at a position is compared against zero, and **above zero means air while zero or below means solid**. Coming from other systems people often assume the opposite, and then every threshold they pick lands upside down.
+
+The second is the scale of the coordinate going in. We sample on block coordinates, never on world units, and the value each axis receives is
+
+```
+position = blockIndex * 0.0001 * BlockSize * NoiseScale
+```
+
+where `BlockSize` is the block size of that LOD layer, which is why the same graph keeps its shape across the whole LOD stack instead of a coarse layer producing a different landscape. With the default block size of 100 and a Noise Scale of 1, that works out to 0.01 per block, so a value of 1.0 in noise space covers 100 blocks. Handy when you want a plane at a specific height: an offset of -0.15 on a (0,0,1) plane puts it 15 blocks up.
 
 ## White Noise
 A simple Noise generating random output. Can be quite interesting to use as an alternative for the constant or other use cases requiring pure random.

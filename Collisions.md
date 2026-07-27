@@ -11,6 +11,16 @@ The generator builds collision geometry per LOD layer alongside the rendered mes
 
 The choice is made per LOD layer, so you can have a different algorithm on the playing surface than on the distant layers. The full set of fields and their picker is in the [Collision group](#per-lod-collision-settings) below.
 
+## What each algorithm reads
+
+The two families do not look at the same geometry, and on smoothed terrain that difference is the whole story.
+
+**Box**, **HexBox** and **HexBox5** read the voxel occupancy grid directly. They never look at the rendered mesh, so none of the [Smooth Block](Shape-Generation#chunksmooth) or [Cubic Block](Shape-Generation#chunkcubic) polish options reach them. Poly Density, [Refine Passes](Shape-Generation#refine-passes), Crumple and Bevels change what you see and leave collision as a blocky shell underneath.
+
+**Convex** builds one tetrahedron per rendered triangle, taken from the finished vertex buffer after refinement and crumple have already moved the vertices. It therefore follows the visible surface exactly, triangle for triangle, and every polish option that moves a vertex is reflected in the collision. Soft Normals is the one exception on both paths, it only averages normals and never moves a vertex, so it stays purely on the render side.
+
+That is why smoothed terrain wants Convex. The cost side is that Convex bodies are numerous, and the **Max Collision Shapes Per Body** split on the generator actor, which keeps oversized bodies in check, applies to the box-based paths only. A Convex layer keeps one body per material per chunk until the planned coplanar-merge rework lands.
+
 ![ConvexCollision](https://github.com/user-attachments/assets/86febfd4-637d-45a2-a6e2-af255c8af866)
 
 ## Per-LOD collision settings
@@ -19,8 +29,8 @@ The [LOD detail editor](WorldGen-Config-Window#4-lod-section) groups the per-lay
 
 - **Collision Profile**: the Unreal collision profile name (for example `BlockAll`, `NoCollision`, or any custom profile from your project's `Project Settings -> Engine -> Collision`). Lets you choose per-layer what responds to what.
 - **Collision Enabled**: the standard *No Collision* / *Query Only* / *Physics Only* / *Query And Physics* enum. Most voxel games want *Query And Physics* on the active gameplay layer.
-- **Collision Type**: one of the [algorithms](#algorithms) listed above. Defaults sensibly per [Chunk Type](Shape-Generation), but you can override.
-- **Collision Size Offset** (float, -10 to +10, scaled by block factor): grows or shrinks every collision body by this amount. Positive values extend hitboxes outward, negative values shrink them. Rarely needed, a small negative value can shrink bodies slightly to avoid surface penetration issues.
+- **Collision Type**: one of the [algorithms](#algorithms) listed above. Every layer starts on **Box** regardless of its [Chunk Type](Shape-Generation), so this is one you set yourself. [ChunkSmooth](Shape-Generation#chunksmooth) and beveled or crumpled [ChunkCubic](Shape-Generation#chunkcubic) both want **Convex**, hex layers want **HexBox** or **HexBox5**.
+- **Collision Size Offset** (float, -10 to +10, scaled by block factor): grows or shrinks every collision body by this amount. Positive values extend hitboxes outward, negative values shrink them. Rarely needed, a small negative value can shrink bodies slightly to avoid surface penetration issues. On the **Convex** path this field works differently: it only controls how deep the tetrahedra extrude behind the surface, so it cannot pull the collision surface inward and a negative value makes the bodies deeper rather than smaller.
 
 For most games, enable collision generation only on the two finest LOD layers: the one the player walks on and the next one out as a safety net so actors do not fall through during LOD transitions. See [LOD and View Range, Collision](LOD-and-View-Range#collision) for the per-layer recommendation in context.
 

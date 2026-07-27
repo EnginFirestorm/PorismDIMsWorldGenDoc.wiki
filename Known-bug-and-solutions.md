@@ -208,6 +208,21 @@ Fix: **delete the project's `Binaries`, `Build`, and `Intermediate` folders**, t
 
 ---
 
+# Solid block column at a Distance To Point anchor
+
+If your noise graph uses a [Distance To Point](A-Guide-about-Noise-Modification#distance-to-point) node with the **Euclidean** distance function, you get one column of solid blocks running through the entire world at the anchor position. Most of the time it sits inside the terrain and nobody notices, but on an island or a floating structure it can stick out as a thin pillar.
+
+The cause is in the bundled FastNoise2 library. Euclidean builds its square root as a multiplication with a reciprocal square root, and at a distance of exactly zero that combination produces an invalid number. The generator compares that value against zero to decide solid or air, the comparison fails, and the block ends up solid. Because the anchor sits at the same X and Y for every height, the whole column is affected. Only Euclidean has this, the other distance functions need no square root and are unaffected.
+
+Two workarounds, both fine to ship with:
+
+- Switch the Distance Function to **Euclidean Squared**. It needs no square root at all, and for a falloff the quadratic curve is often the better shape anyway. You will want to re-tune the constant you subtract, because the curve changes.
+- Keep Euclidean and move the anchor a fraction off the sampling grid, for example a point of `(0.0004, 0, 0)` instead of the origin. The distance then never reaches exactly zero and the column disappears without any visible change to the shape.
+
+The proper fix has to happen inside the noise library itself rather than in the plugin code around it, so it will arrive with a rebuilt library in a future update.
+
+---
+
 # Reporting new issues
 
 If you hit something not listed here, please report it on the Discord: https://discord.gg/GfNJUjvGM9

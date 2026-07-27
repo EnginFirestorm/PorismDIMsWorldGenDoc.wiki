@@ -121,7 +121,7 @@ A 3-vector that multiplies the coordinates fed into every noise generator, per a
 
 ## Noise Coordinate Offset
 
-A global offset, in blocks, applied to every noise coordinate lookup. Shifts the entire generation result without affecting cache keys or chunk positions, which makes it useful for aligning a pre-authored noise graph to a specific in-world origin or for nudge-experiments without re-authoring the noise. For example, `(0, 0, 100)` shifts the terrain pattern upward by 100 blocks.
+A global offset, in Unreal units, applied to every noise coordinate lookup. Shifts the entire generation result without affecting cache keys or chunk positions, which makes it useful for aligning a pre-authored noise graph to a specific in-world origin or for nudge-experiments without re-authoring the noise. The value is converted to blocks internally, so with the default Base Block Size of 100 an entry of `(0, 0, 100)` shifts the terrain pattern upward by one block, and any value below one block size rounds away to no shift at all.
 
 ## Cross-biome smoothing: World Biome Offset
 
