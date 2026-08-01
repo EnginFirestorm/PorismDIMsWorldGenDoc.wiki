@@ -154,6 +154,19 @@ When on, the template's [Spawn Noise](Biome-Configurations#template-detail-edito
 
 A list of weighted template selectors lives on the [Template Selectors sub-category](WorldGen-Config-Window#the-nine-sub-categories) of Resources. Each selector picks one of several template entries based on per-entry weights. Biomes that want one of several structural variants reference the selector instead of a concrete template, see [Resource Selectors](Biome-Configurations#resource-selectors) for the broader pattern.
 
+# Large templates (multi-chunk)
+
+A template whose extent plus foundation is bigger than one chunk of the finest LOD layer cannot spawn through the normal per-chunk path, it has to be written into several chunks at once. The generator detects this automatically, size is the trigger: such a template shows an orange **[LARGE]** tag in the Templates list and in the biome tree, and only then reveals the **Large Template (multi-chunk)** settings group on the entry.
+
+The world-level master switch is **Enable Large Templates** on the ChunkWorld actor (Chunk World Features, on by default). It only matters when the WorldGenDef actually contains [LARGE] templates.
+
+Because a large structure spans chunks that generate at different times, the entry gets two decisions the small path never needs:
+
+- **Validation Floor** (default *Material 2*): how far along every chunk under the template's footprint must be before the spawn is allowed to plan. *None* accepts ungenerated chunks unchecked (they receive their piece later), *Shape* / *Material 1* / *Material 2* demand progressively more committed data for solidity and surface probes. A violated floor always refuses the spawn.
+- **On Incomplete** (default *Give Up*): what happens when part of the footprint is already too far along to receive its piece. *Give Up (all or nothing)* skips the spawn entirely, *Place Incomplete* spawns anyway and the too-late chunks simply miss their slice.
+
+One property of the system to know before you compare two runs: whether a large structure spawns depends on which chunks are already generated at planning time, so the same seed does not guarantee the same large structures when the world streams in a different order (different flight path, different hardware). Small templates are not affected. If a large template refuses to appear, turn on [Show Debug Template Center Blocks](Debug-Tools#template-debug), the yellow, brown, and blue beacon colours are the large-path rejection reasons.
+
 # Where to go next
 
 - **Create templates in the editor**: [Editor Modes, Template Tool](Editor-Modes#template-tool-modular).

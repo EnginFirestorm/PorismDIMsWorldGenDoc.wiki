@@ -66,7 +66,7 @@ Triangle count of the collision geometry. Should be much lower than render geome
 
 ## Ray-tracing segments
 
-Total ray-tracing segment count across all chunks, compared against [Max Ray Tracing Segments](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator). If total approaches the cap, new chunks will skip RT geometry to prevent the Shader Binding Table from overflowing, a visual inconsistency that's hard to debug after the fact. If you see that warning, either raise the cap (if you have the VRAM) or reduce RT-enabled LOD layers.
+Total ray-tracing segment count across all chunks, compared against [Max Ray Tracing Segments](World-Generator#max-ray-tracing-segments). If total approaches the cap, new chunks will skip RT geometry to prevent the Shader Binding Table from overflowing, a visual inconsistency that's hard to debug after the fact. If you see that warning, either raise the cap (if you have the VRAM) or reduce RT-enabled LOD layers.
 
 ## PosInBlocks
 

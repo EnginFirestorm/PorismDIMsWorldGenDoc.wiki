@@ -26,7 +26,7 @@ The check starts at a target block position and runs a flood fill outward, walki
 
 A *Prefer Fragment* tie-breaker on each material decides what to do when a passive block touches both a stable anchor and a fragment.
 
-The check returns a result that lists every fragment it spawned, and the spawned pieces are regular ChunkWorld actors you can move, simulate, or destroy in your own gameplay code.
+The check returns a result that lists every fragment it spawned, and the spawned pieces are regular ChunkWorld actors you can move, simulate, or destroy in your own gameplay code. Turning physics simulation on for a fragment works out of the box: the fragment's collision is welded in world space, so it falls, tumbles, and collides with the terrain it broke away from.
 
 ## Calling it from Blueprint
 

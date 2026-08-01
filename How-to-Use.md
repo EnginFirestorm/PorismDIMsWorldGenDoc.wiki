@@ -28,9 +28,9 @@ For single-player games, you can skip the multiplayer parts, a plain `Start Gen`
 
 Things get a little more interesting with the Player Actor, which has two tasks at start-up, at least in a multiplayer-capable setup.
 
-He has to register with the world generator as a [Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker). This is necessary so that the generator knows the playing field must be simulated around this Actor.
+He has to register with the World Generator as a [Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker). This is necessary so that the generator knows the playing field must be simulated around this Actor.
 
-If we now also have a multiplayer session, the next step is to register the player controller. This tells the world generator on the server side that it must synchronize the client, so that changes to the interface and other commands are forwarded directly to the owner of the player controller.
+If we now also have a multiplayer session, the next step is to register the player controller. This tells the World Generator on the server side that it must synchronize the client, so that changes to the interface and other commands are forwarded directly to the owner of the player controller.
 
 ![PlayerBeginnPlay](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/17db8d55-856b-4129-be8b-b3c45d2e1362)
 

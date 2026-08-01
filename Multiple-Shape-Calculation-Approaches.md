@@ -4,7 +4,7 @@ The four shape templates the generator ships with all read from the same underly
 
 ## What you can change without losing data
 
-- **Per-LOD chunk type**: each layer in the [LOD stack](LOD-and-View-Range#the-lod-stack) can pick a different template. Smooth on the close layer, Cubic in the middle, Basic on the distance is a typical mix, and you can change those choices at any point without affecting the saved blocks.
+- **Per-LOD chunk type**: each layer in the [LOD stack](LOD-and-View-Range#the-lod-stack) can pick a different template. ChunkSmooth on the close layer, ChunkCubic in the middle, ChunkBasic on the distance is a typical mix, and you can change those choices at any point without affecting the saved blocks.
 - **Whole-world template change**: stopping the generator, switching the chunk type on every layer, and starting again gives you a completely different look from the same world data. The cache regenerates because the geometry changed, but the save (terraformed blocks, mesh placements, custom values) carries over untouched.
 - **Iterating on the look**: you can experiment with a build over a long-running save without committing to one template. The data layer is decoupled from the rendering layer.
 

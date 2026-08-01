@@ -19,7 +19,7 @@ The two families do not look at the same geometry, and on smoothed terrain that 
 
 **Convex** builds one tetrahedron per rendered triangle, taken from the finished vertex buffer after refinement and crumple have already moved the vertices. It therefore follows the visible surface exactly, triangle for triangle, and every polish option that moves a vertex is reflected in the collision. Soft Normals is the one exception on both paths, it only averages normals and never moves a vertex, so it stays purely on the render side.
 
-That is why smoothed terrain wants Convex. The cost side is that Convex bodies are numerous, and the **Max Collision Shapes Per Body** split on the generator actor, which keeps oversized bodies in check, applies to the box-based paths only. A Convex layer keeps one body per material per chunk until the planned coplanar-merge rework lands.
+That is why smoothed terrain wants Convex. The cost side is that Convex bodies are numerous, and the **Max Collision Shapes Per Body** split on the generator actor (default `512`), which cuts an oversized collision profile into several evenly sized bodies, applies to the plain **Box** path only. HexBox and HexBox5 ship pre-built shapes that skip the cooking step the split lives in, and a Convex layer keeps one body per material per chunk, both until the planned coplanar-merge rework lands.
 
 ![ConvexCollision](https://github.com/user-attachments/assets/86febfd4-637d-45a2-a6e2-af255c8af866)
 

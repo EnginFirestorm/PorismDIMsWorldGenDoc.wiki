@@ -71,7 +71,7 @@ Set this through the [World Section, General group](WorldGen-Config-Window#gener
 
 The save stores player edits, every block you terraformed, every mesh you placed, every custom value attached to a block. Saves are persistent across sessions and portable between machines: copy the save folder to another computer and the same world reappears (provided the same plugin version and WorldGenDef are in use).
 
-Behind the scenes, saves use the same disk format as the cache, but they live in a separate folder, and they are never automatically evicted. They also carry an extra file, the asset mapping, that records which material indices and mesh indices map to which assets. The mapping is what lets the save survive when you rename or reorder assets in the project.
+Behind the scenes, saves use the same disk format as the cache, but they live in a separate folder, and eviction treats them more carefully than the caches. **Max Save Mem Use** (default `1024` MiB) caps how much RAM loaded save data may hold, custom values and cached polygon blobs included. When the cap is reached, the oldest unreferenced save files are written to disk and unloaded, nothing is lost, re-reading them later is a plain file load. The cap only acts when **Auto Save** is on: without it the cleanup pass skips the save managers by design, so nothing is ever unloaded behind your back while manual saving is your responsibility. Saves also carry an extra file, the asset mapping, that records which material indices and mesh indices map to which assets. The mapping is what lets the save survive when you rename or reorder assets in the project.
 
 ## Save settings
 
@@ -162,7 +162,7 @@ The two helper functions **`Read Save Material Mapping`** and **`Write Save Mate
 
 ## Prevention
 
-The cleanest way to avoid repair work is to **pin the asset list early**. Uncheck [Only Transparent Usage](Multi-Material-and-Seamless-Material-Blending#only-transparent-usage-mode) and add every material you plan to use to the [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list) before you start saving. Then every material has a stable index from the start, and renames do not shift the layout.
+The cleanest way to avoid repair work is to **pin the asset list early**. Add every material you plan to use to the [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list) before you start saving, the list is [authoritative](Multi-Material-and-Seamless-Material-Blending#every-material-belongs-in-the-list) anyway. Then every material has a stable index from the start, and renames do not shift the layout.
 
 For meshes, the equivalent is the [Meshes list](Instanced-Static-Mesh-Support#world-mesh-entry-properties) on the Resources section, same idea, same protection.
 
@@ -191,7 +191,7 @@ Ship a pre-warmed cache folder with your build. On first startup, the player has
 ## Where to go next
 
 - **The actor that owns these settings**: [World Generator](World-Generator), every cache and save property lives here.
-- **The asset list these saves depend on**: [Multi-Material, Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list) and [Multi-Material, Only Transparent Usage mode](Multi-Material-and-Seamless-Material-Blending#only-transparent-usage-mode).
+- **The asset list these saves depend on**: [Multi-Material, Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list) and why [every material belongs in it](Multi-Material-and-Seamless-Material-Blending#every-material-belongs-in-the-list).
 - **Block edits that the save records**: [Terraforming](Terraforming), the read/write API.
 - **Custom per-block integer data and its compression**: [Custom Block Values](Custom-Block-Values).
 - **Multiplayer save authority**: [Networking and Multiplayer](Networking-and-Multiplayer), server-side saves, client-side replication.

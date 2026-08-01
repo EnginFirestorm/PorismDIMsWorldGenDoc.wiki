@@ -1,6 +1,6 @@
 # Flat Worlds and Planets
 
-By default, the world generator treats +Z as up and lays terrain out on a flat axis grid: each X, Y, Z axis behaves independently, gravity points down in world space, and oceans fill below a configurable height. That covers the standard case from a 2.5D platformer to a wide open-world flat map.
+By default, the World Generator treats +Z as up and lays terrain out on a flat axis grid: each X, Y, Z axis behaves independently, gravity points down in world space, and oceans fill below a configurable height. That covers the standard case from a 2.5D platformer to a wide open-world flat map.
 
 For round worlds, **Planet Mode** on the WorldGenDef switches the concept of "up" to a radial direction from the world origin. The terrain shape itself still comes from your noise graphs (building a sphere is up to you), Planet Mode just lets the related systems behave consistently with a radial concept of up.
 

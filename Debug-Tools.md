@@ -28,9 +28,27 @@ Useful for understanding where the work units actually sit in space.
 
 ## Template debug
 
-**Show Debug Template Center Blocks** draws lines wherever a template was placed during generation. Critical when you author template placement noise and need to confirm where the generator decided to spawn your templates before they actually finish spawning.
+**Show Debug Template Center Blocks** draws a beacon at every template *decision* the generator makes, placed and rejected alike. That is the point of the display: when a template refuses to appear, the beacon tells you why. Critical when you author [Spawn Noise](Biome-Configurations#template-detail-editor-the-right-panel) and ground validation.
 
-**Debug Template Center Lifetime** (default 300 seconds) controls how long each line persists. Lower it if you are traversing the world quickly and do not want stale lines cluttering the view, raise it during static authoring work where you want the lines to stay visible while you inspect.
+The colour is the verdict:
+
+| Colour | Meaning |
+|---|---|
+| Cyan | placed |
+| Hot pink | no terrain within Max Foundation Depth below the noise hit |
+| Orange | buried, no surface indicator above within Height Ignore Threshold |
+| Red | ground filter rejected the surface material |
+| Violet | terrain reaches into the template past Height Ignore Threshold |
+| Grey | a neighbour chunk rejected the candidate |
+| Yellow | a footprint chunk was not ready (large templates, Validation Floor) |
+| Brown | a footprint chunk was already too far along (large templates) |
+| Blue | overlap conflict with another large reservation |
+
+Beacons are redrawn live every frame, so they follow you around:
+
+- **Debug Template Center View Distance** (default `20000` cm): beacons inside this range are drawn in full every frame.
+- **Debug Template Center Far Marker Min Blocks** (default `16`): beyond the view distance, only templates at least this many blocks big keep a distance-scaled far marker, so rare large structures stay visible on the horizon while common ones (trees) declutter. `0` gives every template a far marker.
+- **Debug Template Center Lifetime**: has no effect on the display, kept for config compatibility.
 
 ## Per-LOD Debug Material
 

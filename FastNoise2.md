@@ -1,6 +1,6 @@
 # FastNoise2
 
-The world generator gets its noise from [FastNoise2](https://github.com/Auburn/FastNoise2), one of the fastest noise frameworks built for CPUs. FastNoise2 takes advantage of the SIMD instruction set on modern processors, which makes it efficient enough to run inside a real-time chunk generator without dominating frame time. We use a [lightly modified fork](https://github.com/EnginFirestorm/FastNoise2) so the plugin can integrate it directly with our chunk generation pipeline.
+The World Generator gets its noise from [FastNoise2](https://github.com/Auburn/FastNoise2), one of the fastest noise frameworks built for CPUs. FastNoise2 takes advantage of the SIMD instruction set on modern processors, which makes it efficient enough to run inside a real-time chunk generator without dominating frame time. We use a [lightly modified fork](https://github.com/EnginFirestorm/FastNoise2) so the plugin can integrate it directly with our chunk generation pipeline.
 
 If you find the framework useful, the upstream repository is worth a star.
 

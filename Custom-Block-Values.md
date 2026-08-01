@@ -58,7 +58,7 @@ Custom values are fully persistent. They survive:
 - Session transitions
 - Network replication (in multiplayer)
 
-If you need to query current values, use the chunk iteration tools from the [Chunk World Walker](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Chunk-World-Walker) to access the underlying block data.
+If you need to query current values, use the read functions from [Terraforming](Terraforming): **Get Block Value By Block World Pos** with the value type set to **CustomData** reads a single slot back, and the batch variants cover larger regions.
 
 ## Availability
 

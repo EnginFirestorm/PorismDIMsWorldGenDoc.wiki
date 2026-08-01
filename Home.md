@@ -6,13 +6,13 @@ This documentation aims to familiarize you with the functions and features of th
 
 ## First of all
 
-If you have any problems or questions, please visit us on our Discord! We are happy to help: https://discord.gg/GfNJUjvGM9
+If you have any problems, questions, or feature requests in regards to the plugin, feel free to reach out to us on our Discord! We are happy to help, and we gladly pick up feature requests: https://discord.gg/GfNJUjvGM9
 
 Now, let's address some fundamental topics:
 
 ## Understanding the World Generator
 
-This product is a versatile 3D voxel simulator for Unreal Engine 5. It generates worlds from noise at runtime and lets you keep full runtime control: terraform blocks, stream chunks across LOD layers, place meshes and structures. Multi-threading, caching, save/load, collisions, shadows, and multiplayer replication are built in, so you can focus on gameplay while the generator handles the heavy lifting.
+This product is a versatile 3D voxel simulator for Unreal Engine 5. It generates worlds from noise at runtime and lets you keep full runtime control: terraform blocks, stream chunks across LOD layers, place meshes and structures. Multi-threading, caching, save/load, collisions, shadows, and multiplayer replication are built in, so you can focus on gameplay while the generator handles the heavy lifting. The plugin currently supports **Unreal Engine 5.7 and 5.8** and ships for Windows 64-bit, Linux, Linux ARM64, and Android.
 
 ## Who is the Generator For?
 
@@ -72,7 +72,7 @@ When a terraform edit disconnects a piece of the world (mining out the ground un
 
 ### [Structure Templates](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Structure-Templates)
 
-Extract any region of your world as a reusable template asset, then place copies back anywhere with rotation and mirror transforms. Templates are placed at block precision (not chunk precision), so a small house drops onto the exact block you point at. They are shareable across projects, version-control friendly (a single asset file), and survive cross-world placement when the target world has the matching materials.
+Extract any region of your world as a reusable template asset, then place copies back anywhere with rotation and mirror transforms. Templates are placed at block precision (not chunk precision), so a small house drops onto the exact block you point at. They are shareable across projects, version-control friendly (a single asset file), and survive cross-world placement when the target world has the matching materials. Structures bigger than a single chunk spawn through their own [multi-chunk path](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Structure-Templates#large-templates-multi-chunk).
 
 ### [Custom Block Values](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Custom-Block-Values)
 
@@ -80,7 +80,7 @@ Each block can carry a small array of custom integer values for gameplay state: 
 
 ### [Biome Configurations](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Biome-Configurations)
 
-You can configure the generator to define various biomes based on noise settings. The recommended way to author biomes is the **Biome Combined Panel** in the [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window): a guided editor that exposes a biome's *Domain* (where the biome lives in the world), an optional *Dual Switch* for picking between two interior variations, the *GenA* and *GenB* generator branches, per-biome ocean overrides, and a 13-stage tree of material, mesh, and template instructions. The same data can also be edited as a DataTable directly, but the panel makes the relationships between stages and instructions much easier to see. The result is randomized mixing or deliberate placement, your choice.
+You can configure the generator to define various biomes based on noise settings. The recommended way to author biomes is the **Biome Combined Panel** in the [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window): a guided editor that exposes a biome's *Domain* (where the biome lives in the world), an optional *Dual Switch* for picking between two interior variations, the *Gen A* and *Gen B* shape noises that switch selects between, per-biome ocean overrides, and 12 instruction stages plus a template stage for material, mesh, and structure placement. The same data can also be edited as a DataTable directly, but the panel makes the relationships between stages and instructions much easier to see. The result is randomized mixing or deliberate placement, your choice.
 
 ### [LOD and View Range Configuration](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/LOD-and-View-Range)
 
@@ -88,7 +88,7 @@ You have complete control over the appearance and features of chunks. You can de
 
 ### [Flat Worlds and Planets](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Flat-Worlds-and-Planets)
 
-By default, the world generator treats +Z as up and lays terrain out on a flat axis grid. **Planet Mode** on the WorldGenDef switches "up" to a radial direction from the world origin, which unlocks the around-center ocean mode and aligns decoration meshes to the surface normal of the planetoid rather than to world Z. The terrain shape itself still comes from your noise graphs: building a sphere is up to you, Planet Mode just lets the related systems behave consistently with a radial concept of up. The per-axis behavior controls (each X, Y, Z axis can be set to follow the player infinitely, anchor at zero, or render only a single chunk thick) cover the more common flat and 2.5D layouts.
+By default, the World Generator treats +Z as up and lays terrain out on a flat axis grid. **Planet Mode** on the WorldGenDef switches "up" to a radial direction from the world origin, which unlocks the around-center ocean mode and aligns decoration meshes to the surface normal of the planetoid rather than to world Z. The terrain shape itself still comes from your noise graphs: building a sphere is up to you, Planet Mode just lets the related systems behave consistently with a radial concept of up. The per-axis behavior controls (each X, Y, Z axis can be set to follow the player infinitely, anchor at zero, or render only a single chunk thick) cover the more common flat and 2.5D layouts.
 
 ### [Multi-Material and Seamless Material Blending](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Multi-Material-and-Seamless-Material-Blending)
 

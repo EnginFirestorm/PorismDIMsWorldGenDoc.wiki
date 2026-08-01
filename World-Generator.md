@@ -45,9 +45,22 @@ If you need to patch values at runtime (for example, overriding a texture list f
 
 ## Component Count
 
-Defines how many chunk component instances the generator allocates up front. Each component can render one chunk at a time, and they are recycled as the view window moves. **Component Count** has a minimum of **2** for a reason: one component is usually locked by the render thread while another is being prepared, so going below two causes stalls.
+Defines how many chunk component instances the generator allocates up front as its base pool. These base components host collision and terraforming work, and they carry a freshly streamed chunk for the tick or two before its group's own render component exists (see [Chunk Group Size](#chunk-group-size) below, terrain rendering itself is routed per group, not through this pool). **Component Count** has a minimum of **2** for a reason: one component is usually busy while another is being prepared, so going below two causes stalls.
 
-Increasing this value adds parallelism in the rendering pipeline, a component is idle while another uploads vertex data, but costs memory per component. For large worlds with high LOD counts, 4-8 is a reasonable range. For a tiny test scene, the default of 2 is fine. If you see chunks visibly "popping" in late, try bumping this up before touching thread counts.
+The default of 2 is right for almost every project. Rendering granularity and pop-in behaviour are governed by [Chunk Group Size](#chunk-group-size) and the LOD stack.
+
+## Chunk Group Size
+
+Terrain is rendered through one chunk component per coordinate group, and **Chunk Group Size** (default `2, 2, 2`) decides how large such a group is. It is counted in merge units, not in chunks: with a 2x2x2 merge, a `(2, 2, 2)` group already spans 4x4x4 chunks. Because every group component covers a compact region and reports its exact bounds, Unreal can frustum- and occlusion-cull the terrain per group.
+
+The trade-off runs in both directions. Smaller groups cull more precisely and keep each group's draw-command rebuild small, larger groups mean fewer scene primitives for the engine to walk each frame. The setting is independent of chunk size and LOD granularity on purpose: if you want coarser terrain, coarsen those, this knob is only about grouping. In 2.5D worlds the Z axis degenerates on its own, you do not need to lower it there.
+
+## Static Cache Settle Ticks and Static Cache Rebuilds Per Tick
+
+Once a group's contents stop changing, its draw commands are cached so a finished, static world costs the render thread next to nothing. Two knobs pace that caching:
+
+- **Static Cache Settle Ticks** (default `30`): how many ticks a group must stay unchanged before its commands are re-cached. While a region is still streaming in, it keeps drawing through the dynamic path, correct, just without the cache win, and re-caches once it has settled. Bounds updates are not debounced, they stay immediate so culling tracks the growing world.
+- **Static Cache Rebuilds Per Tick** (default `1`): caps how many groups may rebuild in the same tick. Each rebuild is a full proxy recreate, allowing several in one tick stacks them into a single-frame hitch. Raise only on CPUs with workers to spare.
 
 ## Root Mesh Component
 
@@ -99,7 +112,7 @@ Set to `0` to disable the cap entirely, but only do so if you have measured your
 
 ## Max Instances Per ISM
 
-**Max Instances Per ISM** (default **2048**) is the maximum number of instances an Instanced Static Mesh component will hold before a new ISM is spawned alongside it. Larger numbers mean fewer draw calls (good for GPU) but longer per-instance update times (bad if you edit instances often). The default is a reasonable balance, raise to 4096+ for dense forest biomes, lower to 512 if you terraform individual instances a lot.
+**Max Instances Per ISM** (default **2048**) is the maximum number of instances one instancing bucket holds before the next is started. On the plugin's own instancing backend (the default, see [Use Legacy UE Instancing](Instanced-Static-Mesh-Support#use-legacy-ue-instancing)) it pre-sizes each pool shard; on the legacy path it is the per-ISM-component split threshold. Larger numbers mean fewer, heavier buckets, the default is a reasonable balance, raise for dense forest biomes, lower to 512-1024 if memory per bucket matters more.
 
 ## Virtual Thread Stack
 
@@ -137,7 +150,7 @@ This is the property to flip if you want an empty sandbox. Existing chunks on di
 
 ## Debug visualization toggles
 
-The actor exposes seven visualization toggles under **Chunk World Features**. Each one paints a different aspect of the generator's state on top of the viewport. The detailed walk-through (with screenshots and use cases) lives on [Debug Tools](Debug-Tools).
+The actor exposes six debug settings under **Chunk World Features**, five visualization toggles plus one lifetime value. Each one paints a different aspect of the generator's state on top of the viewport. The detailed walk-through (with screenshots and use cases) lives on [Debug Tools](Debug-Tools).
 
 - **Show Debug Data** (default `true`): the on-screen HUD overlay (frame time, view range, pending tasks, memory, chunk counts per LOD). See [Debug Tools, On-screen HUD](Debug-Tools#on-screen-hud) and [Debug Stats](Debug-Stats) for the field-by-field breakdown.
 - **Debug Colors** (default `false`): replaces material rendering with solid per-LOD colors. See [Debug Tools, Debug colors](Debug-Tools#debug-colors).
@@ -176,7 +189,7 @@ The performance category controls **dynamic view-range adaptation**. The generat
 - **Target Frame Time Max** (default `0.015s`, ~67 FPS): upper frame-time threshold. Above this, view range shrinks toward `FrameViewRangeFactorMin`. Keep `Max ~= 1.5 * Min` to give the controller a dead band so it does not oscillate.
 - **Frame View Range Factor Min** (default `0.25`): floor multiplier on the configured view range. Even under heavy load the generator will not stream less than this fraction of your base range.
 - **Frame View Range Factor Max** (default `1.5`): ceiling multiplier on the configured view range. On strong hardware the generator can push to this fraction.
-- **View Range Task Brake** (default `200`): if pending tasks exceed this number, view range does not expand even at good FPS. Prevents the queue from spiraling out of control.
+- **View Range Task Brake** (default `200`): has no effect, kept for API compatibility. The balancer gates view-range growth on saturation: the range only expands when the previous streaming pass finished everything in range, which keeps the queue from spiraling. The Output Log tells you where you stand: `ChunkWorld: View range saturated` is the one-shot all-clear that every chunk in range became Ready, and a `SATURATION STALL` warning names the chunks that never got there when something blocks the pass.
 - **Chunk Out Of Range** (default `20`): refresh cycles a chunk must be out of every walker's range before it unloads. Higher values smooth oscillation at the cost of memory.
 - **Max Chunks Per Step** (default `500`): maximum chunks planned per `CheckChunkPoses()` cycle. Higher values improve planning throughput but can briefly produce out-of-order loading.
 
@@ -226,7 +239,7 @@ The properties on the actor:
 
 # Chunk World Debug
 
-A convenience grouping in the editor's Details Panel that re-exposes the [debug visualization toggles](#debug-visualization-toggles) from Chunk World Features. There are no unique properties here, only the same six toggles surfaced for one-click access.
+A convenience grouping in the editor's Details Panel that re-exposes the [debug visualization toggles](#debug-visualization-toggles) from Chunk World Features. There are no unique properties here, only the same six settings surfaced for one-click access.
 
 ![Notes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/fe27e015-bc78-469a-ab1a-cc4e0c0d25ff)
 

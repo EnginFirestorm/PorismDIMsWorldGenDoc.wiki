@@ -86,12 +86,13 @@ Multi-Material is a per-LOD switch. Each LOD layer has a [Use Multi Material](LO
 
 A separate material list lives next to the main one, **World Mesh Material Defs**, used by mesh entries that have [Use Direct Instancing](Instanced-Static-Mesh-Support#use-direct-instancing) enabled and want per-material collision behavior on the mesh instance. Fields are the same as the main [Materials list](#the-materials-list). Leave it empty if you are not using direct instancing with custom mesh-material collision profiles.
 
-# Only Transparent Usage mode
+# Every material belongs in the list
 
-A toggle on the [World Section, Painting group](WorldGen-Config-Window#1-world-section) controls how the [Materials list](#the-materials-list) is interpreted:
+The [Materials list](#the-materials-list) is authoritative: every material the generator uses resolves through it, and the index a save stores always points into this one list. That is what fixes the material indices globally, and it is what makes saves survive biome reordering.
 
-- **Only Transparent Usage on**: the list only needs to contain transparent materials. Non-transparent materials are implicitly added from biome instructions on demand.
-- **Only Transparent Usage off** (recommended for larger projects): you must register every material you plan to use, either for biomes or for terraforming, in the Materials list explicitly. This fixes the material indices globally and prevents surprises when the biome order changes. For terraforming support (setting blocks to arbitrary materials by index), materials must be in the list, otherwise the index could drift between sessions.
+You rarely maintain the list by hand. Whenever you pick or drop a material or mesh anywhere in the [WorldGen Config Window](WorldGen-Config-Window), a biome instruction's Output, a filter, a template override, the window registers the asset in the matching Resources list automatically. [Structure Templates](Structure-Templates) do the same for the materials they reference when the template is resolved, so a shared template asset works on a world that does not have all of its materials registered yet.
+
+The place to stay deliberate is work outside the window: DataTables edited by hand and [terraforming by index](Terraforming) rely on the entries already being there. For long-lived projects, [pin the list early](Save-and-Cache-System#prevention) so every index is fixed before the first save exists.
 
 # Performance considerations
 

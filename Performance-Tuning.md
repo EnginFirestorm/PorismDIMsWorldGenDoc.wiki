@@ -1,10 +1,10 @@
 ﻿# Performance Tuning Guide
 
-Why does our world generator have so many tuning knobs? Because different projects need different things. A fast-paced game needs snappy pop-in near the player. A massive open world needs steady background streaming. Mobile needs to be stingy with threads. This guide helps you understand which knobs matter for your use case, and how to read the debug stats to know when to turn them.
+Why does our World Generator have so many tuning knobs? Because different projects need different things. A fast-paced game needs snappy pop-in near the player. A massive open world needs steady background streaming. Mobile needs to be stingy with threads. This guide helps you understand which knobs matter for your use case, and how to read the debug stats to know when to turn them.
 
 ## Quick Diagnosis
 
-Before tuning, understand what's actually slow. Enable **Show Debug Data** in your ChunkWorld actor (see [World Generator Features](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-features)) and check the on-screen numbers:
+Before tuning, understand what's actually slow. Enable **Show Debug Data** in your ChunkWorld actor (see [Chunk World Features](World-Generator#chunk-world-features)) and check the on-screen numbers:
 
 - **ChunkTasksOpen trending above 100?** The generator is falling behind. Either reduce view range, increase thread count, or check if you're moving too fast.
 - **Threads pegged at Max Pri Tasks / Max Sec Tasks?** You're CPU-bound on chunk generation. More threads won't help, reduce detail, shrink view range, or optimize your WorldGenDef.
@@ -91,9 +91,9 @@ Your challenge: you need to stream many chunks across a huge visible distance wi
    - When frame time exceeds Max, view range shrinks (prioritize smoothness).
    - Keep Max ≈ 1.5 × Min to avoid oscillation.
 
-6. **Cap the view-range expansion when the task queue is deep.**
-   - **ViewRangeTaskBrake:** if pending tasks exceed this number, don't expand further even at good FPS.
-   - Prevents the task queue from spiraling out of control.
+6. **View-range expansion is saturation-gated.**
+   - The range only grows when the previous streaming pass fully finished everything in range, so a deep task queue holds expansion back on its own.
+   - **ViewRangeTaskBrake** has no effect, kept for API compatibility.
 
 **Example config for a 50 km² open-world game:**
 - **Max Pri Tasks:** 2-3
@@ -134,7 +134,7 @@ Your challenge: minimize CPU and memory footprint, trade polish for responsivene
    - On a frame-time budget, slow is better than aggressive overshooting.
 
 4. **Reduce frame deferral budgets.**
-   - **Max Deferred ISM Updates Per Frame:** 16 (default). Each frame, update up to 16 ISM instances.
+   - **Max Deferred ISM Updates Per Frame:** 32 (default). Lower it to 16 to spread instance updates across more frames.
    - **Max Deferred Chunk Destructions Per Frame:** 128. Spread chunk teardown over multiple frames.
    - **Max Deferred Collision Setups Per Frame:** 8. Spread Chaos AddGeometry over multiple ticks.
    - Lower values = less per-frame spike, but longer warm-up times.
@@ -281,9 +281,12 @@ Your challenge: prevent crashes from arena exhaustion, memory fragmentation, or 
 | **Target Frame Time Max** | ChunkWorldPer | 0.015 | Upper FPS threshold (seconds). Above this, view range shrinks. Keep ~1.5× Min to avoid oscillation. |
 | **Frame View Range Factor Min** | ChunkWorldPer | 0.25 | Minimum view-range multiplier. Won't collapse below this even under heavy load. |
 | **Frame View Range Factor Max** | ChunkWorldPer | 1.5 | Maximum view-range multiplier. Won't expand above this even at good FPS. |
-| **ViewRangeTaskBrake** | ChunkWorldPer | 200 | If pending tasks exceed this, don't expand view range even at good FPS. Prevents queue explosion. |
+| **ViewRangeTaskBrake** | ChunkWorldPer | 200 | Has no effect, kept for API compatibility. View-range growth is gated on pass saturation: the range only expands when the previous pass finished everything in range. |
 | **Chunk Out Of Range** | ChunkWorldPer | 20 | Refresh cycles a chunk must stay out of range before unloading. Effective unload delay is `ChunkOutOfRange * ChunkRefreshTime` (so 20 with a 0.25s refresh = 5 seconds in memory after the player leaves). Raising it smooths oscillation at chunk borders, lowering tightens memory at the cost of regeneration on re-entry. |
-| **Max Instances Per ISM** | ChunkWorldFeatures | 2048 | Max instances per InstancedStaticMeshComponent. Lower for detail-rich games (512-1024), higher for sparse worlds. |
+| **Max Instances Per ISM** | ChunkWorldFeatures | 2048 | Max instances per instancing bucket: shard size on the plugin's own backend, per-component split on the legacy UE path. Lower for detail-rich games (512-1024), higher for sparse worlds. |
+| **Chunk Group Size** | WorldGenDef | 2, 2, 2 | Size of one render group in merge units (with a 2x2x2 merge, a (2,2,2) group spans 4x4x4 chunks). Smaller groups cull more precisely and keep re-cache tasks small, larger groups mean fewer scene primitives. See [Chunk Group Size](World-Generator#chunk-group-size). |
+| **Static Cache Settle Ticks** | WorldGenDef | 30 | Ticks a group must stay unchanged before its draw commands are re-cached. While it churns it draws through the dynamic path. |
+| **Static Cache Rebuilds Per Tick** | WorldGenDef | 1 | Cap on group re-caches per tick, each is a full proxy recreate, stacking several into one tick causes a hitch. |
 | **Max Deferred ISM Updates Per Frame** | WorldGenDef | 32 | Spread ISM Add/Remove work over multiple frames. Balance between responsiveness and spike prevention. |
 | **Max Deferred Chunk Destructions Per Frame** | WorldGenDef | 256 | Chunk teardown per frame. Lower = shorter spike, higher = faster cleanup. 64-256 is typical. |
 | **Max Deferred Collision Setups Per Frame** | WorldGenDef | 16 | Chaos AddGeometry calls per frame. Lower for stable frame time (8-16), higher for faster load (32-64). |

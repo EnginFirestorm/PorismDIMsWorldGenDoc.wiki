@@ -47,7 +47,7 @@ Any actor can drive chunk streaming by implementing the [Chunk World Walker](htt
 
 Not automatically. Material / mesh / biome **indices** are what get written to save files, so renaming or reordering asset references can desync the save. The generator provides utilities for this: `ReadSaveMaterialMapping`, `ValidateSaveMapping`, `RemapSaveIndices`, `WriteSaveMaterialMapping`: see the [Save Repair](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming#save-repair-and-migration) section on the Terraforming page.
 
-Prevention is simpler: if you uncheck [Only Transparent Usage](Multi-Material-and-Seamless-Material-Blending#only-transparent-usage-mode), every material has to be explicitly listed in the [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list), which pins the indices.
+Prevention is simpler: [every material belongs in the Materials list](Multi-Material-and-Seamless-Material-Blending#every-material-belongs-in-the-list) from the start, which pins the indices before the first save exists.
 
 ### Can I have multiple generators in the same level?
 
@@ -57,8 +57,8 @@ Common use cases: split a main world and a "cut-off piece" from the fragmentatio
 
 ### How do I enable ray tracing?
 
-Toggle per-LOD via `Shadows` + engine-level ray tracing. The plugin maintains a ray-tracing segment budget ([Max Ray Tracing Segments](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator) on the actor) to prevent GPU Shader Binding Table overflows, if the active world overflows, new chunks silently skip RT geometry. Monitor `TotalRayTracingSegments` in Debug Stats.
+Toggle per-LOD via `Shadows` + engine-level ray tracing. The plugin maintains a ray-tracing segment budget ([Max Ray Tracing Segments](World-Generator#max-ray-tracing-segments) on the actor) to prevent GPU Shader Binding Table overflows, if the active world overflows, new chunks silently skip RT geometry. Monitor `TotalRayTracingSegments` in Debug Stats.
 
 ### Where's the Discord?
 
-https://discord.gg/GfNJUjvGM9, best place for real-time questions, bug reports, and build notes.
+https://discord.gg/GfNJUjvGM9, best place for real-time questions, bug reports, feature requests, and build notes.

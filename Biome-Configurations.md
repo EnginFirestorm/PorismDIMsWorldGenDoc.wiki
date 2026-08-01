@@ -48,7 +48,7 @@ In this example, the domain covers a band on the Y axis from -31 to -9 in previe
 
 ## Domain Over
 
-`Domain Over` controls the **overlap tolerance** for this biome against its neighbors. It maps to the per-biome interpretation of the [World Biome Offset XYZ](#cross-biome-smoothing-world-biome-offset) values from the [WorldGenDef](WorldGen-Config-Window#1-world-section).
+`Domain Over` controls the **overlap tolerance** for this biome against its neighbors. The [Config Window](WorldGen-Config-Window#biome-combined-panel) labels this slider **Domain Overlap** in the Shaping group. It maps to the per-biome interpretation of the [World Biome Offset XYZ](#cross-biome-smoothing-world-biome-offset) values from the [WorldGenDef](WorldGen-Config-Window#1-world-section).
 
 - `0` means sharp edges. Two biomes butt up against each other with no blending.
 - Higher values produce smoother transitions, but weaker domains lose influence against stronger neighbors.
@@ -68,6 +68,8 @@ The same setup with a larger Domain Over, producing a much more gradual transiti
 Excessive overlap is expensive: for every block inside the overlap zone, the generator has to fully evaluate every biome that claims it, pick the winner, and optionally blend. Aim for overlap zones that are small relative to the biome interior. See [Performance Tuning](Performance-Tuning) for how to measure overlap cost in the live profile.
 
 Likewise, the **number of biomes** multiplies your base cost. Each biome's domain is evaluated per candidate block until one of them claims the block. If you have 20 biomes and a block is only claimed by the 20th, the other 19 domains still ran. Counter-measures exist if this becomes a pain point in your project, reach out on [Discord](https://discord.gg/GfNJUjvGM9) if you hit one.
+
+One counter-measure is already built in and worth designing for. Before a biome's Gen A / Gen B shape noise runs at all, the generator probes that biome's domain once across the whole sampled region and skips the biome's terrain graphs entirely when nothing there comes out positive. A domain that is faintly positive over half the world defeats this and makes every region pay for that biome; a domain that is clearly positive in its area and clearly negative outside pays only where the biome actually exists. Note that this early-out only governs the shape noise, the per-block domain evaluation described above still happens.
 
 ### Coverage gaps
 
@@ -121,7 +123,7 @@ A 3-vector that multiplies the coordinates fed into every noise generator, per a
 
 ## Noise Coordinate Offset
 
-A global offset, in Unreal units, applied to every noise coordinate lookup. Shifts the entire generation result without affecting cache keys or chunk positions, which makes it useful for aligning a pre-authored noise graph to a specific in-world origin or for nudge-experiments without re-authoring the noise. The value is converted to blocks internally, so with the default Base Block Size of 100 an entry of `(0, 0, 100)` shifts the terrain pattern upward by one block, and any value below one block size rounds away to no shift at all.
+A global offset, in Unreal units, applied to every noise coordinate lookup. Shifts the entire generation result without moving the chunks themselves, which makes it useful for aligning a pre-authored noise graph to a specific in-world origin, "same world, different piece of it". Changing it is part of the cache identity, so the world regenerates cleanly. The value is converted to blocks internally, so with the default Base Block Size of 100 an entry of `(0, 0, 100)` shifts the terrain pattern upward by one block, and any value below one block size rounds away to no shift at all.
 
 ## Cross-biome smoothing: World Biome Offset
 
@@ -204,6 +206,8 @@ The more work you can put in Pass 1, the cheaper your generation is, because Pas
 
 Instructions inside a stage run in the order they appear, top to bottom. The first matching instruction wins, once a block has been claimed by an instruction, subsequent instructions in the same stage do not overwrite it. Plan ordering from most specific to most general. The Config Window exposes per-row Up and Down buttons in each stage so you can shuffle ordering visually, see [Biome Combined Panel](WorldGen-Config-Window#biome-combined-panel).
 
+The three biome passes are evaluated in a fixed order within each stage: **Universal first, then Branch A, then Branch B**. Because the first instruction to claim a block keeps it, a Universal instruction that matches broadly will shadow a Branch instruction that would have matched the same block. Put the broad foundational rules in Universal and keep them specific enough that the Branch rules still get their turn.
+
 ![Materials](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/assets/76613990/1d5bdf43-3499-40e6-a2cf-7b8c1a667f6b)
 
 # Instruction Detail Editor (the right panel)
@@ -268,7 +272,7 @@ The Scan Filter restricts which neighbor blocks the scan considers. A scanned bl
 
 ## Noise Filter (Bubble Gen)
 
-An optional noise mask that restricts where the instruction applies in space. The instruction only fires where the noise value is positive. Useful for:
+An optional noise mask that restricts where the instruction applies in space. The instruction only fires where the noise value is **zero or below**; positive samples are skipped. Useful for:
 
 - Breaking up uniform coverage (patchy grass, streaks of a second material).
 - Limiting expensive instructions to small regions.
@@ -302,7 +306,7 @@ The right panel for a stage 12 entry shows:
 
 - **Template Asset picker**: an [Asset Index Widget](WorldGen-Config-Window#asset-index-widget) for the World Templates list, with thumbnail and drag-and-drop. This is the template the biome wants to spawn.
 - **Transform**: a [Transform Editor](WorldGen-Config-Window#transform-editor) with Location, Rotation, and Scale rows.
-- **Spawn Noise**: a [Noise Picker](WorldGen-Config-Window#noise-picker-dual-mode) that controls where the template tries to spawn. The template is placed at points where the noise is positive. In practice, almost always pick a low-density White Noise, sparse and unpredictable placement reads better than dense placement that overlaps and tiles.
+- **Spawn Noise**: a [Noise Picker](WorldGen-Config-Window#noise-picker-dual-mode) that controls where the template tries to spawn. The template is placed at points where the noise is **negative**; zero and above are skipped. This is the same "negative means yes" convention as the [Noise Filter](#noise-filter-bubble-gen) above, and the opposite of the shape noises, where positive means air. In practice, almost always pick a low-density White Noise, sparse and unpredictable placement reads better than dense placement that overlaps and tiles.
 - **Per-biome overrides**: optional fields that let one template asset behave differently in different biomes without duplicating the asset.
 
 The per-biome overrides cover four areas:
@@ -331,7 +335,7 @@ Three optional list types on the [Resources](WorldGen-Config-Window#2-resources-
 - **Random Mesh Selector**: same pattern, for meshes. Useful when a biome should drop one of several decorative meshes per spawn point.
 - **Random Template Selector**: same pattern, for templates. Useful when one of several structural variants should spawn (different tree shapes, different shrine layouts).
 
-Each selector holds a list of weighted entries. Where a biome instruction or template entry references a selector index (any value `>= RandomMaterial` / `RandomMesh` / `RandomTemplate`, the constants are 0x00100000, 0x00200000, and so on), the runtime resolves the selector at the moment of placement.
+Each selector holds a list of weighted entries. Where a biome instruction or template entry references a selector index (any value `>= RandomMaterial` / `RandomMesh` / `RandomTemplate`, all three constants are `0x00100000`), the runtime resolves the selector at the moment of placement.
 
 The [Asset Index Widget](WorldGen-Config-Window#asset-index-widget) used in instructions exposes selectors in the same dropdown as concrete assets, so picking "the Stone Variants Selector" is no different from picking "Stone Material #5" from the user's perspective. When the widget is used **inside** a selector (to add a candidate to the selector's own list), the selector itself is excluded from the dropdown so you cannot create a self-reference loop.
 

@@ -107,7 +107,7 @@ Converts a standard Unreal hit result into a [Chunk World Hit](#chunk-world-hit)
 
 `MaterialToMaterialIndex` / `MaterialIndexToMaterial`, `MeshToMeshIndex` / `MeshIndexToMesh`. Convert between asset references and the integer indices that terraforming and save files work with.
 
-**Reminder:** For this to work reliably, the material or mesh must be registered in the [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list) or the [Meshes list](Instanced-Static-Mesh-Support#world-mesh-entry-properties). Materials referenced only from biomes may get different indices between sessions. Uncheck [Only Transparent Usage](Multi-Material-and-Seamless-Material-Blending#only-transparent-usage-mode) to force all materials to have stable indices.
+**Reminder:** For this to work reliably, the material or mesh must be registered in the [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list) or the [Meshes list](Instanced-Static-Mesh-Support#world-mesh-entry-properties). The [Config Window](WorldGen-Config-Window#how-resource-lists-behave) registers assets automatically as you pick them, so the lists are usually complete already, terraforming by index is the path where a missing entry would show, and a [complete list](Multi-Material-and-Seamless-Material-Blending#every-material-belongs-in-the-list) is what keeps every index stable across sessions.
 
 ![MaterialMeshConvert](https://github.com/user-attachments/assets/0d367296-3e6c-4a0b-951c-3e400d09dc87)
 
@@ -211,7 +211,7 @@ Custom values don't trigger chunk rebuilds, they're data-only. If your custom va
 
 # Generate Pos Array
 
-Four helper functions generate arrays of positions in common shapes. Useful for brushes, explosions, area effects.
+Six helper functions generate arrays of positions in common shapes. Useful for brushes, explosions, area effects.
 
 ## Corners
 

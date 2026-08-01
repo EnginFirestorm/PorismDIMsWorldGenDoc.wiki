@@ -84,7 +84,7 @@ After your Blueprint returns, the world calls `StartGen()` automatically, launch
 Depending on the world subclass:
 
 - **AChunkWorldBase** (full world snapshot): On client bind, the server sends **bulk save data**: all chunks from disk in compressed form. The client writes this to its local caches (`DriveSave`/`MeshSave`) and queues them for loading.
-- **AChunkWorldShell** / **AChunkWorldWorld** (streaming): No bulk sync. Instead, clients pull chunks on demand through walker requests (separate from multiplayer setup).
+- **AChunkWorldShell** / **AChunkWorld** (streaming): No bulk sync. Instead, clients pull chunks on demand through walker requests (separate from multiplayer setup).
 
 ## Replication Model
 

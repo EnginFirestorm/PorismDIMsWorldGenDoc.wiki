@@ -1,6 +1,6 @@
 # Instanced Static Mesh Support
 
-The plugin places static meshes onto blocks: trees on grass, rocks on dirt, doors in stone walls, props on the floor of a built room. They are rendered through Unreal's Instanced Static Mesh system so a forest of a thousand trees costs the GPU about as much as a handful, with per-instance rotation, scale, and position offsets to break up the grid.
+The plugin places static meshes onto blocks: trees on grass, rocks on dirt, doors in stone walls, props on the floor of a built room. They are rendered through the plugin's own instancing backend, so a forest of a thousand trees costs the GPU about as much as a handful, with per-instance rotation, scale, and position offsets to break up the grid. Unreal's own Instanced Static Mesh components are available per entry as a fallback, see [Use Legacy UE Instancing](#use-legacy-ue-instancing).
 
 Mesh entries cover both ends of the spectrum: a tuft of grass that exists only for visual variety and a load-bearing wall block with its own collision and material profile use the same machinery. The settings on each entry decide where it lands on that spectrum. For purely surface-bound decoration that should not have collision and does not need to persist, the plugin provides a separate [Deco Meshes](#deco-meshes-decoration-bound-to-surfaces) list described further down.
 
@@ -20,7 +20,7 @@ Each entry in the [Meshes list](WorldGen-Config-Window#the-nine-sub-categories) 
 
 - **Mesh Index** (auto-assigned, sometimes shown as "Mesh Id" in older screenshots): the index used to reference this mesh in [biome instructions](Biome-Configurations#instruction-detail-editor-the-right-panel), [terraforming calls](Terraforming), and template entries.
 - **Mesh**: the `UStaticMesh` asset. Picked through the [Asset Index Widget](WorldGen-Config-Window#asset-index-widget) with thumbnails and drag-and-drop.
-- **Mesh Type**: the ISM component class to use, default `UInstancedStaticMeshComponent`. Override for custom ISM subclasses (for example, foliage HISM with wind animation).
+- **Mesh Type**: the ISM component class used on the legacy path only, default `UInstancedStaticMeshComponent`. The picker appears once [Use Legacy UE Instancing](#use-legacy-ue-instancing) is on, and only that path reads it. So if you need a custom ISM subclass (for example, foliage HISM with wind animation), turn the legacy switch on first, with it off the setting is ignored.
 
 ## Offset
 
@@ -59,9 +59,20 @@ The background material used for the block that contains this mesh. So terraform
 
 ## Use Direct Instancing
 
-The default ISM component path is suitable for most meshes and includes the full set of engine features (per-instance custom data, Nanite, hierarchical LOD where the engine supports it). For dense, low-poly content where the per-component overhead is the main cost, **Use Direct Instancing** takes a lower-level path that renders instances without an ISM wrapper. It is cheaper for grass tufts and similar but does not participate in some engine rendering features.
+The default instancing path (see [Use Legacy UE Instancing](#use-legacy-ue-instancing) below) is suitable for most meshes. For dense, low-poly content where even that overhead is the main cost, **Use Direct Instancing** takes a lower-level path that renders instances without any instancing component at all. It is cheaper for grass tufts and similar but does not participate in some engine rendering features.
 
-Toggle it on when profiling shows ISM overhead is the bottleneck, leave it off otherwise. When on, mesh-instance collision can be customized further through the [World Mesh Material Defs](Multi-Material-and-Seamless-Material-Blending#mesh-side-material-defs) list.
+Toggle it on when profiling shows instancing overhead is the bottleneck, leave it off otherwise. When on, mesh-instance collision can be customized further through the [World Mesh Material Defs](Multi-Material-and-Seamless-Material-Blending#mesh-side-material-defs) list, and the two component-backend settings below disappear, direct instancing bypasses them.
+
+## Use Legacy UE Instancing
+
+By default, mesh instances are rendered by the plugin's own instancing component. Why not simply use Unreal's Instanced Static Mesh components? Chunk streaming. Every time a chunk loads, unloads, or flips its LOD, an ISM component has to add and remove instances, and in a dense mesh world that churn is what eats the frame. The plugin's backend keeps its instances in place and turns those events into per-instance visibility toggles, which is what makes a forest survive fast movement.
+
+The visual result matches the engine path, the backend swaps only the data layer underneath. Two practical notes:
+
+- **Use Legacy UE Instancing** (default off, in the *Mesh Manager* group): puts this one entry on Unreal's ISM/HISM components. Turn it on if a specific mesh misbehaves on the plugin backend, or when you need a custom component class, because the **Mesh Type** picker above only appears, and only takes effect, while this switch is on.
+- The choice is render-only, your generated world data stays valid either way. It applies when the generator starts.
+
+The same switch exists on [Deco Mesh entries](#deco-meshes-decoration-bound-to-surfaces), without the Mesh Type picker, decos have no custom component class.
 
 ## Fragment Stability and Prefer Fragment
 
@@ -69,7 +80,7 @@ Same semantics as on [Material entries](Multi-Material-and-Seamless-Material-Ble
 
 # Random Mesh Selector
 
-A list of weighted mesh selectors lives on the [Mesh Selectors sub-category](WorldGen-Config-Window#the-nine-sub-categories) of Resources. Each selector picks one of several mesh entries based on per-entry weights. Biome instructions and terraforming calls reference selectors by index (any value `>= RandomMesh` = `0x00200000` in the output slot).
+A list of weighted mesh selectors lives on the [Mesh Selectors sub-category](WorldGen-Config-Window#the-nine-sub-categories) of Resources. Each selector picks one of several mesh entries based on per-entry weights. Biome instructions and terraforming calls reference selectors by index (any value `>= RandomMesh` = `0x00100000` in the output slot).
 
 Example: a selector with Tree (weight 1) and Grass (weight 100) picks Tree 1 in 101 placements and Grass 100 in 101. A single selector can combine flowers, grass tufts, and rare shrubs under one output slot for a natural-looking meadow. The same idea also exists for [materials and templates](Biome-Configurations#resource-selectors).
 
@@ -94,6 +105,7 @@ The list lives on the [Deco Meshes sub-category](WorldGen-Config-Window#the-nine
   `Zero` variants target near-vertical surfaces on that axis, `Plus` and `Minus` variants target faces actually pointing along the axis.
 - **Normal Tolerance** (0 to 1): the allowed deviation from the preferred Normal Mode. `0` means exact match only, `1` means accept any angle.
 - **Align to Polygon Normal**: when on, the decoration is tilted to match the surface normal (grass that follows slopes). When off, the decoration stays upright regardless of surface tilt (flowers that always point up).
+- **Use Legacy UE Instancing**: renders this deco mesh through Unreal's `InstancedStaticMeshComponent`, same fallback idea as on [World Mesh entries](#use-legacy-ue-instancing), off by default.
 
 ## Deco Bindings
 

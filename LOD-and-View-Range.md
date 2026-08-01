@@ -21,6 +21,14 @@ The size of one block at LOD 0 (the finest layer), measured in Unreal units. Set
 
 How many blocks fit into a single chunk on each axis. Default 32 along each axis (a 32x32x32 chunk). Bigger chunks use more memory per chunk but result in fewer chunks overall, so fewer draw calls and fewer streaming decisions. Smaller chunks are cheaper to rebuild when a single block changes (terraforming), so they help on the gameplay layer where edits happen most often.
 
+A few angles to weigh:
+
+- **CPU stack**: each worker thread holds buffers that scale with the chunk's volume, the 27 neighbor block buffers, the vertex grids, and the worst-case vertex buffer. A jump from 32x32x32 to 64x64x64 therefore multiplies per-thread memory roughly seven to eight times. The generator checks the requirement at start and aborts with a popup when the stack is too small, see [Virtual Thread Stack](Performance-Tuning#stability--stack-overflow--memory-leaks) for the knob.
+- **Visibility checks**: small chunks mean more chunks overall, which means more per-frame visibility and streaming checks. With wide [view ranges](#per-layer-view-range) and many biomes this adds up quickly.
+- **Terraforming**: smaller chunks are cheaper to rebuild when a block changes, because the mesh update is local. This argues for **smaller** chunks on the finest (gameplay) LOD, 24x24x24 or 16x16x16, and larger chunks on distant LODs.
+
+> **Changing this invalidates cache and save data.** Like Base Block Size, set it once and leave it alone.
+
 ## Shape Upscale Mode
 
 How "exact" the noise calculation will work. 100% equals the full noise calculation for each block, while 12.5% equals every eight blocks.
@@ -35,21 +43,18 @@ Four modes are available per layer:
 
 The upscale modes need an even block count of at least 2 on every non-flat axis, keep that in mind when picking unusual [Chunk Block Size](#chunk-block-size) values.
 
+## Prevent Empty Tiebreaker
+
+Shown right below Shape Upscale Mode, and only while upscaling is on. The vote that fills the unsampled blocks can end in a tie, for example 2 against 2 in a four-sample face vote. With this enabled (the default), air is dropped from the tied set as long as at least one solid sample is in it, so the tiebreaker leans solid. That removes the small random air pockets upscaled terrain otherwise shows. If *every* tied sample is air, air still wins, no material is ever invented.
+
+It changes the generated shape, so switching it regenerates the cache.
+
 As an Example:
 100%
 ![SigmondFull](https://github.com/user-attachments/assets/cad0495a-1af3-4480-9e87-d8848d54bad9)
 
 12.5%
 ![SigmondEight](https://github.com/user-attachments/assets/7df76854-a296-4041-af57-ffff49b819a6)
-
-A few angles to weigh:
-
-- **CPU stack**: generation uses thread-local buffers proportional to chunk size. A jump from 32x32x32 to 64x64x64 increases per-thread memory roughly 6 to 7 times because the neighbor overhang is not linear. Too small a stack triggers a stack overflow, see [Virtual Thread Stack](Performance-Tuning#stability--stack-overflow--memory-leaks) for the relevant knob.
-- **Block overhead**: every chunk actually processes `ChunkBlockSize + 2` blocks per axis, the extra blocks compute the borders correctly without cross-chunk fetches during mesh building. Smaller chunks therefore do **more** wasted work per block. 16x16x16 chunks have roughly twice the overhead ratio of 32x32x32.
-- **Visibility checks**: small chunks mean more chunks overall, which means more per-frame visibility and streaming checks. With wide [view ranges](#per-layer-view-range) and many biomes this adds up quickly.
-- **Terraforming**: smaller chunks are cheaper to rebuild when a block changes, because the mesh update is local. This argues for **smaller** chunks on the finest (gameplay) LOD, 24x24x24 or 16x16x16, and larger chunks on distant LODs.
-
-> **Changing this invalidates cache and save data.** Like Base Block Size, set it once and leave it alone.
 
 ## Axis Behavior
 
@@ -67,7 +72,7 @@ You define the stack as a list of layers in the [LOD section](WorldGen-Config-Wi
 
 Always keep at least two layers. With only one layer, shadows and collisions become tricky to manage, and once a block's rendered pixel size is smaller than the block itself, precise calculations stop making a visible difference.
 
-A typical four-layer stack might look like Smooth chunks on the near layer, Cubic chunks one step out, Basic chunks for the middle layer, and Basic again with bigger blocks at the horizon. Each layer has its own block size, chunk size, geometry template, view-range distance, and feature flags, and you mix them however you need.
+A typical four-layer stack might look like ChunkSmooth on the near layer, ChunkCubic one step out, ChunkBasic for the middle layer, and ChunkBasic again with bigger blocks at the horizon. Each layer has its own block size, chunk size, geometry template, view-range distance, and feature flags, and you mix them however you need.
 
 ![LODColor](https://github.com/user-attachments/assets/2e2f0c68-7087-4bf0-99e8-171b8315067e)
 
@@ -103,7 +108,7 @@ The geometry template used for render and collision calculations. Set this to th
 - **ChunkHexagonal**: hexagonal prism blocks for honeycomb-style terrain.
 - **ChunkSmooth**: smoothed and deformed surfaces built from corner, face, and edge vertex grids. Great for organic terrain.
 
-All four templates share a common cache and memory system, so you can mix them across layers (for example, Smooth near the player, Cubic in the mid-range, Basic for distant layers) and even swap between them by restarting the generator. See [Shape Generation](Shape-Generation) for the per-template details (Bevels, Crumple, Soft Normals, Poly Density, Refine Passes, and so on) and the visual side-by-side.
+All four templates share a common cache and memory system, so you can mix them across layers (for example, ChunkSmooth near the player, ChunkCubic in the mid-range, ChunkBasic for distant layers) and even swap between them by restarting the generator. See [Shape Generation](Shape-Generation) for the per-template details (Bevels, Crumple, Soft Normals, Poly Density, Refine Passes, and so on) and the visual side-by-side.
 
 Picking a new Chunk Type in the LOD editor also auto-assigns a matching **Block Tools** class so the layer keeps a working block configuration.
 
@@ -175,6 +180,7 @@ Two toggles control how the layer participates in lighting:
 
 - **Shadows**: chunk meshes at this layer cast shadows when on. If collisions are already enabled on the layer, the extra cost is minor, they share much of the build work.
 - **Affect Lumen**: chunk meshes contribute to Lumen GI and Distance Field Lighting. Disable on far-LOD layers to save GPU cycles. The toggle takes effect at the next world restart because chunks have to be reassigned to the right component pool.
+- **Cache Partially Visible Groups**: whether chunk groups that are only partly inside the view get their draw commands cached too. Fully visible groups are cached either way. On coarse, slow-changing layers the borders barely move and the extra caching is a win, turn it on there. The finest layer sits on the moving LOD boundary and would re-cache constantly, leave it off. Background on the group caching itself: [Chunk Group Size](World-Generator#chunk-group-size).
 
 For tuning shadows and Lumen across the LOD stack, see [Performance Tuning](Performance-Tuning#detail-rich-worlds-dense-meshes-multi-material).
 
