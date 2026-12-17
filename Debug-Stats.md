@@ -3,7 +3,7 @@
 Debug data is available in three places, each with a slightly different set of fields:
 
 1. **Text overlay**: rendered on top of the viewport when *Show Debug Data* is enabled (see [World Generator Features](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#chunk-world-features)). Shows a handful of the most important aggregated, formatted counters (Mesh Points, Poly Count, Pos In Blocks, Blocks/s, ray-tracing segments, etc.). These are display-only strings.
-2. **Debug Stats editor mode**: selected from the Mode dropdown in the top-left of the viewport (see [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes)). Displays the full debug stats struct in a dedicated panel and auto-switches target when you hover over different ChunkWorld actors.
+2. **Debug Stats tool**: the Mode dropdown in the top-left of the viewport, **ChunkWorld Tools**, then the *Debug Stats* button in the tool row (see [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes#debug-stats)). Displays the full debug stats struct in a dedicated panel and auto-switches target when you hover over different ChunkWorld actors.
 3. **Blueprint API**: `GetDebugStats` returns the structured data (per-layer stats array, per-cache stats array, thread counts, view-range factor). A legacy `ReadDebugStats` call returns the same data but as separate output arrays.
 
 <img width="1179" alt="Debug" src="https://github.com/user-attachments/assets/170b54c5-162d-4981-9973-4b437ef03bde" />
@@ -38,7 +38,7 @@ Workers running the file pregeneration pipeline for cache warming. Not strictly 
 
 # HUD-only counters (text overlay)
 
-These counters appear only in the text overlay. They are aggregated, pre-formatted strings, the struct does not expose them directly. Use the per-layer fields under [Per-LOD Breakdown](#per-lod-breakdown-debug-stats-editor-mode) if you need the underlying numbers from Blueprint.
+These counters appear only in the text overlay. They are aggregated, pre-formatted strings, the struct does not expose them directly. Use the per-layer fields under [Per-LOD Breakdown](#per-lod-breakdown-debug-stats-tool) if you need the underlying numbers from Blueprint.
 
 ## ChunksLoaded
 
@@ -98,9 +98,9 @@ Memory used for terraformed / user-modified data. Grows with active terraforming
 
 ---
 
-# Per-LOD Breakdown (Debug Stats Editor Mode)
+# Per-LOD Breakdown (Debug Stats tool)
 
-The Debug Stats editor mode adds a second tier of detail not available in the text overlay: **per-LOD-layer** stats. For each layer you see:
+The Debug Stats tool adds a second tier of detail not available in the text overlay: **per-LOD-layer** stats. For each layer you see:
 
 - `LoadedChunks` / `ActiveChunks`: counts in memory vs. actually rendered.
 - `LoadedPolygons` / `ActivePolygons`: triangle counts.
@@ -151,4 +151,4 @@ For deeper analysis, open **Unreal Insights** and filter for plugin threads, the
 
 - **The actor and its debug toggles**: [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator), owns the debug flags and returns the stats struct.
 - **Per-LOD settings behind the layer breakdown**: [LOD and View Range](LOD-and-View-Range).
-- **The viewport hover mode**: [Editor Modes, ChunkWorld Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes#chunkworld-debug-stats).
+- **The viewport hover tool**: [Editor Modes, Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes#debug-stats).

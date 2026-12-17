@@ -2,6 +2,8 @@
 This guide will start with an overall overview about Noise and different kinds of Noise, which will be important later on.
 For everyone only interested in the Unreal Aspects. Please skip to Chapter “CamCube”
 
+> **A note on node names.** This guide was written before the [FastNoise2 v1.1.1 update](FastNoise2#the-v111-update), and its screenshots still show the old ones. *Position Output* is now called **Gradient**, *OpenSimplex2* is **Simplex**, *OpenSimplex2S* is **SuperSimplex**, and the *Ping Pong* fractal is now a **PingPong** modifier feeding a plain **FractalFBm**. What the nodes do is unchanged, so everything below still holds. The current palette is on [Blueprint Noise Editor](Blueprint-Noise-Editor#the-node-palette).
+
 # Noise
 A phenomenon officially scientifically recognized and studied after Albert Einstein’s Brownian Motion (Discovered by Robert Brown 1827). Even though at that time, it was mostly considered a nuisance. It didn't take long to find a usage via the White Noise Vector, or Random Vector.
 This random vector now can be considered the foundation of most random function. Because of its semi predictability, it was perfect for generation of random values with no connection or whatsoever.
@@ -124,6 +126,8 @@ Below are visual examples using thresholds: 0.69 (radius 2), 0.7 (radius 3), 0.7
 <img width="165" alt="Screenshot_2Constant" src="https://github.com/user-attachments/assets/bad2d288-9076-46e1-a859-869272beaf5b" />
 
 ## Position Output
+
+> Called **Gradient** since the FastNoise2 v1.1.1 update. Same node, same behaviour, new name.
 Likely the most used in this guide because of its infinite output. We can use it to generate plane like structures, ideal for all kind of landscapes and such. To generate such, we just need to limit the regarding axis. For example, setting z to 1, will limit height and create a plane at height 0 stretching to negative infinity. Setting it to -1 will mirror it. This too can be moved via the offset.
 
 One detail about that offset is worth knowing, because it catches most people out. It is added to the coordinate *before* the multiplier is applied, not after. Written out, each axis contributes `(position + offset) * multiplier` and the axes are then summed into a single value. Two things follow from that order. The zero point of an axis sits at minus its offset no matter which multiplier you give it, and an offset on an axis whose multiplier is 0 does nothing at all. That second one is easy to trip over with the (0,0,1) plane we use most of the time, where any X or Y offset you type in is silently discarded.

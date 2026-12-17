@@ -200,6 +200,18 @@ We continue to work on this on our side, every thread interaction has to be hand
 
 ---
 
+# Noise content written before the FastNoise2 update
+
+The plugin moved from FastNoise2 v0.10 to v1.1.1. That changed the encoded string format outright, so a noise string written by an older version of the plugin cannot be read by the new library at all, and a world built from one will not generate correctly.
+
+Nothing is lost, and nothing has to be rebuilt by hand. On the first editor start after the update the plugin checks your project and offers to convert what it finds, naming how many assets are affected. **Back up your project or put it under source control before you say yes**, because the conversion rewrites those assets and saves them.
+
+If you declined the offer, or the project was opened on a machine that never saw it, run it yourself from **Window, Porism Tools, Convert old noise content**. On a build machine the same job is a commandlet, `-run=PorismNoiseMigration`, with `-DryRun` to report without changing anything.
+
+Noise Blueprints need none of this, they travel automatically. What the conversion is for is the encoded strings. A few nodes also changed name and a few changed behaviour, all listed under [FastNoise2, the v1.1.1 update](FastNoise2#the-v111-update).
+
+---
+
 # Re-compilation required after some updates
 
 When the plugin is updated to a version that includes changes to the bundled FastNoise2 framework, Unreal's build system doesn't always detect this. New functions may be missing, or the plugin may fail to load.
@@ -219,7 +231,7 @@ Two workarounds, both fine to ship with:
 - Switch the Distance Function to **Euclidean Squared**. It needs no square root at all, and for a falloff the quadratic curve is often the better shape anyway. You will want to re-tune the constant you subtract, because the curve changes.
 - Keep Euclidean and move the anchor a fraction off the sampling grid, for example a point of `(0.0004, 0, 0)` instead of the origin. The distance then never reaches exactly zero and the column disappears without any visible change to the shape.
 
-The proper fix has to happen inside the noise library itself rather than in the plugin code around it, so it will arrive with a rebuilt library in a future update.
+The proper fix has to happen inside the noise library itself rather than in the plugin code around it.
 
 ---
 

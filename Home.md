@@ -14,6 +14,8 @@ Now, let's address some fundamental topics:
 
 This product is a versatile 3D voxel simulator for Unreal Engine 5. It generates worlds from noise at runtime and lets you keep full runtime control: terraform blocks, stream chunks across LOD layers, place meshes and structures. Multi-threading, caching, save/load, collisions, shadows, and multiplayer replication are built in, so you can focus on gameplay while the generator handles the heavy lifting. The plugin currently supports **Unreal Engine 5.7 and 5.8** and ships for Windows 64-bit, Linux, Linux ARM64, and Android.
 
+There is also a **[Lite Version](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Lite-Version)**, the same generator cut down to what a single-player game needs. This wiki documents the full product, and that page lists exactly which features Lite leaves out.
+
 ## Who is the Generator For?
 
 Whether you're a beginner or an advanced C++ developer, it doesn't matter much. All relevant configuration variables and functions are embedded, commented, and documented within Unreal's Blueprint system. With the provided example assets, even beginners can generate their first world within a few hours. Additionally, since the plugin's source code is included with the purchase, advanced C++ developers have plenty of opportunities to keep themselves engaged.
@@ -32,11 +34,23 @@ To avoid delving too deep, here are some brief descriptions:
 
 ### [FastNoise2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/FastNoise2)
 
-One of the fastest noise frameworks developed for CPUs, benefiting from the SIMD commands available on CPUs. It offers excellent performance. Feel free to check out the repository and give it a star: [FastNoise2 GitHub](https://github.com/Auburn/FastNoise2), [our modified fork](https://github.com/EnginFirestorm/FastNoise2).
+One of the fastest noise frameworks developed for CPUs, benefiting from the SIMD commands available on CPUs. It offers excellent performance. We ship **v1.1.1**, on a fork that adds fifteen nodes of our own (erosion, billow and hybrid-multifractal fractals, response curves, slope, box and sphere domains, and cheap fixed-configuration cellular variants). Content written for the older library is carried across by a one-time conversion. Feel free to check out the repository and give it a star: [FastNoise2 GitHub](https://github.com/Auburn/FastNoise2), [our modified fork](https://github.com/EnginFirestorm/FastNoise2).
 
 ### [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor)
 
-Offers the possibility to prepare FastNoise scripts directly in Unreal. Around 49 noise operations are exposed as Blueprint-pure functions. You can build noise graphs visually inside Unreal, swap them at runtime, and even expose them to players for custom worlds. The additional advantage is that you can now calibrate the generator in the finished game before starting.
+Offers the possibility to prepare FastNoise scripts directly in Unreal. 97 noise operations are exposed as Blueprint-pure functions, across seven categories including six shorthand bundles for the patterns you build over and over. You can build noise graphs visually inside Unreal, swap them at runtime, and even expose them to players for custom worlds. The additional advantage is that you can now calibrate the generator in the finished game before starting.
+
+### [Noise Preview](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Noise-Preview)
+
+A noise field is a text box, and a text box tells you nothing about the world it describes. The Noise Preview window shows a 2D slice of the field as an image and, beside it, a small world generated from that same field by the real generator. Dock it next to a noise Blueprint's node graph and the picture follows every compile, so an edit and its consequence are on screen together. Bake either half straight into a height map when it looks right.
+
+### [Noise Text Format](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Noise-Text-Format)
+
+A noise graph exists in three interchangeable forms: a Blueprint, a compact FastNoise2 string, and readable `.fnoise` text. Every noise field carries a menu that converts between all three, in either direction, including building a fresh Blueprint asset from whatever is on the clipboard. The text form is the one you can actually read, review, put in a diff, or paste into a chat when you want somebody to change something for you. Nothing is stored before the library itself has accepted it, so a bad paste leaves the field exactly as it was.
+
+### [Height Maps](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Height-Maps)
+
+Bake a noise graph into a fixed field of values on the block grid, then read it instead of computing it. That is how a continent you drew by hand, a landscape sculpted in another tool, or a 16-bit heightmap from anywhere at all becomes terrain, and it is markedly cheaper than the graph it replaces (a nearest-filtered 2D map is one memory read). Every noise field in the config window has a height map lane that either replaces the noise or folds into it with Add, Multiply, Min, or Max. Baking also writes an ordinary texture asset, so the road runs both ways: out to UE's Landscape and other tools, and back in again.
 
 ### [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window)
 
@@ -44,7 +58,7 @@ A dedicated Slate editor window (Window → Porism Tools → WorldGen Configurat
 
 ### [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes)
 
-Four editor modes ship with the plugin, each one taking over the viewport so you can interact with a ChunkWorld directly. They cover sculpting voxels and meshes with a configurable brush, extracting reusable regions into [Structure Templates](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Structure-Templates) and placing them back with rotation and mirror transforms, a live performance monitor that auto-targets whichever ChunkWorld you hover over, and a Static Mesh Export that bakes a marked region into standard `UStaticMesh` assets.
+One editor mode, **ChunkWorld Tools**, takes over the viewport so you can interact with a ChunkWorld directly, and a row of buttons at the top of its panel switches between five tools. They cover sculpting voxels and meshes with a configurable brush, extracting reusable regions into [Structure Templates](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Structure-Templates) and placing them back with rotation and mirror transforms, baking a noise graph into a [Height Map](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Height-Maps), exporting a marked region into standard `UStaticMesh` assets, and a live performance monitor that auto-targets whichever ChunkWorld you hover over.
 
 ### [Generator Variants](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Generator-Variants)
 
@@ -142,7 +156,8 @@ The generator carries a set of debug visualizations you toggle on the actor: a l
 - **Configuring your world**: [WorldGen Config Window](WorldGen-Config-Window) is the visual editor. Then [Biome Configurations](Biome-Configurations) for the per-biome details and [LOD and View Range](LOD-and-View-Range) for the per-layer settings.
 - **Sculpting and templates**: [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes).
 - **Runtime API**: [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator) actor reference, plus [Terraforming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Terraforming).
-- **Noise authoring**: [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor), plus the guides [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification) and [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation).
+- **Noise authoring**: [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor) to build a graph, [Noise Preview](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Noise-Preview) to see what it builds, [Noise Text Format](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Noise-Text-Format) to move one around, plus the guides [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification) and [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation).
+- **Hand-drawn or imported terrain**: [Height Maps](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Height-Maps).
 - **Multiplayer setup**: [Networking and Multiplayer](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Networking-and-Multiplayer).
 - **Save and cache**: [Save and Cache System](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Save-and-Cache-System).
 - **Performance tuning**: [Performance Tuning](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Performance-Tuning) and [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats).

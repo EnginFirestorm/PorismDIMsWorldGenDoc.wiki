@@ -17,7 +17,7 @@ A constraint with multi-materials: use `WorldPosition` or `LocalPosition` nodes 
 
 Three options, in order of convenience:
 
-1. **[Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor)**: a Blueprint-scriptable version of the FastNoise2 node graph, with ~49 exposed node types. Editable in Unreal, can be swapped at runtime, and supports player-controlled world creation if you want.
+1. **[Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor)**: a Blueprint-scriptable version of the FastNoise2 node graph, with 97 exposed node types. Editable in Unreal, can be swapped at runtime, and supports player-controlled world creation if you want.
 2. **[WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window)** noise pickers, a lot of fields in biome editing accept either a Blueprint Noise Editor reference or a raw FastNoise2 Base64 string.
 3. **The [FastNoise2 NoiseTool](https://github.com/Auburn/FastNoise2/releases)**: the external authoring tool from the FastNoise2 project. Export a Base64 string and paste it into a noise field.
 
@@ -25,7 +25,7 @@ The [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismD
 
 ### The generator is stuttering, where do I start?
 
-Open the [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats) overlay or the Debug Stats editor mode and check:
+Open the [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats) overlay or the [Debug Stats tool](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes#debug-stats) and check:
 
 - **Threads, first number**. Persistently high = primary pool is full. Movement too fast, thread count too low, or cache cold.
 - **ChunkTasksOpen**. Persistently &gt;100 = queue growing faster than threads can drain it.

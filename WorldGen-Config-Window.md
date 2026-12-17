@@ -18,6 +18,8 @@ There are several ways to open the Config Window. They all end up at the same pl
 ## Menu Entry
 Go to `Window → Porism Tools → WorldGen Configuration` in the main editor menu. This opens an empty window, pick a WorldGenDef class from the toolbar dropdown to start editing.
 
+The same `Porism Tools` submenu carries two more entries: **Noise Preview**, which opens the [Noise Preview](Noise-Preview) window, and **Convert old noise content**, the one-time conversion for noise written before the [FastNoise2 v1.1.1 update](FastNoise2#the-v111-update).
+
 ## Double-Click a WorldGenDef Blueprint
 Double-clicking a WorldGenDef Blueprint in the Content Browser intercepts the standard Blueprint editor and opens the Config Window already targeted at that class. This is the fastest route once your WorldGenDef exists.
 
@@ -88,7 +90,9 @@ The terrain-shaping noise that runs across every biome before per-biome generati
 - **World Gen** (noise picker): the main noise that shapes the global terrain. Either a FastNoise2 Base64 string or a [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor) class. Defines the overall landscape on top of which biomes paint their materials and meshes.
 - **Noise Scale** (X, Y, Z): per-axis multiplier on the noise input coordinates. Smaller values stretch features out and create larger landscapes, larger values pack features tighter.
 - **Noise Coordinate Offset** (X, Y, Z, in Unreal units): a global offset added to every noise lookup. Shifts the entire generation result without moving the chunks themselves, which makes it useful for aligning a pre-authored noise graph to a specific in-world origin, "same world, different piece of it". Changing it is part of the cache identity, so the world regenerates cleanly. The value is in world units and gets converted to blocks internally, so with the default Base Block Size of 100 an entry of `(0, 0, 100)` moves the pattern up by one block, and anything smaller than one block size rounds away to no shift at all.
-- **Gen Only Test** (noise picker): a debug field. When set, the generator replaces all biome noise with this single graph and produces only that pattern. Useful for dialing in one piece of noise before wiring it into a biome. Note that it bypasses the *World Gen* pass above as well, so the preview shows the graph on its own and not what the same graph will produce once it sits inside a biome.
+- **Gen Only Test** (noise picker): a debug field. While it is filled, generation uses *only* this noise and ignores every biome, which makes it the fastest way to look at one noise on its own before wiring it into a biome. It bypasses the *World Gen* pass above as well, so what you see is the graph alone and not what it will produce once it sits inside a biome. Neither biomes nor templates are compiled for such a run.
+  **The run is sealed off from this world's cache**: it generates into a throwaway folder of its own under the project's `Saved/`, deleted again when generation stops, so the world's own cache is neither read nor written and there is nothing to clear afterwards. It is a look and not an edit: while it runs the generator ignores your save data, so you see the raw noise rather than your terraformed terrain, and terraforming, fragmenting and [Static Mesh Export](Editor-Modes#static-mesh-export) are refused with a message instead of being applied to a preview. Clear the slot again when you are done.
+  For a preview that does not touch this field at all, use the [Noise Preview](Noise-Preview) window instead.
 
 ### Ocean
 
@@ -372,10 +376,34 @@ The widget's job is to turn "integer index into an array I can't see" into a vis
 
 Used for every noise field in the window, biome Domain, Dual Switch, instruction noise, Spawn Noise, biome offsets, and so on. See [A Guide about Noise Modification](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Noise-Modification) for the underlying noise concepts.
 
-- Two side-by-side inputs: a Base64 noise string (legacy FastNoise2) and a [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor) class picker. Both fields are visible at all times.
-- The unused field is grayed out with a tooltip explaining that you have to clear the active one first to switch over.
+- Two side-by-side inputs: a FastNoise2 string and a [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor) class picker. Both fields are visible at all times.
+- The two are **mutually exclusive**. Whichever you fill greys the other out with a tooltip explaining that you clear the active one first to switch over.
 - Browse to BP and Open BP in editor buttons next to the class picker.
 - The string field supports normal copy/paste, so transplanting a noise between fields is a select-and-paste operation.
+
+### The field menu
+
+Every noise field carries a **▾** button at the end of its row, and the text box answers a right-click with the same menu. The button is the only way in for the Blueprint half, which handles its own mouse input.
+
+The full list of actions, what each one does, and the formats involved are on [Noise Text Format](Noise-Text-Format#the-field-menu). In short:
+
+| Group | Entries |
+|---|---|
+| Getting a noise out | **Copy as .fnoise text** (readable, the one to paste into a chat), **Copy as FastNoise2 string** (compact) |
+| Putting a noise in | **Paste noise (either format)**, **Create Noise Blueprint from clipboard...**, **Turn the string into a Noise Blueprint...**, **Overwrite this Blueprint from clipboard** |
+| Looking at it | **Preview this noise**, which opens the [Noise Preview](Noise-Preview) window on this field |
+| This field | **Add height map**, and **Bake this noise into a Height Map...** |
+
+Nothing is stored before it is checked. Whatever you paste is parsed and then handed to FastNoise itself, the same call the generator makes when it builds a world. If the library will not accept the graph you get an error and nothing is written.
+
+### The height map lane
+
+Every noise field has a second, hidden row: a [Height Map](Height-Maps) that either combines with the noise beside it or replaces it entirely. Open it from the field menu with **Add height map**.
+
+- **Height Map**: the map read on this slot. What is in a cell comes out unchanged, a cell holding 1000 makes the slot read 1000 there, with no scaling of any kind.
+- **(combine mode)**: how the map folds into the noise beside it, **Add**, **Multiply**, **Min** or **Max**. Ignored when the map is the only thing on the slot, then it drives the slot alone whatever the mode says.
+
+**Bake this noise into a Height Map...** is on *every* noise field, whether or not that field has a lane, and it is also in the text box's right-click menu. It is greyed out while the field is empty. With a ChunkWorld in the level, prefer the [Height Map Bake tool](Editor-Modes#height-map-bake), which reads *Base Block Size*, *Noise Scale* and the *Seed* off the generator instead of asking you for them.
 
 ## Filter Array Editor
 
@@ -422,6 +450,7 @@ The window takes a light-touch approach to validation: it surfaces problems wher
 - **Asset pickers** show *(none)* for empty or invalid indices instead of silently showing index 0. This makes broken references visible rather than invisible.
 - **Toasts** appear for 3 seconds after Save, Add, and Remove operations, green for success, red for failure.
 - **DataTable validation** refuses imports from tables whose row struct does not match (the toast tells you which struct it expected).
+- **Controls nothing reads are greyed out** rather than left live and silently ignored. That covers the instanced-mesh group, layer and material collision, the simplified-material lane, the smooth-only locks, the scroll offset under surface snap, auto-generate without a running world, and the constant axis of a 2D bake region. Each of these matches a place in the generator that provably does not read the value, so a greyed control means "this build will not look at this", not "not implemented yet".
 
 When something goes wrong on Save, for example, a BlockTools Blueprint fails to compile, the toast reports it and the rest of the save still completes. Your in-memory working copy is not lost.
 
@@ -470,6 +499,9 @@ For those, fall back to the standard editors as usual. The Config Window's Save 
 - **Per-biome field reference, the 12-stage instruction system, and templates**: [Biome Configurations](Biome-Configurations).
 - **Per-LOD field reference, sizing, feature switches**: [LOD and View Range](LOD-and-View-Range).
 - **Per-template options for the four chunk types** (Bevels, Crumple, Soft Normals, Poly Density, Refine Passes): [Shape Generation](Shape-Generation).
-- **Authoring noise visually**: [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor), the alternative to FastNoise2 Base64 strings used by the dual noise picker.
+- **Authoring noise visually**: [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor), the alternative to FastNoise2 strings used by the dual noise picker.
+- **Moving a graph between text, string, and Blueprint**: [Noise Text Format](Noise-Text-Format), which is what every entry in the field menu does.
+- **Seeing what a noise field builds**: [Noise Preview](Noise-Preview).
+- **Baking a noise into a fixed field**: [Height Maps](Height-Maps), the asset behind the height map lane.
 - **Multi-material setup**: [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) for the underlying expression nodes, plus the *Build Multi-Material* button on each Multi-Material group within this window.
 - **Biome pipeline concepts**: [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation), primer on the 12-stage instruction system and the template stage.

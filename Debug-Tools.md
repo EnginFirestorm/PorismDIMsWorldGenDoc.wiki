@@ -60,21 +60,21 @@ A debug field on the [World Section, Shaping group](WorldGen-Config-Window#shapi
 
 Clear the field once the noise looks right and the regular biome pipeline runs again.
 
-## The Debug Stats editor mode
+## The Debug Stats tool
 
-For deeper analysis, the **ChunkWorld Debug Stats** editor mode (selected from Unreal's Mode dropdown) auto-targets whichever ChunkWorld your cursor hovers over and shows the full stats struct in a dedicated panel: per-LOD chunk and polygon counts, per-cache memory footprints, thread-pool fill levels, the live adaptive view-range factor. Sweeping the mouse between two ChunkWorlds in the same scene lets you compare them side by side without selecting either.
+For deeper analysis, the **Debug Stats** tool (Unreal's Mode dropdown, **ChunkWorld Tools**, then *Debug Stats* in the tool row) auto-targets whichever ChunkWorld your cursor hovers over and shows the full stats struct in a dedicated panel: per-LOD chunk and polygon counts, per-cache memory footprints, thread-pool fill levels, the live adaptive view-range factor. Sweeping the mouse between two ChunkWorlds in the same scene lets you compare them side by side without selecting either.
 
 The full stats reference is on [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats).
 
 ## Reading stats from Blueprint
 
-The same stats that drive the HUD and the editor mode are reachable from Blueprint via the *Get Debug Stats* function on the actor. Use this for in-game telemetry, custom dashboards, or automated regression checks during a build pipeline.
+The same stats that drive the HUD and the Debug Stats tool are reachable from Blueprint via the *Get Debug Stats* function on the actor. Use this for in-game telemetry, custom dashboards, or automated regression checks during a build pipeline.
 
 ## Where to go next
 
 - **Field-by-field stats reference**: [Debug Stats](Debug-Stats).
 - **The toggles on the actor that turn each visualization on**: [World Generator, Chunk World Features](World-Generator#chunk-world-features).
 - **Use stats to drive performance tuning**: [Performance Tuning](Performance-Tuning).
-- **The editor mode itself**: [Editor Modes, ChunkWorld Debug Stats](Editor-Modes#chunkworld-debug-stats).
+- **The tool itself**: [Editor Modes, Debug Stats](Editor-Modes#debug-stats).
 - **Per-LOD Debug Material in context**: [LOD and View Range, Debug Material](LOD-and-View-Range#debug-material).
 - **Gen Only Test as a noise authoring aid**: [WorldGen Config Window, Shaping group](WorldGen-Config-Window#shaping) and [Blueprint Noise Editor](Blueprint-Noise-Editor).

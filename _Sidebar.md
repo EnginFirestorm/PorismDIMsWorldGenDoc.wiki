@@ -2,17 +2,21 @@
 
 - [Home](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Home)
 - [How to Use](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/How-to-Use)
+- [Lite Version](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Lite-Version)
 
 ## Editor Tools
 
 - [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window)
 - [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes)
 - [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor)
+- [Noise Preview](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Noise-Preview)
 - [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools)
 
 ## Foundation
 
 - [FastNoise2](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/FastNoise2)
+- [Noise Text Format](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Noise-Text-Format)
+- [Height Maps](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Height-Maps)
 - [Generator Variants](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Generator-Variants)
 
 ## Geometry

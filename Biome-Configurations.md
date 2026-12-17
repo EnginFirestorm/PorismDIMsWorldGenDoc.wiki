@@ -69,7 +69,7 @@ Excessive overlap is expensive: for every block inside the overlap zone, the gen
 
 Likewise, the **number of biomes** multiplies your base cost. Each biome's domain is evaluated per candidate block until one of them claims the block. If you have 20 biomes and a block is only claimed by the 20th, the other 19 domains still ran. Counter-measures exist if this becomes a pain point in your project, reach out on [Discord](https://discord.gg/GfNJUjvGM9) if you hit one.
 
-One counter-measure is already built in and worth designing for. Before a biome's Gen A / Gen B shape noise runs at all, the generator probes that biome's domain once across the whole sampled region and skips the biome's terrain graphs entirely when nothing there comes out positive. A domain that is faintly positive over half the world defeats this and makes every region pay for that biome; a domain that is clearly positive in its area and clearly negative outside pays only where the biome actually exists. Note that this early-out only governs the shape noise, the per-block domain evaluation described above still happens.
+One counter-measure is already built in and worth designing for. Before a biome's Gen A / Gen B shape noise runs at all, the generator probes that biome's domain once across the whole sampled region and skips the biome's terrain graphs entirely when nothing there comes out positive. A domain that is faintly positive over half the world defeats this and makes every region pay for that biome. A domain that is clearly positive in its area and clearly negative outside pays only where the biome actually exists. Note that this early-out only governs the shape noise, the per-block domain evaluation described above still happens.
 
 ### Coverage gaps
 

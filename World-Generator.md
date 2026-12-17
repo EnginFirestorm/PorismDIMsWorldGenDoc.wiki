@@ -112,7 +112,7 @@ Set to `0` to disable the cap entirely, but only do so if you have measured your
 
 ## Max Instances Per ISM
 
-**Max Instances Per ISM** (default **2048**) is the maximum number of instances one instancing bucket holds before the next is started. On the plugin's own instancing backend (the default, see [Use Legacy UE Instancing](Instanced-Static-Mesh-Support#use-legacy-ue-instancing)) it pre-sizes each pool shard; on the legacy path it is the per-ISM-component split threshold. Larger numbers mean fewer, heavier buckets, the default is a reasonable balance, raise for dense forest biomes, lower to 512-1024 if memory per bucket matters more.
+**Max Instances Per ISM** (default **2048**) is the maximum number of instances one instancing bucket holds before the next is started. On the plugin's own instancing backend (the default, see [Use Legacy UE Instancing](Instanced-Static-Mesh-Support#use-legacy-ue-instancing)) it pre-sizes each pool shard. On the legacy path it is the per-ISM-component split threshold. Larger numbers mean fewer, heavier buckets, the default is a reasonable balance, raise for dense forest biomes, lower to 512-1024 if memory per bucket matters more.
 
 ## Virtual Thread Stack
 

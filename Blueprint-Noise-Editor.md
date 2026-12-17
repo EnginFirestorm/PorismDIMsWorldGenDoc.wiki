@@ -46,75 +46,113 @@ Further examples for the editor can be found here.
 
 ## The node palette
 
-There are **49 Blueprint-Pure functions** exposed by `UFastNoiseEditor`, grouped into six categories below. Every one returns an `FNodeLink`. The inputs are a mix of `FNodeLink` (for chaining noise), `float` / `FVector` (for numeric parameters), and a few enums.
+There are **97 Blueprint-Pure functions** exposed by `UFastNoiseEditor`, grouped into the seven categories below. Every one returns an `FNodeLink`. The inputs are a mix of `FNodeLink` (for chaining noise), `float` / `FVector` (for numeric parameters), and a few enums.
 
-### Basic generators (6)
+> **The palette grew and several nodes were renamed with the FastNoise2 v1.1.1 update.** *Position Output* is now **Gradient**, *OpenSimplex2* became **Simplex** and *OpenSimplex2S* became **SuperSimplex**, and *FractalPingPong* was split into a **PingPong** modifier feeding a plain **FractalFBm**. Existing content is carried across automatically, see [FastNoise2, the v1.1.1 update](FastNoise2#the-v111-update). The older guide pages still show the old names in their screenshots.
+
+**Three flavours of the same node.** Many nodes take a member that can be either a constant or another graph. Where that is the case you get up to three functions with the same stem:
+
+| Suffix | What the member takes | Example |
+|---|---|---|
+| *(none)* | Another node, always | `MaxSmooth(lhs, rhs, smoothness)` |
+| **Float** | A plain constant | `MaxSmoothFloat(lhs, rhs, 0.5)` |
+| **Ex** | Both, a node pin *and* a fallback value used when the pin is left empty | `MaxSmoothEx(lhs, rhs, rhsValue, smoothness, smoothnessValue)` |
+
+Reach for the plain or **Float** variant while building. **Ex** is what a graph converted from [`.fnoise` text](Noise-Text-Format) or from an encoded string comes back as, because that is the only form that can represent either choice.
+
+### Basic generators (10)
 
 Entry-point nodes that do not take any noise input, they synthesize a field from coordinates alone. Use one of these at the start of every graph.
 
-- **Checkerboard**: alternating 0/1 pattern, size controllable. Handy for debugging axis alignment.
+- **Gradient**: outputs the raw coordinate along a chosen axis, with a per-axis multiplier and offset. The workhorse for a ground plane. The offset is applied before the multiplier, so an offset on an axis whose multiplier is 0 has no effect, see [Position Output](A-Guide-about-Noise-Modification#position-output) in the guide (the node is called *Gradient* now, everything the section says about it still holds).
 - **Constant**: a fixed value. Useful as a placeholder while you wire things up and as a safe fallback return.
-- **DistanceToPoint**: distance from the sampled position to a world-space anchor. Builds spheres, islands, falloffs. On the Euclidean function the anchor position itself currently produces a solid block column, see [Known bugs and solutions](Known-bug-and-solutions#solid-block-column-at-a-distance-to-point-anchor).
-- **PositionOutput**: outputs the raw coordinate along a chosen axis. Great for height-based thresholding. The offset is applied before the multiplier, so an offset on an axis whose multiplier is 0 has no effect, see [Position Output](A-Guide-about-Noise-Modification#position-output).
+- **Checkerboard**: alternating pattern, size controllable. Handy for debugging axis alignment.
 - **SineWave**: periodic wave along an axis.
 - **White**: pure white noise.
+- **DistanceToPoint**: distance from the sampled position to a world-space anchor. Builds spheres, islands, falloffs. On the Euclidean function the anchor position itself currently produces a solid block column, see [Known bugs and solutions](Known-bug-and-solutions#solid-block-column-at-a-distance-to-point-anchor).
+- **Spheres**, **Cylinders**: repeating shells and tubes on a grid, without the Voronoi cost of a cellular node.
+- **BoxDomain**: per-axis Lo/Hi planes as one node, the cheap way to fence a region in. Replaces a chain of `Min` over several `Gradient` nodes.
+- **HeightMap**: reads a baked [Height Map](Height-Maps) asset. The one node whose data comes from an asset rather than from its own parameters, and the reason a graph that uses it has to be a Blueprint rather than an encoded string.
 
-### Blend operations (21)
-
-Combine two noise sources or a noise source and a scalar. Every "Float" variant of these takes a constant float instead of a second noise input, use it when you only want to bias the signal rather than mix two fields.
-
-- **Add**, **AddFloat**
-- **Subtract**, **SubtractFloat**
-- **Multiply**, **MultiplyFloat**
-- **Divide**, **DivideFloat**
-- **Fade**, **FadeFloat** (smoothstep blend)
-- **Max**, **MaxFloat**
-- **MaxSmooth**, **MaxSmoothFloat** (continuous soft-max)
-- **Min**, **MinFloat**
-- **MinSmooth**, **MinSmoothFloat** (continuous soft-min)
-- **PowFloat**, **PowFloatFloat**, **PowInt**
-
-Use **MaxSmooth / MinSmooth** rather than hard Max / Min whenever you need gradients to stay continuous across the boundary (avoids hard creases in terrain).
-
-### Coherent noise (8)
+### Coherent noise (12)
 
 The classic named noise functions. All are smooth, gradient-friendly, and tileable at native frequency. Pick one based on the look you want:
 
-- **OpenSimplex2**: lightweight, modern replacement for classic Simplex. Recommended default.
-- **OpenSimplex2S**: a smoother variant of OpenSimplex2 with reduced directional bias.
+- **Simplex**: the default choice for natural-looking terrain and the cheapest of the gradient noises in 3D.
+- **SuperSimplex**: a smoother variant with lower directional bias.
 - **Perlin**: classic Perlin noise.
-- **Simplex**: classic Simplex noise.
 - **Value**: value (interpolated lattice) noise. Cheaper, slightly blockier look.
-- **CellularDistance**: Voronoi distance-to-cell field.
-- **CellularLookup**: returns the value of another noise sampled at the Voronoi cell center.
-- **CellularValue**: per-cell constant value.
+- **CellularValue** / **CellularValueEx**: per-cell constant value (Voronoi).
+- **CellularDistance** / **CellularDistanceEx**: Voronoi distance-to-cell field.
+- **CellularLookup** / **CellularLookupEx**: returns the value of another noise sampled at the Voronoi cell center.
+- **CellularValueSimple**, **CellularDistanceSimple**: the same cellular kernels locked to their cheapest configuration. Bit-identical to the full nodes at those defaults and measurably faster, so reach for these first in per-voxel slots like a *Noise Filter*.
 
-### Domain warping (1)
+Every one of these carries **Output Min** and **Output Max** pins. The defaults reproduce the range the node has always had, so leaving them alone changes nothing, but any range is now expressible without a `Remap` behind the node.
 
-- **DomainWarpGradient**: perturbs the input coordinate with a noise vector before sampling. Use to break up the too-regular look of pure coherent noise.
-
-### Fractals (3)
+### Fractals (8)
 
 Octave-accumulation wrappers. Feed a coherent noise node into a fractal node to build terrain-scale features out of small-scale noise.
 
-- **FractalFBm**: Fractal Brownian Motion. Classic "terrain" look.
-- **FractalPingPong**: triangle-wave folded fractal. Produces ridgy, zigzag terrain.
-- **FractalRidged**: inverted-absolute fractal. Produces mountain ridges, canyons.
+- **FractalFBm** / **FractalFBmEx**: Fractal Brownian Motion. Classic "terrain" look.
+- **FractalFBmNormalized**: the same, divided by its summed octave amplitude, so the output range stays put however many octaves you stack.
+- **FractalRidged** / **FractalRidgedEx**: inverted-absolute fractal. Produces mountain ridges, canyons.
+- **FractalBillow**: the puffy counterpart to Ridged, for clouds and rounded rock.
+- **FractalHybridMulti**: Musgrave-style hybrid multifractal, where amplitude follows the previous octave, so flat areas stay flat and rough areas get rougher.
+- **FractalErosion**: swiss-turbulence erosion via finite differences, source-generic. The one that makes a fractal look weathered rather than merely bumpy.
 
-### Modifiers (10)
+Ping-pong terrain is now built as **PingPong** (a modifier, see below) feeding a plain **FractalFBm**.
+
+### Domain warping (8)
+
+Perturb the input coordinate with a noise vector before sampling. Use to break up the too-regular look of pure coherent noise.
+
+- **DomainWarpGradient** / **DomainWarpGradientEx**
+- **DomainWarpSimplex** / **DomainWarpSimplexEx**
+- **DomainWarpSuperSimplex** / **DomainWarpSuperSimplexEx**
+- **DomainWarpFractalProgressive**, **DomainWarpFractalIndependent**: wrap a warp so it applies across octaves, progressively (each octave warps the already-warped coordinate) or independently.
+
+### Blend operations (30)
+
+Combine two noise sources, or a noise source and a scalar.
+
+- **Add**, **AddFloat**, **Subtract**, **SubtractEx**, **SubtractFloat**
+- **Multiply**, **MultiplyFloat**, **Divide**, **DivideEx**, **DivideFloat**
+- **Modulus**, **ModulusEx**, **ModulusFloat**
+- **Fade**, **FadeFloat** (smoothstep blend)
+- **Min**, **MinFloat**, **MinSmooth**, **MinSmoothEx**, **MinSmoothFloat** (continuous soft-min)
+- **Max**, **MaxFloat**, **MaxSmooth**, **MaxSmoothEx**, **MaxSmoothFloat** (continuous soft-max)
+- **PowFloat**, **PowFloatEx**, **PowFloatFloat**, **PowInt**
+- **Threshold**: hard cut to one of two values at a boundary, for masks that must not blend.
+
+Use **MaxSmooth / MinSmooth** rather than hard Max / Min whenever you need gradients to stay continuous across the boundary (avoids hard creases in terrain).
+
+### Modifiers (23)
 
 Transforms that operate on a noise node. Chain several modifiers together to reshape, rescale, or dimension-swap a graph.
 
-- **AddDimension**: lift a 2D noise into 3D by duplicating along an axis.
-- **DomainAxisScale**: scale the sample coordinate per axis.
-- **DomainOffset**: offset the sample coordinate.
-- **DomainRotate**: rotate the sample coordinate.
-- **DomainScale**: uniform scale of the sample coordinate.
-- **GeneratorCache**: memoize a sub-graph so multiple downstream consumers do not each re-evaluate it. See [Caching with Generator Cache](#caching-with-generator-cache) below.
-- **Remap**: map a value range `[fromMin, fromMax]` to `[toMin, toMax]`.
-- **RemoveDimension**: collapse a 3D graph down to 2D.
+- **DomainScale**, **DomainAxisScale**, **DomainOffset** / **DomainOffsetEx**, **DomainRotate**, **DomainRotatePlane**: reshape the sample coordinate, uniformly, per axis, by translation, or by rotation.
+- **AddDimension** / **AddDimensionEx**: lift a 2D noise into 3D by duplicating along an axis. **RemoveDimension**: collapse a 3D graph down to 2D.
 - **SeedOffset**: shift the seed used by the sub-graph (quick way to get uncorrelated variations of the same setup).
+- **GeneratorCache**: memoize a sub-graph so multiple downstream consumers do not each re-evaluate it. See [Caching with Generator Cache](#caching-with-generator-cache) below.
+- **Remap**: map a value range `[fromMin, fromMax]` to `[toMin, toMax]`. **ScaleBias**: the cheaper multiply-then-add form of the same idea.
+- **Clamp**: hold the output inside a min/max. **Abs**, **SignedSquareRoot**: sign-preserving magnitude reshaping.
 - **Terrace**: quantize to discrete steps with controllable smoothness. Great for stepped terrain and plateaus.
+- **Curve**: an 8-point response curve, for reshaping a field by hand when no formula fits.
+- **BiasGain**: the classic bias/gain pair, to push a field toward its extremes or toward its middle.
+- **Slope**: the local gradient magnitude of a field, which is what you filter on when something should only appear on flat ground or only on cliffs.
+- **PingPong** / **PingPongEx**: triangle-wave folding. Feed a fractal with this to get the old *FractalPingPong* look.
+- **ConvertRGBA8**: pack the field into an 8-bit RGBA representation.
+
+### Bundles (6)
+
+Bundles are **authoring shorthand**: each one builds a fixed sub-graph out of the primitives above, so you get a recurring pattern as one node instead of five. They are one-way, an export writes the primitives back out, which is intended. The same six exist in [`.fnoise` text](Noise-Text-Format#bundles).
+
+- **TerrainBase**: a ground plane with a fractal displacing it, the opening of most terrain graphs.
+- **SpawnMask**: the mask shape a template *Spawn Noise* or an instruction *Noise Filter* wants.
+- **SphereDomain**: a spherical biome domain.
+- **WarpAxisField**: an axis-aligned warp field for biome offsets.
+- **AirClampScale**: clamps and rescales the air side of a field.
+- **Normalize**: computes its source's output range analytically (by interval arithmetic over the whole sub-graph) and expands to a single `Remap` onto the range you asked for. The reliable way to get a known range out of something whose range you would otherwise have to guess.
 
 ---
 

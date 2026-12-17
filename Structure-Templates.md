@@ -16,7 +16,7 @@ The key distinction: **templates are block-precision**. When placed, a template'
 
 To create a structure template:
 
-1. Enter the [Template Tool](Editor-Modes#template-tool-modular) in Editor Modes.
+1. Enter the [Templates tool](Editor-Modes#templates) in the **ChunkWorld Tools** editor mode.
 2. Build your structure by placing blocks and meshes in the editor.
 3. Use the tool to extract and save the structure as a template asset.
 4. The asset stores block data and mesh offsets in a compact, version-control-friendly format.
@@ -41,7 +41,7 @@ Structure templates can be placed in two ways.
 
 ## Manual placement (editor)
 
-Use the [Template Tool](Editor-Modes#template-tool-modular) to manually position a template at any location in your world. This is useful for handcrafted structures like buildings, landmarks, or puzzle elements.
+Use the [Template Tool](Editor-Modes#templates) to manually position a template at any location in your world. This is useful for handcrafted structures like buildings, landmarks, or puzzle elements.
 
 ## Procedural placement (generation)
 
@@ -66,7 +66,7 @@ Each template available to the world lives as an entry on the [Templates sub-cat
 ## Template Id and Template asset
 
 - **Template Id**: a string identifier biomes use to reference this entry. Pick something short and stable (`oak_tree`, `ruined_arch`, `goblin_camp`).
-- **Template**: a soft reference to a structure template asset, the one you extracted with the [Template Tool](Editor-Modes#template-tool-modular).
+- **Template**: a soft reference to a structure template asset, the one you extracted with the [Template Tool](Editor-Modes#templates).
 
 ## Placement Mode and Mesh Placement Mode
 
@@ -169,7 +169,7 @@ One property of the system to know before you compare two runs: whether a large 
 
 # Where to go next
 
-- **Create templates in the editor**: [Editor Modes, Template Tool](Editor-Modes#template-tool-modular).
+- **Create templates in the editor**: [Editor Modes, Templates tool](Editor-Modes#templates).
 - **Configure templates inside a biome (per-biome overrides for foundation, ground, surface)**: [Biome Configurations, Templates](Biome-Configurations#templates-the-13th-stage).
 - **The visual editor for the Templates list**: [WorldGen Config Window, Resources](WorldGen-Config-Window#2-resources-section).
 - **Procedural placement flow with worked examples**: [A Guide about Biome Generation](A-Guide-about-Biome-Generation).

@@ -1,42 +1,52 @@
-# Editor Modes
+# Editor Mode: ChunkWorld Tools
 
-The plugin ships four **editor modes** that plug into Unreal's standard mode framework. Each one is a dedicated tool that takes over the viewport so you can interact with a ChunkWorld directly in the editor, sculpt voxels, extract and replay regions, monitor live runtime statistics, or bake terrain into static meshes.
+The plugin ships **one editor mode**, called **ChunkWorld Tools**, that plugs into Unreal's standard mode framework. It takes over the viewport so you can interact with a ChunkWorld directly in the editor: sculpt voxels, extract and replay regions, bake noise into height maps, bake terrain into static meshes, and watch live runtime statistics.
 
-All four are activated the same way: open the **Mode selector** in the top-left of the level editor viewport and pick the mode you want. Once a mode is active, its toolkit panel appears in the left-hand panel (where Landscape, Foliage, and similar tools would normally be).
+Activate it the same way as Landscape or Foliage: open the **Mode selector** in the top-left of the level editor viewport and pick **ChunkWorld Tools**. Its panel appears in the left-hand area, and a **row of tool buttons runs along the top of that panel**. The tool you pick decides what the rest of the panel shows and what the viewport does.
 
-| Mode | Mode ID | What it is for |
-|------|---------|----------------|
-| ChunkWorld Brush (Modular) | `EM_ChunkWorldBrushModular` | Paint, erase, and replace voxels and meshes interactively. |
-| Template Tool (Modular) | `EM_ChunkWorldTemplateModular` | Extract voxel regions into reusable assets and place them back. |
-| ChunkWorld Debug Stats | `EM_ChunkWorldDebugStats` | Live read-out of cache, threading, and layer stats for any hovered ChunkWorld. |
-| Static Mesh Export | `EM_ChunkWorldExport` | Bake a marked region into standard `UStaticMesh` assets. |
+**Mode ID:** `EM_ChunkWorld`
+
+![TODO: Screenshot of the ChunkWorld Tools panel with the tool button row at the top, Brush active.]()
+
+| Tool | What it is for |
+|------|----------------|
+| [Brush](#brush) | Paint, erase, and replace voxels and meshes interactively. |
+| [Templates](#templates) | Extract voxel regions into reusable assets and place them back. |
+| [Height Map Bake](#height-map-bake) | Sample a noise graph over a marked region and write it out as a [Height Map](Height-Maps) asset. |
+| [Static Mesh Export](#static-mesh-export) | Bake a marked region into standard `UStaticMesh` assets. |
+| [Debug Stats](#debug-stats) | Live read-out of cache, threading, and layer stats for any hovered ChunkWorld. |
+
+> **These used to be separate editor modes** (`EM_ChunkWorldBrushModular`, `EM_ChunkWorldTemplateModular`, `EM_ChunkWorldDebugStats`, `EM_ChunkWorldExport`), each with its own entry in Unreal's mode list. They are now tools inside the single mode above, so the mode list carries one ChunkWorld entry instead of a cluster of them. Nothing a tool does has been taken away, and Height Map Bake joined them as a fifth.
+
+## Switching tools
+
+Only the active tool is built, and only the active tool sees the viewport. Switching takes the previous tool all the way down before bringing the next one up, which is the same full teardown as leaving the mode entirely.
+
+That matters because several tools borrow something from the level while they run. The Height Map Bake tool borrows the world's *Gen Only Test* slot and restarts the generator, the Brush and Template tools spawn a preview ChunkWorld actor, and the export tool holds a ticker mid-generation. Every one of those is given back on the way down, so you can move between tools freely without leaving anything behind.
+
+The mode also remembers which tool you were using. Leave the mode, come back, and you land where you left off rather than on whichever tool happens to be first.
 
 ---
 
-# ChunkWorld Brush (Modular)
+# Brush
 
-The Brush mode is the primary sculpting tool. It turns the viewport into a direct-manipulation workspace where you hover over a ChunkWorld, see a live preview of the brush footprint, and apply material/mesh changes with a single click.
-
-**Mode ID:** `EM_ChunkWorldBrushModular`
-**Activation:** Mode selector → *ChunkWorld Brush (Modular)*.
+The Brush is the primary sculpting tool. It turns the viewport into a direct-manipulation workspace where you hover over a ChunkWorld, see a live preview of the brush footprint, and apply material and mesh changes with a single click.
 
 ## Toolkit layout
 
-When the mode is active, the left panel shows a toolkit with four stacked regions:
+The panel shows a stack of collapsible sections. Collapse the ones you are not currently touching to keep it compact.
 
 <img width="1500" alt="Brush" src="https://github.com/user-attachments/assets/2682dfcb-60a4-4ed8-a13b-c60441279953" />
-
-Each settings section is collapsible, collapse the ones you are not currently touching to keep the panel compact.
 
 ## Keyboard and mouse bindings
 
 | Binding | Action |
 |---------|--------|
 | `Ctrl + LMB` | Apply brush at the current cursor position. |
-| `Ctrl + RMB` | Copy the material (and/or mesh, depending on mode) from the block under the cursor into the active selection slot. |
-| `Ctrl + Shift` (held) | Continuous brush, applies at a fixed rate (5 applications / second) while held. |
+| `Ctrl + RMB` | Copy the material from the block under the cursor into the active selection slot. |
+| `Ctrl + Shift` (held) | Continuous brush, applies at a fixed rate (5 applications / second) while held. No mouse button needed, so dragging the cursor sweeps a stroke. |
 | `Shift + MouseWheel` | Adjust brush size. |
-| `Ctrl + MouseWheel` | Adjust scroll offset (vertical height of the brush relative to the hovered surface). |
+| `Ctrl + MouseWheel` | Adjust position offset (vertical height of the brush relative to the hovered surface). |
 
 The *Control Hints* panel at the bottom of the toolkit always shows these bindings, so you do not need to memorize them.
 
@@ -52,26 +62,36 @@ Pick the volumetric shape the brush will carve out on every application.
 | Cone | Tapered cone. Good for spires, hats, trees' upper crowns. |
 | Octahedron | Diamond shape. Less common but useful for crystalline or faceted looks. |
 
-Size is adjusted live with `Shift + MouseWheel`. For **Cube** you can switch to per-axis mode and dial X/Y/Z independently.
+Size is adjusted live with `Shift + MouseWheel`. For **Cube** you can switch to per-axis mode and dial X/Y/Z independently. Two of the shapes share the labels *Radius* and *Height* with two others, so hover them for the tooltip when it is not obvious which pair you are on.
 
-## Brush Mode
+## Mode, what the brush writes
 
-Controls what the brush actually writes. The toolkit auto-hides the *Mesh Selection* and *Mesh Data Config* sections when you pick *Material Only*, and hides *Material Selection* when you pick *Mesh Only*, so the panel always matches your current mode.
+Two controls decide the outcome together, and they are independent of each other.
 
-| Mode | What it does | When to use |
-|------|--------------|-------------|
-| **Material Only** | Paints (or erases) voxel material IDs. No meshes are touched. | Bulk terrain reshaping, color painting, repainting an existing region with a new material. |
-| **Mesh Only** | Places (or removes) mesh instances. Voxels are untouched. | Decorating finished terrain with rocks, props, foliage, architectural pieces. |
-| **Material & Mesh** | Both at once, writes the selected material into the voxel and drops the selected mesh at the same location. | Compound building blocks (for example a "wooden plank" voxel that always carries the plank mesh). |
+**Brush Mode** picks which lane is touched. The toolkit auto-hides the *Mesh Selection* and *Mesh Data Config* sections when you pick *Material Only*, and hides *Material Selection* when you pick *Mesh Only*, so the panel always matches your current mode.
 
-Erasing is achieved by applying an *empty* (air) material and/or no mesh, the operation logic handles the three-way paint / erase / replace decision based on the current selection.
+| Brush Mode | What it touches |
+|------|--------------|
+| **Material Only** | Voxel material IDs. Meshes are left alone. |
+| **Mesh Only** | Mesh instances. Voxels are left alone. |
+| **Material & Mesh** | Both at once, for compound building blocks (for example a "wooden plank" voxel that always carries the plank mesh). |
+
+**Mode** picks what happens in that lane.
+
+| Mode | What it does |
+|------|--------------|
+| **Paint** | Writes the current selection wherever the shape reaches. |
+| **Erase** | Clears what is there. **Erase honours Brush Mode exactly as Paint does**: *Material Only* leaves your hand-placed meshes standing, *Mesh Only* leaves the materials. |
+| **Replace** | Repaints only blocks that already carry something, and leaves air alone. Use it to recolor an existing structure without growing it. |
+
+Brush writes go through the permanent [save lane](Save-and-Cache-System), not the cache, so an erase is a real edit that survives the session.
 
 ## Material Selection
 
-A standard Unreal asset-picker for the material you are currently painting. Two useful shortcuts:
+A standard Unreal asset-picker for the material you are currently painting.
 
 - **Eyedropper via `Ctrl + RMB`**: point at an existing block and right-click to copy its material into the slot. This is the fastest way to match what is already in the world.
-- The picker filters to materials that the target ChunkWorld already knows about (see [Multi-Material, Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list)). Materials outside the set will not be selectable.
+- The picker does not restrict you to the target world's palette, but it **warns when the chosen material is not in that world's [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list)**, because painting with an unregistered material writes air instead. Add it under *Resources, Materials* in the [WorldGen Config Window](WorldGen-Config-Window#the-nine-sub-categories) first.
 
 ## Mesh Selection
 
@@ -85,20 +105,20 @@ Per-instance placement offsets applied *on top of* the snapped voxel position:
 - **Rotation Offset**: pitch/yaw/roll offset in degrees.
 - **Scale Offset**: per-axis scale multiplier.
 
-Use this for placing meshes that do not sit neatly on a voxel center, for example, a doorway mesh that should hang between two blocks.
+Use this for placing meshes that do not sit neatly on a voxel center, for example a doorway mesh that should hang between two blocks.
 
 ## Scroll Offset
 
 Moves the effective brush height up or down relative to the surface under the cursor.
 
 - Adjust live with `Ctrl + MouseWheel`.
-- Toggle **Snap to surface** to re-zero the offset whenever you hover over a new face.
+- Toggle **Snap to surface** to re-zero the offset whenever you hover over a new face. While snap is on the manual offset is greyed out, because the snap overwrites it on every hover.
 
-Use this when you need to paint in the air above terrain (for example, tree canopies) or carve below the visible surface without moving the camera.
+Use this when you need to paint in the air above terrain (tree canopies) or carve below the visible surface without moving the camera.
 
 ## Live preview
 
-As you move the cursor with the mode active, a **preview actor** is spawned on the fly showing exactly what the next `Ctrl + LMB` will produce, same shape, same material, same mesh, same offsets. The preview is destroyed when the mode exits.
+As you move the cursor, a **preview actor** is spawned on the fly showing exactly what the next `Ctrl + LMB` will produce: same shape, same material, same mesh, same offsets. The preview is destroyed when you switch tools or leave the mode.
 
 The **wireframe visualization** draws a colored outline around the affected voxels:
 
@@ -110,18 +130,16 @@ The **wireframe visualization** draws a colored outline around the affected voxe
 
 ## Recommended workflows
 
-- **Carving a cave:** Brush Shape *Sphere*, Brush Mode *Material Only*, select the "air" / empty material, hold `Ctrl + Shift` and drag to sweep out a tunnel.
+- **Carving a cave:** Brush Shape *Sphere*, Brush Mode *Material Only*, Mode *Erase*, hold `Ctrl + Shift` and drag to sweep out a tunnel.
 - **Laying a stone path:** Brush Shape *Cube* with Y set to 1 (flat slab), Brush Mode *Material & Mesh*, material = stone, mesh = flagstone prop. `Ctrl + LMB` along the path.
+- **Recoloring a finished building:** Brush Mode *Material Only*, Mode *Replace*, so the shape stays exactly as built and only the material changes.
 - **Planting trees:** Brush Shape *Sphere* (small), Brush Mode *Mesh Only*, mesh = tree, Mesh Data Config scale offset randomized, apply one-by-one.
 
 ---
 
-# Template Tool (Modular)
+# Templates
 
-The Template Tool is for reusable, transform-aware structures from your world. Extract a region once into a structure template asset, then drop it back in anywhere (even in a different level), rotated or mirrored as needed. Templates are placed at block precision, not chunk-aligned, so the placement anchors on the exact block under your cursor.
-
-**Mode ID:** `EM_ChunkWorldTemplateModular`
-**Activation:** Mode selector → *Template Tool (Modular)*.
+The Template tool is for reusable, transform-aware structures from your world. Extract a region once into a structure template asset, then drop it back in anywhere (even in a different level), rotated or mirrored as needed. Templates are placed at block precision, not chunk-aligned, so the placement anchors on the exact block under your cursor.
 
 ## Toolkit layout
 
@@ -133,7 +151,7 @@ The Template Tool is for reusable, transform-aware structures from your world. E
 |---------|--------|
 | `Ctrl + LMB` | Set **corner A** during extraction *or* place the template when placement is armed. |
 | `Ctrl + RMB` | Set **corner B** during extraction. |
-| `Ctrl + MouseWheel` | Adjust scroll offset (height). |
+| `Ctrl + MouseWheel` | Adjust position offset (height). |
 
 The toolkit knows whether you are in *extract* or *place* intent based on which panel you are interacting with, setting a corner arms extract mode, clicking Arm in *Template Place* switches intent to placement.
 
@@ -151,7 +169,7 @@ The toolkit knows whether you are in *extract* or *place* intent based on which 
 1. In **Template Place**, pick an existing template asset (or rely on auto-arm from a recent extract).
 2. Click **Arm**. The tool switches into placement mode and the preview actor shows the template footprint under your cursor.
 3. Adjust **Transform** as needed:
-   - **Rotation X / Y / Z** in 90° steps (0, 90, 180, 270).
+   - **Rot X / Y / Z** in quarter turns, so 0, 1, 2, 3 mean 0°, 90°, 180°, 270°. These are turn counts, not degrees.
    - **Mirror X / Y / Z** checkboxes.
 4. Move the cursor to the target anchor location, the preview updates in real time.
 5. Press `Ctrl + LMB` to place.
@@ -164,54 +182,59 @@ Placement preview uses the same system that drives the Brush preview, so what yo
 
 ---
 
-# ChunkWorld Debug Stats
+# Height Map Bake
 
-A read-only live monitor for runtime metrics of any ChunkWorld in the scene. Useful when you are tuning cache size, thread count, or investigating per-layer cost in a complex world.
+This tool samples a noise graph over a region you mark and writes the result out as a [Height Map](Height-Maps) asset, together with the texture it was cooked from. Baking replaces the cost of evaluating a graph with the cost of a memory read, and freezes the field: the map no longer changes when the graph does.
 
-**Mode ID:** `EM_ChunkWorldDebugStats`
-**Activation:** Mode selector → *ChunkWorld Debug Stats*.
+There is a [second route to the same bake](Height-Maps#where-a-bake-is-started) from any noise field's own menu in the [WorldGen Config Window](WorldGen-Config-Window). **With a ChunkWorld in the level, use this tool**, because it reads *Base Block Size*, *Noise Scale* and the *Seed* off the generator instead of asking you to type them, and those numbers are what make a map land on the blocks it was taken from.
 
-## How it targets
+![TODO: Screenshot of the Height Map Bake tool panel with a graph picked, a marked region in the viewport, and the live cell-count line visible.]()
 
-You do **not** click a ChunkWorld to select it. Simply hover the mouse over a ChunkWorld actor in the viewport, the toolkit automatically switches its target to whichever ChunkWorld is under the cursor. Move off it and the last target remains displayed until you hover another.
+## Keyboard and mouse bindings
 
-This makes A/B comparison trivial: sweep the mouse between two ChunkWorlds and watch the numbers swap.
+| Binding | Action |
+|---------|--------|
+| `Ctrl + LMB` | Set **corner A** on the hovered chunk. |
+| `Ctrl + RMB` | Set **corner B** on the hovered chunk. |
 
-## What the toolkit shows
+## Workflow
 
-All values update live at editor tick rate.
+1. **Pick a graph** in *Noise To Bake*. Until you do, the panel shows nothing else: the corner marking, the wire-box preview, and the *Region (chunk-grid)* section are all switched off, because there would be nothing to bake the marked region out of.
+2. **Mark the region** with `Ctrl + LMB` and `Ctrl + RMB`, or type *Corner A (chunk)* and *Corner B (chunk)* directly. The region snaps to the chunk grid.
+3. **Set the resolution.** *Blocks Per Texel* says how many world blocks one cell covers, so 1 is a cell per block and 4 is a quarter of the cells on each axis. The panel shows the resulting cell count and payload size live as you edit the region. You can also take the question from the other end: type a *Memory Budget (MB)*, press **Fit**, and the tool sets the finest *Blocks Per Texel* that stays under it.
+4. **Pick *Shape***, plane or volume. Changing it re-picks the default *Storage*, 16 bit for a plane and 8 bit for a volume. See [which element type to use](Height-Maps#which-element-type).
+5. **Bake To Height Map...** opens the shared [bake configurator](Height-Maps#the-bake-configurator) for the texture and asset settings, then Unreal's own save dialog.
 
-- **Target**: name of the currently-monitored ChunkWorld actor.
-- **Cache stats**
-  - Size (entries / memory footprint).
-  - Hit / miss rate.
-- **Thread stats**
-  - Number of active worker threads.
-  - Queue depth (pending generation tasks).
-- **Per-layer (LOD) breakdown** for each LOD layer in the world:
-  - Block count.
-  - Polygon count.
-  - Vertex count.
-  - Mesh instance count.
-  - Sub-breakdowns for instances that cast shadows, and for instances that have collision.
-- **Total aggregate** across all layers.
+## The world has to have run once
 
-See the dedicated [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats) page for a field-by-field walk-through.
+The region is marked on the chunk grid, and a chunk grid is a property of the LOD layers a generator builds when it starts. On a world that has never run, `Ctrl + LMB` and `Ctrl + RMB` do nothing and the typed corner fields have nothing to convert. The *Region (chunk-grid)* section says so above the corner controls.
+
+Inside this tool the only thing that starts a generator is **Preview In The World**, so press that once (or start the actor's generator yourself) and then mark the region.
+
+## Preview In The World
+
+**Preview In The World** flies you through the picked graph on its own, so you can judge a field before committing it to a map. It does that by borrowing the world's *Gen Only Test* slot, and it puts back whatever was in it when the preview ends or you leave the mode.
+
+Two things are worth knowing, and both are closed rather than merely warned about, because a filled *Gen Only Test* slot makes the generator skip every biome:
+
+- **Saving is safe, by any route.** For the duration of every package write the slot is put back to your own value and borrowed again afterwards, so the WorldGenDef on disk holds what you put there whether you use the Config Window's *Save*, `Ctrl + S`, *Save All*, or an autosave. The Config Window says so when you save with a preview running, because the slot you can see in it and the slot that lands in the file are briefly different things.
+- **Pressing Play turns the preview off** and gives the slot back first, so the session generates from the world's own biomes. The panel says why afterwards. Press *Preview In The World* again to carry on.
+
+Compiling the WorldGenDef Blueprint mid-preview replaces the very object the slot lives in. The preview follows the Blueprint to its new default object and puts the slot back there, saying so in the Output Log. The panel keeps a yellow line for as long as the preview is on, and turns red with the values to retype if the slot ever cannot be given back at all, which happens when the WorldGenDef is deleted, renamed, or reparented mid-preview.
+
+Preview needs the **full ChunkWorld class**, because that is the only [generator variant](Generator-Variants) whose noise pipeline reads the *Gen Only Test* slot. On a level whose generator is one of the smaller variants the button is greyed out and the panel says which class it found. **Baking works on every variant**, because a bake never asks the world for a graph.
 
 ---
 
 # Static Mesh Export
 
-The Static Mesh Export mode bakes a region of a ChunkWorld into regular `UStaticMesh` assets. Mark a chunk-aligned region, press one button, and the marked terrain lands in your Content Browser as standard meshes, with materials, UVs, and collision already set up. That bridges the voxel generator to everything that speaks static mesh: DCC tools like Blender or ZBrush, asset packaging, and engine features the runtime voxel mesh cannot use, most notably **Nanite** and **Mesh Distance Fields**. The exported copy is a snapshot: it looks like the terrain, but it no longer terraforms, streams, or fragments.
+The Static Mesh Export tool bakes a region of a ChunkWorld into regular `UStaticMesh` assets. Mark a chunk-aligned region, press one button, and the marked terrain lands in your Content Browser as standard meshes, with materials, UVs, and collision already set up. That bridges the voxel generator to everything that speaks static mesh: DCC tools like Blender or ZBrush, asset packaging, and engine features the runtime voxel mesh cannot use, most notably **Nanite** and **Mesh Distance Fields**. The exported copy is a snapshot: it looks like the terrain, but it no longer terraforms, streams, or fragments.
 
-**Mode ID:** `EM_ChunkWorldExport`
-**Activation:** Mode selector → *Static Mesh Export*.
-
-![TODO: Screenshot of the Static Mesh Export toolkit with a marked region (green box) and the cyan tile grid visible in the viewport.]()
+![TODO: Screenshot of the Static Mesh Export panel with a marked region (green box) and the cyan tile grid visible in the viewport.]()
 
 ## How it targets
 
-A selected ChunkWorld actor always wins. Without a selection, the mode automatically targets the single ChunkWorld in the level. If the level holds several ChunkWorlds, select the one you want first. The toolkit shows **Target: <name>** in green when a target is resolved, and a red hint when it is not.
+A selected ChunkWorld actor always wins. Without a selection, the tool automatically targets the single ChunkWorld in the level. If the level holds several ChunkWorlds, select the one you want first. The panel shows **Target: <name>** in green when a target is resolved, and a red hint when it is not.
 
 Unlike the Brush, targeting does not depend on hit boxes or rendered geometry, so you can mark regions of a world that has not generated yet.
 
@@ -236,9 +259,9 @@ The **Export** section holds the settings, all of which persist between editor s
 - **Base Name** (default `ChunkExport`): the asset name. A single tile uses it as-is, multiple tiles get a suffix with the tile's chunk-grid origin (`ChunkExport_0_4_0`).
 - **Chunks / Tile** (default `1`, up to 64): edge length of one output tile in chunks. The region is sliced into tiles of this size and each tile becomes one asset, so the default `1` gives you one asset per chunk. Raise it to bundle larger pieces into a single mesh.
 - **UV Tiles / Block** (default `1.0`): density of the box-projected UV channel, in texture tiles per block edge.
-- **Enable Nanite** (default off): enables Nanite on the produced assets. Best paired with ChunkSmooth geometry. The toolkit warns when the source is a low-poly block shape that Nanite handles poorly.
+- **Enable Nanite** (default off): enables Nanite on the produced assets. Best paired with ChunkSmooth geometry. The panel warns when the source is a low-poly block shape that Nanite handles poorly.
 - **Export Collision** (default off): copies the chunk's already-computed collision bodies into the asset (greedy-merged boxes for block shapes, convex pieces for smooth terrain), so the export skips a fresh physics cook.
-- **Auto-Generate Missing** (default on): generates not-yet-generated chunks in the region before exporting instead of aborting. See [below](#auto-generating-missing-chunks).
+- **Auto-Generate Missing** (default on): generates not-yet-generated chunks in the region before exporting instead of aborting. See [below](#auto-generating-missing-chunks). It is greyed out while no world is running, because there would be nothing to generate with.
 - **Flip Faces** (default off): reverses the triangle winding in case exported faces come out inside-out in your target setup.
 
 Below the settings, a live estimate shows the tile count and the projected triangle, collision-primitive, and memory totals for the current region (values with `~` are extrapolated for very large regions). Yellow warnings appear when a tile would exceed a healthy collision-primitive count, when Nanite meets non-smooth geometry, or when parts of the region lie outside what the generator can reach.
@@ -257,11 +280,11 @@ Which materials the slots carry depends on the layer's rendering mode:
 
 The assets are created **unsaved**, finish with *Save All* (`Ctrl + Shift + S`).
 
-Geometry is read from the [Poly Cache](Save-and-Cache-System#poly-cache) rather than re-meshed, each chunk from the finest LOD layer that holds valid geometry for it. If you have disabled **Poly Cache Enabled** on the actor, the mode temporarily enables it for the export (a configured cache folder is required) and restores your setting afterwards.
+Geometry is read from the [Poly Cache](Save-and-Cache-System#poly-cache) rather than re-meshed, each chunk from the finest LOD layer that holds valid geometry for it. If you have disabled **Poly Cache Enabled** on the actor, the tool temporarily enables it for the export (a configured cache folder is required) and restores your setting afterwards.
 
 ## Auto-generating missing chunks
 
-If parts of the region have never been generated and **Auto-Generate Missing** is on, the mode spawns a small fleet of temporary walkers that "fly through" the missing area, let the running generator fill it in, and exports once everything is ready. This needs the generator to be running, so start it before exporting an ungenerated region. Generation that stalls times out (60 seconds without progress, 10 minutes overall) and exports what is finished, with a note telling you to visit the remainder and re-export.
+If parts of the region have never been generated and **Auto-Generate Missing** is on, the tool spawns a small fleet of temporary walkers that "fly through" the missing area, let the running generator fill it in, and exports once everything is ready. This needs the generator to be running, so start it before exporting an ungenerated region. Generation that stalls times out (60 seconds without progress, 10 minutes overall) and exports what is finished, with a note telling you to visit the remainder and re-export.
 
 ## Limitations
 
@@ -272,9 +295,42 @@ If parts of the region have never been generated and **Auto-Generate Missing** i
 
 ---
 
+# Debug Stats
+
+A read-only live monitor for runtime metrics of any ChunkWorld in the scene. Useful when you are tuning cache size, thread count, or investigating per-layer cost in a complex world.
+
+## How it targets
+
+You do **not** click a ChunkWorld to select it. Simply hover the mouse over a ChunkWorld actor in the viewport, the panel automatically switches its target to whichever ChunkWorld is under the cursor. Move off it and the last target remains displayed until you hover another.
+
+This makes A/B comparison trivial: sweep the mouse between two ChunkWorlds and watch the numbers swap.
+
+## What the panel shows
+
+All values update live at editor tick rate.
+
+- **Target**: name of the currently-monitored ChunkWorld actor.
+- **Cache stats**
+  - Size (entries / memory footprint).
+  - Hit / miss rate.
+- **Thread stats**
+  - Number of active worker threads.
+  - Queue depth (pending generation tasks).
+- **Per-layer (LOD) breakdown** for each LOD layer in the world:
+  - Block count.
+  - Polygon count.
+  - Vertex count.
+  - Mesh instance count.
+  - Sub-breakdowns for instances that cast shadows, and for instances that have collision.
+- **Total aggregate** across all layers.
+
+See the dedicated [Debug Stats](Debug-Stats) page for a field-by-field walk-through.
+
+---
+
 # Templates as assets
 
-Every template extracted by the Template Tool becomes a regular asset in your Content Browser, just like a Static Mesh or Material. A few practical implications worth knowing:
+Every template extracted by the Template tool becomes a regular asset in your Content Browser, just like a Static Mesh or Material. A few practical implications worth knowing:
 
 - **Share templates across projects.** Asset references inside templates are soft, so you can save a folder of templates alongside shared assets and reuse them in any world that has those assets.
 - **Cross-world placement.** If world B's material table has the needed materials but in a different order, the template auto-remaps the indices for you. If assets are outright missing, the placement report tells you which ones.
@@ -285,10 +341,11 @@ Every template extracted by the Template Tool becomes a regular asset in your Co
 ## Where to go next
 
 - **Configuring chunk shapes and materials**: [LOD and View Range](LOD-and-View-Range) for the per-layer geometry, [Multi-Material, Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list) for the brush palette source.
+- **What a baked height map is and how to read one**: [Height Maps](Height-Maps).
 - **Runtime equivalents**: [Terraforming](Terraforming), the same edits but from Blueprint at runtime.
-- **Performance monitoring**: [Debug Stats](Debug-Stats), what the Debug Stats mode displays, in detail.
+- **Performance monitoring**: [Debug Stats](Debug-Stats), what the Debug Stats tool displays, in detail.
 - **Custom shaders for voxels**: [Material Tools](Material-Tools), the material expressions that make the painted materials look right.
 - **Where the exporter reads its geometry from**: [Save and Cache System, Poly Cache](Save-and-Cache-System#poly-cache).
-- **The world generator itself**: [World Generator](World-Generator), the actor the editor modes operate on.
+- **The world generator itself**: [World Generator](World-Generator), the actor these tools operate on.
 
 If you only use the tools as shipped, ignore the internals and have fun sculpting.

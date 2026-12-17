@@ -11,7 +11,7 @@ Before tuning, understand what's actually slow. Enable **Show Debug Data** in yo
 - **Ray-tracing segments near the cap?** New chunks skip RT geometry to prevent crashes. Reduce the count or raise **Max Ray Tracing Segments**.
 - **MemoryCacheSize swelling?** Your view range is pulling in too much speculative data. Shrink **File Range** or reduce **Max Cache Mem Use**.
 
-For the full debug stats breakdown, open the **Debug Stats** editor mode (see [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes)) and read the detailed counters. The [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats) page explains every field.
+For the full debug stats breakdown, open the **Debug Stats** tool (see [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes#debug-stats)) and read the detailed counters. The [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats) page explains every field.
 
 ---
 

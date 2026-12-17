@@ -10,7 +10,7 @@ The cap is [Max Ray Tracing Segments](World-Generator#max-ray-tracing-segments) 
 
 ## Monitoring
 
-If you suspect the cap is being hit, the segment count shows up in the on-screen debug HUD and in the [Debug Stats](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Debug-Stats) editor mode. Hitting the cap is also logged: a warning tagged `RT-CAP` appears in the Output Log naming the chunk that was denied. Watch the value during normal play, if it sits steadily near the cap, either raise the limit, reduce LOD count on the ray-traced layers, or shrink the view range.
+If you suspect the cap is being hit, the segment count shows up in the on-screen debug HUD and in the [Debug Stats tool](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes#debug-stats). Hitting the cap is also logged: a warning tagged `RT-CAP` appears in the Output Log naming the chunk that was denied. Watch the value during normal play, if it sits steadily near the cap, either raise the limit, reduce LOD count on the ray-traced layers, or shrink the view range.
 
 On UE 5.8, the plugin additionally keeps its chunk ray-tracing geometry resident when the engine's ray-tracing memory pool comes under pressure, so terrain keeps its ray-traced shadows in large scenes.
 

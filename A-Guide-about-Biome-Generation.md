@@ -8,6 +8,8 @@ Be cautious when testing certain types of Noise. Some, such as "[White Noise](ht
 
 If a Image can not be read. Please open it in another Tab. The most images were downscaled for Wiki format.
 
+> **A note on node names.** This guide predates the [FastNoise2 v1.1.1 update](FastNoise2#the-v111-update), so its screenshots show the old ones. *Position Output* is now **Gradient**, *OpenSimplex2* is **Simplex**, and *OpenSimplex2S* is **SuperSimplex**. The nodes behave the same, only the names moved. The current palette is on [Blueprint Noise Editor](Blueprint-Noise-Editor#the-node-palette).
+
 ## Difference between Biome and Domain in the Noise System
 A Biome represents the visible parts of the generated world, such as cliffs, mountains, or deserts.
 

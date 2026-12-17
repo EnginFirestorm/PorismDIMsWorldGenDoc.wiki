@@ -104,7 +104,7 @@ You now have a generator running with a character that streams chunks around it.
 
 - **World contents (terrain, materials, meshes, biomes).** The easiest entry point is the [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window). It's a dedicated Slate editor with thumbnails, drag-and-drop, a tree-based biome editor, and DataTable sync. Far more ergonomic than editing the underlying DataTables by hand.
 
-- **In-editor sculpting and templates.** Check the [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes) page for the Brush and Template tools, paint the world directly, extract regions as reusable template assets, and measure performance with the Debug Stats mode.
+- **In-editor sculpting and templates.** Check the [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes) page for the Brush and Template tools, paint the world directly, extract regions as reusable template assets, and measure performance with the Debug Stats tool.
 
 - **Materials and textures.** The plugin ships custom material expression nodes for voxel-specific needs (triplanar mapping, multi-material blending, polygon normal). The [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) window builds the master multi-material for you.
 

@@ -40,7 +40,7 @@ If you need to script the same workflow from Blueprint or C++ (for example, in a
 | `BuildMultiMaterialForGroup` | Full end-to-end pipeline for one group: convert inputs, generate master, bind. This is what the button itself calls. |
 | `ConvertMaterialInstanceToFunction` | One-shot Material Instance to Material Function and Material Function Instance. |
 | `BatchConvertMaterialInstances` | Run the conversion across a list of Material Instances. |
-| `GenerateMasterMaterial` | Build a master material with N slots and the Chunk Material Blend expression. |
+| `GenerateMasterMaterial` | Build a master material with the Chunk Material Blend expression and its full 256-slot switch network already wired. |
 | `BindMaterialFunctionsToMaster` | Wire existing Material Function Instances into a master's slot parameters. |
 
 For a one-line "take this group and give me a ready-to-use master material" call, use `BuildMultiMaterialForGroup`. The other entry points exist for cases where you want to do part of the work and skip the rest.
@@ -320,4 +320,4 @@ And finally, the practical takeaway: **all of this machinery is auto-generated f
 - **Hooking the master material into your world**: [Multi-Material, Material Groups](Multi-Material-and-Seamless-Material-Blending#material-groups), where the generated master material gets registered.
 - **Per-LOD multi-material setup**: [LOD and View Range, Use Multi Material](LOD-and-View-Range#use-multi-material), turning multi-material on per LOD layer.
 - **The visual editor that hosts the Build Multi-Material button**: [WorldGen Config Window](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/WorldGen-Config-Window).
-- **Editor sculpting and material picking**: [Editor Modes](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes), the brush mode reads from the same material list.
+- **Editor sculpting and material picking**: [Editor Modes, Brush](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Editor-Modes#brush), which reads from the same material list.
