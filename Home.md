@@ -164,7 +164,3 @@ The generator carries a set of debug visualizations you toggle on the actor: a l
 - **Materials**: [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools).
 - **Troubleshooting**: [Frequently Asked Questions](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Frequently-Asked-Questions) and [Known bugs and solutions](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Known-bug-and-solutions).
 - **If nothing fits**, Discord is fastest: https://discord.gg/GfNJUjvGM9
-
-## Roadmap
-
-You can read the current status of future developments for yourself here: https://github.com/users/EnginFirestorm/projects/3/views/1

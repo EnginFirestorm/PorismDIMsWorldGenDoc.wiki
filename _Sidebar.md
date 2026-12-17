@@ -73,6 +73,3 @@
 - [Frequently Asked Questions](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Frequently-Asked-Questions)
 - [Known bugs and solutions](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Known-bug-and-solutions)
 
----
-
-[Discord](https://discord.gg/GfNJUjvGM9) · [Roadmap](https://github.com/users/EnginFirestorm/projects/3/views/1)
