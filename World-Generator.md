@@ -461,6 +461,8 @@ Fire on **worker threads**, not the game thread. Arguments include the chunk pos
 
 <p><img width="896" alt="Event OnChunkCreate with its three outputs, followed by a Delay of 0.0. What comes after the Delay runs on the game thread" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/World-Generator/chunk-event-delay.png" /></p>
 
+The engine keeps only one pending `Delay` per node. While it waits for the next tick, further chunk events do not start another one, so what follows the `Delay` runs once per tick and not once per chunk. If 25 chunks arrive between two ticks, the nodes behind the `Delay` run once for all of them. That is enough for work that only has to happen soon on the game thread. If you need every chunk there, [OnChunkVisibilityChange](#onchunkvisibilitychange) fires on the game thread for every chunk that is shown or hidden, without a `Delay`.
+
 `OnChunkCreate` fires the first time a chunk has data, `OnChunkUpdate` fires when an existing chunk's data changes (e.g. after terraforming or after a neighbor re-meshes). `OnChunkDelete` fires when a chunk is released (moved out of range or unloaded).
 
 ## OnChunkCreateEdit / OnChunkUpdateEdit
