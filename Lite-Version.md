@@ -52,14 +52,15 @@ Worth saying explicitly, because the list above is longer than the difference fe
 
 - The complete [noise pipeline](FastNoise2): every node, every fractal, [Blueprint noise graphs](Blueprint-Noise-Editor), [`.fnoise` text](Noise-Text-Format), the [Noise Preview](Noise-Preview) window.
 - [Biomes](Biome-Configurations), [LOD layers and view range](LOD-and-View-Range), [shape generation](Shape-Generation), [flat worlds and planets](Flat-Worlds-and-Planets).
+- [Style Packs](WorldGen-Config-Window#style-section), [Chunk Volumes](Biome-Configurations#chunk-volumes) and the [WorldGen Render Settings](Performance-Tuning#worldgen-render-settings) window.
 - [Terraforming](Terraforming) at runtime, single-block and batch.
 - The [save and cache system](Save-and-Cache-System) in full, including the Poly Cache.
 - [Multi-material blending](Multi-Material-and-Seamless-Material-Blending) and the [Material Tools](Material-Tools).
 - [Structure templates](Structure-Templates) at the ordinary, single-chunk size, including procedural placement.
 - [Height maps](Height-Maps), minus the texture half described above, including [recooking a map](Height-Maps#recooking-without-a-texture) into a different storage type or value range.
 - The [ChunkWorld Tools editor mode](Editor-Modes): Brush, Templates, Height Map Bake, Debug Stats.
-- [Instanced static meshes](Instanced-Static-Mesh-Support), [collisions](Collisions), [transparency](Transparency-Polygons), [raytracing](Raytracing).
-- [Multi-actor streaming](Multi-Actor-Streaming), [multithreading](Fully-Multithreaded), [performance tuning](Performance-Tuning), [debug tools](Debug-Tools).
+- [Instanced static meshes](Instanced-Static-Mesh-Support), [collisions](Collisions), [transparency](Multi-Material-and-Seamless-Material-Blending#transparency-polygons), [raytracing](Multi-Material-and-Seamless-Material-Blending#raytracing).
+- [Multi-actor streaming](Multi-Actor-Streaming), [multithreading](Performance-Tuning#fully-multithreaded), [performance tuning](Performance-Tuning), [debug tools](Debug-Tools).
 - The full C++ source, same as the Full version's, minus the removed features.
 
 ---
@@ -68,7 +69,7 @@ Worth saying explicitly, because the list above is longer than the difference fe
 
 Install it and you are done. Nothing to uninstall first, no project to convert, nothing to re-link.
 
-Both products are the same plugin under the same name, so every asset path, every Blueprint reference and every C++ include is identical between them. Unreal keeps the higher-numbered of two installed versions and quietly ignores the other, so the full version simply takes over the next time the editor starts. Your worlds, your WorldGenDefs, your baked height maps and your templates open exactly as they did, with the rows from the table above working instead of locked.
+Both products are the same plugin under the same name, so every asset path, every Blueprint reference and every C++ include is identical between them. Unreal keeps the one of two installed versions with the higher internal version number and quietly ignores the other. The full version carries the higher one, even though both show the same version name, so it simply takes over the next time the editor starts. Your worlds, your WorldGenDefs, your baked height maps and your templates open exactly as they did, with the rows from the table above working instead of locked.
 
 ---
 

@@ -4,7 +4,7 @@ A **Height Map** is an asset that holds a field of values on the block grid: bak
 
 It also freezes the field. A map no longer changes when the graph that made it changes, which is exactly what you want for a landmass you have finished designing and exactly what you do not want for something you are still iterating on.
 
-![TODO: Screenshot of a Height Map asset in the Content Browser next to its _Source texture, and the resulting terrain in the viewport.]()
+<p><img width="420" alt="What a bake leaves in the Content Browser: the Height Map asset HM_Island and beside it its source texture HM_Island_Source" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Height-Maps/height-map-pair.png" /></p>
 
 **The stored value comes out unchanged.** A cell holding 1000 makes the field read 1000 wherever that cell lands, with no world scale, no height fitting, and no density formula in between. Shape it in the graph if you want something else: put a `Gradient` against it to turn a map into a mountain, `Add` it to a noise to displace one, `Multiply` to mask.
 
@@ -17,6 +17,8 @@ It also freezes the field. A map no longer changes when the graph that made it c
 | **`HeightMap` node in a Blueprint** | One node alongside the rest of the graph, see [Blueprint Noise Editor](Blueprint-Noise-Editor#basic-generators-10) | The map takes work out of a graph that still does other things |
 | **Lane on a noise field** | The map sits under the field and replaces or folds into the noise beside it | Nothing else is needed on that slot, a bubble mask, a drawn continent |
 
+<p><img width="520" alt="The HeightMap node of the Blueprint Noise Editor with its map pin" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Height-Maps/height-map-node.png" /></p>
+
 ### The lane
 
 Every noise field in the [WorldGen Config Window](WorldGen-Config-Window) has a second, hidden row. Open it from the field's own **▾** menu with **Add height map**.
@@ -25,6 +27,10 @@ Every noise field in the [WorldGen Config Window](WorldGen-Config-Window) has a 
 |---|---|
 | **Height Map** | The map read on this slot. |
 | *(combine mode)* | How the map folds into the noise beside it: **Add**, **Multiply**, **Min** or **Max**. |
+
+<p><img width="644" alt="The field menu of a noise field with its last entry marked: Add height map" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Height-Maps/field-menu-add-height-map.png" /></p>
+
+<p><img width="614" alt="A noise field with its height map lane open: below the noise row, the Height Map picker and the combine mode" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Height-Maps/height-map-lane.png" /></p>
 
 **With nothing else on the slot the map drives it alone**, whatever the mode says. Multiply against nothing has no defensible neutral value, so none is invented.
 
@@ -46,7 +52,13 @@ A map is made by baking a graph. There are three routes, and the only real diffe
 | **Bake this noise into a Height Map...** | Any noise field's **▾** menu (or right-click in the text box) under *This field* | Nothing. A prompt asks for the region in blocks and for those same three numbers before anything is sampled |
 | **[Noise Preview](Noise-Preview#baking-from-the-preview)**, *Bake 2D...* / *Bake 3D...* | The preview window's own buttons | The region is the box you were already looking at, and the constants are the ones set in the window |
 
+<p><img width="290" alt="The Mode selector of the level editor opened, with ChunkWorld Tools marked" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Height-Maps/mode-selector.png" /></p>
+
+<p><img width="644" alt="The field menu of a noise field with the entry Bake this noise into a Height Map marked, in the group This Field" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Height-Maps/field-menu-bake.png" /></p>
+
 Those numbers are what make a map land on the blocks it was taken from, so **with a ChunkWorld in the level, use the editor tool.** The field action exists because a graph usually exists before the world it is meant for does. A map baked against a different block size, noise scale, or seed is not broken, it simply describes a different world and will not line up with this one.
+
+<p><img width="896" alt="The level viewport with the Height Map Bake tool up and a region marked on the chunk grid: the green box is what the bake will sample" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Height-Maps/bake-region-viewport.png" /></p>
 
 Neither route samples the world. Both build their own copy of the graph out of the field, so what a bake stores is reproducible from that field alone.
 
@@ -56,7 +68,9 @@ The region is in blocks. **Blocks Per Texel** is the second number: how many wor
 
 The editor tool also takes the question from the other end: type a **Memory Budget (MB)**, press **Fit**, and it sets the finest *Blocks Per Texel* that stays under it. "This area at this detail" and "this area within this much memory" are the same sum read from opposite ends.
 
-**Shape** picks a plane or a volume, and changing it re-picks *Storage*: 16 bit for a plane, 8 bit for a volume. That is the default, not a rule, see [Which element type](#which-element-type).
+<p><img width="520" alt="The Bake section of the Height Map Bake tool: the cost lines, Blocks Per Texel, and Memory Budget (MB) with the Fit button marked" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Height-Maps/bake-tool-fit.png" /></p>
+
+**Shape** picks a plane or a volume. *Storage* starts at 16 bit for both and stays where you set it when the shape changes, [Which element type](#which-element-type) says when 8 bit is the better pick.
 
 ### Seamless is a request, not a promise
 
@@ -65,6 +79,8 @@ The editor tool also takes the question from the other end: type a **Memory Budg
 So the bake **measures** the finished tile and reports a seam ratio per axis: the average jump across the wrap edge divided by the average jump between ordinary neighbours. Near 1 means the axis really closed, and an axis above 3 is called out by name, in the tool's panel, in the dialog the field action puts up afterwards, and in the log either way. **A bake that reports no seam warning closed both axes.**
 
 That report arrives on a *successful* bake: the asset exists, it looks finished, and it does not tile. When it happens, either tile only on the axis that closed, or set the other axis's *Outside U* / *Outside V* to **Mirror**, which is seamless by construction at the price of a visible symmetry axis. *Repeat* only makes the map repeat, whether the repeat is invisible was decided at bake time.
+
+<p><img width="582" alt="A tile that did not close, laid out 2 x 2 as the two Outside modes continue it. With Repeat the tile stands beside itself and the jump at the edges shows as a seam through the middle. With Mirror every second tile is flipped, the edges match, and the price is the symmetry around the middle. The orange ticks mark where the tiles meet" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Height-Maps/repeat-and-mirror.jpg" /></p>
 
 ### Fixed Value Range decides whether two maps agree
 
@@ -78,6 +94,8 @@ The bake copies the choice onto the asset, where it stays editable. That is not 
 
 Whichever route starts a bake, the texture and asset settings are asked for on **one shared window** that opens between the source and the save dialog. It is identical everywhere and has one shared memory: what you set for the last bake is what the next one starts from, whichever route opened it.
 
+<p><img width="620" alt="The bake configurator, the window Bake - the texture and the asset: the cost line on top, the group The texture - burned in for good, and the group The Height Map asset - re-cooked and read" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Height-Maps/bake-configurator.png" /></p>
+
 The cost line at the top prices everything live, map bytes, texture bytes, peak while baking, and the codes remaining inside a pixel band, and it carries the refusal when a region cannot be baked as configured.
 
 ### The texture, burned in for good
@@ -85,7 +103,7 @@ The cost line at the top prices everything live, map bytes, texture bytes, peak 
 | Control | What it does |
 |---|---|
 | **Write source texture** | On writes the pair described [below](#a-bake-writes-two-assets): the texture holding the field, and the map cooked from it. Off writes the **map alone**, and the generator reads exactly the same cells either way. What goes with the texture is the file something outside this plugin could open, and with it the route back through **Cook From Texture**. The map itself stays changeable, because every bake freezes its own source into it, see [Recooking without a texture](#recooking-without-a-texture). |
-| **Texture format** | The `_Source` texture's pixel format, see [The texture's format](#the-textures-format). Greyed out with *Write source texture*, and asking for one alongside a textureless bake is refused rather than quietly ignored. |
+| **Texture format** | The `_Source` texture's pixel format, see [The texture's format](#the-textures-format). Greyed out while *Write source texture* is off. |
 | **Fixed Value Range** / **Range Min** / **Range Max** | Off stores the range the bake observes, on stores the pair you give. Stays live without a texture, because it reaches the map's own packing. |
 | **Pixel Range From** / **Pixel Range To** | Confines the pixels to a band of the texture's code range, see [The pixel range](#the-pixel-range). Normalised formats only, greyed for float. |
 | **Seamless U/V** / **Close W Axis** | The sampling choices that change the sampled values themselves. *Close W Axis* exists only for a volume. |
@@ -103,11 +121,13 @@ The cost line at the top prices everything live, map bytes, texture bytes, peak 
 
 The chain is always noise, texture, map. Both land in the folder you pick, named as a pair, `HM_Island` beside `HM_Island_Source`.
 
+<p><img width="896" alt="A bake goes from the noise graph to the source texture to the Height Map asset, and the map is what the generator reads" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Height-Maps/bake-chain.png" /></p>
+
 The **texture** holds the sampled field and is an ordinary texture asset: open it, use it in a material, edit it, replace it, hand it to something outside this plugin. The **map** holds what *cooking* that texture produced: the packed cells, their size, their storage type, and the range that decodes them. The map keeps no second copy of the pixels, so the texture is the one thing there is to edit and nothing can drift out of agreement with it.
 
 The consequences are worth knowing before the first bake:
 
-- **Changing the map's *Storage* or its value range re-cooks it** from the texture, on the spot. No re-bake, no graph, no world. A map baked without a texture does the same from the [source frozen inside it](#recooking-without-a-texture).
+- **Changing the map's *Storage* or its value range re-cooks it** from the texture when you save the asset, or at once with **Cook From Texture**. No re-bake, no graph, no world. Until then *Settings Advice* reports the map as out of date, and a slot does not start a world on it. A map baked without a texture is brought up to date with **Recook From Noise**, from the [source frozen inside it](#recooking-without-a-texture).
 - **Replacing *Source Texture* re-cooks it too**, which is how a field authored or retouched outside Unreal becomes terrain.
 - **Renaming or moving either asset costs nothing.** The map holds a reference to its texture, not a location.
 - **Editing the texture in place does NOT re-cook the map.** The map records which pixels it was cooked from, so it notices and says so in *Settings Advice*. It is a note, not a refusal: the cells it holds are the field as it was before that edit, and they sample perfectly. Press **Cook From Texture** to catch up.
@@ -128,12 +148,12 @@ Two buttons sit under **Bake Source** on the asset.
 
 *Dimensionality* is the one cook setting a recook will not follow. The frozen region describes the shape that was sampled, a plane or a volume, so turning a plane into a volume is a new bake rather than a re-pack, and the button says so instead of writing cells that do not match the stamp above them.
 
-![TODO: The Details panel of a height map baked without a texture, showing the Bake Source category with the Recook From Noise and Regenerate Texture buttons, and the Settings Advice text below them.]()
+<p><img width="620" alt="Details panel of a Height Map baked without a texture: the Bake Source category with Recook From Noise and Regenerate Texture on top, Source Texture empty, Settings Advice at the bottom" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Height-Maps/details-bake-source.png" /></p>
 
 ### Two kinds of map carry no frozen source
 
 - **Maps baked before this existed.** They say so in *Settings Advice* and behave the way maps always did: complete, perfectly samplable, and fixed at the storage type and range they hold. Bake them again to change either.
-- **Bakes whose graph reads a height map itself.** These are refused at bake time, on purpose. The encoded form cannot carry a reference to another map, so a frozen copy would rebuild a *different* field, and a later recook would overwrite good cells with it. Carrying no source is a limitation. Carrying a wrong one would be data loss.
+- **Bakes whose graph reads a height map itself.** For these the bake itself succeeds, but no source is frozen into the map, on purpose. The encoded form cannot carry a reference to another map, so a frozen copy would rebuild a *different* field, and a later recook would overwrite good cells with it. Carrying no source is a limitation. Carrying a wrong one would be data loss.
 
 ---
 
@@ -147,10 +167,12 @@ A Height Map is cooked from a texture, so a few of its rows are inputs to that c
 | **Cook From Texture** | The button that cooks it again. Needed after editing the texture in place. |
 | **Recook From Noise** / **Regenerate Texture** | The two buttons under **Bake Source**, see [Recooking without a texture](#recooking-without-a-texture). The first re-packs the frozen field under the current cook settings, the second builds the `_Source` texture back. |
 | **Baked Noise Encoded** / **Baked Recipe** | Read-only, the frozen source itself: the graph as an encoded string, and everything the bake read besides it. Both are what the two buttons above work from. |
-| **Dimensionality** / **Storage** | Plane or volume, and 8 / 16 / 32-bit cells. Both are **cook** settings: change either and the map re-packs itself from the same texture. A plane is cooked from a Texture 2D and a volume from a Volume Texture. |
+| **Dimensionality** / **Element** | Plane or volume (*Shape* in the bake tool), and 8 / 16 / 32-bit cells (*Storage* in the bake tool). Both are **cook** settings: change either and the map re-packs itself from the same texture the next time it is saved. A plane is cooked from a Texture 2D and a volume from a Volume Texture. |
 | **Fixed Value Range** / **Fixed Range Min** / **Fixed Range Max** | The range the raw cells are packed against, instead of the one the texture happens to cover. Also a cook setting, and the one that decides whether two neighbouring maps line up. |
 | **Size**, **Stored Min / Max**, **Payload Hash**, **Cooked Inputs Hash**, **Cooked Texture Id** | Read-only results of the last cook. *Cooked Inputs Hash* records the cook **settings** the cells were packed for, *Cooked Texture Id* records the **pixels** they came from, which is why a moved or renamed texture changes neither. |
 | **Settings Advice** | Says in words what is wrong, or that nothing is. Four things end up here: cells that no longer match the cook settings above them (the one that refuses to start a generator until the map is cooked again), a texture that now holds different pixels than the map was cooked from (a note, the map is simply one edit behind), a texture that is no longer in the project at all (also a note, and one that names **Regenerate Texture** when the map can build it back), and a map baked without a texture in the first place, which is a finished map and says so, pointing at **Recook From Noise** when it carries a frozen source and saying plainly that it does not when it predates one. |
+
+<p><img width="620" alt="The whole Details panel of a Height Map asset" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Height-Maps/height-map-details.png" /></p>
 
 Everything else on the asset, origin block, blocks per texel, tiling, filtering, *Value Factor*, *Value Offset* and *Invert*, is applied when the map is **read**, so changing it costs nothing and never re-cooks anything.
 
@@ -198,6 +220,8 @@ That is what an export needs when the importing side cannot be told where the da
 
 The recipe: bake 16-bit gray with a *Fixed Value Range* symmetric around your sea level and a pixel band symmetric around 0.5. The terrain then imports sitting on Landscape's own zero, with the space above and below the band free for sculpting. The values themselves do not change, the map still reads the same numbers, the stamped range simply widens so the occupied band decodes to exactly the values that were sampled. The band costs precision only in proportion to what was given away, half the range still keeps 15 of 16 bits.
 
+<p><img width="896" alt="A 16 bit code range with the pixels confined to the band from 0.25 to 0.75, Landscape's zero plane in the middle and sculpting headroom on both sides" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Height-Maps/pixel-range.png" /></p>
+
 A band on a float format is refused loudly, float pixels carry the values themselves so there is no code range to give a part of.
 
 ---
@@ -238,7 +262,7 @@ A 2D map never samples the axis its plane leaves out, so it costs 4 taps under L
 ## Five things that surprise people
 
 - **A bake writes two assets, and deleting one of them matters less than it used to.** Delete the texture and the map keeps working, still re-cooks from the [source frozen inside it](#recooking-without-a-texture), and can even build the texture back. Delete the map and the texture is still a perfectly good texture.
-- **Editing the texture in place does not re-cook the map by itself.** The map tracks *which* texture it read, not what was in it, so re-importing over the same asset leaves a map that believes it is current. Press **Cook From Texture** after any such edit.
+- **Editing the texture in place does not re-cook the map by itself.** The map remembers the pixels it was cooked from, so after a re-import or an edit *Settings Advice* says that it is out of date, but it keeps its old cells until you press **Cook From Texture**.
 - **A baked map has the seed and the frequency baked into it.** Change the world seed afterwards and the noise around the map moves while the map does not.
 - **Tiling is two separate things.** *Repeat* at sample time makes the map repeat. Whether the last column actually continues into the first was decided when it was baked.
 - **Seamless cannot be promised, only measured.** See [Seamless is a request, not a promise](#seamless-is-a-request-not-a-promise) for how to read the seam ratio the bake reports.

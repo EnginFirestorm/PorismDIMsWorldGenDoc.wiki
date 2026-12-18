@@ -14,6 +14,8 @@ Every noise setting in the plugin accepts the same graph in three interchangeabl
 
 Whichever path you pick, the result feeds the same evaluator at generation time. Every noise slot in the plugin (biome domain, biome generators, world-level shaping noise, ocean offsets, biome instruction overrides, template spawn fields) takes either the string or a Blueprint, so you can mix and match: pasted strings for quick experiments, Blueprint graphs for anything you want to iterate on visually.
 
+<p><img width="896" alt="Noise Blueprint, FastNoise2 string and .fnoise text as three forms of one graph, with the field menu entries that turn each form into another" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/FastNoise2/three-forms.png" /></p>
+
 To see what a graph builds before you wire it into a world, open the [Noise Preview](Noise-Preview) window.
 
 ---
@@ -32,6 +34,8 @@ Everything you already built is carried across, and none of it is converted twic
 - **For a build machine** there is a commandlet: `-run=PorismNoiseMigration`, with `-DryRun` to report without changing anything and `-NoSave` to convert in memory only.
 - **The conversion is self-healing.** Running it twice does not double up. A graph it cannot read back is left alone with the original untouched, and it says which asset and which node stopped it.
 
+<p><img width="300" alt="The Window menu of the editor with Convert old noise content marked in the Porism Tools section" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/FastNoise2/menu-convert.png" /></p>
+
 ### Nodes that were renamed
 
 | Before | Now |
@@ -41,9 +45,11 @@ Everything you already built is carried across, and none of it is converted twic
 | OpenSimplex2S | **SuperSimplex** |
 | FractalPingPong | **PingPong** feeding a plain **FractalFBm** (the upstream split, so a migrated graph shows two nodes where it had one) |
 | Domain Warp Fractal Independant | **DomainWarpFractalIndependent** (spelling) |
-| Warp Frequency *(on Domain Warp Gradient)* | **Feature Scale**, which is its reciprocal |
+| Warp Frequency *(on Domain Warp Gradient)* | Still **Warp Frequency** on the Blueprint node. The node behind it, and with it the [.fnoise text](Noise-Text-Format), takes **Feature Scale**, which is its reciprocal |
 
-The older guide pages, [A Guide about Noise Modification](A-Guide-about-Noise-Modification) and [A Guide about Biome Generation](A-Guide-about-Biome-Generation), still show the old names in their screenshots. What the nodes do is unchanged, so the guides still read correctly.
+The older guide pages, [A Guide about Noise Modification](A-Guide-about-Noise-Modification) and [A Guide about Biome Generation](A-Guide-about-Biome-Generation), still show the old names in their screenshots. The names aside, a few nodes also behave differently now, see the list below. The guides carry a note where that matters.
+
+<p><img width="896" alt="The nodes of the right column as the Blueprint Noise Editor shows them today: Gradient, Simplex, Super Simplex, Ping Pong, Fractal FBm and Domain Warp Fractal Independent" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/FastNoise2/renamed-nodes-today.png" /></p>
 
 ### Where the field itself changed
 
@@ -55,11 +61,11 @@ Some of these the conversion compensates for, some it cannot, and it tells you w
 - **Fractals no longer normalise their own amplitude.** Compensated: a migrated fractal carries a `Multiply` that restores the old level.
 - **A domain warp's fractal amplitude cannot be compensated the same way**, so `DomainWarpFractalProgressive` warps more strongly than it did.
 - **Fade gained a range and an interpolation mode.** Worth a look at any blend that used it.
-- **CellularDistance now remaps its output.** Compensated: migrated nodes carry the range that keeps them returning raw distances.
+- **CellularDistance now remaps its output.** Compensated: migrated nodes carry the range that keeps them returning raw distances. A CellularDistance node you place fresh in a Blueprint returns raw distances as well, as long as its **Use Raw Distances** pin stays on, which is the default.
 
 ### Output ranges are now yours to set
 
-Nine of the coherent-noise nodes gained **Output Min** and **Output Max** pins. The defaults reproduce the output the node had before the update, so nothing changes unless you touch them, but any range is now expressible directly instead of through a `Remap` behind the node.
+Nine generator nodes gained **Output Min** and **Output Max** pins: Checkerboard, SineWave, White, Value, Perlin, Simplex, SuperSimplex, CellularValue and CellularDistance. The defaults reproduce the output the node had before the update, so nothing changes unless you touch them, but any range is now expressible directly instead of through a `Remap` behind the node.
 
 ---
 
@@ -83,6 +89,8 @@ Fifteen nodes on top of upstream FastNoise2, plus the `HeightMap` node. They are
 | **BoxDomain** | Per-axis Lo/Hi planes as one node, replacing a chain of `Min` over several `Gradient` nodes. |
 | **CellularValueSimple**, **CellularDistanceSimple** | The full cellular kernels locked to their cheapest configuration. Bit-identical to the full nodes at those defaults and measured 1.5× faster over a 64³ volume, so reach for these first in per-voxel slots. |
 | **HeightMap** | Reads a baked [Height Map](Height-Maps) asset instead of computing a field. |
+
+<p><img width="896" alt="Cuts through nine of the nodes our fork adds: FractalBillow, FractalFBmNormalized, FractalHybridMulti, FractalErosion, Threshold, BiasGain, Slope, Spheres and BoxDomain" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/FastNoise2/fork-nodes.jpg" /></p>
 
 On top of the nodes, the `.fnoise` parser accepts six **bundles**, shorthand that expands into recurring multi-node patterns while it reads. See [Noise Text Format, Bundles](Noise-Text-Format#bundles).
 

@@ -1,12 +1,14 @@
 # Generator Variants
 
-The ChunkWorld actor exists in four levels of capability, each one adding a feature set on top of the previous. You pick the smallest one that covers what your game actually needs and skip the runtime overhead of the rest. The four levels are also useful as parent classes when you extend the generator with your own Blueprint or C++ subclass: pick the level that matches what you want to build on, and the rest of the machinery is already in place.
+The ChunkWorld actor exists in four levels of capability, each one adding a feature set on top of the previous. In the editor they are the classes **Chunk World Core**, **Chunk World Base**, **Chunk World Shell** and **Chunk World**. You pick the smallest one that covers what your game actually needs and skip the runtime overhead of the rest. The four levels are also useful as parent classes when you extend the generator with your own Blueprint or C++ subclass: pick the level that matches what you want to build on, and the rest of the machinery is already in place.
+
+<p><img width="896" alt="The four generator levels as stacks: Core, then Base, Shell and ChunkWorld, each adding its features on top of the levels below" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Generator-Variants/four-levels.png" /></p>
 
 ## The four levels
 
 ### Core
 
-Core gives you chunk generation, the worker thread pool, and mesh component handling. You can place blocks and meshes via the runtime API, fragmentation works, and the basic terraforming surface is fully functional. There is no save system, no streaming, and no procedural generation pipeline.
+Core gives you chunks, the worker thread pool, and mesh component handling, but no terrain of its own: the blocks come from you. You can place blocks and meshes via the runtime API, fragmentation works, and the basic terraforming surface is fully functional. A **Startup Structure Template** set on the actor is stamped in around the actor's origin as soon as the generator starts, on every one of the four variants. There is no save system, no streaming, and no procedural generation pipeline.
 
 Pick this level when:
 
@@ -36,13 +38,12 @@ Pick this level when:
 
 ### ChunkWorld (full)
 
-The top variant adds the procedural generation pipeline, the disk cache, the file pre-generation thread pool, and startup template support. This is the variant you reach for when you want a world built from a noise graph.
+The top variant adds the procedural generation pipeline, the disk cache, and the file pre-generation thread pool. This is the variant you reach for when you want a world built from a noise graph.
 
 Pick this level when:
 
 - Your world is generated from noise (anything from a flat sandbox to a full open world).
 - You want the cache to warm ahead of the player so re-entry is fast.
-- You drop a startup template at the player spawn.
 
 For most games, this is the variant you actually place in the level.
 
@@ -56,6 +57,6 @@ If you build your own subclass, pick the parent class that already includes ever
 
 - **The full property list per variant**: [World Generator](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator).
 - **Streaming and walkers (Shell and above)**: [Multi-Actor Streaming](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Multi-Actor-Streaming).
-- **Save and cache (Base and above)**: [Save and Cache System](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Save-and-Cache-System).
+- **Save (Base and above) and disk cache (full ChunkWorld only)**: [Save and Cache System](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Save-and-Cache-System).
 - **Networking (Base and above)**: [Networking and Multiplayer](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Networking-and-Multiplayer).
 - **Procedural pipeline (full ChunkWorld only)**: [WorldGen Config Window](WorldGen-Config-Window) for the visual editor and [Biome Configurations](Biome-Configurations) for biome authoring.

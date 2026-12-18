@@ -7,9 +7,9 @@ For most users, and especially for anyone new to the plugin, this window is the 
 At a high level, the window is built around four ideas:
 
 1. **One class at a time.** You pick a WorldGenDef from the toolbar, and everything in the window targets that class until you pick another.
-2. **Tree-driven navigation.** A left-hand tree splits the configuration into four clearly-scoped areas (World, Resources, Biomes, LOD).
+2. **Tree-driven navigation.** A left-hand tree splits the configuration into five clearly-scoped areas (World, Style, Resources, Biomes, LOD Layers).
 3. **Visual resource picking.** Every asset index is surfaced as a thumbnail, in the list, in the dropdowns, and in the detail editors, so you never have to memorize which number or name an entry has.
-4. **Transactional Save.** Edits stay in a working copy until you press Save, which runs a short housekeeping pipeline (Blueprint compile, BlockTools authoring, Simplified Color sampling, DataTable sync) in one atomic step.
+4. **One Save for everything.** Your edits change the definition in memory right away, and Save writes them to disk in one step together with a short housekeeping pipeline (Blueprint compile, BlockTools authoring, Simplified Color sampling, DataTable sync). Only DataTable rows are edited in a working copy that Save writes back.
 
 # Opening the Window
 
@@ -18,7 +18,9 @@ There are several ways to open the Config Window. They all end up at the same pl
 ## Menu Entry
 Go to `Window → Porism Tools → WorldGen Configuration` in the main editor menu. This opens an empty window, pick a WorldGenDef class from the toolbar dropdown to start editing.
 
-The same `Porism Tools` submenu carries two more entries: **Noise Preview**, which opens the [Noise Preview](Noise-Preview) window, and **Convert old noise content**, the one-time conversion for noise written before the [FastNoise2 v1.1.1 update](FastNoise2#the-v111-update).
+The same `Porism Tools` submenu carries three more entries: **Noise Preview**, which opens the [Noise Preview](Noise-Preview) window, **Convert old noise content**, the one-time conversion for noise written before the [FastNoise2 v1.1.1 update](FastNoise2#the-v111-update), and **WorldGen Render Settings**, which opens the project-wide [render settings window](Performance-Tuning#worldgen-render-settings).
+
+<p><img width="315" alt="The Window menu of the editor with its Porism Tools section marked: WorldGen Configuration, Convert old noise content, Noise Preview and WorldGen Render Settings" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/menu-porism-tools.png" /></p>
 
 ## Double-Click a WorldGenDef Blueprint
 Double-clicking a WorldGenDef Blueprint in the Content Browser intercepts the standard Blueprint editor and opens the Config Window already targeted at that class. This is the fastest route once your WorldGenDef exists.
@@ -27,14 +29,16 @@ Double-clicking a WorldGenDef Blueprint in the Content Browser intercepts the st
 
 The window is a three-column splitter with a toolbar on top. Column widths are saved between sessions, so once you tune the layout it stays tuned.
 
-<img width="1500" alt="WorldDefConfig" src="https://github.com/user-attachments/assets/50aa8fb3-e510-452e-85d2-f49a401fb77a" />
+<p><img width="896" alt="The WorldGen Config Window on the Materials list of the Black Forest definition, its four areas numbered: toolbar, navigation tree, middle panel with the list, right panel with the detail editor" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/window-overview.png" /></p>
+
+The numbers in the picture mark the toolbar (1), the navigation tree (2), the middle panel (3) and the right panel (4).
 
 You can drag the splitters to resize each column to your liking.
 
 ## Toolbar
 
 ### WorldGenDef Class Picker
-A dropdown at the top of the window that lists every WorldGenDef Blueprint class in the project. Pick one to start editing. The Config Window always works against **one class at a time**: switching classes writes pending changes only if you Save first.
+A dropdown at the top of the window that lists every WorldGenDef Blueprint class in the project. Pick one to start editing. The Config Window always works against **one class at a time**: switching classes neither saves nor discards. The edits of the previous class stay in memory, unsaved, so save before you switch.
 
 If no class is selected, the rest of the window stays inert: the tree panels render placeholders and the Save button is disabled. Pick (or create) a WorldGenDef Blueprint to populate the UI.
 
@@ -50,22 +54,26 @@ Writes all pending edits back to the selected WorldGenDef. Save is a multi-step 
 
 The Save button is disabled until a WorldGenDef is loaded.
 
+### Render Settings Button
+Sits left of Save and opens the [WorldGen Render Settings](Performance-Tuning#worldgen-render-settings) window. Those settings belong to the project and not to the WorldGenDef you are editing, which is why they live in a window of their own.
+
 # Left Panel: Navigation Tree
 
-The left column is a small, always-expanded tree with four root nodes. Selecting any of them drives what you see in the middle and right panels.
+The left column is a small, always-expanded tree with five root nodes. Selecting any of them drives what you see in the middle and right panels.
 
 1. **World**: Global WorldGenDef settings.
-2. **Resources**: Asset lists (materials, meshes, templates, and so on). Expands into nine sub-categories.
-3. **Biomes**: Biome list plus the stage detail editor (12 instruction stages + 1 template stage, 13 total).
-4. **LOD**: LOD layer list.
+2. **Style**: The active graphic style and the Style Packs of this definition. Every listed pack is a child entry that opens the pack's editor.
+3. **Resources**: Asset lists (materials, meshes, templates, and so on). Expands into nine sub-categories.
+4. **Biomes**: Biome list plus the stage detail editor (12 instruction stages + 1 template stage, 13 total). The node reads **Biomes (Internal)** or **Biomes (DataTable: name of the table)** depending on where the list comes from, and every biome is a child entry.
+5. **LOD Layers**: LOD layer list, one child entry per layer. The node reads **LOD Layers (Internal)** while the layers live inside the WorldGenDef.
 
 The tree structure exists to prevent you from getting lost, each root narrows the focus so the rest of the window is only ever showing one conceptual area at a time. Clicking a root node resets the middle and right panels to that area's "overview" view.
 
-# The Four Root Sections
+# The Five Root Sections
 
-## 1. World Section
+## World Section
 
-<img width="1505" alt="WorldGenDefWorld" src="https://github.com/user-attachments/assets/214f371d-e401-4b81-8365-4cac3cfa143d" />
+<p><img width="896" alt="The World page of the Black Forest definition with its groups General, Shaping, Ocean, Biome Offsets, Planet Mode, Deco Meshes and Performance" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/world-page.png" /></p>
 
 Selecting **World** in the tree shows every global WorldGenDef property in the middle panel, grouped under bold section headers. The right panel stays empty here unless a sub-property has its own detail editor.
 
@@ -73,9 +81,11 @@ Selecting **World** in the tree shows every global WorldGenDef property in the m
 
 The skeleton of the world: how chunks are sized, how the world extends per axis, how the cache is laid out, and which DataTables (if any) feed the biome and LOD lists.
 
+<p><img width="436" alt="The General group of the World page: Chunk Block Size, Base Block Size, Axis Behavior, Cache File Size, Custom Feature Defaults and the two DataTable pickers" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/world-general.png" /></p>
+
 - **Chunk Block Size** (X, Y, Z): how many blocks fit into a single chunk on each axis. Bigger chunks use more memory per chunk but result in fewer chunks overall, so fewer draw calls and fewer streaming decisions.
 - **Base Block Size**: the size of one block in Unreal units (centimeters). Sets the visual scale of the world.
-- **Axis Behavior** (X, Y, Z): an enum per axis controlling world extent. *Infinity* lets the world stretch as far as the integer and file-system limits allow, *SingleChunk* renders only one chunk on that axis (useful for thin 2.5D worlds), other entries cover the values in between.
+- **Axis Behavior** (X, Y, Z): an enum per axis controlling world extent. *Infinity* lets the world stretch as far as the integer and file-system limits allow, *ZeroOrientation* anchors the axis at the world origin so it does not follow the player, and *SingleChunk* renders only one chunk on that axis (useful for thin 2.5D worlds). See [Flat Worlds and Planets](Flat-Worlds-and-Planets#per-axis-behavior).
 - **Cache File Size**: chunks per axis per on-disk cache file. Even values, minimum 4, maximum 64. Changing this invalidates existing cache and save data, so set it once at the start of a project.
 - **Custom Feature Defaults**: a dynamic integer array. Each entry is the default value for one custom block property slot (HP, ownership, faction, age, anything you write per block at runtime). The array length defines how many custom slots each block carries, changing it after the fact invalidates custom save data. See [Custom Block Values](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Custom-Block-Values) for the runtime side.
 - **Chunks DataTable** (asset picker): an external DataTable defining the LOD layers. Optional, if empty, layers come from the WorldGenDef's internal *World Chunks* array.
@@ -87,6 +97,8 @@ Both DataTable pickers go through the [DataTable Workflow](#datatable-workflow) 
 
 The terrain-shaping noise that runs across every biome before per-biome generation kicks in.
 
+<p><img width="436" alt="The Shaping group of the World page with a noise string in the Gen Only Test field, the row marked" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/world-shaping.png" /></p>
+
 - **World Gen** (noise picker): the main noise that shapes the global terrain. Either a FastNoise2 Base64 string or a [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor) class. Defines the overall landscape on top of which biomes paint their materials and meshes.
 - **Noise Scale** (X, Y, Z): per-axis multiplier on the noise input coordinates. Smaller values stretch features out and create larger landscapes, larger values pack features tighter.
 - **Noise Coordinate Offset** (X, Y, Z, in Unreal units): a global offset added to every noise lookup. Shifts the entire generation result without moving the chunks themselves, which makes it useful for aligning a pre-authored noise graph to a specific in-world origin, "same world, different piece of it". Changing it is part of the cache identity, so the world regenerates cleanly. The value is in world units and gets converted to blocks internally, so with the default Base Block Size of 100 an entry of `(0, 0, 100)` moves the pattern up by one block, and anything smaller than one block size rounds away to no shift at all.
@@ -96,39 +108,52 @@ The terrain-shaping noise that runs across every biome before per-biome generati
 
 ### Ocean
 
-The Ocean header has two top-level toggles plus a set of dependent fields. The two toggles are mutually exclusive: turning one on automatically turns the other off.
+The Ocean group starts with one selection and reveals its dependent fields once an ocean mode is picked.
 
-- **Generate Ocean Flat**: fills every air block below the *Starting Ocean Height* with the ocean material.
-- **Generate Ocean Around Center**: fills a sphere around the world origin with the ocean material. *Starting Ocean Height* is interpreted as the sphere radius in this mode. Pair with [Planet Mode](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Flat-Worlds-and-Planets) for planetoid worlds.
+<p><img width="436" alt="The Ocean group with Generate Ocean set to Flat: Starting Ocean Height, Respect Air Bubbles Ocean and Ocean Default Material appear below it" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/world-ocean-flat.png" /></p>
 
-When either ocean mode is on, the panel reveals:
+<p><img width="436" alt="The Ocean group with Generate Ocean set to None: the group holds that one row only" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/world-ocean-none.png" /></p>
 
-- **Starting Ocean Height** (in blocks): the height threshold (flat mode) or sphere radius (around-center mode).
-- **Respect Air Bubbles Ocean**: when active, the ocean flood-fill stops at sealed air cavities so caves below the ocean surface stay dry. When inactive, ocean fills every empty block under the threshold.
-- **Max Ocean Cavity Expansion** (X, Y, Z, only visible when *Respect Air Bubbles* is on): the maximum distance (in blocks per axis) the cavity check is allowed to walk from the surface inward. Higher values give more accurate cavity detection at higher generation cost.
+- **Generate Ocean**: one choice out of three. *None* gives the world no ocean of its own. *Flat* fills every air block below the *Starting Ocean Height* with the ocean material. *Around Center* fills every air block within that radius of the world origin with the ocean material, a sphere of water for planetoid worlds. Pair it with [Planet Mode](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Flat-Worlds-and-Planets) there.
+
+When an ocean mode is picked, the panel reveals:
+
+- **Starting Ocean Height** (in blocks): the height threshold (flat mode) or sphere radius (around-center mode). Pick a multiple of every layer's [Block Size Multi](WorldGen-Config-Window-Biomes-and-LOD-Layers#lod-section) (with layers at 1, 2 and 4 that is a multiple of 4), otherwise the shoreline steps.
+- **Respect Air Bubbles Ocean**: planned and not built yet. The row is greyed out and has no effect, the ocean fills enclosed air cavities whatever it says.
+- **Max Ocean Cavity Expansion** (X, Y, Z, only visible when a definition carries *Respect Air Bubbles Ocean*): planned as well, greyed out and without effect.
 - **Ocean Default Material** (Asset Index Widget): the material used for the ocean. Picks an entry from the *Materials* list with thumbnail preview and drag-and-drop. See [Asset Index Widget](#asset-index-widget) for the widget itself.
 
 ### Biome Offsets
 
-Three independent noise pickers that shift biome boundaries on each axis. The same FastNoise2 string or Blueprint Noise Editor class workflow as everywhere else in the window.
+Three independent noise pickers that shift where biome boundaries are evaluated, one per axis, so the borders between biomes wobble instead of running straight. The same FastNoise2 string or Blueprint Noise Editor class workflow as everywhere else in the window.
+
+<p><img width="436" alt="The Biome Offsets group: one noise field each for Biome Offset X, Y and Z" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/world-biome-offsets.png" /></p>
 
 - **Biome Offset X** (noise picker): per-X-axis shift of biome domains. Used to break up clean biome edges and create natural-looking transitions.
 - **Biome Offset Y** (noise picker): same for the Y axis.
 - **Biome Offset Z** (noise picker): same for the Z axis.
 
-Leave a slot empty if the corresponding axis does not need biome variation, the noise lookup is skipped for empty fields and the generator is a little faster as a result.
+Unlike every other noise field, what these three return is a distance: an output of `1.0` moves the biome sample by 100 m divided by the *Noise Scale*. Give each axis a seed of its own, because three axes on one identical field slide the whole biome map sideways instead of warping it.
+
+Leave a slot empty if the corresponding axis does not need biome variation. Each filled axis is a full extra noise pass, and the lookup is skipped for empty fields. A biome's Dual Switch and an instruction's Noise Filter can be read at the same moved position, see [Cross-biome smoothing](Biome-Configurations#cross-biome-smoothing-world-biome-offset).
 
 ### Planet Mode
 
-A single toggle that flips the generator's notion of "up" from world Z to a radial direction from the world origin. See [Flat Worlds and Planets](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Flat-Worlds-and-Planets) for what this changes and what it does not change.
+A single toggle that flips the notion of "up" for deco meshes from world Z to a radial direction from the world origin. See [Flat Worlds and Planets](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Flat-Worlds-and-Planets) for what this changes and what it does not change.
 
-- **Planet Mode** (checkbox): off for the standard flat layout, on for planetoid worlds.
+<p><img width="436" alt="The last three groups of the World page on a planet definition: Planet Mode checked, Deco Placement set to Surface, Simplified Base Material greyed out" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/world-planet-deco-performance.png" /></p>
+
+- **Planet Mode** (checkbox): off for the standard flat layout, on for planetoid worlds. The window marks it as an experimental feature.
+
+### Deco Meshes
+
+- **Deco Placement**: only matters on [ChunkSmooth](Shape-Generation#chunksmooth) layers and decides where a deco mesh's random choice comes from, meaning which mesh, where on the face, its rotation and its scale. *Surface* (default) draws it from the face's smoothed triangles, so terraforming nearby draws the decos there anew. *Block* draws it from the block and the face's direction, so a deco keeps its mesh, spot, rotation and scale while its face exists and moves with the surface. Cubic, Basic and Hexagonal chunks always draw from the block.
 
 ### Performance
 
-- **Simplified Base Material** (asset picker): the master material used for simplified LOD rendering on layers with *Use Simple Material* enabled. The material must expose a Vector parameter named *BaseColor*. The generator drives that parameter from each material's *Simplified Color* per block. When a material is picked here, a 128x128 thumbnail preview appears below the field so you can see what you have selected.
+- **Simplified Base Material** (asset picker): the master material used for simplified LOD rendering on layers with *Use Simple Material* enabled. The material must expose a Vector parameter named *BaseColor*. The generator drives that parameter from each material's *Simplified Color* per block. When a material is picked here, a 128x128 thumbnail preview appears below the field so you can see what you have selected. The field is greyed out until at least one LOD layer has *Use Simple Material* on, because nothing reads it before that.
 
-## 2. Resources Section
+## Resources Section
 
 Expand the **Resources** root in the tree to reveal nine sub-categories. Each one manages a single array on the WorldGenDef. Selecting a category shows the entry list in the middle panel, selecting an entry within that list opens the detail editor in the right panel.
 
@@ -143,218 +168,112 @@ Expand the **Resources** root in the tree to reveal nine sub-categories. Each on
 ### The nine sub-categories
 
 1. **Materials**
-<img width="1505" alt="WorldGenDeMaterial" src="https://github.com/user-attachments/assets/20931a88-3039-4bc0-b8f4-4269fbd13d16" />
 
-   The list of materials the world can use. Each entry references a Material Interface, a *Material Index*, a *Support Transparency* flag, a *Collision Profile Name* (default *BlockAll*), and a *Collision Enabled* mode (default *Query And Physics*), plus the *Simplified Color* for low-LOD rendering and the *Fragment Stability* knobs. Adding a fresh entry creates a default *BlockAll* / *Query And Physics* material with no asset assigned. The detail editor on the right exposes every property of the selected entry.
+<p><img width="896" alt="Resources, Materials: the list of the Black Forest definition in the middle, the detail editor of the selected material on the right" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/resources-materials.png" /></p>
+
+   The list of materials the world can use. Each entry references a Material Interface, a read-only *Material Index* (its position in the list, which the generator fills in), a *Support Transparency* flag, a *Collision Profile Name* (default *None*, which lets the LOD layer's collision settings apply to its blocks), and a *Collision Enabled* mode (default *Query And Physics*, read only while a profile is set), plus the *Simplified Color* for low-LOD rendering and the *Fragment Stability* knobs. Adding a fresh entry creates such a default material with no asset assigned. See [Collisions, Per-material overrides](Collisions#per-material-overrides). The detail editor on the right exposes every property of the selected entry.
 
 2. **Multi-Material Groups**
-<img width="1505" alt="WorldGenDefMulti" src="https://github.com/user-attachments/assets/d26bed33-3bb1-4d33-b6f4-1874fb51f57d" />
 
-   Each group holds up to 256 material slots and produces one master material on demand. Group 0 owns material indices 0 to 255, Group 1 owns 256 to 511, and so on. The list display shows `[<index>] <name> (<blend mode>, <active count>/256)` so you can see the group's blend mode and how many slots are filled at a glance. Adding a new group automatically pads the *Materials* array to `groups * 256` so the slots are addressable, entries are added to the *Materials* list as you populate the group. A **Build Multi-Material** button on each group's header runs the master-material generation pipeline that wires the slots through the [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) expression nodes.
+<p><img width="896" alt="Resources, Multi-Material Groups: the group list and the detail editor of group 0 with its Build Multi-Material button" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/resources-multi-material-groups.png" /></p>
+
+   Each group holds up to 256 material slots and produces one master material on demand. Group 0 owns material indices 0 to 255, Group 1 owns 256 to 511, and so on. The list display shows `[<index>] <name> (<blend mode>, <active count>/256)` so you can see the group's blend mode and how many slots are filled at a glance. Adding a new group immediately extends the *Materials* list to `groups * 256` entries, empty at first, so the slots are addressable. Populating the group means putting materials into those slots. A **Build Multi-Material** button on each group's header runs the master-material generation pipeline that wires the slots through the [Material Tools](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Material-Tools) expression nodes. Each group also carries *Height Blend* with *Height Blend Strength* and *Height Blend Depth*, a *World Position Offset* switch and a *Texture Layout* choice (*Separate*, *Packed* or *Texture Arrays*). All of them take effect with the next build, see [Multi-Material and Seamless Material Blending](Multi-Material-and-Seamless-Material-Blending).
 
 3. **Meshes**
-<img width="1505" alt="WorldGenDefMesh" src="https://github.com/user-attachments/assets/0f08cca5-a585-40da-9004-9a18c12c75a2" />
 
-   The list of mesh entries. Each entry covers one mesh that the generator can place on a block, with its own background material, transform offset, randomization knobs, *Use Direct Instancing* flag, and *Fragment Stability* settings. See [Instanced Static Mesh Support](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Instanced-Static-Mesh-Support) for what these entries cover.
+<p><img width="896" alt="Resources, Meshes: the mesh list and the detail editor of one mesh with the groups Mesh Entry, Transform, Direction, Mesh Manager and Collision" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/resources-meshes.png" /></p>
+
+   The list of mesh entries. Each entry covers one mesh that the generator can place on a block, with its own background material (the *Material* field: the material of the block that carries the mesh, which stays behind when the mesh is terraformed away), transform offset, randomization knobs, an *Instancing* choice (*Plugin Instancing*, *Direct (in the chunk mesh)* or *Engine Instancing*), a *Water Surface Height* for plants that float on water, and *Fragment Stability* settings. See [Instanced Static Mesh Support](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Instanced-Static-Mesh-Support) for what these entries cover.
 
 4. **Material Selectors**
-<img width="1505" alt="WorldGenDefMaterialSection" src="https://github.com/user-attachments/assets/e7cd52f0-480b-47a4-b10d-e2d45f1b0318" />
+
+<p><img width="896" alt="Resources, Material Selectors: the selector list and the detail editor of one selector" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/resources-material-selectors.png" /></p>
 
    Weighted-random material picks. Each selector holds a list of material entries with weights, the runtime picks one based on the weights. Selectors sit at indices that start at the *RandomMaterial* constant offset (0x00100000), so biome instructions can reference either a concrete material or a selector with the same field. The Asset Index Widget excludes the selector itself from its own dropdown to prevent self-reference loops.
 
 5. **Mesh Selectors**
-<img width="1505" alt="WorldGenDefMeshSection" src="https://github.com/user-attachments/assets/280f7aeb-a12e-4aea-8b83-b9231e86260e" />
+
+<p><img width="896" alt="Resources, Mesh Selectors: the selector list and the detail editor of one selector" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/resources-mesh-selectors.png" /></p>
 
    Same idea as Material Selectors, for meshes. Useful when a biome should drop one of several decorative meshes per spawn point.
 
 6. **Templates**
-<img width="1505" alt="WorldGenDefTemplates" src="https://github.com/user-attachments/assets/73ba1a20-0aea-4f6b-8cbd-f47a2fa708c3" />
+
+<p><img width="896" alt="Resources, Templates: the template list of the Micro Builder definition and the detail editor of one template with the groups Template, Placement, Random Transform, Ground Validation, Surface Detection and Ground Filter" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/resources-templates.png" /></p>
 
    The World Templates list. Each entry references a [Structure Template](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Structure-Templates) asset plus its placement settings (anchor offset, ground check mode, grid spacing, foundation depth, random rotation steps, mirror axes, and so on). Biomes reference templates by their entry's *Template Id* string.
 
 7. **Template Selectors**
-<img width="1505" alt="WorldGenDefTemplateSection" src="https://github.com/user-attachments/assets/c75c0b33-8bc7-4f0e-aa87-fc71206db1ed" />
+
+<p><img width="896" alt="Resources, Template Selectors: the selector list and the detail editor of one selector" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/resources-template-selectors.png" /></p>
 
    Weighted-random picks across the *Templates* list. Used by biomes when one of several structural variants should spawn.
 
 8. **Deco Meshes**
-<img width="1505" alt="WorldGenDefDecoMesh" src="https://github.com/user-attachments/assets/481a3b85-8fae-41fe-a832-3aa826084fb9" />
 
-   Lightweight decoration meshes (grass, flowers, pebbles) placed directly on polygon surfaces. Each entry holds a Static Mesh, a transform, randomization knobs, and a *Normal Mode* with tolerance that filters which surface orientations the decoration is allowed to land on. Deco meshes have no collision and are not stored in the cache, they regenerate on every chunk refresh.
+<p><img width="896" alt="Resources, Deco Meshes: the deco mesh list and the detail editor of one deco mesh" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/resources-deco-meshes.png" /></p>
+
+   Lightweight decoration meshes (grass, flowers, pebbles) placed directly on polygon surfaces. Each entry holds a Static Mesh, a transform, randomization knobs, and a *Normal Mode* with tolerance that filters which surface orientations the decoration is allowed to land on. Further fields cover how a deco sits on its face (*Random Position Offset*, *Spread Over Face*, *Align To Polygon Normal* with *Align Strength*) and how it behaves under water (*Water Surface Height*, *Min Water Stretch* and *Max Water Stretch* with their hold switches, *Water Stretch Edge Noise*). The details are on [Instanced Static Mesh Support](Instanced-Static-Mesh-Support#deco-meshes-decoration-bound-to-surfaces). Deco meshes have no collision and are not stored in the cache, they regenerate on every chunk refresh.
 
 9. **Deco Bindings**
-<img width="1505" alt="WorldGenDefDecoBinding" src="https://github.com/user-attachments/assets/3850cce4-d141-423e-ba62-aa33b0341113" />
 
-   Bindings between materials and the deco meshes that should appear on them. Each binding lists material indices and a weighted list of deco mesh entries, for example, "on every grass material, place 70% grass blades, 25% flowers, 5% mushrooms".
+<p><img width="896" alt="Resources, Deco Bindings: the binding list and the detail editor of one binding" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/resources-deco-bindings.png" /></p>
+
+   Bindings between materials and the deco meshes that should appear on them. Each binding lists material indices and a weighted list of deco mesh entries, for example, "on every grass material, place 70% grass blades, 25% flowers, 5% mushrooms". A binding also sets how many decos a block face gets, can be limited to one side of the biome's Dual Switch with *Branch*, and can test the block the decorated face looks into with *Material Above the Surface*. That last filter is how one ground material carries land plants on the shore and water plants on the lake bed.
 
 ### Middle and right panels
 
 The **middle panel** lists every entry in the selected category. Each row shows a thumbnail and an identifying name so you can scan the list visually rather than by index.
 
-The **right panel** opens a detail editor for the currently selected entry. Fields differ per type (a material asset picker for materials, a mesh picker with drop support for meshes, collision settings for deco meshes, and so on).
+The **right panel** opens a detail editor for the currently selected entry. Fields differ per type (a material asset picker for materials, a mesh picker with drop support for meshes, transform and normal settings for deco meshes, and so on).
 
 ### Features exclusive to the Config Window
 
 - **Thumbnail previews** for every asset, a large 64x64 preview next to the entry, plus 24x24 thumbnails inside every dropdown. This matters because every biome instruction references resources by **index**, and a thumbnail tells you instantly whether "index 7" is grass, stone, or a deco shrub.
 - **Drag and drop** from the Content Browser. Dropping an asset on the list adds it as a new entry. Dropping on an existing entry snaps the asset to that row instead, useful when you want to swap a resource without disturbing indices.
 - **Reference remapping on removal**. Remove a material from the list and every biome instruction that referenced it is updated automatically: references pointing at the removed index are set to *None*, and references pointing at any higher index are decremented so they still point at the right asset. Without this, deleting a material from the middle of the list would silently shift every downstream index and break any biome that used them.
-- **Multi-material group operations**. Remove from group, migrate to group, and merge operations all update asset indices for you, so you are never forced to re-save the whole world data after a reshuffle.
-- **Unused resource detection**. Flip the *Select Unused* checkbox to highlight resources that no biome instruction, selector, or template currently references, useful for cleanup before shipping.
+- **Multi-material group operations**. Moving a material into another group with **Move to Group** and folding checked entries into one with **Merge Into Selected** both update asset indices for you, so you are never forced to re-save the whole world data after a reshuffle.
+- **Unused resource detection**. Press **Select Unused** to check every resource that no biome instruction, selector, or template currently references, useful for cleanup before shipping.
 - **Clone**. Duplicate any entry in one click. Handy for making a "dirt variant" of an existing material without starting from scratch.
 
-## 3. Biomes Section
+## Biomes Section
 
-<img width="1505" alt="WorldGenDefBiome" src="https://github.com/user-attachments/assets/5bfa49d9-a59d-4413-bc79-ec260305d776" />
+Selecting **Biomes** in the tree shows the **Biomes Overview**, the list of every biome with the buttons that move the list between the definition and a DataTable. A biome opens in the **Biome Combined Panel**, and its instructions and templates get their own detail editors in the right panel. All of it is on [WorldGen Config Window: Biomes and LOD Layers](WorldGen-Config-Window-Biomes-and-LOD-Layers#biomes-section).
 
-Selecting **Biomes** in the tree shows the **Biomes Overview** in the middle panel.
+## LOD Section
 
-### Biomes Overview
+Selecting **LOD Layers** in the tree shows the layer list, and a layer opens its property editor in the right panel, with the groups Block Shape, Sizing, Collision, Shadows, Features, Simple Material, Direction Culling and Instanced Mesh. The groups are on [WorldGen Config Window: Biomes and LOD Layers](WorldGen-Config-Window-Biomes-and-LOD-Layers#lod-section).
 
-- **Source indicator** at the top: *Internal* or *External DataTable*, plus a validation status for the DataTable (struct match, row count, etc.).
-- **Full biome list**. Each row shows the biome name (or `Biome <N>` if it has no name), the instruction count summed across the 12 instruction stages, the template count from stage 12, and a `(Hidden)` badge when the biome's hidden flag is on.
-- **Buttons** along the top:
-  - `Export Internal to DataTable`: create a new DataTable asset from the internal list. Default name is `<WorldGenDefName>_BiomeDT`, default location is the WorldGenDef's package folder. Each biome row is named after its *Biome Name* if set, otherwise `Biome_<index>`.
-  - `Import DT to Internal`: copy the linked DataTable's rows into the internal list and disconnect the DataTable. The current internal list is replaced.
-  - `Disconnect DataTable`: stop using the external DataTable without copying rows into the internal list. Useful when you want to switch tables without merging.
-  - `+ Add Biome`: append a new empty biome entry to whichever source is currently active.
+## Style Section
 
-See [Biome Configurations](Biome-Configurations) for every per-biome field and the 12-stage instruction system in detail.
+**Style** sits second in the tree, right below World. A style swaps the look of a world without touching its shape: the same terrain, biomes and saves, drawn with a different set of meshes and materials and, if the style wants it, a different block shape. Each style is a **Style Pack** asset, and the Style page decides which one the generator runs with.
 
-### Biome Combined Panel
+<p><img width="896" alt="One hillside of the Black Forest example map drawn in nine styles, from Realistic over low-poly and retro looks to voxel and hexagon blocks. The terrain is the same in every view, and a label under each says whether the style's content comes with the plugin: Classic3D is included, the other eight are not" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/style-packs.jpg" /></p>
 
-Selecting a specific biome row (e.g. `Biome 0`) switches the middle panel to the **Biome Combined Panel**. The top of the panel is a header editor with the biome's global settings:
+<p><img width="448" alt="The Style page of a definition without a style: Active Style not set, the status line of the style pack, the Add Style Pack picker and New Style From Current with its Create button" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/style-page.png" /></p>
 
-- **Biome Name**: editable text. Used as the biome's identifying label and (when exporting) as the DataTable row name.
-- **Domain** (noise picker): the noise field that decides where the biome lives in the world. The recommendation is to make domains larger than the largest chunk so neighboring chunks always agree on which biome a block belongs to.
-- **Shaping**:
-  - *Domain Overlap* slider: how much of the biome's domain bleeds into neighboring biomes' domains, used for blending. This is the property [Biome Configurations](Biome-Configurations#domain-over) calls *Domain Over*.
-  - *DualSwitch Noise* (noise picker): a secondary noise whose sign picks between the two shape noises *GenA Noise* and *GenB Noise*, and with them which *Branch A* / *Branch B* instruction stages run. Both sides share the same domain but produce different surface results, so a single biome entry covers two visually-distinct sub-variants.
-  - *GenA Noise* / *GenB Noise* (noise pickers): the two terrain shape noises the DualSwitch selects between. See [Gen A and Gen B](Biome-Configurations#gen-a-and-gen-b).
-  - *Overlap* slider: the blend width between *GenA Noise* and *GenB Noise* across the DualSwitch boundary. See [Overlap](Biome-Configurations#overlap).
-  - *Overwrite World Ocean* checkbox: when on, this biome ignores the global ocean and exposes per-biome ocean fields (height, material, around-center toggle) so coastal or volcanic biomes can have their own water rules.
-- **Deco Binding filter**: a *Blacklist*/*Whitelist* toggle plus a list of binding indices. Lets a biome opt in or out of specific deco bindings without changing the global binding list.
-- **Remove Biome** button.
+- **Active Style**: the style the generator starts with, picked from the styles of every pack in *Style Packs* (in their order) followed by every other Style Pack in the project. *(not set)* keeps the definition's own meshes, materials and block shape. A running generator takes a new style when it starts again. Switching keeps the world's caches, only the cached polygons are rebuilt.
+- **Style Pack**: a read-only line that names the pack the Active Style found and what it holds (meshes, materials, level shapes, multi-material groups). It also tells you when that pack is not listed in *Style Packs*, because a packaged game only carries a pack that something references.
+- **Style Packs**: the definition's own packs, one row each. **Edit** opens the pack's page, **Remove** takes it off the list and leaves the asset alone, **Add Style Pack** puts an existing pack on the list.
+- **New Style From Current**: type a name and press **Create**. The window turns the definition's current setup into a Style Pack (every mesh and material it uses, every actor class its [Chunk Volumes](Biome-Configurations#chunk-volumes) place, the block shape of each LOD layer and its Multi-Material groups), saves it as `PDWGStyle_<name>` in a `Styles` folder next to the definition, lists it and makes it the Active Style. Applied as it is, such a pack changes nothing, which makes it the starting point for a style of your own and the way back to today's look.
 
-Below the header is a tree of 13 expandable stages. The first 12 are instruction stages, the 13th is templates.
+### Style Pack page
 
-| Stage | Purpose                          | Pass                |
-|------:|----------------------------------|---------------------|
-|   0   | Universal, Material 1            | Own chunk only      |
-|   1   | Universal, Material 2            | Cross-chunk scans   |
-|   2   | Universal, Mesh 1                | Own chunk only      |
-|   3   | Universal, Mesh 2                | Cross-chunk scans   |
-|   4   | Branch A, Material 1             | Own chunk only      |
-|   5   | Branch A, Material 2             | Cross-chunk scans   |
-|   6   | Branch A, Mesh 1                 | Own chunk only      |
-|   7   | Branch A, Mesh 2                 | Cross-chunk scans   |
-|   8   | Branch B, Material 1             | Own chunk only      |
-|   9   | Branch B, Material 2             | Cross-chunk scans   |
-|  10   | Branch B, Mesh 1                 | Own chunk only      |
-|  11   | Branch B, Mesh 2                 | Cross-chunk scans   |
-|  12   | Templates                        | Cross-chunk         |
+Every pack on the list is a child entry of **Style** in the tree. Selecting it opens the pack's editor:
 
-Refer to [A Guide about Biome Generation](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/A-Guide-about-Biome-Generation) for a conceptual walk-through.
+- **Style Name**: the name the Active Style list and the **Set Style** Blueprint node use.
+- **Level Shapes**: the block shape the style gives the LOD layers. A shape sets *Chunk Type*, *Block Tools*, *Use Multi Material* and *Collision Type*, and each of the four can stay on *(the level's own)*. With no shape the layers keep their own, with one shape every layer takes it, with more there is one per layer, coarsest first like the LOD Layers list.
+- **Volume Classes**: one row per actor class the definition's Chunk Volume rules place. Pick the class this style places there instead, a fog in the style's own colour for example. An empty field keeps the definition's class.
+- **Replacements**: the table that does the actual swapping. Each row shows one of the definition's own assets on the left (thumbnail, name, and how many positions of the definition hold it) and what the style puts there on the right. Pick an asset, drop one from the Content Browser, or clear the field to keep the definition's own. The table has a *Meshes* and a *Materials* part and a filter box on top.
+- **Fill From Folder**: fills the table in one go. Give it a content folder and a name ending such as `MidPoly`, and every mesh and material of the definition gets the asset in that folder that carries the same name with that ending. The result lists what was matched by a shortened name, so check that each of those is really the same asset.
+- **Ground Multi-Material** with its **Build** button: builds the Multi-Material of every group from the definition's block materials with the pack's materials in place, and stores it in the pack.
+- **Save Style Pack**: saves the pack asset.
 
-Each expanded stage contains a tree of instructions (stages 0-11) or template entries (stage 12). Every row has:
+A pack is keyed by the **names** of the definition's assets and never by references, so a pack that ships in a separate product only names that product's own assets. Whatever a pack leaves empty keeps the definition's own.
 
-- Up and Down buttons to reorder the entry within its stage.
-- Remove to delete the entry.
-- Clicking the row opens the **Instruction Detail Editor** (or **Template Detail Editor** for stage 12) in the right panel.
+Opening a Style Pack asset from the Content Browser brings up the same editor in a window of its own, **WorldGen Style Pack**, with a **Definition** picker on top that chooses whose assets the table shows on the left.
 
-Because instructions within a stage run in order, the up/down buttons are not cosmetic, they change evaluation order. The visible tree makes it obvious when two instructions contradict each other, which is much harder to spot in the standard array UI.
-
-### Instruction Detail Editor
-
-The right panel shows these fields for any selected instruction:
-
-- **Name**: optional label, useful for keeping long stages readable.
-- **Block / Mesh index**: the target asset, picked through an [Asset Index Widget](#asset-index-widget) with thumbnail and drag-and-drop.
-- **Block Material Filter**: a list of material indices plus an *Invert* flag. The instruction only fires on blocks whose material matches (or, when inverted, fails to match) the listed indices.
-- **Scan Material Filter**: same pattern, but evaluated on neighboring blocks during cross-chunk passes.
-- **Block Mesh Filter** and **Scan Mesh Filter**: mesh equivalents.
-- **Noise** (noise picker): the FastNoise2 string or Blueprint Noise Editor class that decides where the instruction fires inside the biome.
-
-### Template Detail Editor
-
-When a template is selected in stage 12, the right panel shows:
-
-- **Template Asset picker** with thumbnails and drag-and-drop.
-- **Transform**: Location, Rotation, and Scale rows, each with X, Y, and Z spinboxes.
-- **Spawn Noise** (noise picker): the noise field that decides where the template tries to spawn within the biome.
-- **Per-biome overrides** for foundation material, ground filter, surface indicator, and 2D surface noise. These fields let a single template asset behave differently in different biomes without you having to duplicate the template itself.
-
-Because templates are cross-chunk, editing them in the Config Window keeps you aware of the per-biome context: the overrides sit next to the transform and noise so you never lose track of which biome you are tweaking.
-
-## 4. LOD Section
-
-<img width="1505" alt="WorldGenDefLod" src="https://github.com/user-attachments/assets/9eb81d9e-d759-4369-96c2-9b415a9299c0" />
-
-Selecting **LOD** in the tree shows the LOD layer list in the middle panel. Each layer represents one step in the LOD stack, from the close-range high-detail chunks the player stands on to the far-range coarse chunks that fill the horizon.
-
-Selecting a layer opens its property editor in the right panel. The editor groups properties under bold headers similar to the World section, with one subtle difference: when the layer's source is an external DataTable, the editor adds a **Layer Name** field at the top that renames the DataTable row.
-
-### Layer header
-
-- The header shows `LOD Layer <index> (<row name>)` in DT mode, or just `LOD Layer <index>` in inline mode.
-- A **Remove Layer** button next to the header deletes the layer.
-
-### Block Shape
-
-- **Chunk Type** (enum): the geometry template for blocks at this LOD layer. Picking a new type also auto-assigns a matching *Block Tools* class so the layer keeps a working block configuration.
-- **Block Tools** (class picker): the Blueprint class that holds per-LOD feature toggles for the chosen chunk type. The detail editor inlines every property tagged with category *BlockDef* on the selected class, so you can edit the chosen block's defaults right inside the LOD layer without opening a separate Blueprint editor. Float, bool, int, and enum properties are all supported inline.
-- **Block Definition (\<Class\>)**: the inlined CDO properties of the *Block Tools* class. The list of fields here changes depending on which class is picked, this is where Cubic-specific bevels and crumple knobs, Smooth-specific polygon density and refine passes, and similar live for the layer.
-
-### Sizing
-
-- **Sector Count** (X, Y, Z): the chunk-streaming radius for this LOD layer, in chunks per axis. Multiplied by the layer's block and chunk multipliers, this becomes the layer's view distance in world units.
-- **Block Size Multi** (double, minimum 0.01): per-LOD multiplier on the base block size. Higher values produce coarser, larger blocks.
-- **Chunk Size Multi** (X, Y, Z): per-axis multiplier on the chunk's block-count.
-- **Noise Sample Detail Level** (int, -1 disables): when set, the layer's surface noise is evaluated as if it were running at the given coarser LOD index. Useful when you want the look of a lower LOD without also changing the block size.
-
-### Collision
-
-- **Collision** (bool): the master switch. When off, no collision is generated for this layer. When on, the rest of the collision fields appear.
-- **Collision Profile**: the Unreal collision profile name applied to chunks at this layer.
-- **Collision Enabled**: standard *No Collision* / *Query Only* / *Physics Only* / *Query And Physics* enum.
-- **Collision Type**: the geometry algorithm. *Box* (greedy box merge) is fastest and ideal for cubic chunks, *Convex* covers beveled and crumpled chunks, *HexBox* and *HexBox5* are specific to hexagonal geometry, *HexBox* is the cheaper variant but needs near-equilateral hexagons, *HexBox5* works on any aspect ratio at higher body count.
-- **Collision Size Offset** (float, -10 to +10, scaled by block factor): grows or shrinks every collision body by this amount. Positive values extend hitboxes outward, negative values shrink them.
-
-### Shadows
-
-- **Shadows** (bool): chunk meshes at this layer cast shadows when on.
-- **Affect Lumen** (bool): chunk meshes contribute to Lumen GI and Distance Field Lighting. Disable on far-LOD layers to reduce update cost, the toggle takes effect at the next world restart because chunks have to be reassigned to the right component pool.
-- **Cache Partially Visible Groups** (bool): also cache draw commands for chunk groups that are only partly visible. Recommended on for coarse layers, off for the finest layer, see [the LOD reference](LOD-and-View-Range#shadows) for the trade-off.
-
-### Features
-
-- **Transparency Support** (bool): generate the extra polygons for [Transparency Polygons](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Transparency-Polygons) on this layer.
-- **Render Chunk Border** (bool): debug aid that draws chunk edges so you can see boundaries while authoring.
-- **Render Instanced Meshes** (bool): toggle whether World Mesh instances render at this layer at all. Off on a layer means no trees, props, or structural meshes show up there.
-- **Use Multi Material** (bool): switches the layer to multi-material rendering through the master material defined by the matching Multi-Material group.
-- **Debug Material** (asset picker): a single material that overrides everything on the layer when debug rendering is active. Useful for visualizing which layer a piece of terrain belongs to.
-
-### Simple Material (mutually exclusive with Multi-Material)
-
-When *Use Multi Material* is off, the panel exposes:
-
-- **Use Simple Material** (bool): replaces complex materials with flat-color approximations driven by the *Simplified Color* on each material entry. Used together with the *Simplified Base Material* set in the World section. Mutually exclusive with multi-material rendering.
-
-### Direction Culling
-
-- **Direction Cull** (bool): the master switch. Triangles facing away from the registered walker are culled at chunk-build time. Affects the visual mesh only, collision and ray tracing are unaffected.
-- **Direction Cull Tolerance** (float, -1 to 0): dot-product threshold between the triangle normal and the walker direction. *0* keeps only the front-facing 90 degrees, *-1* keeps everything. Default *-0.5*.
-- **Direction Regen Threshold** (float, -1 to 1): how far the walker has to rotate before chunks regenerate their culled mesh. *0.5* is roughly 60 degrees, *0* is 90 degrees, *-0.5* is 120 degrees.
-
-### Instanced Mesh
-
-- **Instanced Mesh Collision** (bool): enables collision on instanced meshes (trees, rocks) at this layer. Reveals the next two fields when on.
-- **IM Collision Profile** (FName): collision profile for the instances.
-- **IM Collision Enabled** (enum): collision-enabled mode for the instances.
-- **Instanced Mesh Shadows** (bool): instanced meshes cast shadows.
-- **Instanced Mesh Affect Lumen** (bool): instances contribute to Lumen. Same trade-off as the chunk-mesh equivalent above, takes effect at the next ISM rebuild.
-- **Enable Deco Meshes** (bool): decoration meshes (grass, surface clutter) render on this layer. Typically only on the finest layer.
-
-The right panel is scrollable, so the property list expands cleanly even on shorter monitors.
+At runtime the generator actor offers the matching Blueprint nodes: **Get Available Styles** lists the styles, **Set Style** picks one for the next start in place of the definition's Active Style, and **Get Active Style** tells you which one is running. **Set Style** is refused while the generator runs.
 
 # Reusable Widgets
 
@@ -370,6 +289,10 @@ Used everywhere you pick a material, mesh, template, or deco mesh by index.
 - Browse to Asset (sync the Content Browser) and Open in editor buttons.
 - When used inside a selector, the widget excludes the selector itself from the dropdown, preventing infinite recursion.
 
+<p><img width="604" alt="The Asset Index Widget on the Ocean Default Material row with its dropdown open: 1 the thumbnail of the selected asset, 2 the dropdown with a small thumbnail per entry, 3 browse to the asset, 4 open the asset" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/asset-index-widget.png" /></p>
+
+In the picture: the thumbnail of the selected asset (1), the dropdown (2), browse to the asset (3) and open the asset (4).
+
 The widget's job is to turn "integer index into an array I can't see" into a visual, drag-and-drop operation. It is probably the single biggest usability win the Config Window provides.
 
 ## Noise Picker (Dual Mode)
@@ -381,9 +304,15 @@ Used for every noise field in the window, biome Domain, Dual Switch, instruction
 - Browse to BP and Open BP in editor buttons next to the class picker.
 - The string field supports normal copy/paste, so transplanting a noise between fields is a select-and-paste operation.
 
+<p><img width="446" alt="A noise field in the Shaping group, its parts numbered: 1 the FastNoise2 string, 2 the noise Blueprint picker, 3 the field menu, 4 browse to the Blueprint, 5 open the Blueprint" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/noise-picker.png" /></p>
+
+In the picture: the FastNoise2 string (1), the noise Blueprint picker (2), the field menu (3), browse to the Blueprint (4) and open the Blueprint (5).
+
 ### The field menu
 
 Every noise field carries a **▾** button at the end of its row, and the text box answers a right-click with the same menu. The button is the only way in for the Blueprint half, which handles its own mouse input.
+
+<p><img width="644" alt="The field menu of the World Gen noise field, opened from the button at the end of its row: the groups Copy This Noise, From The Clipboard and This Field, and Add height map at the bottom" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/WorldGen-Config-Window/noise-field-menu.png" /></p>
 
 The full list of actions, what each one does, and the formats involved are on [Noise Text Format](Noise-Text-Format#the-field-menu). In short:
 
@@ -409,13 +338,13 @@ Every noise field has a second, hidden row: a [Height Map](Height-Maps) that eit
 
 Used for the material and mesh filter arrays on biome instructions and for the deco binding filter on biomes.
 
-- *Invert* checkbox: applies a NOT to the whole filter, so "not grass and not dirt" is one toggle away from "grass and dirt".
+- **Activate Blacklist** checkbox: turns the list from "only these" into "all but these", so "not grass and not dirt" is one toggle away from "grass and dirt".
 - Each entry is an index dropdown plus a Remove button.
 - *+ Add* appends a new entry (default index 0).
 
 ## Transform Editor
 
-A compact three-row editor: Location, Rotation, and Scale, each with X, Y, and Z spinboxes. Used by the Template Detail Editor and anywhere else in the window that exposes a Transform field.
+A compact three-row editor: Location, Rotation, and Scale, each with X, Y, and Z spinboxes. Used wherever the window exposes a Transform field, the **Offset** of a mesh entry or a deco mesh entry for example.
 
 # DataTable Workflow
 
@@ -424,7 +353,7 @@ The window supports a smooth back-and-forth between **internal arrays** and **ex
 - **Internal mode.** The arrays live inside the WorldGenDef Blueprint. This is the easiest place to start, no additional assets to juggle, and everything travels with the Blueprint.
 - **External DT mode.** The arrays come from a DataTable asset. This is great for sharing biomes across multiple WorldGenDefs, or for teams where biomes and code are authored by different people.
 
-Both modes are first-class: the window does not care which one you are on, and the same buttons are available in either mode. You can migrate between them at any time without losing data.
+Both modes are first-class: the window does not care which one you are on, and the same buttons are available in either mode. You can migrate between them at any time. **Import DT to Internal** replaces the internal list with the table's rows, and no migration ever changes the DataTable asset itself.
 
 While you are editing in DT mode, the window holds **working copies** of the rows in memory. Nothing is written until you press Save, which syncs the working copies back to the source DataTable. This means you can experiment freely: closing the window without saving is a clean discard.
 
@@ -436,9 +365,9 @@ If you point the window at a DataTable whose row struct doesn't match the expect
 
 | Button                         | Effect                                                                                         |
 |--------------------------------|-----------------------------------------------------------------------------------------------|
-| `Export Internal to DataTable` | Author a new DataTable asset from the current internal array. Default name is `<WorldGenDefName>_BiomeDT`/`<WorldGenDefName>_ChunksDT`, default location is the WorldGenDef's package folder. |
-| `Import DT to Internal`        | Copy the linked DataTable's rows into the internal array, then disconnect the DataTable. The current internal list is replaced. |
-| `Disconnect DataTable`         | Stop using the external DataTable without copying rows into the internal list.                |
+| `Export Internal to DataTable` | Biome list only. Author a new DataTable asset from the current internal array. Default name is `<WorldGenDefName>_BiomeDT`, default location is the WorldGenDef's package folder. |
+| `Import DT to Internal`        | Copy the linked DataTable's rows into the internal array, then disconnect the DataTable. The current internal list is replaced. On the LOD layer list the button reads `Import from DT`. |
+| `Disconnect DataTable`         | Stop using the external DataTable without copying rows into the internal list. On the LOD layer list the button reads `Disconnect DT`. |
 
 # Validation and Warnings
 
@@ -462,7 +391,7 @@ For most users, the Config Window is the recommended entry point to the plugin.
 2. **Thumbnail-driven asset selection.** You see what you are picking, rather than memorizing indices.
 3. **Guided tree navigation.** Prevents you from getting lost among thousands of properties.
 4. **Drag and drop.** Significantly faster than copy-pasting asset paths.
-5. **All-in-one.** World settings, resources, biomes, and LOD, one window, one Save button.
+5. **All-in-one.** World settings, styles, resources, biomes, and LOD, one window, one Save button.
 6. **Built-in validation.** Reference integrity, DataTable struct checking, and asset existence are enforced for you.
 7. **Auto-save features.** Simplified Color sampling and BlockTools Blueprint authoring happen automatically on Save so your settings actually survive editor restarts.
 8. **Reference remapping.** Deleting a resource updates every biome instruction that referenced it, so cleanup never silently breaks your world.
@@ -473,7 +402,7 @@ Advanced users still have full access to the underlying structs via the standard
 
 A reasonable starting flow for a brand-new setup:
 
-1. Create a WorldGenDef Blueprint (Content Browser: Right-click, Blueprint Class, pick the `UWorldGenDef` parent class).
+1. Create a WorldGenDef Blueprint (Content Browser: Right-click, Blueprint Class, pick the **World Gen Def** parent class) and put it into the **World Gen Def Type** field of your generator actor. That field is how a world gets its definition.
 2. Open the Config Window (menu or double-click).
 3. Populate the Resources section with at least a few materials and meshes, drag them in from the Content Browser.
 4. Add biomes in the Biomes Overview.
@@ -496,7 +425,10 @@ For those, fall back to the standard editors as usual. The Config Window's Save 
 
 # Where to go next
 
+- **The Biomes and LOD Layers areas group by group**: [WorldGen Config Window: Biomes and LOD Layers](WorldGen-Config-Window-Biomes-and-LOD-Layers).
+- **The render settings of the project**: [Performance Tuning, WorldGen Render Settings](Performance-Tuning#worldgen-render-settings).
 - **Per-biome field reference, the 12-stage instruction system, and templates**: [Biome Configurations](Biome-Configurations).
+- **Chunk Volumes per biome**: [Biome Configurations, Chunk Volumes](Biome-Configurations#chunk-volumes).
 - **Per-LOD field reference, sizing, feature switches**: [LOD and View Range](LOD-and-View-Range).
 - **Per-template options for the four chunk types** (Bevels, Crumple, Soft Normals, Poly Density, Refine Passes): [Shape Generation](Shape-Generation).
 - **Authoring noise visually**: [Blueprint Noise Editor](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/Blueprint-Noise-Editor), the alternative to FastNoise2 strings used by the dual noise picker.

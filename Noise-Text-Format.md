@@ -14,7 +14,7 @@ The `.fnoise` form is the one this page is about. It is what you paste into a ch
 
 ## The same graph, twice
 
-This is *Hillland*, one of the noise Blueprints the plugin ships: a fractal added to a ground plane, then stretched flatter in Z.
+This is *Hillland*, a small terrain graph: a fractal added to a ground plane, then stretched flatter in Z.
 
 ```
 fnoise 1
@@ -54,6 +54,8 @@ DomainAxisScale {
 }
 ```
 
+<p><img width="896" alt="The same graph as Blueprint nodes in the GetNoiseRef function of a noise Blueprint: Simplex and two Constants feed Fractal FBm, Add joins it with a Gradient, Domain Axis Scale stretches the sum and goes to the Return Node" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Noise-Text-Format/hillland-graph.png" /></p>
+
 As an encoded string the same graph is this:
 
 ```
@@ -70,7 +72,11 @@ A string this plugin writes spells out **every** member of every node, including
 
 ## The field menu
 
-Everything happens on the noise field itself. Right-click the text box, or use the **▾** button at the end of the row. The button is the only way in for the Blueprint half, which handles its own mouse input.
+Everything happens on the noise field itself. Right-click the text box, or use the **▾** button at the end of the row. A noise field has two halves, a text box for the string and a picker for a noise Blueprint. On the Blueprint half the button is the only way in, because the picker handles its own mouse input.
+
+<p><img width="436" alt="The noise fields of the Shaping group, the menu button at the end of the World Gen row marked" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Noise-Text-Format/noise-field.png" /></p>
+
+<p><img width="644" alt="The field menu opened: Copy as FastNoise2 string and Copy as .fnoise text, then Paste noise, Create Noise Blueprint from clipboard and Overwrite this Blueprint from clipboard, then Turn the string into a Noise Blueprint, Bake this noise into a Height Map, Preview this noise and Clear, and Add height map" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Noise-Text-Format/field-menu.png" /></p>
 
 ### Getting a noise out
 
@@ -82,7 +88,7 @@ Both work whether the field holds a string or points at a Blueprint.
 ### Putting a noise in
 
 - **Paste noise (either format)**: reads the clipboard, recognises which form it is, and stores the compact one. You can also paste or type `.fnoise` text straight into the box, it is converted when you commit it. Whitespace is insignificant, so a whole graph fits on one line if you want it to.
-- **Create Noise Blueprint from clipboard...**: same input, but written to a new Blueprint asset, and the field is pointed at it.
+- **Create Noise Blueprint from clipboard...**: same input, but written to a new Blueprint asset, and the field is pointed at it. A save dialog asks where to put the asset, it suggests `/Game` and the name `BP_NewNoise`.
 - **Turn the string into a Noise Blueprint...**: takes what is already in the field and does the same.
 - **Overwrite this Blueprint from clipboard**: replaces the graph inside the Blueprint the field points at. The asset keeps its identity, so every other field using it follows along. The package is left dirty, save it as you would any other asset edit.
 
@@ -163,7 +169,7 @@ A binding must be defined before it is used, which is also why a graph cannot de
 
 ### Numbers
 
-Ordinary decimals, and exponent notation (`1e-5`) is accepted. Whole-number members reject a fractional literal rather than truncating it. Written output uses the shortest decimal that reads back as exactly the same 32-bit float, so `0.6` stays `0.6` and never becomes `0.600000024`.
+Ordinary decimals, and exponent notation (`1e-5`) is accepted. Whole-number members reject a fractional literal rather than truncating it. Written output uses the shortest decimal that reads back as exactly the same 32-bit float, so `0.6` stays `0.6` and never becomes `0.600000024`. The rare value with no decimal spelling, an infinity or a NaN, is written as `bits(0x7F800000)`, which you can also type by hand.
 
 ---
 
@@ -186,6 +192,8 @@ Parameters you do not write take the defaults below, and a bundle with all defau
 
 The same six exist as Blueprint functions under the *FastNoiseBundles* category.
 
+<p><img width="896" alt="The six bundles SpawnMask, SphereDomain, WarpAxisField, AirClampScale, TerrainBase and Normalize, each with the chain of nodes it expands to" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Noise-Text-Format/bundles-expand.png" /></p>
+
 ---
 
 ## The node palette
@@ -201,13 +209,15 @@ Its carrier asset is an object reference, and FastNoise2 members are float, int,
 ```
 HeightMap {
     Interpolation = Linear
-    U Tiling = Repeat
-    V Tiling = Repeat
-    W Tiling = ClampEdge
-    Border Value = 0
+    UTiling = Repeat
+    VTiling = Repeat
+    WTiling = ClampEdge
+    BorderValue = 0
     HeightMapAsset = "/Game/HeightMaps/HM_Island"
 }
 ```
+
+<p><img width="411" alt="The HeightMap node in a noise Blueprint with a Height Map asset picked on its Map pin, the reference the text form writes as HeightMapAsset" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Noise-Text-Format/height-map-node.png" /></p>
 
 `HeightMapAsset` is quoted because a path carries slashes and dots the token grammar would otherwise take apart. It is written even when empty, so a graph exported with no map assigned reads back as one with no map assigned.
 

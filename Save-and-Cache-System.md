@@ -12,11 +12,13 @@ The save holds **player edits**: every block you terraformed, every mesh you pla
 
 So the cache is throwaway, the save is precious. The two systems use different folders, different file formats, and different lifecycles, so we never accidentally lose a save while clearing a cache.
 
+<p><img width="896" alt="Two stores side by side: the cache holds what the generator computes and is safe to delete, the save holds what players changed and cannot be built again" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Save-and-Cache-System/cache-and-save.png" /></p>
+
 ---
 
 # Cache System
 
-The cache stores chunk data the generator has already computed, indexed by the seed and the chunk grid position. When the player walks back into an area, the generator reads the cache instead of running noise, that can be an order-of-magnitude speed-up.
+The cache stores chunk data the generator has already computed, indexed by the seed and the chunk grid position. When the player walks back into an area, the generator reads the cache instead of running noise, that can be an order-of-magnitude speed-up. Every cache file carries a fingerprint of the world configuration, so after a change to the definition the generator ignores the outdated files on its own.
 
 ## How it works
 
@@ -24,7 +26,9 @@ Cache data lives in two places: an in-memory layer for hot chunks, and an on-dis
 
 A separate **file pre-generation** pipeline runs ahead of the player on its own thread pool, writing chunk files to disk before the player arrives. See **Max File Tasks** in [Performance Tuning](Performance-Tuning) for the related thread settings.
 
-The pipeline prioritizes what the player is about to need: when a chunk becomes visible with content, its finer-detail child batches jump the queue ahead of the generic frontier expansion, so templates and details are ready before those chunks have to render. [Max File Seed Requests Per Call](World-Generator#chunk-world-threads) caps how many of these proactive requests run at once, and `0` turns proactive pregeneration off entirely.
+The pipeline prioritizes what the player is about to need: when a chunk becomes visible with content, the cache files of its finer chunks are written first, ahead of the general pre-generation around the player, so templates and details are ready before those chunks have to render. [Max File Seed Requests Per Call](World-Generator#chunk-world-threads) caps how many of these proactive requests run at once, and `0` turns proactive pregeneration off entirely.
+
+<p><img width="896" alt="Generator threads fill the cache in memory, entries over Max Cache Mem Use move to the cache on disk and are read back when needed, and the file pre-generation writes files to disk ahead of the walker" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Save-and-Cache-System/cache-layers.png" /></p>
 
 ## Cache settings
 
@@ -43,9 +47,13 @@ How much cache data is allowed to live in RAM at any time, in MiB. Default **102
 The folder where on-disk cache files live. A few patterns work well:
 
 - **Per-seed subfolders.** Make Cache Target something like `Saved/ChunkCache/Seed_123456/`. This way, deleting a seed's folder wipes only that world's cache.
-- **Project-relative paths.** On shipping builds, put this under `FPaths::ProjectSavedDir()`: never inside the cook, where it would be read-only.
+- **Full paths.** The generator hands the text of the field to the file system as it is and does not put the project folder in front of it. A relative path is therefore resolved against the working directory of the running process, which is not the same folder in the editor and in a packaged game. Build the path from the project's Saved directory instead (**Get Project Saved Directory** in Blueprint, `FPaths::ProjectSavedDir()` in C++) and end it with a `/`. Never point it inside the cooked content, where it would be read-only.
 
-If you leave Cache Target empty, the generator uses its default location.
+<p><img width="520" alt="The Chunk World Cache category in the Details panel of a ChunkWorld actor: Use Cache, Max Cache Mem Use, Max Save Mem Use, Cache Target, Save Target and Auto Save, and the Chunk World Memory category below it" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Save-and-Cache-System/details-cache.png" /></p>
+
+If you leave Cache Target empty, the generator uses the relative folder `ChunkWorldCache/`, relative to the working directory as described above. An empty [Save Target](#save-target) becomes `ChunkWorldSave/` the same way.
+
+<p><img width="896" alt="An example folder tree: a Cache Target with chunk files, mesh files and the large template registry, and a separate Save Target with files named the same way plus _material_mapping.dat" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Save-and-Cache-System/folders.png" /></p>
 
 ### Cache Arena Size
 
@@ -55,7 +63,7 @@ The pool-allocator arena that backs cache I/O buffers. Default **128 MiB**. Larg
 
 ### Save Arena Size
 
-The pool-allocator arena that backs the in-memory save buffers (the structures that hold pending save data before it is written to disk). Default **1 MiB**. Pool allocators are faster than ad-hoc allocations for the bursty allocation patterns of save I/O. Raise it if you terraform huge volumes in a single frame and see save-related stalls or allocator failures, the default is enough for typical per-block edits.
+The pool-allocator arena that backs the in-memory save buffers (the structures that hold pending save data before it is written to disk). Default **64 MiB** on ChunkWorld and ChunkWorldShell, **1 MiB** on ChunkWorldCore and ChunkWorldBase. Pool allocators are faster than ad-hoc allocations for the bursty allocation patterns of save I/O. Raise it if you terraform huge volumes in a single frame and see save-related stalls or allocator failures, the default is enough for typical per-block edits.
 
 ### Chunk Cache File Size
 
@@ -73,6 +81,8 @@ The save stores player edits, every block you terraformed, every mesh you placed
 
 Behind the scenes, saves use the same disk format as the cache, but they live in a separate folder, and eviction treats them more carefully than the caches. **Max Save Mem Use** (default `1024` MiB) caps how much RAM loaded save data may hold, custom values and cached polygon blobs included. When the cap is reached, the oldest unreferenced save files are written to disk and unloaded, nothing is lost, re-reading them later is a plain file load. The cap only acts when **Auto Save** is on: without it the cleanup pass skips the save managers by design, so nothing is ever unloaded behind your back while manual saving is your responsibility. Saves also carry an extra file, the asset mapping, that records which material indices and mesh indices map to which assets. The mapping is what lets the save survive when you rename or reorder assets in the project.
 
+<p><img width="896" alt="With Auto Save on an edited chunk is written to disk in the background and read again when needed, with Auto Save off it stays in memory until you save manually" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Save-and-Cache-System/save-lifecycle.png" /></p>
+
 ## Save settings
 
 ### Save Target
@@ -83,11 +93,17 @@ The folder where save files live. Treat this exactly like Cache Target: under `F
 
 Default **on**. Modified chunks are flushed to disk on a background cadence so memory can be reclaimed as chunks leave range.
 
-Turn it off only if you want to buffer all changes until the player explicitly saves. The trade-off: with Auto Save off, modified chunks stay in RAM forever until you either save manually or unload the world. Watch your memory use.
+Turn it off only if you want to buffer all changes until the player explicitly saves. The trade-off: with Auto Save off, modified chunks stay in RAM until you call **`Manual Save`**. Stopping the generator does not save them either, so everything since the last Manual Save is lost when the generator stops. Watch your memory use.
+
+### Max Save Mem Use
+
+**Max Save Mem Use** (default `1024` MiB, ChunkWorld only) caps how much save data stays in RAM. That is more than player edits: the [Poly Cache](#poly-cache) blobs of every rendered chunk live in the save lane too, so the number grows during a long session even when nobody terraforms. Once the cap is exceeded, the same cleanup that serves the caches writes the oldest unreferenced save files to disk and unloads them. Nothing is lost, reading them again later is a plain file load.
+
+The cap relies on [Auto Save](#auto-save). With Auto Save off the cleanup skips the save data by design, and the cap has no effect.
 
 ### Custom Data Arena Size
 
-Default **1 MiB**. The arena for the per-block custom integer data you attach via the terraforming API (block age, damage state, faction ownership, that kind of thing). The default is small because custom data is heavily compressed: blocks at their default value consume no arena space at all.
+Default **32 MiB** on ChunkWorld and ChunkWorldShell, **1 MiB** on ChunkWorldBase. The arena for the per-block custom integer data you attach via the terraforming API (block age, damage state, faction ownership, that kind of thing). Custom data is heavily compressed: blocks at their default value consume no arena space at all.
 
 Raise this only if your game uses custom data densely.
 
@@ -99,7 +115,7 @@ Generating a chunk has two expensive halves: evaluating the noise (which the [ca
 
 The **Poly Cache Enabled** toggle on the [World Generator](World-Generator#chunk-world-cache) actor is on by default. The trade is a few KB per chunk of extra disk and RAM in exchange for a major CPU reduction whenever the player revisits terrain. You can toggle it at runtime, when off, the generator simply recomputes polygons on every visit and neither reads nor writes the stored data.
 
-Why is there no cleanup button for it? The stored polygons invalidate themselves automatically whenever they could no longer match the world: when the world configuration changes, and when the chunk or one of its 27 neighbors is edited. You never have to clear it by hand.
+Why is there no cleanup button for it? The stored polygons invalidate themselves automatically whenever they could no longer match the world: when the world configuration changes, and when the chunk or one of its 26 neighbors is edited. You never have to clear it by hand.
 
 ---
 
@@ -109,16 +125,22 @@ A handful of Blueprint-callable functions on the [World Generator](World-Generat
 
 ## Cache management
 
-- **`Delete Cache`**: Deletes every file inside the Cache Target folder. Saves are untouched. The generator must be stopped before calling this, otherwise cache files may be in use. Useful for forcing full regeneration during debugging or after a noise modification that invalidates existing cache.
+- **`Delete Cache`** *(ChunkWorld only, the smaller variants have no cache)*: Deletes every file inside the Cache Target folder. Saves are untouched. The generator must be stopped before calling this, otherwise cache files may be in use. Useful for forcing full regeneration during debugging, and for freeing disk space: cache files of an older configuration are ignored by the generator but stay on disk until you delete them.
 - **`Open Cache Folder`**: Opens the Cache Target in the host OS's file browser. Editor convenience for manual inspection.
+
+<p><img width="532" alt="The Blueprint nodes Delete Cache and Open Cache Folder, both with a Chunk World as their target" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Save-and-Cache-System/cache-nodes.png" /></p>
+
+<p><img width="896" alt="A graph that rebuilds the cache: a custom event runs Stop Gen, then Delete Cache, then Start Gen on the same Chunk World" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Save-and-Cache-System/rebuild-cache-graph.png" /></p>
 
 ## Save management
 
 - **`Manual Save`**: Flush all pending edits to disk immediately. **Blocks the game thread** until the write completes, acceptable at the end of a scene, before a quit, or after large terraforming operations, but do not call this every frame.
 - **`Delete Save`**: Erase all save files. Player edits are lost. The in-memory RAM cache remains, so if the generator is currently running, terraformed changes still exist in memory and will be rewritten on next save. For a clean wipe, stop the generator first.
 - **`Open Save Folder`**: Opens the Save Target in the file browser.
-- **`Discover Saved Chunks`**: Scan the Save Target folder and queue every saved chunk for loading. Useful at game start when the player is reentering a world they previously saved.
+- **`Discover Saved Chunks`**: scans the Save Target folder and queues every saved chunk for loading. It is a C++ function only, there is no Blueprint node for it, and the streaming variants (ChunkWorldShell and ChunkWorld) ignore it because their walkers decide what loads.
 - **`Delete Folder`**: Static helper to delete an arbitrary folder path. Use this for custom save/slot management where you have folders not covered by Cache Target or Save Target.
+
+<p><img width="595" alt="The Blueprint nodes Manual Save, Delete Save, Open Save Folder and Delete Folder. Delete Folder has no target, it takes a Target Folder Path" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Save-and-Cache-System/save-nodes.png" /></p>
 
 For multiplayer, the server is authoritative for saves. Clients receive their authority's view through the [Networking](Networking-and-Multiplayer) layer, not from their own local saves.
 
@@ -130,35 +152,39 @@ Each block can carry a small array of custom integer values, block HP, damage st
 
 Three Blueprint-callable setters cover the common patterns:
 
-- **`Set Block Custom Value By Block World Pos`**: set one value on one block.
-- **`Set Block Custom Values By Block World Pos`**: set the whole array on one block.
+- **`Set Block Custom Value By Block World Pos`**: set one slot on one block.
+- **`Set Block Custom Values By Block World Pos`**: set one slot on many blocks at once, one value per position.
 - **`Set Block Custom Values By Block World Pos Async`**: same, but fire-and-forget.
 
 Custom values are saved with the rest of the block data, but with a twist: blocks that still hold the **default value** (configured in the [Custom Feature Defaults array](Custom-Block-Values#configuration) on the [World Section, General group](WorldGen-Config-Window#general)) are compressed out of the save entirely. Choose sensible defaults, for example, `100` for "block HP", and your save files stay small until the player actually starts modifying.
 
 Custom values survive LOD swaps and persist across sessions exactly like terraformed blocks.
 
-![TODO: Custom block values shown in a debug HUD next to a block, illustrating how a "block HP" custom value drives a damage indicator.]()
-
 ---
 
 # Save Repair after asset renames
 
-This is the part where save files can go wrong. Saves don't store asset paths, they store **indices** into the material list, mesh list, and biome list. So if you rename a material asset, or reorder the [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list), the indices in your save files no longer point at the right things.
+This is the part where save files can go wrong. Saves don't store asset paths, they store **indices** into the material list, mesh list, and biome list. So if you reorder the [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list), insert an entry in the middle or remove one, the indices in your save files no longer point at the right things. A renamed or moved asset keeps its index, but the save still remembers its old path.
 
-The mapping file (a JSON next to the save data) is what makes recovery possible. It records the asset paths that each index pointed at when the save was written. If you change the project's asset layout afterward, the plugin gives you Blueprint-callable repair functions to validate and remap the indices, but it does not auto-repair. The choice of how to translate old indices to new ones is project-specific (replacing a material with a different one, merging two materials into one, dropping orphans), so you wire the repair into your own save-load flow and decide the policy yourself.
+The mapping file (`_material_mapping.dat`, a small binary file stored with the save data) is what makes recovery possible. It records the asset paths that each index pointed at when the save was written. The generator checks it at every start and refuses to start while it does not match the current lists, the Output Log then says `Save mapping validation FAILED`. If you change the project's asset layout afterward, the plugin gives you Blueprint-callable repair functions to validate and remap the indices, but it does not auto-repair. The choice of how to translate old indices to new ones is project-specific (replacing a material with a different one, merging two materials into one, dropping orphans), so you wire the repair into your own save-load flow and decide the policy yourself.
+
+<p><img width="896" alt="Blocks in a save store material index 3, which meant Rock when the save was written. After a new entry is inserted into the list index 3 reads Sand. The mapping file keeps the asset path behind every index" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Save-and-Cache-System/save-indices.png" /></p>
 
 ## Repair workflow
 
 A typical repair after, say, renaming a material:
 
-1. Stop the generator. Save repair cannot run while the generator is active.
-2. Call **`Validate Save Mapping`**. This compares the mapping file against the current WorldGenDef. The result tells you which indices are still valid, which are stale, and which assets are missing.
-3. If everything still resolves: call **`Write Save Mapping`** to update the mapping file with the current asset layout, and you're done.
-4. If indices need to move (you reordered the material list, for example): call **`Remap Save Indices`**: this rewrites every block's index in the save files according to the new layout.
-5. If assets are outright missing: the validation report tells you which ones. Either restore the assets, or accept that those blocks will be set to a placeholder material on next load.
+1. Stop the generator before you change anything. **`Validate Save Mapping`** is safe to call at any time, **`Remap Save Indices`** refuses to run while the generator is active.
+2. Call **`Validate Save Mapping`**. This compares the mapping file against the current WorldGenDef. It returns whether the two match, and a text report that names every index whose asset changed.
+3. If only names or paths changed (a renamed or moved asset, every index still means the same thing): call **`Write Save Material Mapping`** to update the mapping file with the current asset layout, and you're done.
+4. If indices need to move (you reordered the material list, for example): call **`Remap Save Indices`** with three maps, one each for materials, meshes and biomes, from old index to new index. Indices you leave out stay as they are. The report is plain text, so build the maps from the lists instead: **`Read Save Material Mapping`** returns the asset path every old index stood for, and the position of that asset in the current list is its new index. Afterwards call **`Write Save Material Mapping`**.
+5. If assets are outright missing: the validation report tells you which ones. Either restore the assets, or remap their indices to an entry that exists. There is no placeholder: the generator does not start until the mapping matches again.
+
+<p><img width="896" alt="Steps 2 and 3 as a graph: Validate Save Mapping feeds a Branch. On True, Write Save Material Mapping runs. On False, the Out Report goes to Print String" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Save-and-Cache-System/repair-graph.png" /></p>
 
 The two helper functions **`Read Save Material Mapping`** and **`Write Save Material Mapping`** let you inspect or update the mapping file directly from Blueprint without going through the full validation cycle. Useful when you know exactly what you want to change and don't need a diff.
+
+<p><img width="713" alt="The four Blueprint nodes of the save repair: Validate Save Mapping with its Out Report, Write Save Material Mapping, Remap Save Indices with the Material, Mesh and Biome Remap maps, and Read Save Material Mapping with its three path lists" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Save-and-Cache-System/repair-nodes.png" /></p>
 
 ## Prevention
 
@@ -176,7 +202,7 @@ If your game has multiple seeds (different difficulty modes, daily seeds, multip
 
 ## Manual save on checkpoint
 
-For games with explicit checkpoints (save points, level transitions), turn *Auto Save* off and call **`Manual Save`** when the checkpoint triggers. You get a single, atomic snapshot, useful for cloud sync or save-game-validation systems.
+For games with explicit checkpoints (save points, level transitions), turn *Auto Save* off and call **`Manual Save`** when the checkpoint triggers. You get a single, atomic snapshot, useful for cloud sync or save-game-validation systems. Keep in mind what Auto Save off means: nothing is written when the generator stops, and the [Max Save Mem Use](#max-save-mem-use) cap does not act, so save before every stop and often enough in a long session.
 
 ## Save slots
 
@@ -184,7 +210,7 @@ To support multiple save files: use a different Save Target folder per slot, set
 
 ## Read-only cache distribution
 
-Ship a pre-warmed cache folder with your build. On first startup, the player has terrain ready instantly. Mark the folder read-only and the generator will treat it as a source-of-truth, new chunks never overwrite the bundled data.
+Ship a pre-warmed cache folder with your build and copy it into the writable [Cache Target](#cache-target) folder on first startup. The player has terrain ready instantly, and the generator keeps adding new chunks to the same folder.
 
 ---
 

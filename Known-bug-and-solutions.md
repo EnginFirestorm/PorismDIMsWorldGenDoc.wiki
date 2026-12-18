@@ -183,6 +183,8 @@ If you would rather do it by hand, both fixes are short copy operations.
 
 **Fix the shader lookup.** Inside your engine folder, create a new folder `Engine\Plugins\PorismDIMsWorldGenerator`, then copy the whole `Shaders` folder from the plugin folder into it. The result should look like `Engine\Plugins\PorismDIMsWorldGenerator\Shaders\Private\ChunkVertexFactory.ush`.
 
+<p><img width="896" alt="The engine's Plugins folder as a tree: FastNoise.dll is copied from the plugin's Source folder into its Binaries folder, and the plugin's Shaders folder is copied into a new folder Engine, Plugins, PorismDIMsWorldGenerator" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Known-bug-and-solutions/plugin-folders.png" /></p>
+
 Start your project again and the plugin loads normally. If Windows refuses to copy into the engine folder, confirm the administrator prompt, or copy through an elevated Explorer or PowerShell. If the Launcher re-installs or updates the plugin later, repeat these two steps.
 
 ---
@@ -193,8 +195,8 @@ Unreal may occasionally crash while saving a level or project that contains a ru
 
 Workarounds:
 
-- Stop the generator (`Stop Gen` on the actor) before saving, then start it again afterward. Wait for `Is Running` to return false before the save.
-- For scheduled saves in-game, call [Manual Save](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#cache-and-save-management) on the generator, then let it finish before your Unreal save.
+- Stop the generator (`Stop Gen` on the actor) before saving, then start it again afterward. `Stop Gen` only returns once every worker thread has finished, so the save can follow right after it.
+- For scheduled saves in-game, call [Manual Save](https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/World-Generator#cache-and-save-management) on the generator, it writes inside the call, so your Unreal save can follow right after it.
 
 We continue to work on this on our side, every thread interaction has to be handled individually, so expect improvements in future patches.
 
@@ -208,7 +210,23 @@ Nothing is lost, and nothing has to be rebuilt by hand. On the first editor star
 
 If you declined the offer, or the project was opened on a machine that never saw it, run it yourself from **Window, Porism Tools, Convert old noise content**. On a build machine the same job is a commandlet, `-run=PorismNoiseMigration`, with `-DryRun` to report without changing anything.
 
+<p><img width="300" alt="The Window menu of the editor with Convert old noise content marked in the Porism Tools section" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Known-bug-and-solutions/menu-convert.png" /></p>
+
 Noise Blueprints need none of this, they travel automatically. What the conversion is for is the encoded strings. A few nodes also changed name and a few changed behaviour, all listed under [FastNoise2, the v1.1.1 update](FastNoise2#the-v111-update).
+
+---
+
+# Updating from 1.0.3 to 1.1.0
+
+A few things happen once when a project moves from 1.0.3 to 1.1.0. None of them is a bug, but each one can look like one if you do not expect it.
+
+- **Make a backup of your project first.** The noise conversion rewrites assets.
+- **Noise graphs from 1.0.3 are converted once.** The editor offers this on the first start, see [the section above](#noise-content-written-before-the-fastnoise2-update).
+- **Generated caches are rebuilt once.** The first run after the update generates the world from noise again. Saved changes to the world are kept.
+- **Terrain can look slightly different**, most of all on distant LOD layers.
+- **Three old example maps were removed**: ArgsDemoMap, AutoFlyDemoMap and AltMapFlat.
+- **A biome's own ocean fills without a world ocean.** In 1.0.3 the ocean was only generated when the world itself had an ocean, so a biome with **Overwrite World Ocean** stayed dry in a world without one. Such a world gets its biome ocean now.
+- **The Deco Binding Filter says what it does.** An unticked filter has always been a whitelist. 1.0.3 labelled the box *Activate Whitelist (Default: Blacklist)*, 1.1.0 calls it **Activate Blacklist**. The behaviour is unchanged, so a filter that was set by the old label does the opposite of what was meant. Check the filter of each biome once.
 
 ---
 

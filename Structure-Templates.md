@@ -12,6 +12,8 @@ A structure template is a single asset file containing:
 
 The key distinction: **templates are block-precision**. When placed, a template's anchor lands on an exact block coordinate in world space, not aligned to chunk boundaries. This gives you sub-chunk control over placement.
 
+<p><img width="896" alt="A large building template of the MicroBuilder example map placed on a hillside, with tree templates around and inside it" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Structure-Templates/template-in-terrain.jpg" /></p>
+
 # Creating templates
 
 To create a structure template:
@@ -20,6 +22,8 @@ To create a structure template:
 2. Build your structure by placing blocks and meshes in the editor.
 3. Use the tool to extract and save the structure as a template asset.
 4. The asset stores block data and mesh offsets in a compact, version-control-friendly format.
+
+<p><img width="520" alt="The Templates tool of the ChunkWorld Tools mode: Region Selection with the two corners, Extraction with the asset name and Extract to New Asset, Placement with the template picker" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Structure-Templates/templates-tool.png" /></p>
 
 ## Block precision
 
@@ -33,7 +37,7 @@ Structure templates are stored as single asset files. This format ensures:
 - Portability between worlds (if materials and meshes exist in the target world).
 - Efficient runtime loading during generation.
 
-A template asset can be placed in different worlds, provided the target world contains the same material definitions (by index or name), the same mesh assets, and compatible scale and coordinate systems. If materials or meshes are missing in the target world, placement fails with an error.
+A template asset can be placed in different worlds. Its materials and meshes are matched to the lists of the target world by asset, so a different order of those lists does not matter. A block whose material or mesh the target world does not have is placed as air, and the placement report counts those blocks.
 
 # Placement methods
 
@@ -63,6 +67,8 @@ Because it is a soft reference, the asset is loaded only when the property is us
 
 Each template available to the world lives as an entry on the [Templates sub-category](WorldGen-Config-Window#the-nine-sub-categories) of the Resources section in the WorldGen Config Window. The entry's detail editor exposes the following fields.
 
+<p><img width="896" alt="The Templates list of the Micro Builder definition and the detail editor of one template: Template, Placement, Random Transform, Ground Validation, Surface Detection and Ground Filter" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Structure-Templates/template-entry.png" /></p>
+
 ## Template Id and Template asset
 
 - **Template Id**: a string identifier biomes use to reference this entry. Pick something short and stable (`oak_tree`, `ruined_arch`, `goblin_camp`).
@@ -72,11 +78,13 @@ Each template available to the world lives as an entry on the [Templates sub-cat
 
 How air entries inside the template are handled when placed:
 
-- **WithoutAir**: fill only where the template has data. Existing blocks and meshes outside the template's data are untouched. Destructive to existing blocks and meshes inside the data, but air spots stay air.
-- **WithAir**: include air entries too. Carves caves and clears meshes inside the template's footprint. Fully destructive to existing content within the template's bounds.
-- **OnlyFillEmpty**: place only where the world is currently empty. Additive, never overwrites existing blocks or meshes.
+- **WithoutAir** (in the picker **Replace World with Filled Template**, the default): fill only where the template has data. Existing blocks and meshes outside the template's data are untouched. Destructive to existing blocks and meshes inside the data. Where the template holds air, the world keeps what it had.
+- **WithAir** (in the picker **Replace World with All Template**): include air entries too. Carves caves and clears meshes inside the template's footprint. Fully destructive to existing content within the template's bounds.
+- **OnlyFillEmpty** (in the picker **Fill Empty World with Filled Template**): place only where the world is currently empty. Additive, never overwrites existing blocks or meshes.
 
 The two modes are independent for blocks and meshes (separate `PlacementMode` and `MeshPlacementMode` fields on the template entry), so you can carve caves with one and additively drop meshes with the other.
+
+<p><img width="896" alt="The same building template in the three placement modes. WithoutAir and OnlyFillEmpty leave the hill standing in its yard, WithAir clears the yard down to the template's floor" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Structure-Templates/placement-modes.jpg" /></p>
 
 ## Cross-type clearing
 
@@ -92,12 +100,12 @@ These rules cover the common cases: a stone wall placed by a template removes a 
 
 ## Anchor Offset
 
-Block coordinates relative to the template bounds, controlling the placement anchor. Default is the template's center, offset to put the anchor at a corner, on the foundation, or wherever fits the template's intended use. The anchor decides which block under the cursor (or under the procedural spawn point) becomes the reference for placement.
+Block coordinates relative to the template's center, controlling the placement anchor. `(0, 0, 0)` is the center and the default. Offset it to put the anchor at a corner, on the foundation, or wherever fits the template's intended use. The anchor decides which block under the cursor (or under the procedural spawn point) becomes the reference for placement.
 
 ## Random Rotation and Mirror
 
-- **Random Rotation X / Y / Z**: per-axis stepping mode (None, Step 90 degrees, Step 180 degrees). Each axis picks among the discrete options at placement time.
-- **Max Rotation Steps X / Y / Z**: caps the number of steps the random rotation can take. With Step 90 and Max Steps 2, the rotation can be 0 or 90 degrees only, never 180 or 270.
+- **Random Rotation X / Y / Z**: per-axis stepping mode, **None (0°)**, **90° Steps** or **180° Steps**. Each axis picks among the discrete options at placement time.
+- **Max Rotation Steps X / Y / Z**: caps how far the random rotation of an axis on **90° Steps** can go, and is only shown for such an axis. `0` is the full circle (0, 90, 180 or 270 degrees), `1` allows up to 90 degrees, `2` up to 180.
 - **Random Mirror X / Y / Z**: per-axis random mirroring. Helps create visual variety with the same template (left-handed vs. right-handed variant).
 
 > Templates use a per-axis stepping mode here, which is different from the per-step granularity used on [individual mesh entries](Instanced-Static-Mesh-Support#random-rotation-step-size-and-random-max-rotation-steps). Templates rotate the whole assembly in coarse increments to keep the structure readable, meshes can rotate freely in fine increments because they are individual props.
@@ -111,11 +119,13 @@ Before placing a template procedurally, the generator validates ground condition
 | Mode | Behavior |
 |------|----------|
 | **None** | No ground check, placement always attempts. Skip validation entirely. |
-| **Center** | Checks only the template's anchor point. Ideal for trees and overlapping structures that do not need a foundation. |
-| **Corners** | Checks the four bounding-box corners. Good for small rectangular buildings. |
+| **Center** | Checks only the template's anchor point. Ideal for trees and overlapping structures that do not need a foundation. The picker calls it **Center Only**, and it is what a new entry starts on. |
+| **Corners** | Checks the four bounding-box corners. Good for small rectangular buildings. The picker calls it **Corners Only**. |
 | **Grid** | Samples a grid of test points across the footprint with configurable [Grid Spacing](#grid-spacing). Use for large structures where you want to fail placement if any part is mid-air. |
 
-When a ground check fails (uneven terrain, gaps, etc.), the system can fill gaps below the template by placing **foundation blocks** up to a maximum depth.
+Uneven ground under a template does not fail the ground check as long as there is ground within the maximum foundation depth: the system fills the gaps below the template with **foundation blocks**. Only when no ground lies within that depth is the placement rejected.
+
+<p><img width="896" alt="A template footprint from above with the checked blocks for Center Only, Corners Only and Grid, and a side view where foundation blocks fill the gap under the template and a small bump of ground is tolerated" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Structure-Templates/ground-check.png" /></p>
 
 ## Grid Spacing
 
@@ -123,32 +133,32 @@ Spacing in blocks between foundation validation checks in Grid mode. Default 4 b
 
 ## Height Ignore Threshold
 
-Small height differences in blocks that the validator tolerates without rejecting placement. Useful for rocky terrain where a few blocks of variation should not stop a template from spawning.
+Small height differences in blocks that the validator tolerates without rejecting placement. Default `2`. Useful for rocky terrain where a few blocks of variation should not stop a template from spawning.
 
 ## Max Foundation Depth
 
-Maximum depth in blocks the system is willing to fill with foundation material to make ground match. Acts as a safety valve so a template does not bury itself by trying to fill an entire chasm.
+Maximum depth in blocks the system is willing to fill with foundation material to make ground match. Default `3`, and `0` switches the foundation off. Acts as a safety valve so a template does not bury itself by trying to fill an entire chasm.
 
 ## Default Foundation Material Index
 
-The material the system places as foundation when ground gaps need filling. Picked through the [Asset Index Widget](WorldGen-Config-Window#asset-index-widget) and references the [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list). Per-biome overrides on the [biome template entry](Biome-Configurations#template-detail-editor-the-right-panel) let the same template use different foundation materials in different biomes (a tree on grass uses soil, the same tree in a snow biome uses packed snow).
+The material the system places as foundation when ground gaps need filling. The row is only shown while a ground check is active and Max Foundation Depth is above 0. Picked through the [Asset Index Widget](WorldGen-Config-Window#asset-index-widget) and references the [Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list). Per-biome overrides on the [biome template entry](Biome-Configurations#template-detail-editor-the-right-panel) let the same template use different foundation materials in different biomes (a tree on grass uses soil, the same tree in a snow biome uses packed snow).
 
 ## Default Ground Filter Indices and Invert Default Ground Filter
 
 Which materials count as valid ground:
 
-- **Default Ground Filter Indices** (`TArray<int32>`): the whitelist of accepted materials.
-- **Invert Default Ground Filter** (bool): flips the whitelist into a blacklist (placement allowed everywhere **except** these materials).
+- **Default Ground Filter Indices**: the list of materials the filter tests the ground against.
+- **Invert Default Ground Filter** (default on): on, the list is a blacklist and placement is allowed everywhere **except** on these materials. Off, it is a whitelist and the template can only stand on them.
 
-A tree might whitelist grass and soil, a stone shrine might blacklist sand. Per-biome overrides on the [biome template entry](Biome-Configurations#template-detail-editor-the-right-panel) replace these per biome.
+A new entry therefore starts as a blacklist with an empty list, which allows all solid ground. A tree might whitelist grass and soil, a stone shrine might blacklist sand. Per-biome overrides on the [biome template entry](Biome-Configurations#template-detail-editor-the-right-panel) replace these per biome.
 
 ## Default Surface Indicator Material Index
 
-The material the template uses as a visible surface marker during placement validation. Default `-1`, which means "air". Rare in use, most projects can leave it alone.
+The material that marks the surface for the placement validation. Default `-1`, which means "air". A surface is where this material sits directly above a different block, so with the default the template looks for air over ground. Rare in use, most projects can leave it alone.
 
 ## Default Use 2D Surface Noise
 
-When on, the template's [Spawn Noise](Biome-Configurations#template-detail-editor-the-right-panel) is evaluated only at the topmost block of each XY column instead of every block in the volume. Significantly cheaper for flat worlds where the surface is well-defined. Per-biome [Use 2D Surface Noise Override](Biome-Configurations#template-detail-editor-the-right-panel) lets a biome force this on or off without touching the template asset.
+When on, which is the default, the template's [Spawn Noise](Biome-Configurations#template-detail-editor-the-right-panel) is evaluated only at the topmost block of each XY column instead of every block in the volume. Significantly cheaper for flat worlds where the surface is well-defined. Per-biome [Use 2D Surface Noise Override](Biome-Configurations#template-detail-editor-the-right-panel) lets a biome force this on or off without touching the template asset.
 
 # Random Template Selector
 
@@ -162,8 +172,10 @@ The world-level master switch is **Enable Large Templates** on the ChunkWorld ac
 
 Because a large structure spans chunks that generate at different times, the entry gets two decisions the small path never needs:
 
-- **Validation Floor** (default *Material 2*): how far along every chunk under the template's footprint must be before the spawn is allowed to plan. *None* accepts ungenerated chunks unchecked (they receive their piece later), *Shape* / *Material 1* / *Material 2* demand progressively more committed data for solidity and surface probes. A violated floor always refuses the spawn.
+- **Validation Floor** (default *Material 2*): how far along every chunk under the template's footprint must be before the spawn is allowed to plan. *None* accepts ungenerated chunks unchecked (they receive their piece later). The other three demand more and more finished data: *Shape* waits until form and biome of a chunk are settled, *Material 1* until the materials of the chunk itself and its ocean are settled, *Material 2* until the materials that reach across chunk borders are settled as well. A violated floor always refuses the spawn.
 - **On Incomplete** (default *Give Up*): what happens when part of the footprint is already too far along to receive its piece. *Give Up (all or nothing)* skips the spawn entirely, *Place Incomplete* spawns anyway and the too-late chunks simply miss their slice.
+
+<p><img width="896" alt="A template tagged LARGE in the Templates list and its detail editor with the extra group Large Template (multi-chunk): Validation Floor and On Incomplete" src="https://github.com/EnginFirestorm/PorismDIMsWorldGenDoc/wiki/images/Structure-Templates/large-template.png" /></p>
 
 One property of the system to know before you compare two runs: whether a large structure spawns depends on which chunks are already generated at planning time, so the same seed does not guarantee the same large structures when the world streams in a different order (different flight path, different hardware). Small templates are not affected. If a large template refuses to appear, turn on [Show Debug Template Center Blocks](Debug-Tools#template-debug), the yellow, brown, and blue beacon colours are the large-path rejection reasons.
 
@@ -171,7 +183,7 @@ One property of the system to know before you compare two runs: whether a large 
 
 - **Create templates in the editor**: [Editor Modes, Templates tool](Editor-Modes#templates).
 - **Configure templates inside a biome (per-biome overrides for foundation, ground, surface)**: [Biome Configurations, Templates](Biome-Configurations#templates-the-13th-stage).
-- **The visual editor for the Templates list**: [WorldGen Config Window, Resources](WorldGen-Config-Window#2-resources-section).
+- **The visual editor for the Templates list**: [WorldGen Config Window, Resources](WorldGen-Config-Window#resources-section).
 - **Procedural placement flow with worked examples**: [A Guide about Biome Generation](A-Guide-about-Biome-Generation).
 - **Stochastic template picks**: [Random Template Selector](#random-template-selector) and [Resource Selectors](Biome-Configurations#resource-selectors).
 - **Materials referenced by foundations and ground filters**: [Multi-Material, Materials list](Multi-Material-and-Seamless-Material-Blending#the-materials-list).
